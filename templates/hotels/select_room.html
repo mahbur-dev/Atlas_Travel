@@ -1,0 +1,68 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Review your stay" %}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="{% url 'hotels:list' %}">{% trans "Hotels" %}</a></li><li class="breadcrumb-item"><a href="{{ hotel.get_absolute_url }}">{{ hotel.display_name }}</a></li><li class="breadcrumb-item active" aria-current="page">{% trans "Review" %}</li></ol></nav>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <h1 class="h3 mb-3">{% trans "Review your stay" %}</h1>
+      <div class="atlas-card"><div class="atlas-card-body">
+        <h2 class="h6">{{ room_type.display_name }}</h2>
+        <p class="small atlas-muted">{{ hotel.display_name }} · {{ hotel.address }}</p>
+        <div class="table-responsive atlas-scroll-x"><table class="table table-sm atlas-table">
+          <tbody>
+            <tr><th scope="row">{% trans "Check-in" %}</th><td>{{ check_in|date:"D d M Y" }}</td></tr>
+            <tr><th scope="row">{% trans "Check-out" %}</th><td>{{ check_out|date:"D d M Y" }}</td></tr>
+            <tr><th scope="row">{% trans "Nights" %}</th><td>{{ nights }}</td></tr>
+            <tr><th scope="row">{% trans "Rooms" %}</th><td>{{ rooms }}</td></tr>
+            <tr><th scope="row">{% trans "Guests" %}</th><td>{{ adults }} {% trans "adults" %}, {{ children }} {% trans "children" %}</td></tr>
+            <tr><th scope="row">{% trans "Meal plan" %}</th><td>{{ meal_plan.name|default:"—" }}</td></tr>
+          </tbody>
+        </table></div>
+      </div></div>
+      <form method="post" action="{% url 'bookings:create_hotel' %}" class="atlas-card mt-3">
+        {% csrf_token %}
+        <input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
+        <div class="atlas-card-body">
+          <h2 class="h6 mb-3">{% trans "Guest details" %}</h2>
+          <input type="hidden" name="room_type" value="{{ room_type.pk }}">
+          <input type="hidden" name="check_in" value="{{ check_in|date:'Y-m-d' }}">
+          <input type="hidden" name="check_out" value="{{ check_out|date:'Y-m-d' }}">
+          <input type="hidden" name="rooms" value="{{ rooms }}">
+          <input type="hidden" name="adults" value="{{ adults }}">
+          <input type="hidden" name="children" value="{{ children }}">
+          {% if meal_plan %}<input type="hidden" name="meal_plan" value="{{ meal_plan.pk }}">{% endif %}
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label" for="contact_name">{% trans "Full name" %}</label><input id="contact_name" name="contact_name" class="form-control" required value="{{ user.get_full_name }}"></div>
+            <div class="col-md-6"><label class="form-label" for="contact_email">{% trans "Email" %}</label><input id="contact_email" type="email" name="contact_email" class="form-control" required value="{{ user.email }}"></div>
+            <div class="col-md-6"><label class="form-label" for="contact_phone">{% trans "Phone" %}</label><input id="contact_phone" name="contact_phone" class="form-control"></div>
+            <div class="col-md-6"><label class="form-label" for="coupon_code">{% trans "Coupon" %}</label><input id="coupon_code" name="coupon_code" class="form-control" placeholder="{% trans 'Optional' %}"></div>
+            <div class="col-12"><label class="form-label" for="special_requests">{% trans "Special requests" %}</label><textarea id="special_requests" name="special_requests" rows="2" class="form-control"></textarea></div>
+          </div>
+          <button class="btn btn-atlas-primary btn-lg w-100 mt-3">{% trans "Hold rooms & continue to payment" %}</button>
+          <p class="small atlas-muted mb-0 mt-2">{% trans "Rooms are held for 20 minutes while you pay." %}</p>
+        </div>
+      </form>
+    </div>
+    <aside class="col-lg-5">
+      <div class="atlas-card"><div class="atlas-card-body">
+        <h2 class="h6">{% trans "Price breakdown" %}</h2>
+        <table class="table table-sm atlas-table mb-0">
+          <tbody>
+            <tr><th scope="row">{% trans "Room subtotal" %}</th><td class="text-end">{{ price.room_subtotal }} {{ price.currency }}</td></tr>
+            {% if price.meal_amount %}<tr><th scope="row">{% trans "Meals" %}</th><td class="text-end">{{ price.meal_amount }}</td></tr>{% endif %}
+            {% if price.extra_bed_amount %}<tr><th scope="row">{% trans "Extra beds" %}</th><td class="text-end">{{ price.extra_bed_amount }}</td></tr>{% endif %}
+            <tr><th scope="row">{% trans "Tax" %} ({{ price.tax_pct }}%)</th><td class="text-end">{{ price.tax_amount }}</td></tr>
+            <tr><th scope="row">{% trans "Service fee" %}</th><td class="text-end">{{ price.service_fee }}</td></tr>
+            <tr class="fw-bold"><th scope="row">{% trans "Total" %}</th><td class="text-end">{{ price.total_amount }} {{ price.currency }}</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+      <div class="atlas-card mt-3"><div class="atlas-card-body small atlas-muted">
+        {% trans "Free cancellation follows the hotel policy shown on the previous page. Cancelling after that window applies the penalty tiers." %}
+      </div></div>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

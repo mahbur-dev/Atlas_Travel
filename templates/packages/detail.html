@@ -1,0 +1,100 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ package.display_name }}{% endblock %}
+{% block content %}
+<section class="atlas-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="{% url 'packages:list' %}">{% trans "Packages" %}</a></li><li class="breadcrumb-item active" aria-current="page">{{ package.display_name }}</li></ol></nav>
+    <p class="atlas-eyebrow">{{ package.get_package_type_display }} · {{ version.duration_days }} {% trans "days" %} / {{ version.duration_nights }} {% trans "nights" %}</p>
+    <h1 class="display-6 fw-bold mb-2">{{ package.display_name }}</h1>
+    <p class="lead atlas-muted">{{ package.display_summary }}</p>
+    <div class="d-flex flex-wrap gap-2">{% for d in package.destinations.all %}<span class="atlas-chip">{{ d.display_name }}</span>{% endfor %}</div>
+  </div>
+</section>
+<div class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <h2 class="h4">{% trans "Day by day" %}</h2>
+      <ol class="atlas-steps list-unstyled">
+        {% for day in days %}
+          <li class="atlas-card mb-3"><div class="atlas-card-body">
+            <p class="atlas-eyebrow mb-1">{% trans "Day" %} {{ day.day_number }}</p>
+            <h3 class="h6 mb-1">{{ day.display_title }}</h3>
+            <div class="small atlas-muted">{{ day.display_description|linebreaks }}</div>
+            {% if day.overnight_at %}<p class="small mb-0 mt-2">{% trans "Overnight" %}: {{ day.overnight_at }}</p>{% endif %}
+          </div></li>
+        {% empty %}
+          <li class="atlas-muted">{% trans "The itinerary for this version is being written." %}</li>
+        {% endfor %}
+      </ol>
+      {% if hotel_components %}
+        <h2 class="h4 mt-5">{% trans "Where you stay" %}</h2>
+        <div class="d-grid gap-2">
+          {% for c in hotel_components %}
+            <div class="atlas-card"><div class="atlas-card-body d-flex justify-content-between gap-3 flex-wrap">
+              <div><h3 class="h6 mb-1">{{ c.hotel.display_name }}</h3><p class="small atlas-muted mb-0">{{ c.room_type.display_name }} · {{ c.rooms }} {% trans "room(s)" %} · {{ c.nights }} {% trans "nights" %}</p></div>
+              <p class="small atlas-muted mb-0">{% trans "Day" %} {{ c.day_from }}–{{ c.day_to }}{% if c.meal_plan %} · {{ c.meal_plan.name }}{% endif %}</p>
+            </div></div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% if package.display_highlights %}
+        <h2 class="h4 mt-5">{% trans "Highlights" %}</h2>
+        <ul class="small atlas-muted">{% for item in package.display_highlights %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if package.display_inclusions %}<p class="small"><strong>{% trans "Included" %}:</strong> {% for item in package.display_inclusions %}{{ item }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+      {% if package.display_exclusions %}<p class="small"><strong>{% trans "Not included" %}:</strong> {% for item in package.display_exclusions %}{{ item }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+      {% if package.display_terms %}<h2 class="h6 mt-4">{% trans "Terms" %}</h2><div class="small atlas-muted">{{ package.display_terms|linebreaks }}</div>{% endif %}
+    </div>
+    <aside class="col-lg-5">
+      <div class="atlas-card"><div class="atlas-card-body">
+        <h2 class="h6">{% trans "Book this trip" %}</h2>
+        {% if selected_departure %}
+          <form method="get" class="mb-3">
+            <label class="form-label small" for="departure">{% trans "Departure" %}</label>
+            <select id="departure" name="departure" class="form-select js-autosubmit">
+              {% for departure in departures %}<option value="{{ departure.pk }}" {% if departure.pk == selected_departure.pk %}selected{% endif %}>{{ departure.departure_date|date:"d M Y" }} – {{ departure.return_date|date:"d M Y" }} ({{ departure.seats_available }} {% trans "seats left" %})</option>{% endfor %}
+            </select>
+          </form>
+          {% if selected_departure.status == "ON_REQUEST" %}
+          <div class="alert alert-info small mb-3" role="status">{% trans "This departure is available on request. Send us an enquiry and our travel designers will confirm availability and price for your dates." %}</div>
+          <a class="btn btn-atlas-primary btn-lg w-100" href="{% url 'quotes:request' %}?package={{ package.pk }}&departure={{ selected_departure.pk }}">{% trans "Request this departure" %}</a>
+          {% elif coverage_missing %}
+          <div class="alert alert-warning small mb-3" role="status">{% trans "This departure cannot be priced online yet. Send us an enquiry and our travel designers will confirm availability and price for your dates." %}</div>
+          <a class="btn btn-atlas-primary btn-lg w-100" href="{% url 'quotes:request' %}?package={{ package.pk }}&departure={{ selected_departure.pk }}">{% trans "Request this departure" %}</a>
+          {% elif sold_out %}
+          <div class="alert alert-secondary small mb-3" role="status">{% trans "This departure is sold out. Ask us about other dates or a private departure." %}</div>
+          <a class="btn btn-outline-secondary w-100" href="{% url 'quotes:request' %}?package={{ package.pk }}">{% trans "Request other dates" %}</a>
+          {% else %}
+          <p class="small atlas-muted mb-2">{% trans "From" %} <span class="atlas-price">{{ price.unit_price|floatformat:"2g" }}</span> {{ price.currency }} {% trans "per party" %}</p>
+          <form method="post" action="{% url 'packages:book' package.slug %}">
+            {% csrf_token %}
+            <input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
+            <input type="hidden" name="departure" value="{{ selected_departure.pk }}">
+            <div class="row g-2">
+              <div class="col-6"><label class="form-label small" for="parties">{% trans "Parties" %}</label><input id="parties" type="number" name="parties" value="1" min="1" max="{{ max_parties }}" class="form-control"></div>
+              <div class="col-6"><label class="form-label small" for="coupon_code">{% trans "Coupon" %}</label><input id="coupon_code" name="coupon_code" class="form-control" placeholder="{% trans 'Optional' %}"></div>
+              <div class="col-12"><label class="form-label small" for="contact_name">{% trans "Lead traveller" %}</label><input id="contact_name" name="contact_name" class="form-control" required value="{{ user.get_full_name }}"></div>
+              <div class="col-12"><label class="form-label small" for="contact_email">{% trans "Email" %}</label><input id="contact_email" type="email" name="contact_email" class="form-control" required value="{{ user.email }}"></div>
+              <div class="col-12"><label class="form-label small" for="contact_phone">{% trans "Phone" %}</label><input id="contact_phone" name="contact_phone" class="form-control"></div>
+            </div>
+            {% if user.is_authenticated %}
+              <button class="btn btn-atlas-primary btn-lg w-100 mt-3">{% trans "Book now" %}</button>
+            {% else %}
+              <a class="btn btn-atlas-primary btn-lg w-100 mt-3" href="{% url 'accounts:login' %}?next={{ request.path }}">{% trans "Sign in to book" %}</a>
+            {% endif %}
+          </form>
+          <p class="small atlas-muted mt-2 mb-0">{% if capacity %}{{ capacity.sellable_parties }} {% trans "parties left" %} · {% endif %}{% trans "Prices are held for 20 minutes at checkout." %}</p>
+          {% endif %}
+        {% else %}
+          <p class="small atlas-muted">{% trans "No scheduled departures yet — request a quote and we will build one around your dates." %}</p>
+        {% endif %}
+        <a class="btn btn-outline-secondary w-100 mt-2" href="{% url 'quotes:request' %}?package={{ package.pk }}">{% trans "Request a custom quote" %}</a>
+      </div></div>
+      <div class="atlas-card mt-3"><div class="atlas-card-body small atlas-muted">
+        <p class="mb-1"><strong>{{ version.party_adults }} {% trans "adults" %}{% if version.party_children %} + {{ version.party_children }} {% trans "children" %}{% endif %}</strong> {% trans "per party, sharing" %} {{ version.party_rooms }} {% trans "room(s)" %}.</p>
+        <p class="mb-0">{% trans "Tax" %} {{ version.tax_pct }}% {% trans "and service fee are added at checkout." %}</p>
+      </div></div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

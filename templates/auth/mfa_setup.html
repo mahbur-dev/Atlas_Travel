@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Set up two-factor authentication" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="atlas-auth">
+    <div class="atlas-card"><div class="atlas-card-body">
+      <h1 class="h4 mb-2">{% trans "Set up two-factor authentication" %}</h1>
+      <p class="atlas-muted small mb-4">
+        {% trans "Your role requires a second factor. Add this account to an authenticator app, then enter the current code." %}
+      </p>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags|default:'info' }} py-2 small">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <div class="mb-3">
+        <div class="small text-uppercase atlas-muted mb-1">{% trans "Secret key" %}</div>
+        <code id="mfa-secret" class="d-block p-2 bg-light border rounded">{{ payload.secret }}</code>
+      </div>
+      <div class="mb-3">
+        <div class="small text-uppercase atlas-muted mb-1">{% trans "Provisioning URI" %}</div>
+        <code id="mfa-uri" class="d-block p-2 bg-light border rounded small text-break">{{ payload.uri }}</code>
+      </div>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.code.id_for_label }}">{{ form.code.label }}</label>
+          {{ form.code }}
+          <div class="form-text">{{ form.code.help_text }}</div>
+        </div>
+        <button class="btn btn-atlas-primary w-100" type="submit" id="mfa-confirm">
+          {% trans "Enable two-factor authentication" %}
+        </button>
+      </form>
+    </div></div>
+  </div>
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

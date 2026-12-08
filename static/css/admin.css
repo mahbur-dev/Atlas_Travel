@@ -1,0 +1,9 @@
+/* Jazzmin admin refinements */
+.brand-link .brand-image { max-height: 33px; }
+.content-wrapper { background: #f7f5f1; }
+.small-box .inner h3 { font-weight: 700; }
+/* Keep the date-hierarchy control inside narrow viewports. */
+.btn-group.date-hierarchy { flex-wrap: wrap; max-width: 100%; }
+@media (max-width: 767.98px) {
+  .content-header .breadcrumb { flex-wrap: wrap; }
+}

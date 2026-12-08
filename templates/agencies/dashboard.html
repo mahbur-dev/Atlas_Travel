@@ -1,0 +1,69 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ agency.name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+      <p class="atlas-eyebrow mb-1">{% trans "Agency portal" %}</p>
+      <h1 class="h3 mb-1">{{ agency.name }}</h1>
+      <p class="atlas-muted mb-0">{{ agency.code }} · {{ membership.role }}</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-atlas-primary" href="{% url 'agencies:bookings' %}">{% trans "All bookings" %}</a>
+      {% if membership.can_view_financials or membership.role == 'AGENCY_OWNER' or membership.role == 'AGENCY_FINANCE' %}
+        <a class="btn btn-outline-secondary" href="{% url 'agencies:statement' %}">{% trans "Statement" %}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-4"><div class="atlas-card h-100"><div class="atlas-card-body">
+      <p class="atlas-eyebrow mb-1">{% trans "Bookings" %}</p>
+      <p class="atlas-price mb-0">{{ booking_count }}</p>
+    </div></div></div>
+    <div class="col-6 col-lg-4"><div class="atlas-card h-100"><div class="atlas-card-body">
+      <p class="atlas-eyebrow mb-1">{% trans "Confirmed" %}</p>
+      <p class="atlas-price mb-0">{{ confirmed_count }}</p>
+    </div></div></div>
+    <div class="col-12 col-lg-4"><div class="atlas-card h-100"><div class="atlas-card-body">
+      <p class="atlas-eyebrow mb-1">{% trans "Available credit" %}</p>
+      <p class="atlas-price mb-0">{{ available_credit }} {{ agency.currency }}</p>
+    </div></div></div>
+  </div>
+
+  <div class="atlas-card mb-4"><div class="atlas-card-body">
+    <p class="atlas-eyebrow mb-1">{% trans "KYC status" %}</p>
+    {% if kyc_submission %}
+      <p class="mb-2">{{ kyc_submission.get_status_display }}
+        <span class="atlas-muted small">· {{ kyc_submission.request_reference }}</span></p>
+    {% else %}
+      <p class="mb-2 atlas-muted">{% trans "Not submitted yet." %}</p>
+    {% endif %}
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'agencies:kyc' %}">{% trans "Manage KYC documents" %}</a>
+  </div></div>
+
+  <h2 class="h5 mb-3">{% trans "Recent bookings" %}</h2>
+  <div class="d-grid gap-3">
+    {% for booking in recent_bookings %}
+      <a class="atlas-card text-decoration-none" href="{% url 'bookings:detail' booking.reference %}">
+        <div class="atlas-card-body d-flex justify-content-between align-items-start gap-3 flex-wrap">
+          <div>
+            <p class="atlas-eyebrow mb-1">{{ booking.get_product_type_display }} · {{ booking.created_at|date:"d M Y" }}</p>
+            <h3 class="h6 mb-1">{{ booking.reference }}</h3>
+            <p class="small atlas-muted mb-0">
+              {% if booking.is_hotel %}{{ booking.hotel.display_name }}{% elif booking.is_custom %}{% trans "Custom itinerary" %}{% else %}{{ booking.package_version.package.display_name }}{% endif %}
+            </p>
+          </div>
+          <div class="text-end">
+            <span class="atlas-chip {% if booking.status == 'CONFIRMED' %}atlas-chip-ok{% elif booking.status == 'CANCELLED' or booking.status == 'EXPIRED' %}atlas-chip-danger{% else %}atlas-chip-warn{% endif %}">{{ booking.get_status_display }}</span>
+            <p class="atlas-price mb-0 mt-1">{{ booking.total_amount }} {{ booking.currency }}</p>
+          </div>
+        </div>
+      </a>
+    {% empty %}
+      <div class="alert alert-light border mb-0">{% trans "No bookings yet." %}</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

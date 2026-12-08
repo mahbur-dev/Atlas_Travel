@@ -1,0 +1,8 @@
+Atlas Travel Marketplace — Final Test Report
+Date: 2026-12-08
+Branch: freebuff/896e1c0ba7768433881cbbf3
+Commit: 33ce7a188b0b690e785a024480820734fd1e592e
+Command: DJANGO_ENV=test .venv/bin/python -m pytest -q
+Result: 595 passed, 3 skipped, 0 failed in 243.27s
+Django system check: 0 issues
+Browser QA: homepage, destinations, hotels, packages, login, signup all HTTP 200, 0 console errors (desktop)

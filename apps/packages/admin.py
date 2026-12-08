@@ -1,0 +1,390 @@
+"""Package admin: versioned composition, costing and the pricing workspace."""
+from __future__ import annotations
+
+from django.contrib import admin, messages
+from django.core.exceptions import ValidationError
+from django.db.models import Count
+from django.urls import reverse
+from django.utils.html import format_html
+
+from apps.core.admin_mixins import InternalCostAdminMixin
+
+from .immutability import IMMUTABLE_VERSION_STATUSES, PACKAGE_CONTENT_FIELDS
+from .models import (
+    CostSheetStatus,
+    Package,
+    PackageActivityComponent,
+    PackageCategory,
+    PackageCostComponent,
+    PackageCostSheet,
+    PackageDay,
+    PackageDeparture,
+    PackageGuideComponent,
+    PackageHotelComponent,
+    PackageMealComponent,
+    PackagePricing,
+    PackageTransportComponent,
+    PackageVersion,
+    PricingOverrideLog,
+    VersionStatus,
+)
+
+
+class PublishedVersionInlineGuard:
+    """Published versions are read-only in the admin: no add, change or delete."""
+
+    def _parent(self, obj):
+        return obj
+
+    def has_add_permission(self, request, obj=None):
+        parent = self._parent(obj)
+        if parent is not None and getattr(parent, "status", None) in IMMUTABLE_VERSION_STATUSES:
+            return False
+        return super().has_add_permission(request, obj)
+
+    def has_change_permission(self, request, obj=None):
+        parent = self._parent(obj)
+        if parent is not None and getattr(parent, "status", None) in IMMUTABLE_VERSION_STATUSES:
+            return False
+        return super().has_change_permission(request, obj)
+
+    def has_delete_permission(self, request, obj=None):
+        parent = self._parent(obj)
+        if parent is not None and getattr(parent, "status", None) in IMMUTABLE_VERSION_STATUSES:
+            return False
+        return super().has_delete_permission(request, obj)
+
+
+class PackageDayInline(PublishedVersionInlineGuard, admin.TabularInline):
+    model = PackageDay
+    extra = 0
+    fields = ("day_number", "title", "meals_included", "overnight_at")
+
+
+class PackageHotelInline(PublishedVersionInlineGuard, InternalCostAdminMixin, admin.TabularInline):
+    model = PackageHotelComponent
+    extra = 0
+    fields = ("day_from", "day_to", "hotel", "room_type", "rooms", "meal_plan",
+              "cost_per_night", "currency")
+
+
+class PackageTransportInline(PublishedVersionInlineGuard, InternalCostAdminMixin, admin.TabularInline):
+    model = PackageTransportComponent
+    extra = 0
+
+
+class PackageMealInline(PublishedVersionInlineGuard, InternalCostAdminMixin, admin.TabularInline):
+    model = PackageMealComponent
+    extra = 0
+
+
+class PackageGuideInline(PublishedVersionInlineGuard, InternalCostAdminMixin, admin.TabularInline):
+    model = PackageGuideComponent
+    extra = 0
+
+
+class PackageActivityInline(PublishedVersionInlineGuard, InternalCostAdminMixin, admin.TabularInline):
+    model = PackageActivityComponent
+    extra = 0
+
+
+@admin.register(PackageCategory)
+class PackageCategoryAdmin(admin.ModelAdmin):
+    list_display = ("name", "slug", "sort_order")
+    search_fields = ("name", "slug")
+    prepopulated_fields = {"slug": ("name",)}
+
+
+@admin.register(Package)
+class PackageAdmin(admin.ModelAdmin):
+    list_display = ("name", "code", "category", "package_type", "status", "current_version",
+                    "versions_count", "from_price_display", "is_featured")
+    list_filter = ("status", "package_type", "category", "is_featured")
+    search_fields = ("name", "code", "summary")
+    prepopulated_fields = {"slug": ("name",)}
+    autocomplete_fields = ("destinations",)
+    # Status and the live version are owned by PackageVersion.publish(); editing
+    # them by hand could expose an unpublished draft (audit finding E).
+    readonly_fields = ("public_id", "status", "current_version", "published_at",
+                       "created_at", "updated_at")
+    fieldsets = (
+        ("Identity", {"fields": ("name", "name_bn", "slug", "code", "category",
+                                 "package_type", "summary", "hero_image")}),
+        ("Content", {"fields": ("description", "description_bn", "highlights",
+                                "inclusions", "exclusions", "terms",
+                                "cancellation_policy")}),
+        ("Publishing", {"fields": ("status", "current_version", "destinations",
+                                   "is_featured", "sort_order", "published_at")}),
+        ("SEO", {"fields": ("meta_title", "meta_description")}),
+        ("Audit", {"fields": ("public_id", "created_at", "updated_at")}),
+    )
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).annotate(_versions=Count("versions"))
+
+    def get_readonly_fields(self, request, obj=None):
+        """Freeze customer-visible content once a version is published or archived.
+
+        Versioning strategy: Package is stable identity; content belongs to the
+        published version. Editing content would silently change what historical
+        bookings bought, so a new version is required instead.
+        """
+        readonly = list(super().get_readonly_fields(request, obj))
+        if obj is not None and obj.versions.filter(
+            status__in=IMMUTABLE_VERSION_STATUSES
+        ).exists():
+            names = {
+                field.replace("category_id", "category")
+                for field in PACKAGE_CONTENT_FIELDS
+            }
+            readonly += [name for name in sorted(names) if name not in readonly]
+            readonly.append("destinations")
+        return readonly
+
+    @admin.display(description="Versions", ordering="_versions")
+    def versions_count(self, obj):
+        return obj._versions
+
+    @admin.display(description="From (B2C)")
+    def from_price_display(self, obj):
+        price = obj.from_price
+        return f"{price:,.2f} BDT" if price else "—"
+
+
+
+@admin.register(PackageVersion)
+class PackageVersionAdmin(admin.ModelAdmin):
+    list_display = ("package", "version_number", "status", "duration_days", "party_adults",
+                    "party_children", "party_rooms", "seat_capacity", "published_at")
+    list_filter = ("status",)
+    search_fields = ("package__name", "package__code", "change_summary")
+    readonly_fields = ("public_id", "published_at", "published_by", "created_at",
+                       "updated_at", "is_default")
+    inlines = [PackageDayInline, PackageHotelInline, PackageTransportInline,
+               PackageMealInline, PackageGuideInline, PackageActivityInline]
+    fieldsets = (
+        ("Version", {"fields": ("package", "version_number", "status", "change_summary")}),
+        ("Party profile", {"fields": ("party_adults", "party_children", "party_rooms",
+                                      "duration_days", "seat_capacity")}),
+        ("Pricing basis", {"fields": ("price_book", "tax_pct")}),
+        ("Publishing", {"fields": ("published_at", "published_by", "is_default")}),
+        ("Audit", {"fields": ("public_id", "created_at", "updated_at")}),
+    )
+    actions = ("publish_versions", "archive_versions")
+
+    def get_readonly_fields(self, request, obj=None):
+        readonly = list(super().get_readonly_fields(request, obj))
+        if obj is not None and obj.status in IMMUTABLE_VERSION_STATUSES:
+            readonly += [field.name for field in PackageVersion._meta.fields]
+        return readonly
+
+    def has_delete_permission(self, request, obj=None):
+        if obj is not None and obj.status in IMMUTABLE_VERSION_STATUSES:
+            return False
+        return super().has_delete_permission(request, obj)
+
+    @admin.action(description="Publish selected draft versions")
+    def publish_versions(self, request, queryset):
+        """Publish through the model so the package flips to PUBLISHED too."""
+        published = 0
+        for version in queryset.filter(status=VersionStatus.DRAFT):
+            try:
+                version.publish(request.user)
+            except ValidationError as exc:
+                self.message_user(request, f"{version}: {' '.join(exc.messages)}",
+                                  messages.ERROR)
+            else:
+                published += 1
+        self.message_user(request, f"{published} version(s) published.", messages.SUCCESS)
+
+    @admin.action(description="Archive selected published versions")
+    def archive_versions(self, request, queryset):
+        """Archive through the model so the archived state is re-checked."""
+        archived = 0
+        for version in queryset.filter(status=VersionStatus.PUBLISHED):
+            try:
+                version.archive()
+            except ValidationError as exc:
+                self.message_user(request, f"{version}: {' '.join(exc.messages)}",
+                                  messages.ERROR)
+            else:
+                archived += 1
+        self.message_user(request, f"{archived} version(s) archived.", messages.SUCCESS)
+
+
+class PackageCostComponentInline(InternalCostAdminMixin, admin.TabularInline):
+    model = PackageCostComponent
+    extra = 0
+    fields = ("component_type", "description", "quantity", "unit_cost", "amount", "currency",
+              "converted_amount", "fx_rate_value", "is_manual_override", "override_reason")
+    readonly_fields = ("calculated_amount", "fx_rate_date")
+
+    def _frozen(self, obj) -> bool:
+        return bool(obj and getattr(obj.version, "status", None)
+                    in IMMUTABLE_VERSION_STATUSES)
+
+    def has_add_permission(self, request, obj=None):
+        return not self._frozen(obj) and super().has_add_permission(request, obj)
+
+    def has_change_permission(self, request, obj=None):
+        return not self._frozen(obj) and super().has_change_permission(request, obj)
+
+    def has_delete_permission(self, request, obj=None):
+        if self._frozen(obj):
+            return False
+        return request.user.has_perm("packages.change_packagescostsheet")
+
+
+@admin.register(PackageCostSheet)
+class PackageCostSheetAdmin(admin.ModelAdmin):
+    list_display = ("version", "currency", "status", "calculated_cost", "manual_adjustment",
+                    "final_cost", "markup_pct", "computed_at")
+    list_filter = ("status", "currency")
+    search_fields = ("version__package__name", "version__package__code")
+    readonly_fields = ("public_id", "calculated_cost", "final_cost", "computed_at",
+                       "approved_by", "approved_at", "created_at", "updated_at")
+    inlines = [PackageCostComponentInline]
+    actions = ("recalculate", "approve")
+
+    def get_readonly_fields(self, request, obj=None):
+        readonly = list(super().get_readonly_fields(request, obj))
+        if obj is not None and obj.version.status in IMMUTABLE_VERSION_STATUSES:
+            readonly += [field.name for field in PackageCostSheet._meta.fields]
+        return readonly
+
+    def save_related(self, request, form, formsets, change):
+        """Turn inline manual overrides into audited PricingOverrideLog rows."""
+        super().save_related(request, form, formsets, change)
+        sheet = form.instance
+        from django.utils import timezone
+
+        from .costing import recalculate_totals
+
+        logged = False
+        for component in sheet.components.filter(is_manual_override=True,
+                                                 override_at__isnull=True):
+            if not component.override_reason:
+                self.message_user(
+                    request,
+                    "Override without a reason was ignored for "
+                    f"{component.description or component.pk}.",
+                    messages.WARNING,
+                )
+                component.is_manual_override = False
+                component.save(update_fields=["is_manual_override", "updated_at"])
+                continue
+            previous = component.calculated_amount or component.converted_amount
+            component.override_by = request.user
+            component.override_at = timezone.now()
+            component.save(update_fields=["override_by", "override_at", "updated_at"])
+            PricingOverrideLog.objects.create(
+                cost_sheet=sheet, component=component, field="component_cost",
+                previous_value=str(previous), new_value=str(component.converted_amount),
+                reason=component.override_reason, actor=request.user,
+            )
+            logged = True
+        if logged:
+            recalculate_totals(sheet, actor=request.user)
+
+    @admin.action(description="Recalculate selected cost sheets")
+    def recalculate(self, request, queryset):
+        from .costing import recalculate_totals
+
+        for sheet in queryset:
+            try:
+                recalculate_totals(sheet, actor=request.user)
+            except ValidationError as exc:
+                self.message_user(request, f"{sheet}: {' '.join(exc.messages)}", messages.ERROR)
+        self.message_user(request, f"{queryset.count()} sheet(s) processed.", messages.SUCCESS)
+
+    @admin.action(description="Approve selected cost sheets")
+    def approve(self, request, queryset):
+        from django.utils import timezone
+
+        updated = queryset.update(status=CostSheetStatus.APPROVED, approved_by=request.user,
+                                  approved_at=timezone.now())
+        self.message_user(request, f"{updated} sheet(s) approved.", messages.SUCCESS)
+
+
+@admin.register(PackagePricing)
+class PackagePricingAdmin(InternalCostAdminMixin, admin.ModelAdmin):
+    """The pricing workspace: cost, margin, B2C and B2B in one screen."""
+
+    list_display = ("sheet_version", "currency", "calculated_selling_price",
+                    "b2c_selling_price", "b2b_selling_price", "margin_display", "approved_by")
+    list_filter = ("currency",)
+    search_fields = ("cost_sheet__version__package__name",)
+    readonly_fields = ("calculated_selling_price", "margin_readout", "created_at", "updated_at")
+    fields = ("cost_sheet", "currency", "calculated_selling_price", "b2c_selling_price",
+              "b2b_selling_price", "b2b_floor_price", "price_override_reason",
+              "margin_readout", "approved_by", "approved_at")
+
+    def get_readonly_fields(self, request, obj=None):
+        readonly = list(super().get_readonly_fields(request, obj))
+        if obj is not None and obj.cost_sheet.version.status in IMMUTABLE_VERSION_STATUSES:
+            readonly += [field.name for field in PackagePricing._meta.fields]
+        return readonly
+
+    @admin.display(description="Version")
+    def sheet_version(self, obj):
+        return str(obj.cost_sheet.version)
+
+    @admin.display(description="Margin")
+    def margin_display(self, obj):
+        from .costing import margin_status
+
+        status = margin_status(obj.cost_sheet)
+        return format_html("{}% <span class='help'>{}</span>",
+                           status["margin_pct"], status["band"])
+
+    @admin.display(description="Margin analysis")
+    def margin_readout(self, obj):
+        from .costing import margin_status
+
+        if not obj.cost_sheet_id:
+            return "—"
+        status = margin_status(obj.cost_sheet)
+        link = reverse("admin:packages_packagescostsheet_change", args=[obj.cost_sheet_id])
+        return format_html(
+            "Cost {} · selling {} · margin {}% ({}) — "
+            "<a href='{}'>open cost sheet</a>",
+            f"{obj.cost_sheet.final_cost:,.2f}",
+            f"{obj.b2c_selling_price:,.2f}",
+            status["margin_pct"],
+            status["band"],
+            link,
+        )
+
+
+@admin.register(PricingOverrideLog)
+class PricingOverrideLogAdmin(admin.ModelAdmin):
+    list_display = ("created_at", "cost_sheet", "component", "field", "previous_value",
+                    "new_value", "actor", "reason")
+    list_filter = ("field",)
+    search_fields = ("reason", "field")
+    readonly_fields = [f.name for f in PricingOverrideLog._meta.fields]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(PackageDeparture)
+class PackageDepartureAdmin(admin.ModelAdmin):
+    list_display = ("version", "departure_date", "return_date", "status", "seat_capacity",
+                    "booked_seats", "held_seats", "seats_available", "price_override")
+    list_filter = ("status",)
+    search_fields = ("version__package__name",)
+    date_hierarchy = "departure_date"
+    autocomplete_fields = ("version",)
+    readonly_fields = ("public_id", "created_at", "updated_at")
+
+
+@admin.register(PackageCostComponent)
+class PackageCostComponentAdmin(InternalCostAdminMixin, admin.ModelAdmin):
+    list_display = ("cost_sheet", "component_type", "description", "amount", "currency",
+                    "converted_amount", "is_manual_override", "override_by")
+    list_filter = ("component_type", "currency", "is_manual_override")
+    search_fields = ("description",)

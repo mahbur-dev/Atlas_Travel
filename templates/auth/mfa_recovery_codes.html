@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Recovery codes" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="atlas-auth">
+    <div class="atlas-card"><div class="atlas-card-body">
+      <h1 class="h4 mb-2">{% trans "Save your recovery codes" %}</h1>
+      <p class="atlas-muted small mb-3">
+        {% trans "Each code works once if you lose your authenticator. They are shown only now." %}
+      </p>
+      <ul class="list-unstyled font-monospace border rounded p-3 mb-4" id="recovery-codes">
+        {% for code in codes %}<li>{{ code }}</li>{% endfor %}
+      </ul>
+      <a class="btn btn-atlas-primary w-100" href="{{ next }}">{% trans "Continue" %}</a>
+    </div></div>
+  </div>
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

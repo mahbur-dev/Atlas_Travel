@@ -1,0 +1,73 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ hotel.display_name }}{% endblock %}
+{% block content %}
+<section class="atlas-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="{% url 'hotels:list' %}">{% trans "Hotels" %}</a></li><li class="breadcrumb-item active" aria-current="page">{{ hotel.display_name }}</li></ol></nav>
+    <div class="row g-4 align-items-end">
+      <div class="col-lg-8">
+        <p class="atlas-eyebrow">{{ hotel.destination.display_name }} · {{ hotel.get_property_type_display }}</p>
+        <h1 class="display-6 fw-bold mb-2">{{ hotel.display_name }}</h1>
+        <p class="atlas-muted mb-2">{{ hotel.star_rating }}★ · {{ hotel.address }}</p>
+        <div class="d-flex flex-wrap gap-2">{% for f in hotel.facilities.all %}<span class="atlas-chip">{{ f.name }}</span>{% endfor %}</div>
+      </div>
+      <div class="col-lg-4">
+        <form method="get" class="atlas-card"><div class="atlas-card-body">
+          <h2 class="h6">{% trans "Check availability" %}</h2>
+          <div class="row g-2">
+            <div class="col-6"><label class="form-label small" for="check_in">{% trans "Check-in" %}</label><input id="check_in" type="date" name="check_in" value="{{ check_in|date:'Y-m-d' }}" min="{{ today }}" class="form-control"></div>
+            <div class="col-6"><label class="form-label small" for="check_out">{% trans "Check-out" %}</label><input id="check_out" type="date" name="check_out" value="{{ check_out|date:'Y-m-d' }}" min="{{ today }}" class="form-control"></div>
+            <div class="col-6"><label class="form-label small" for="adults">{% trans "Adults" %}</label><input id="adults" type="number" name="adults" value="{{ adults }}" min="1" max="12" class="form-control"></div>
+            <div class="col-6"><label class="form-label small" for="children">{% trans "Children" %}</label><input id="children" type="number" name="children" value="{{ children }}" min="0" max="8" class="form-control"></div>
+          </div>
+          <button class="btn btn-atlas-primary w-100 mt-3">{% trans "Update" %}</button>
+          <p class="small atlas-muted mb-0 mt-2">{{ nights }} {% trans "nights" %} · {% trans "Tax" %} {{ hotel.tax_pct }}%</p>
+        </div></form>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <h2 class="h4">{% trans "Rooms" %}</h2>
+      <div class="d-grid gap-3">
+        {% for offer in room_offers %}
+          <div class="atlas-card"><div class="atlas-card-body">
+            <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
+              <div>
+                <h3 class="h6 mb-1">{{ offer.room_type.display_name }}</h3>
+                <p class="small atlas-muted mb-1">{{ offer.room_type.max_adults }} {% trans "adults" %} · {{ offer.room_type.max_children }} {% trans "children" %} · {{ offer.room_type.bed_configuration }}</p>
+                {% if offer.available %}<span class="atlas-chip atlas-chip-ok">{{ offer.sellable }} {% trans "rooms left" %}</span>{% else %}<span class="atlas-chip atlas-chip-danger">{% trans "Sold out for these dates" %}</span>{% endif %}
+              </div>
+              <div class="text-end">
+                {% if offer.price %}<p class="atlas-price mb-1">{{ offer.price.total_amount }} {{ offer.price.currency }}</p><p class="small atlas-muted mb-2">{% trans "for" %} {{ offer.rooms_needed }} {% trans "room(s)," %} {{ nights }} {% trans "nights" %}</p>{% endif %}
+                {% if offer.available %}
+                  <a class="btn btn-atlas-primary btn-sm" href="{% url 'hotels:select_room' hotel.slug offer.room_type.pk %}?check_in={{ check_in|date:'Y-m-d' }}&check_out={{ check_out|date:'Y-m-d' }}&adults={{ adults }}&children={{ children }}&rooms={{ offer.rooms_needed }}">{% trans "Select" %}</a>
+                {% else %}<button class="btn btn-secondary btn-sm" disabled>{% trans "Unavailable" %}</button>{% endif %}
+              </div>
+            </div>
+          </div></div>
+        {% empty %}
+          <div class="alert alert-light border">{% trans "This hotel has no active room types yet." %}</div>
+        {% endfor %}
+      </div>
+      {% if gallery %}<h2 class="h4 mt-5">{% trans "Photos" %}</h2><div class="row g-2">{% for image in gallery %}<div class="col-4"><img src="{{ image.image.url }}" alt="{{ image.alt_text|default:hotel.name }}" class="img-fluid rounded" loading="lazy"></div>{% endfor %}</div>{% endif %}
+    </div>
+    <aside class="col-lg-5">
+      <h2 class="h4">{% trans "About this hotel" %}</h2>
+      <div class="atlas-prose">{{ hotel.display_description|linebreaks }}</div>
+      <h2 class="h6 mt-4">{% trans "House rules" %}</h2>
+      <ul class="small atlas-muted">
+        <li>{% trans "Check-in" %} {{ hotel.check_in_time }} · {% trans "Check-out" %} {{ hotel.check_out_time }}</li>
+        <li>{% trans "Children up to" %} {{ hotel.child_age_max }} · {% trans "infants up to" %} {{ hotel.infant_age_max }}</li>
+        <li>{% trans "Tax" %} {{ hotel.tax_pct }}%</li>
+      </ul>
+      <h2 class="h6 mt-3">{% trans "Cancellation policy" %}</h2>
+      <ul class="small atlas-muted">
+        {% for tier in policies %}<li>{{ tier.days_before }}+ {% trans "days before arrival" %}: {{ tier.penalty_pct }}% {% trans "penalty" %}</li>{% endfor %}
+      </ul>
+    </aside>
+  </div>
+</div>
+{% endblock %}

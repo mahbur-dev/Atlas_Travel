@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Atlas">
+  <rect width="64" height="64" rx="14" fill="#0f6f6c"/>
+  <path d="M32 13 47 51h-9l-2.6-7H27L24.4 51h-9L32 13zm0 15.5-3.6 9.5h7.2L32 28.5z" fill="#f7f4ee"/>
+  <rect x="12" y="54" width="40" height="3" rx="1.5" fill="#e09e36"/>
+</svg>

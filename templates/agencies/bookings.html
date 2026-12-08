@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ agency.name }} · {% trans "Bookings" %}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+      <p class="atlas-eyebrow mb-1"><a href="{% url 'agencies:dashboard' %}">{{ agency.name }}</a></p>
+      <h1 class="h3 mb-0">{% trans "Agency bookings" %}</h1>
+    </div>
+    <form method="get" class="d-flex gap-2">
+      <label class="visually-hidden" for="status">{% trans "Status" %}</label>
+      <select id="status" name="status" class="form-select form-select-sm js-autosubmit">
+        <option value="">{% trans "All statuses" %}</option>
+        {% for value, label in statuses %}<option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </form>
+  </div>
+  <div class="table-responsive atlas-scroll-x"><table class="table atlas-table align-middle">
+    <thead><tr>
+      <th scope="col">{% trans "Reference" %}</th>
+      <th scope="col">{% trans "Product" %}</th>
+      <th scope="col">{% trans "Created" %}</th>
+      <th scope="col">{% trans "Status" %}</th>
+      <th scope="col" class="text-end">{% trans "Total" %}</th>
+    </tr></thead>
+    <tbody>
+      {% for booking in bookings %}
+        <tr>
+          <td><a href="{% url 'bookings:detail' booking.reference %}">{{ booking.reference }}</a></td>
+          <td class="small">{% if booking.is_hotel %}{{ booking.hotel.display_name }}{% elif booking.is_custom %}{% trans "Custom itinerary" %}{% else %}{{ booking.package_version.package.display_name }}{% endif %}</td>
+          <td class="small">{{ booking.created_at|date:"d M Y" }}</td>
+          <td><span class="atlas-chip {% if booking.status == 'CONFIRMED' %}atlas-chip-ok{% elif booking.status == 'CANCELLED' or booking.status == 'EXPIRED' %}atlas-chip-danger{% else %}atlas-chip-warn{% endif %}">{{ booking.get_status_display }}</span></td>
+          <td class="text-end">{{ booking.total_amount }} {{ booking.currency }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="atlas-muted small">{% trans "No bookings match this filter." %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

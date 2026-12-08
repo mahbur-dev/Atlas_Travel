@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "My bookings" %}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div><p class="atlas-eyebrow mb-1">{% trans "Your account" %}</p><h1 class="h3 mb-0">{% trans "My bookings" %}</h1></div>
+    <form method="get" class="d-flex gap-2">
+      <label class="visually-hidden" for="status">{% trans "Status" %}</label>
+      <select id="status" name="status" class="form-select form-select-sm js-autosubmit">
+        <option value="">{% trans "All statuses" %}</option>
+        {% for value, label in statuses %}<option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </form>
+  </div>
+  <div class="d-grid gap-3">
+    {% for booking in bookings %}
+      <a class="atlas-card text-decoration-none" href="{% url 'bookings:detail' booking.reference %}">
+        <div class="atlas-card-body d-flex justify-content-between align-items-start gap-3 flex-wrap">
+          <div>
+            <p class="atlas-eyebrow mb-1">{{ booking.get_product_type_display }} · {{ booking.created_at|date:"d M Y" }}</p>
+            <h2 class="h6 mb-1">{{ booking.reference }}</h2>
+            <p class="small atlas-muted mb-0">{% if booking.is_hotel %}{{ booking.hotel.display_name }}{% else %}{{ booking.package_version.package.display_name }}{% endif %}</p>
+          </div>
+          <div class="text-end">
+            <span class="atlas-chip {% if booking.status == 'CONFIRMED' %}atlas-chip-ok{% elif booking.status == 'CANCELLED' or booking.status == 'EXPIRED' %}atlas-chip-danger{% else %}atlas-chip-warn{% endif %}">{{ booking.get_status_display }}</span>
+            <p class="atlas-price mb-0 mt-1">{{ booking.total_amount }} {{ booking.currency }}</p>
+          </div>
+        </div>
+      </a>
+    {% empty %}
+      <div class="alert alert-light border">{% trans "No bookings yet." %} <a href="{% url 'packages:list' %}">{% trans "Browse packages" %}</a> {% trans "or" %} <a href="{% url 'hotels:list' %}">{% trans "find a hotel" %}</a>.</div>
+    {% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

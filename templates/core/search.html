@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+
+{% block title %}{% trans "Search" %}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3 mb-3">{% trans "Search destinations, packages and hotels" %}</h1>
+
+        <form method="get" action="{% url 'core:search' %}" class="mb-4" role="search" aria-label="{% trans 'Unified search' %}">
+    <div class="atlas-autocomplete position-relative" data-autocomplete
+         data-url="{% url 'api:search-autocomplete' %}"
+         data-min-chars="2"
+         data-loading="{% trans 'Searching…' %}"
+         data-empty="{% trans 'No matches yet.' %}"
+         data-error="{% trans 'Suggestions are unavailable right now. Press Search to continue.' %}"
+         data-kind-destination="{% trans 'Destination' %}"
+         data-kind-package="{% trans 'Package' %}"
+         data-kind-hotel="{% trans 'Hotel' %}">
+      <div class="input-group">
+        <input type="search" name="q" id="site-search-q" value="{{ query }}" class="form-control"
+               placeholder="{% trans 'Cox’s Bazar, Bangkok, beach package, resort…' %}"
+               aria-label="{% trans 'Search query' %}" minlength="2"
+               role="combobox" aria-autocomplete="list" aria-expanded="false"
+               aria-controls="site-search-suggestions" aria-describedby="site-search-status"
+               autocomplete="off" spellcheck="false">
+        <button class="btn btn-atlas-primary" type="submit">{% trans "Search" %}</button>
+      </div>
+      <div id="site-search-suggestions" class="atlas-autocomplete-list"
+           role="listbox" aria-label="{% trans 'Search suggestions' %}" hidden></div>
+      <p id="site-search-status" class="atlas-autocomplete-status small atlas-muted mb-0"
+         role="status" aria-live="polite"></p>
+    </div>
+  </form>
+
+  {% if query and empty %}
+    <div class="atlas-card">
+      <div class="atlas-card-body text-center">
+        <h2 class="h5">{% trans "No results found" %}</h2>
+        <p class="atlas-muted mb-3">{% trans "Try a different keyword, or browse the catalogue." %}</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'destinations:list' %}">{% trans "Destinations" %}</a>
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'packages:list' %}">{% trans "Packages" %}</a>
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'hotels:list' %}">{% trans "Hotels" %}</a>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    {% if destinations %}
+    <section class="mb-4">
+      <div class="d-flex justify-content-between align-items-end mb-2">
+        <h2 class="h5 mb-0">{% trans "Destinations" %}</h2>
+        {% if query %}<a class="btn btn-sm btn-outline-secondary"
+           href="{% url 'destinations:list' %}?q={{ query|urlencode }}">{% trans "View all" %}</a>{% endif %}
+      </div>
+      <div class="row g-3">
+        {% for d in destinations %}
+          <div class="col-6 col-md-4 col-lg-3">
+            <a class="text-decoration-none" href="{{ d.get_absolute_url }}">
+              <article class="atlas-card h-100">
+                {% if d.hero_image %}<img src="{{ d.hero_image.url }}" alt="{{ d.display_name }}" style="height:120px;object-fit:cover;width:100%">{% endif %}
+                <div class="atlas-card-body">
+                  <h3 class="h6 mb-0">{{ d.display_name }}</h3>
+                  <p class="atlas-muted small mb-0">{{ d.display_short_description|truncatechars:60 }}</p>
+                </div>
+              </article>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if packages %}
+    <section class="mb-4">
+      <div class="d-flex justify-content-between align-items-end mb-2">
+        <h2 class="h5 mb-0">{% trans "Packages" %}</h2>
+        {% if query %}<a class="btn btn-sm btn-outline-secondary"
+           href="{% url 'packages:list' %}?q={{ query|urlencode }}">{% trans "View all" %}</a>{% endif %}
+      </div>
+      <div class="row g-3">
+        {% for p in packages %}
+          <div class="col-md-6 col-lg-4">
+            <article class="atlas-card h-100">
+              <div class="atlas-card-body d-flex flex-column h-100">
+                <h3 class="h6"><a class="text-decoration-none text-reset" href="{{ p.get_absolute_url }}">{{ p.display_name }}</a></h3>
+                <p class="atlas-muted small">{{ p.display_summary|truncatechars:90 }}</p>
+                <div class="mt-auto">
+                  <a class="btn btn-sm btn-atlas-primary" href="{{ p.get_absolute_url }}">{% trans "View itinerary" %}</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if hotels %}
+    <section class="mb-4">
+      <div class="d-flex justify-content-between align-items-end mb-2">
+        <h2 class="h5 mb-0">{% trans "Hotels" %}</h2>
+        {% if query %}<a class="btn btn-sm btn-outline-secondary"
+           href="{% url 'hotels:list' %}?q={{ query|urlencode }}">{% trans "View all" %}</a>{% endif %}
+      </div>
+      <div class="row g-3">
+        {% for h in hotels %}
+          <div class="col-6 col-md-4 col-lg-3">
+            <a class="text-decoration-none" href="{{ h.get_absolute_url }}">
+              <article class="atlas-card h-100">
+                {% if h.hero_image %}<img src="{{ h.hero_image.url }}" alt="{{ h.display_name }}" style="height:120px;object-fit:cover;width:100%">{% endif %}
+                <div class="atlas-card-body">
+                  <h3 class="h6 mb-0">{{ h.display_name }}</h3>
+                  <p class="atlas-muted small mb-0">{{ h.city.display_name|default:h.destination.display_name }}</p>
+                </div>
+              </article>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if not destinations and not packages and not hotels %}
+      <div class="atlas-card">
+        <div class="atlas-card-body text-center">
+          <p class="atlas-muted mb-0">{% trans "Enter at least 2 characters to search destinations, packages and hotels." %}</p>
+        </div>
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

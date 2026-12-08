@@ -1,0 +1,11 @@
+{% autoescape off %}নমস্কার {{ booking.contact_name }},
+
+এটি বুকিং সম্পর্কিত একটি Atlas বিজ্ঞপ্তি {{ booking.reference }} ({{ booking.get_status_display }}).
+
+Total: {{ booking.currency }} {{ booking.total_amount }}
+
+{% if voucher_url %}আপনার ভ্রমণ ভাউচার এখানে পাওয়া যাবে: {{ voucher_url }}
+{% endif %}আপনার Atlas অ্যাকাউন্টে বুকিং দেখুন।
+
+— Atlas
+{% endautoescape %}

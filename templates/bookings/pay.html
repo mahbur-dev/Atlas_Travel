@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Payment" %} · {{ booking.reference }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <p class="atlas-eyebrow">{% trans "Step 2 of 2" %}</p>
+      <h1 class="h3 mb-3">{% trans "Complete your payment" %}</h1>
+      <div class="atlas-card"><div class="atlas-card-body">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+          <div>
+            <h2 class="h6 mb-1">{{ booking.reference }}</h2>
+            <p class="small atlas-muted mb-1">
+              {% if booking.is_hotel %}{{ booking.hotel.display_name }} · {{ booking.rooms_total }} {% trans "room(s)" %} · {{ booking.check_in|date:"d M" }} → {{ booking.check_out|date:"d M Y" }}{% else %}{% if booking.is_custom %}{% trans "Custom itinerary" %}{% elif booking.package_version_id %}{{ booking.package_version.package.display_name }}{% endif %}{% if booking.departure_id %} · {{ booking.departure.departure_date|date:"d M Y" }}{% endif %}{% endif %}
+            </p>
+            {% if hold_expires_at %}<p class="small mb-0"><span class="atlas-chip atlas-chip-warn">{% trans "Rooms held until" %} {{ hold_expires_at.expires_at|date:"H:i" }}</span></p>{% endif %}
+          </div>
+          <p class="atlas-price mb-0">{{ booking.total_amount }} {{ booking.currency }}</p>
+        </div>
+        <hr>
+        <dl class="row small mb-0">
+          <dt class="col-6">{% trans "Subtotal" %}</dt><dd class="col-6 text-end">{{ booking.subtotal_amount }} {{ booking.currency }}</dd>
+          {% if booking.discount_amount %}<dt class="col-6">{% trans "Discount" %} {{ booking.coupon_code }}</dt><dd class="col-6 text-end">−{{ booking.discount_amount }}</dd>{% endif %}
+          <dt class="col-6">{% trans "Tax" %}</dt><dd class="col-6 text-end">{{ booking.tax_amount }}</dd>
+          <dt class="col-6">{% trans "Service fee" %}</dt><dd class="col-6 text-end">{{ booking.service_fee_amount }}</dd>
+          <dt class="col-6 fw-bold">{% trans "Due now" %}</dt><dd class="col-6 text-end fw-bold">{{ booking.outstanding_amount }} {{ booking.currency }}</dd>
+        </dl>
+      </div></div>
+      <form method="post" class="mt-3">
+        {% csrf_token %}
+        <input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
+        <button class="btn btn-atlas-primary btn-lg w-100">{% trans "Pay in sandbox gateway" %}</button>
+      </form>
+      <p class="small atlas-muted mt-3 mb-0">{% trans "Sandbox mode: no card is charged. The gateway signs a callback so the real webhook path is exercised." %}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

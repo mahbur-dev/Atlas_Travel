@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Operations dashboard" %}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+      <p class="atlas-eyebrow mb-1">{% trans "Operations" %}</p>
+      <h1 class="h3 mb-0">{% trans "Today at a glance" %}</h1>
+      <p class="atlas-muted mb-0 small">{{ user.get_full_name }} · {{ user.get_role_display }}</p>
+    </div>
+    <a class="btn btn-atlas-primary" href="{% url 'admin:index' %}">{% trans "Open admin" %}</a>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+      <div class="atlas-stat"><div class="value">{{ bookings_today }}</div><div class="label">{% trans "Bookings today" %}</div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="atlas-stat"><div class="value">{{ pending_payments }}</div><div class="label">{% trans "Payments to verify" %}</div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="atlas-stat"><div class="value">{{ open_quotes }}</div><div class="label">{% trans "Open quote requests" %}</div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="atlas-stat"><div class="value">{{ active_holds }}</div><div class="label">{% trans "Active inventory holds" %}</div></div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-5">
+      <div class="atlas-card"><div class="atlas-card-body">
+        <h2 class="h6 text-uppercase atlas-muted mb-3">{% trans "Queues" %}</h2>
+        <ul class="list-unstyled mb-0">
+          {% for label, href in queues %}
+            <li class="d-flex justify-content-between align-items-center py-2 border-bottom">
+              <span>{{ label }}</span>
+              <a class="btn btn-sm btn-outline-secondary" href="{{ href }}">{% trans "Open" %}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div></div>
+    </div>
+    <div class="col-lg-7">
+      <div class="atlas-card"><div class="atlas-card-body">
+        <h2 class="h6 text-uppercase atlas-muted mb-3">{% trans "Latest bookings" %}</h2>
+        <div class="atlas-scroll-x">
+          <table class="table table-sm atlas-table mb-0">
+            <thead><tr><th>{% trans "Reference" %}</th><th>{% trans "Customer" %}</th><th>{% trans "Status" %}</th><th class="text-end">{% trans "Total" %}</th></tr></thead>
+            <tbody>
+              {% for booking in recent_bookings %}
+                <tr>
+                  <td><a href="{% url 'admin:bookings_booking_change' booking.pk %}">{{ booking.reference }}</a></td>
+                  <td>{{ booking.customer.get_full_name|default:booking.contact_name }}</td>
+                  <td><span class="atlas-chip">{{ booking.get_status_display }}</span></td>
+                  <td class="text-end">{{ booking.currency }} {{ booking.total_amount|floatformat:2 }}</td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="4" class="atlas-muted">{% trans "No bookings yet." %}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

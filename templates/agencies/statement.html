@@ -1,0 +1,79 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ agency.name }} · {% trans "Statement" %}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <p class="atlas-eyebrow mb-1"><a href="{% url 'agencies:dashboard' %}">{{ agency.name }}</a></p>
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <h1 class="h3 mb-0">{% trans "Statement" %}</h1>
+    <a class="btn btn-outline-secondary" href="?format=csv">{% trans "Download CSV" %}</a>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-md-4"><div class="atlas-card h-100"><div class="atlas-card-body">
+      <p class="atlas-eyebrow mb-1">{% trans "Approved limit" %}</p>
+      <p class="atlas-price mb-0">{{ statement.limit }} {{ agency.currency }}</p>
+    </div></div></div>
+    <div class="col-12 col-md-4"><div class="atlas-card h-100"><div class="atlas-card-body">
+      <p class="atlas-eyebrow mb-1">{% trans "Outstanding" %}</p>
+      <p class="atlas-price mb-0">{{ statement.outstanding }} {{ agency.currency }}</p>
+    </div></div></div>
+    <div class="col-12 col-md-4"><div class="atlas-card h-100"><div class="atlas-card-body">
+      <p class="atlas-eyebrow mb-1">{% trans "Available credit" %}</p>
+      <p class="atlas-price mb-0">{{ statement.available }} {{ agency.currency }}</p>
+    </div></div></div>
+  </div>
+
+  <h2 class="h5 mb-3">{% trans "Credit ledger" %}</h2>
+  <div class="table-responsive atlas-scroll-x"><table class="table atlas-table align-middle">
+    <thead><tr>
+      <th scope="col">{% trans "When" %}</th>
+      <th scope="col">{% trans "Reference" %}</th>
+      <th scope="col">{% trans "Kind" %}</th>
+      <th scope="col">{% trans "Booking" %}</th>
+      <th scope="col" class="text-end">{% trans "Amount" %}</th>
+      <th scope="col" class="text-end">{% trans "Outstanding after" %}</th>
+    </tr></thead>
+    <tbody>
+      {% for entry in entries %}
+        <tr>
+          <td class="small">{{ entry.created_at|date:"d M Y H:i" }}</td>
+          <td class="small">{{ entry.reference }}</td>
+          <td class="small">{{ entry.get_entry_kind_display }} · {{ entry.get_direction_display }}</td>
+          <td class="small">
+            {% if entry.booking_id %}{{ entry.booking.reference }}{% else %}—{% endif %}
+          </td>
+          <td class="text-end">{{ entry.signed_amount }} {{ entry.currency }}</td>
+          <td class="text-end">{{ entry.balance_after }} {{ entry.currency }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="atlas-muted small">{% trans "No credit entries yet." %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+
+  <h2 class="h5 mb-3 mt-5">{% trans "Payments allocated" %}</h2>
+  <div class="table-responsive atlas-scroll-x"><table class="table atlas-table align-middle">
+    <thead><tr>
+      <th scope="col">{% trans "When" %}</th>
+      <th scope="col">{% trans "Booking" %}</th>
+      <th scope="col">{% trans "Payment" %}</th>
+      <th scope="col">{% trans "Kind" %}</th>
+      <th scope="col" class="text-end">{% trans "Amount" %}</th>
+    </tr></thead>
+    <tbody>
+      {% for allocation in allocations %}
+        <tr>
+          <td class="small">{{ allocation.created_at|date:"d M Y H:i" }}</td>
+          <td><a href="{% url 'bookings:detail' allocation.booking.reference %}">{{ allocation.booking.reference }}</a></td>
+          <td class="small">{{ allocation.payment.reference }}</td>
+          <td class="small">{{ allocation.get_kind_display }}</td>
+          <td class="text-end">{{ allocation.amount }} {{ allocation.booking.currency }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="atlas-muted small">{% trans "No payments allocated yet." %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

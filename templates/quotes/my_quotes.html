@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "My quotes" %}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">{% trans "My quote requests" %}</h1>
+    <a class="btn btn-atlas-primary" href="{% url 'quotes:request' %}">{% trans "New request" %}</a>
+  </div>
+  <div class="d-grid gap-3">
+    {% for request_obj in requests %}
+      <a class="atlas-card text-decoration-none" href="{% url 'quotes:detail' request_obj.reference %}">
+        <div class="atlas-card-body d-flex justify-content-between gap-3 flex-wrap">
+          <div>
+            <p class="atlas-eyebrow mb-1">{{ request_obj.created_at|date:"d M Y" }}</p>
+            <h2 class="h6 mb-1">{{ request_obj.reference }}</h2>
+            <p class="small atlas-muted mb-0">{{ request_obj.adults }} {% trans "adults" %}{% if request_obj.children %}, {{ request_obj.children }} {% trans "children" %}{% endif %}{% if request_obj.travel_date %} · {{ request_obj.travel_date|date:"d M Y" }}{% endif %}</p>
+          </div>
+          <span class="atlas-chip">{{ request_obj.get_status_display }}</span>
+        </div>
+      </a>
+    {% empty %}
+      <div class="alert alert-light border">{% trans "No quote requests yet." %}</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

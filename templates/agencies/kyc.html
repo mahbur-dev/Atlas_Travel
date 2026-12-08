@@ -1,0 +1,67 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Agency KYC" %}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+      <p class="atlas-eyebrow mb-1">{% trans "Agency portal" %}</p>
+      <h1 class="h3 mb-1">{% trans "Identity and company verification" %}</h1>
+      <p class="atlas-muted mb-0">{{ agency.name }} · {{ agency.code }}</p>
+    </div>
+    <a class="btn btn-outline-secondary" href="{% url 'agencies:dashboard' %}">{% trans "Back to dashboard" %}</a>
+  </div>
+
+  <div class="atlas-card mb-4"><div class="atlas-card-body">
+    <p class="atlas-eyebrow mb-1">{% trans "Current status" %}</p>
+    {% if submission %}
+      <p class="mb-1"><span class="atlas-chip {% if submission.status == 'APPROVED' %}atlas-chip-ok{% elif submission.status == 'REJECTED' %}atlas-chip-danger{% else %}atlas-chip-warn{% endif %}">{{ submission.get_status_display }}</span></p>
+      <p class="small atlas-muted mb-1">{{ submission.request_reference }} · {{ submission.created_at|date:"d M Y H:i" }}</p>
+      {% if submission.decision_reason %}<div class="alert alert-light border small mb-0" role="status">{{ submission.decision_reason }}</div>{% endif %}
+    {% else %}
+      <p class="mb-0 atlas-muted">{% trans "Not submitted yet." %}</p>
+    {% endif %}
+  </div></div>
+
+  {% if documents %}
+  <div class="atlas-card mb-4"><div class="atlas-card-body">
+    <h2 class="h6">{% trans "Documents in this submission" %}</h2>
+    <ul class="list-unstyled small mb-0">
+      {% for document in documents %}
+        <li class="border-bottom py-2 d-flex justify-content-between gap-2 flex-wrap">
+          <span>{{ document.original_filename|default:document.storage_name }}</span>
+          <span class="atlas-muted">{{ document.kind|default:"DOCUMENT" }} · {{ document.created_at|date:"d M Y" }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="small atlas-muted mt-2 mb-0">{% trans "Documents are stored privately and reviewed by our compliance team. They are never served from a public link." %}</p>
+  </div></div>
+  {% endif %}
+
+  {% if can_submit %}
+  <div class="atlas-card"><div class="atlas-card-body">
+    <h2 class="h6 mb-3">{% trans "Submit documents" %}</h2>
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger small" role="alert">{{ form.non_field_errors }}</div>
+      {% endif %}
+      {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label small" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          <input type="file" class="form-control" name="{{ field.html_name }}" id="{{ field.id_for_label }}"
+                 accept=".pdf,.jpg,.jpeg,.png,.webp">
+          {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|striptags }}</div>{% endif %}
+        </div>
+      {% endfor %}
+      <p class="small atlas-muted">{% trans "PDF, JPEG, PNG or WebP. At least one document is required." %}</p>
+      <button class="btn btn-atlas-primary" type="submit">{% trans "Submit for review" %}</button>
+    </form>
+  </div></div>
+  {% else %}
+    <div class="alert alert-info mb-0" role="status">
+      {% trans "A submission is already under review. Our compliance team will contact you if more information is needed." %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

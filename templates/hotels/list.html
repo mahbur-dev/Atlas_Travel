@@ -1,0 +1,64 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Hotels" %}{% endblock %}
+{% block content %}
+<section class="atlas-hero atlas-hero-sm">
+  <div class="container">
+    <p class="atlas-eyebrow">{% trans "Stay somewhere good" %}</p>
+    <h1 class="display-6 fw-bold mb-4">{% trans "Hotels, verified by people who slept there" %}</h1>
+    <form class="atlas-search" method="get">
+      <div class="row g-2">
+        <div class="col-12 col-lg-4"><label class="form-label small" for="q">{% trans "Where" %}</label>
+          <input id="q" name="q" value="{{ query }}" class="form-control" placeholder="{% trans 'City, hotel or area' %}"></div>
+        <div class="col-6 col-lg-2"><label class="form-label small" for="check_in">{% trans "Check-in" %}</label>
+          <input id="check_in" type="date" name="check_in" value="{{ check_in }}" class="form-control"></div>
+        <div class="col-6 col-lg-2"><label class="form-label small" for="check_out">{% trans "Check-out" %}</label>
+          <input id="check_out" type="date" name="check_out" value="{{ check_out }}" class="form-control"></div>
+        <div class="col-4 col-lg-1"><label class="form-label small" for="adults">{% trans "Adults" %}</label>
+          <input id="adults" type="number" min="1" max="12" name="adults" value="{{ adults }}" class="form-control"></div>
+        <div class="col-4 col-lg-1"><label class="form-label small" for="children">{% trans "Children" %}</label>
+          <input id="children" type="number" min="0" max="8" name="children" value="{{ children }}" class="form-control"></div>
+        <div class="col-4 col-lg-2 d-flex align-items-end"><button class="btn btn-atlas-amber w-100">{% trans "Search" %}</button></div>
+      </div>
+      <div class="row g-2 mt-1">
+        <div class="col-6 col-lg-3"><label class="form-label small" for="destination">{% trans "Destination" %}</label>
+          <select id="destination" name="destination" class="form-select">
+            <option value="">{% trans "Anywhere" %}</option>
+            {% for d in destinations %}<option value="{{ d.slug }}" {% if destination_slug == d.slug %}selected{% endif %}>{{ d.display_name }}</option>{% endfor %}
+          </select></div>
+        <div class="col-6 col-lg-2"><label class="form-label small" for="min_star">{% trans "Stars" %}</label>
+          <select id="min_star" name="min_star" class="form-select"><option value="">{% trans "Any" %}</option>{% for s in "12345" %}<option value="{{ s }}" {% if min_star|stringformat:'s' == s %}selected{% endif %}>{{ s }}★+</option>{% endfor %}</select></div>
+        <div class="col-6 col-lg-3"><label class="form-label small" for="sort">{% trans "Sort" %}</label>
+          <select id="sort" name="sort" class="form-select"><option value="recommended">{% trans "Recommended" %}</option><option value="price" {% if ordering == 'price' %}selected{% endif %}>{% trans "Price" %}</option><option value="stars" {% if ordering == 'stars' %}selected{% endif %}>{% trans "Stars" %}</option></select></div>
+      </div>
+    </form>
+  </div>
+</section>
+<section class="container py-5">
+  <p class="atlas-muted small">{{ total }} {% trans "hotels" %}{% if nights %} · {{ nights }} {% trans "nights" %}{% endif %}</p>
+  <div class="row g-4">
+    {% for hotel in hotels %}
+      <div class="col-12 col-lg-6">
+        <article class="atlas-card h-100">
+          <div class="row g-0">
+            <div class="col-4">
+              {% if hotel.hero_image %}<img src="{{ hotel.hero_image.url }}" alt="{{ hotel.display_name }}" class="atlas-card-img atlas-card-img-tall" loading="lazy">{% else %}<div class="atlas-card-img atlas-card-img-tall atlas-card-img-placeholder" aria-hidden="true">{{ hotel.display_name|slice:":1" }}</div>{% endif %}
+            </div>
+            <div class="col-8"><div class="atlas-card-body">
+              <p class="atlas-eyebrow mb-1">{{ hotel.destination.display_name }} · {{ hotel.get_property_type_display }}</p>
+              <h2 class="h5 mb-1"><a href="{{ hotel.get_absolute_url }}?check_in={{ check_in }}&check_out={{ check_out }}&adults={{ adults }}&children={{ children }}" class="text-decoration-none stretched-link">{{ hotel.display_name }}</a></h2>
+              <p class="small atlas-muted mb-2">{{ hotel.star_rating }}★ · {{ hotel.display_short_description|truncatechars:80 }}</p>
+              {% if availability %}
+                {% with rooms=availability|default_if_none:None %}<span class="atlas-chip atlas-chip-ok">{{ rooms|length }} {% trans "room types" %}</span>{% endwith %}
+              {% endif %}
+              <p class="atlas-price mb-0 mt-2">{{ hotel.room_types.first.base_price|default:"—" }} {{ hotel.room_types.first.currency|default:"BDT" }} <span class="atlas-muted small fw-normal">/ {% trans "night" %}</span></p>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    {% empty %}
+      <div class="col-12"><div class="alert alert-light border">{% trans "No hotels match those filters. Try fewer filters or different dates." %}</div></div>
+    {% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Sandbox gateway" %}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="alert alert-warning small mb-3">{% trans "Sandbox gateway — this simulates a payment provider. No money moves and no card details are collected." %}</div>
+      <div class="atlas-card"><div class="atlas-card-body">
+        <p class="atlas-eyebrow mb-1">{{ gateway|upper }} {% trans "checkout" %}</p>
+        <h1 class="h4">{{ payment.amount }} {{ payment.currency }}</h1>
+        <p class="small atlas-muted">{{ payment.reference }}{% if booking %} · {% trans "booking" %} {{ booking.reference }}{% endif %}</p>
+        <form method="post" class="d-grid gap-2">
+          {% csrf_token %}
+          <button name="result" value="success" class="btn btn-atlas-primary btn-lg">{% trans "Approve payment" %}</button>
+          <button name="result" value="failure" class="btn btn-outline-danger">{% trans "Decline payment" %}</button>
+        </form>
+        <p class="small atlas-muted mt-3 mb-0">{% trans "Approving sends a signed payment.succeeded callback to the Atlas webhook." %}</p>
+      </div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

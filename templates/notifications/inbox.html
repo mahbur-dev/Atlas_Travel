@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Notifications" %}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3">{% trans "Notifications" %}</h1>
+  <p class="text-muted">{% trans "Unread" %}: {{ unread_count }}</p>
+  <form method="post" action="{% url 'notifications:mark_all_read' %}" class="mb-3">
+    {% csrf_token %}
+    <button class="btn btn-sm btn-outline-secondary" type="submit">{% trans "Mark all read" %}</button>
+  </form>
+  <ul class="list-group">
+    {% for n in notifications %}
+      <li class="list-group-item {% if not n.is_read %}fw-bold{% endif %}">
+        <div>{{ n.title }}</div>
+        <small class="text-muted">{{ n.created_at }}</small>
+        {% if n.body %}<div class="small">{{ n.body }}</div>{% endif %}
+        {% if n.link %}<a href="{{ n.link }}" class="small">{% trans "Open" %}</a>{% endif %}
+        {% if not n.is_read %}
+          <form method="post" action="{% url 'notifications:mark_read' n.pk %}" class="d-inline">
+            {% csrf_token %}
+            <button class="btn btn-link btn-sm" type="submit">{% trans "Mark read" %}</button>
+          </form>
+        {% endif %}
+      </li>
+    {% empty %}
+      <li class="list-group-item">{% trans "No notifications." %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

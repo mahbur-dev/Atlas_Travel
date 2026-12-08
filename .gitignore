@@ -1,0 +1,43 @@
+# Environment
+.env
+.env.*
+!.env.example
+.venv/
+.venv-fresh/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Django
+staticfiles/
+media/
+private_media/
+*.log
+logs/
+db.sqlite3
+atlas_test/
+
+# Test / QA artefacts (large; regenerate with `make qa`)
+artifacts/
+qa/screenshots/*.png
+qa/downloads/
+qa/playwright-report/
+qa/test-results/
+
+# Archives produced per phase are deliverables, but not source:
+# they are kept at the repo root and are intentionally tracked by hand.
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Per-phase delivery archives stay in the workspace (deliverables, not source).
+atlas-*.zip
+atlas-*.sha256

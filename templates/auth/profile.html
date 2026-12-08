@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Your profile" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="atlas-auth" style="max-width:620px">
+    <div class="atlas-card"><div class="atlas-card-body">
+      <h1 class="mb-3">{% trans "Your profile" %}</h1>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="row g-3">
+          {% for field in form %}
+            <div class="col-sm-6">
+              <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+        <button class="btn btn-atlas-primary mt-4" type="submit">{% trans "Save changes" %}</button>
+      </form>
+      <hr class="my-4">
+      <h2 class="h6 mb-2">{% trans "Account security" %}</h2>
+      <ul class="list-unstyled small mb-0">
+        <li class="mb-2 d-flex justify-content-between align-items-center">
+          <span>{% trans "Email verification" %}</span>
+          {% if user.email_verified %}
+            <span class="badge bg-success">{% trans "Verified" %}</span>
+          {% else %}
+            <form method="post" action="{% url 'accounts:resend_verification' %}">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-outline-secondary" type="submit">
+                {% trans "Resend verification" %}
+              </button>
+            </form>
+          {% endif %}
+        </li>
+        <li class="d-flex justify-content-between align-items-center">
+          <span>{% trans "Two-factor authentication" %}</span>
+          {% if user.mfa_enabled %}
+            <span class="badge bg-success">{% trans "Enabled" %}</span>
+          {% else %}
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'accounts:mfa_setup' %}">
+              {% trans "Set up" %}
+            </a>
+          {% endif %}
+        </li>
+      </ul>
+      <hr class="my-4">
+      <dl class="row small mb-0">
+        <dt class="col-5 atlas-muted">{% trans "Email" %}</dt><dd class="col-7">{{ user.email }}</dd>
+        <dt class="col-5 atlas-muted">{% trans "Role" %}</dt><dd class="col-7">{{ user.get_role_display }}</dd>
+        <dt class="col-5 atlas-muted">{% trans "Member since" %}</dt><dd class="col-7">{{ user.date_joined|date:"j M Y" }}</dd>
+      </dl>
+    </div></div>
+  </div>
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

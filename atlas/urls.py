@@ -1,0 +1,41 @@
+"""Root URL configuration."""
+from django.conf import settings
+from django.conf.urls.i18n import i18n_patterns
+from django.conf.urls.static import static
+from django.contrib import admin
+from django.urls import include, path
+
+from apps.core import sitemaps as core_sitemaps
+from apps.core import views as core_views
+
+urlpatterns = [
+    path("healthz/", core_views.healthz, name="healthz"),
+    path("readyz/", core_views.readyz, name="readyz"),
+    path("sitemap.xml", core_sitemaps.sitemap_xml, name="sitemap"),
+    path("robots.txt", core_sitemaps.robots_txt, name="robots"),
+    path("i18n/", include("django.conf.urls.i18n")),
+    path("admin/", admin.site.urls),
+    path("api/v1/", include("apps.core.api_urls")),
+]
+
+urlpatterns += i18n_patterns(
+    path("", include("apps.core.urls")),
+    path("accounts/", include("apps.accounts.urls")),
+    path("destinations/", include("apps.destinations.urls")),
+    path("hotels/", include("apps.hotels.urls")),
+    path("packages/", include("apps.packages.urls")),
+    path("booking/", include("apps.bookings.urls")),
+    path("payments/", include("apps.payments.urls")),
+    path("portal/", include("apps.bookings.portal_urls")),
+    path("agency/", include("apps.agencies.urls")),
+    path("quotes/", include("apps.quotes.urls")),
+    path("notifications/", include("apps.notifications.urls")),
+    prefix_default_language=True,
+)
+
+handler403 = "apps.core.views.error_403"
+handler404 = "apps.core.views.error_404"
+handler500 = "apps.core.views.error_500"
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -1,0 +1,284 @@
+"""Customer package discovery, details and the instant-booking entry point."""
+from __future__ import annotations
+
+import uuid
+from datetime import date
+
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
+from django.db.models import Q
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils.translation import gettext as _
+from django.views.decorators.http import require_POST
+
+from apps.bookings.models import Booking
+from apps.bookings.services import create_package_booking
+from django.core.exceptions import ValidationError
+
+from apps.core.business_time import business_today
+from apps.core.exceptions import DepartureOnRequest, InsufficientInventory, PriceBookNotFound
+from apps.core.i18n import localized
+from apps.core.seo import breadcrumbs, jsonld, product_offer, site_url
+from apps.destinations.models import Destination
+from apps.pricing.models import PriceSegment
+
+from .models import Package, PackageStatus, PackageType, VersionStatus
+from .services import capacity_for_mix, price_party
+
+
+def published_packages():
+    """Public storefront: both the package and its current version are published."""
+    return (
+        Package.objects.filter(
+            status=PackageStatus.PUBLISHED,
+            current_version__isnull=False,
+            current_version__status=VersionStatus.PUBLISHED,
+        )
+        .select_related("current_version__cost_sheet__pricing", "category")
+        .prefetch_related("destinations")
+    )
+
+
+def package_list(request):
+    query = request.GET.get("q", "").strip()
+    destination = request.GET.get("destination", "").strip()
+    ptype = request.GET.get("type", "").strip()
+    duration = request.GET.get("duration", "").strip()
+    max_price = request.GET.get("max_price", "").strip()
+    ordering = request.GET.get("sort", "featured")
+
+    qs = published_packages()
+    if query:
+        qs = qs.filter(
+            Q(name__icontains=query) | Q(summary__icontains=query)
+            | Q(description__icontains=query) | Q(code__icontains=query)
+        )
+    if destination:
+        qs = qs.filter(destinations__slug=destination)
+    if ptype in PackageType.values:
+        qs = qs.filter(package_type=ptype)
+    if duration == "short":
+        qs = qs.filter(current_version__duration_days__lte=4)
+    elif duration == "medium":
+        qs = qs.filter(current_version__duration_days__gte=5,
+                       current_version__duration_days__lte=8)
+    elif duration == "long":
+        qs = qs.filter(current_version__duration_days__gte=9)
+
+    packages = list(qs.distinct())
+    if max_price:
+        try:
+            ceiling = float(max_price)
+            packages = [p for p in packages if p.from_price and float(p.from_price) <= ceiling]
+        except ValueError:
+            pass
+
+    if ordering == "price_low":
+        packages.sort(key=lambda p: p.from_price or 0)
+    elif ordering == "price_high":
+        packages.sort(key=lambda p: -(p.from_price or 0))
+    elif ordering == "duration":
+        packages.sort(key=lambda p: -p.duration_days)
+    else:
+        packages.sort(key=lambda p: (-int(p.is_featured), p.sort_order))
+
+    paginator = Paginator(packages, 9)
+    page = paginator.get_page(request.GET.get("page"))
+
+    return render(request, "packages/list.html", {
+        "page_obj": page,
+        "packages": page.object_list,
+        "seo_title": str(_("Travel packages — day-by-day itineraries and real prices")),
+        "seo_description": str(_(
+            "Browse Atlas travel packages with day-by-day itineraries, hotel "
+            "details and transparent per-party pricing in BDT."
+        )),
+        "seo_jsonld": jsonld(breadcrumbs([
+            (str(_("Home")), "/"),
+            (str(_("Packages")), reverse("packages:list")),
+        ])),
+        "query": query,
+        "destination": destination,
+        "ptype": ptype,
+        "duration": duration,
+        "max_price": max_price,
+        "ordering": ordering,
+        "destinations": Destination.objects.filter(is_active=True).order_by("name"),
+        "package_types": PackageType.choices,
+        "total": paginator.count,
+    })
+
+
+def package_detail(request, slug: str):
+    package = get_object_or_404(
+        published_packages().prefetch_related(
+            "destinations", "current_version__days",
+            "current_version__hotel_components__hotel",
+            "current_version__hotel_components__room_type",
+        ),
+        slug=slug,
+    )
+    version = package.published_version
+    if version is None:
+        messages.error(request, _("This package is not available for booking yet."))
+        return redirect("packages:list")
+
+    departures = version.departures.filter(
+        status__in=["SCHEDULED", "ON_REQUEST"], departure_date__gte=business_today()
+    ).order_by("departure_date")
+
+    selected_departure = None
+    departure_id = request.GET.get("departure")
+    if departure_id:
+        selected_departure = departures.filter(pk=departure_id).first()
+    if selected_departure is None:
+        selected_departure = departures.first()
+
+    # A dated departure is "priced" only when an active published price book
+    # covers its travel date (A-06-16, BR-PRC-36). The catalogue list price is
+    # never a substitute: an uncovered date is reachable through Request a
+    # Quote only. Any other pricing fault must still surface instead of being
+    # hidden behind a price-less page.
+    price = capacity = None
+    priced = False
+    if selected_departure is not None:
+        try:
+            price = price_party(
+                version, departure=selected_departure, parties=1,
+                adults=version.party_adults, children=version.party_children,
+                segment=PriceSegment.B2B if request.user.is_authenticated
+                and getattr(request.user, "agency_memberships", None)
+                and request.user.agency_memberships.exists() else PriceSegment.B2C,
+            )
+            priced = True
+        except PriceBookNotFound:
+            price = None
+        capacity = capacity_for_mix(version, selected_departure,
+                                    adults=version.party_adults,
+                                    children=version.party_children)
+
+    coverage_missing = selected_departure is not None and not priced
+    sold_out = bool(capacity is not None and capacity.get("sellable_parties", 0) <= 0)
+
+    title = localized(package.name, package.name_bn)
+    summary = localized(package.summary, package.summary_bn)
+    description = localized(package.meta_description, "") or summary or localized(
+        package.description, package.description_bn
+    )[:160]
+    offer_price = price["unit_price"] if priced else None
+    seo_payload = [
+        breadcrumbs([
+            (str(_("Home")), "/"),
+            (str(_("Packages")), reverse("packages:list")),
+            (title, package.get_absolute_url()),
+        ]),
+    ]
+    # Structured data may only claim an offer when a dated departure is both
+    # priced and eligible for instant booking. ON_REQUEST (PRE-2A-01), an
+    # uncovered date and a sold-out departure never emit an Offer.
+    if (selected_departure is not None and priced
+            and selected_departure.status != "ON_REQUEST" and not sold_out):
+        seo_payload.append(product_offer(
+            name=title,
+            description=description,
+            url=package.get_absolute_url(),
+            price=offer_price,
+            currency="BDT",
+            available=bool(selected_departure.is_bookable),
+            category=str(_("Travel package")),
+        ))
+
+    return render(request, "packages/detail.html", {
+        "package": package,
+        "version": version,
+        "days": version.days.all(),
+        "hotel_components": version.hotel_components.select_related("hotel", "room_type"),
+        "departures": departures,
+        "selected_departure": selected_departure,
+        "price": price,
+        "priced": priced,
+        "coverage_missing": coverage_missing,
+        "sold_out": sold_out,
+        "capacity": capacity,
+        "max_parties": 9,
+        # One token per rendered booking form: a double submit replays the
+        # booking instead of creating a second one.
+        "idempotency_key": uuid.uuid4().hex,
+        "seo_title": title,
+        "seo_description": description,
+        "seo_type": "product",
+        "seo_image": site_url() + package.hero_image.url if package.hero_image else None,
+        "seo_jsonld": jsonld(seo_payload),
+    })
+
+
+@login_required
+@require_POST
+def book_package(request, slug: str):
+    package = get_object_or_404(published_packages(), slug=slug)
+    version = package.published_version
+    if version is None:
+        messages.error(request, _("This package is not bookable."))
+        return redirect("packages:detail", slug=slug)
+
+    if version.status != VersionStatus.PUBLISHED:
+        messages.error(request, _("This package is not available for booking yet."))
+        return redirect("packages:detail", slug=slug)
+    departure = get_object_or_404(version.departures, pk=request.POST.get("departure"))
+    if departure.status in {"CANCELLED", "SOLD_OUT", "COMPLETED"}:
+        messages.error(request, _("That departure is not open for booking."))
+        return redirect(f"{package.get_absolute_url()}?departure={departure.pk}")
+    try:
+        parties = max(1, min(int(request.POST.get("parties", 1)), 9))
+    except ValueError:
+        parties = 1
+    adults = request.POST.get("adults")
+    children = request.POST.get("children")
+    adults = int(adults) if adults else version.party_adults * parties
+    children = int(children) if children else version.party_children * parties
+
+    # An active agency membership books at the contracted B2B price.
+    membership = request.user.agency_memberships.filter(is_active=True).select_related(
+        "agency"
+    ).first()
+
+    try:
+        booking = create_package_booking(
+            customer=request.user,
+            version=version,
+            departure=departure,
+            agency=membership.agency if membership else None,
+            parties=parties,
+            adults=adults,
+            children=children,
+            contact_name=request.POST.get("contact_name") or request.user.get_full_name(),
+            contact_email=request.POST.get("contact_email") or request.user.email,
+            contact_phone=request.POST.get("contact_phone", ""),
+            special_requests=request.POST.get("special_requests", ""),
+            coupon_code=request.POST.get("coupon_code", ""),
+            idempotency_key=request.POST.get("idempotency_key") or None,
+            actor=request.user,
+        )
+    except DepartureOnRequest as exc:
+        # PRE-2A-01 (OD-01): an on-request departure is enquiry-only, so send
+        # the customer to the real quote form instead of a dead end.
+        messages.info(request, str(exc))
+        return redirect(f"{reverse('quotes:request')}?package={package.pk}")
+    except PriceBookNotFound:
+        # A departure outside every active price book (for example a date the
+        # current season's book does not cover) must not raise a 500: the
+        # catalogue can show it, so send the customer to the human path.
+        messages.error(
+            request,
+            _("This departure cannot be priced online right now. Request a quote "
+              "and our travel designers will confirm the price before you pay."),
+        )
+        return redirect(f"{reverse('quotes:request')}?package={package.pk}")
+    except (InsufficientInventory, ValidationError, ValueError) as exc:
+        messages.error(request, str(exc) or _("That departure cannot take this party size."))
+        return redirect(f"{package.get_absolute_url()}?departure={departure.pk}")
+
+    messages.success(request, _("Booking %(reference)s created. Complete payment to confirm.") % {"reference": booking.reference})
+    return redirect("bookings:pay", reference=booking.reference)

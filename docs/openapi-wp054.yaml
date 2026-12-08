@@ -1,0 +1,3382 @@
+openapi: 3.1.0
+info:
+  title: Atlas Travel Marketplace — Commerce API
+  version: 1.0.0
+  description: |-
+    Versioned commerce API for destinations, packages, hotels, quotes, bookings, payments, refunds and the agency (B2B) portal.
+
+    Authentication: `Authorization: Bearer <access_token>` from `POST /api/v1/auth/login/`, or a same-origin Django session.
+
+    Money is always a decimal string with a sibling `currency`.
+
+    Every money-creating POST requires an `Idempotency-Key` header.
+paths:
+  /api/v1/auth/register/:
+    post:
+      operationId: auth_register_create
+      summary: Create a customer account
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      summary: Obtain an access and refresh token
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          description: Token pair
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      summary: Revoke every token for this account
+      tags:
+      - auth
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/token/refresh/:
+    post:
+      operationId: auth_token_refresh_create
+      summary: Rotate a refresh token (single use)
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          description: Token pair
+  /api/v1/auth/email/verify/:
+    post:
+      operationId: auth_email_verify_create
+      summary: Consume an email verification token
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          description: Verified
+  /api/v1/auth/password/reset/:
+    post:
+      operationId: auth_password_reset_create
+      summary: Request a password reset link
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '202':
+          description: Accepted
+  /api/v1/auth/password/reset/confirm/:
+    post:
+      operationId: auth_password_reset_confirm_create
+      summary: Set a new password with a reset token
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          description: Changed
+  /api/v1/me/:
+    get:
+      operationId: me_retrieve
+      summary: Current profile
+      tags:
+      - auth
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    patch:
+      operationId: me_partial_update
+      summary: Update the current profile
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProfileUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProfileUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProfileUpdateRequest'
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/v1/destinations/:
+    get:
+      operationId: destinations_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - destinations
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDestinationList'
+          description: ''
+  /api/v1/destinations/{slug}/:
+    get:
+      operationId: destinations_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - destinations
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DestinationDetail'
+          description: ''
+  /api/v1/packages/:
+    get:
+      operationId: packages_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - packages
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPackageList'
+          description: ''
+  /api/v1/packages/{slug}/:
+    get:
+      operationId: packages_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - packages
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PackageDetail'
+          description: ''
+  /api/v1/packages/{slug}/availability/:
+    get:
+      operationId: packages_availability_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - catalogue
+      security:
+      - {}
+      responses:
+        '200':
+          description: Sellable departures and capacity
+  /api/v1/packages/{slug}/price/:
+    post:
+      operationId: packages_price_create
+      description: Server-authoritative package quote. Read-only and idempotent.
+      summary: Price a package for a party
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - pricing
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PackagePriceRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PackagePriceRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PackagePriceRequestRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          description: Price breakdown
+  /api/v1/packages/{slug}/reviews/:
+    get:
+      operationId: packages_reviews_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - catalogue
+      security:
+      - {}
+      responses:
+        '200':
+          description: Approved reviews (empty until the reviews module lands)
+  /api/v1/hotels/:
+    get:
+      operationId: hotels_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - hotels
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedHotelList'
+          description: ''
+  /api/v1/hotels/{slug}/:
+    get:
+      operationId: hotels_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - hotels
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HotelDetail'
+          description: ''
+  /api/v1/hotels/{slug}/availability/:
+    get:
+      operationId: hotels_availability_retrieve
+      description: Per-night availability and priced offers for a stay.
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - catalogue
+      security:
+      - {}
+      responses:
+        '200':
+          description: Sellable room types for every night
+  /api/v1/hotels/{slug}/price/:
+    post:
+      operationId: hotels_price_create
+      description: Server-authoritative stay price. Read-only; never reserves inventory.
+      summary: Price a hotel stay
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - pricing
+      security:
+      - {}
+      responses:
+        '200':
+          description: Nightly price lines and totals
+  /api/v1/hotels/{slug}/rooms/{room_public_id}/calendar/:
+    get:
+      operationId: hotels_rooms_calendar_retrieve
+      parameters:
+      - in: path
+        name: room_public_id
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - catalogue
+      security:
+      - {}
+      responses:
+        '200':
+          description: Nightly rates and availability
+  /api/v1/bookings/:
+    get:
+      operationId: bookings_list
+      description: '``/bookings/``: list the caller''s bookings (GET) and create one
+        (POST).'
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - bookings
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedBookingList'
+          description: ''
+    post:
+      operationId: bookings_create
+      description: '``/bookings/``: list the caller''s bookings (GET) and create one
+        (POST).'
+      summary: Create a package booking (Idempotency-Key required)
+      tags:
+      - bookings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PackageBookingCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PackageBookingCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PackageBookingCreateRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+          description: ''
+  /api/v1/bookings/{reference}/:
+    get:
+      operationId: bookings_retrieve
+      summary: Read a booking
+      parameters:
+      - in: path
+        name: reference
+        schema:
+          type: string
+        required: true
+      tags:
+      - bookings
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+          description: ''
+  /api/v1/bookings/{reference}/status/:
+    get:
+      operationId: bookings_status_retrieve
+      summary: Poll a booking status
+      parameters:
+      - in: path
+        name: reference
+        schema:
+          type: string
+        required: true
+      tags:
+      - bookings
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: Lightweight status
+  /api/v1/bookings/{reference}/cancel/:
+    post:
+      operationId: bookings_cancel_create
+      summary: Request cancellation
+      parameters:
+      - in: path
+        name: reference
+        schema:
+          type: string
+        required: true
+      tags:
+      - bookings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancellationRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CancellationRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CancellationRequestRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: Cancellation applied
+  /api/v1/bookings/{reference}/transitions/:
+    post:
+      operationId: bookings_transitions_create
+      description: Staff-only state transitions through the WP-05.2 matrix.
+      summary: Apply a staff state transition
+      parameters:
+      - in: path
+        name: reference
+        schema:
+          type: string
+        required: true
+      tags:
+      - bookings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransitionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TransitionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TransitionRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+          description: ''
+  /api/v1/bookings/{reference}/payments/:
+    get:
+      operationId: bookings_payments_list
+      summary: Payment history for a booking
+      parameters:
+      - in: path
+        name: reference
+        schema:
+          type: string
+        required: true
+      tags:
+      - payments
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Payment'
+          description: ''
+    post:
+      operationId: bookings_payments_create
+      summary: Initiate a payment (Idempotency-Key required)
+      parameters:
+      - in: path
+        name: reference
+        schema:
+          type: string
+        required: true
+      tags:
+      - payments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentInitiateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PaymentInitiateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PaymentInitiateRequest'
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+          description: ''
+  /api/v1/bookings/{reference}/refunds/:
+    post:
+      operationId: bookings_refunds_create
+      summary: Request a refund (Idempotency-Key required)
+      parameters:
+      - in: path
+        name: reference
+        schema:
+          type: string
+        required: true
+      tags:
+      - refunds
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RefundRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RefundRequestRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Refund'
+          description: ''
+  /api/v1/hotel-bookings/:
+    get:
+      operationId: hotel_bookings_list
+      description: '``/hotel-bookings/``: the caller''s hotel bookings (GET) and create
+        (POST).'
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - hotel-bookings
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedBookingList'
+          description: ''
+    post:
+      operationId: hotel_bookings_create
+      description: '``/hotel-bookings/``: the caller''s hotel bookings (GET) and create
+        (POST).'
+      summary: Create a standalone hotel booking (Idempotency-Key required)
+      tags:
+      - bookings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HotelBookingCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/HotelBookingCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/HotelBookingCreateRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+          description: ''
+  /api/v1/me/bookings/:
+    get:
+      operationId: me_bookings_list
+      description: '``/bookings/``: list the caller''s bookings (GET) and create one
+        (POST).'
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - me
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedBookingList'
+          description: ''
+    post:
+      operationId: me_bookings_create
+      description: '``/bookings/``: list the caller''s bookings (GET) and create one
+        (POST).'
+      summary: Create a package booking (Idempotency-Key required)
+      tags:
+      - bookings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PackageBookingCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PackageBookingCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PackageBookingCreateRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+          description: ''
+  /api/v1/payments/{reference}/:
+    get:
+      operationId: payments_retrieve
+      parameters:
+      - in: path
+        name: reference
+        schema:
+          type: string
+        required: true
+      tags:
+      - payments
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+          description: ''
+  /api/v1/refunds/{public_id}/:
+    get:
+      operationId: refunds_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - refunds
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Refund'
+          description: ''
+  /api/v1/webhooks/payments/{provider_code}/:
+    post:
+      operationId: webhooks_payments_create
+      description: Verified from the raw request body with X-Atlas-Signature and X-Atlas-Timestamp
+        (5 minute replay window), then processed idempotently by provider event id.
+      summary: Provider webhook (raw-body signature verified)
+      parameters:
+      - in: path
+        name: provider_code
+        schema:
+          type: string
+        required: true
+      tags:
+      - payments
+      responses:
+        '200':
+          description: Event accepted or already applied
+        '401':
+          description: Invalid signature or replay window
+  /api/v1/quote-requests/:
+    post:
+      operationId: quote_requests_create
+      summary: Submit a quote request
+      tags:
+      - quotes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteRequestCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/QuoteRequestCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QuoteRequestCreateRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteRequest'
+          description: ''
+  /api/v1/quote-requests/{public_id}/:
+    get:
+      operationId: quote_requests_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - quotes
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteRequest'
+          description: ''
+  /api/v1/quote-requests/{public_id}/messages/:
+    get:
+      operationId: quote_requests_messages_list
+      summary: Messages on a quote request
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - quotes
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/QuoteMessage'
+          description: ''
+    post:
+      operationId: quote_requests_messages_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - quotes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteMessageCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/QuoteMessageCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QuoteMessageCreateRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteMessage'
+          description: ''
+  /api/v1/quotes/{public_id}/:
+    get:
+      operationId: quotes_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - quotes
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+          description: ''
+  /api/v1/quotes/{public_id}/accept/:
+    post:
+      operationId: quotes_accept_create
+      summary: Accept and convert a quote (Idempotency-Key required)
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - quotes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteAcceptRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/QuoteAcceptRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QuoteAcceptRequest'
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+          description: ''
+  /api/v1/quotes/{public_id}/decline/:
+    post:
+      operationId: quotes_decline_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - quotes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteDeclineRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/QuoteDeclineRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QuoteDeclineRequest'
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+          description: ''
+  /api/v1/partner/agency/:
+    get:
+      operationId: partner_agency_retrieve
+      summary: The caller's agency profile
+      tags:
+      - partner
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgencyProfile'
+          description: ''
+  /api/v1/partner/credit/:
+    get:
+      operationId: partner_credit_retrieve
+      summary: Read-only credit availability
+      tags:
+      - partner
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgencyCredit'
+          description: ''
+  /api/v1/partner/ledger/:
+    get:
+      operationId: partner_ledger_list
+      summary: Read-only credit ledger
+      tags:
+      - partner
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LedgerEntry'
+          description: ''
+  /api/v1/partner/statement/:
+    get:
+      operationId: partner_statement_retrieve
+      summary: Agency statement
+      tags:
+      - partner
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: Statement totals
+  /api/v1/partner/statement.csv:
+    get:
+      operationId: partner_statement.csv_retrieve
+      summary: Export the agency statement as CSV
+      tags:
+      - partner
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: Statement ledger export
+  /api/v1/partner/bookings/:
+    get:
+      operationId: partner_bookings_list
+      description: |-
+        ``/partner/bookings/``: the agency's bookings (GET) and create one (POST).
+
+        The agency is always resolved from the caller's active membership, never
+        read from the request body.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - partner
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedBookingList'
+          description: ''
+    post:
+      operationId: partner_bookings_create
+      description: |-
+        ``/partner/bookings/``: the agency's bookings (GET) and create one (POST).
+
+        The agency is always resolved from the caller's active membership, never
+        read from the request body.
+      summary: Create an agency package booking (Idempotency-Key required)
+      tags:
+      - partner
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PartnerPackageBookingCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PartnerPackageBookingCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PartnerPackageBookingCreateRequest'
+        required: true
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+          description: ''
+  /api/v1/partner/quotes/:
+    get:
+      operationId: partner_quotes_list
+      summary: Agency quote requests
+      tags:
+      - partner
+      security:
+      - bearerAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/QuoteRequest'
+          description: ''
+components:
+  schemas:
+    AgencyCredit:
+      type: object
+      properties:
+        currency:
+          type: string
+        limit:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        outstanding:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        available:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        prepaid:
+          type: boolean
+        held:
+          type: boolean
+        reconciled:
+          type: boolean
+      required:
+      - available
+      - currency
+      - held
+      - limit
+      - outstanding
+      - prepaid
+      - reconciled
+    AgencyMembership:
+      type: object
+      properties:
+        email:
+          type: string
+          readOnly: true
+        role:
+          type: string
+          maxLength: 24
+        is_active:
+          type: boolean
+        can_view_financials:
+          type: boolean
+      required:
+      - email
+    AgencyProfile:
+      type: object
+      properties:
+        code:
+          type: string
+          description: Short partner code
+          maxLength: 12
+        name:
+          type: string
+          maxLength: 160
+        slug:
+          type: string
+          maxLength: 180
+          pattern: ^[-a-zA-Z0-9_]+$
+        status:
+          $ref: '#/components/schemas/AgencyProfileStatusEnum'
+        tier:
+          $ref: '#/components/schemas/TierEnum'
+        billing_mode:
+          $ref: '#/components/schemas/BillingModeEnum'
+        currency:
+          type: string
+          maxLength: 3
+        commission_pct:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        contact_name:
+          type: string
+          maxLength: 120
+        contact_email:
+          type: string
+          format: email
+          maxLength: 254
+        contact_phone:
+          type: string
+          maxLength: 24
+        address:
+          type: string
+          maxLength: 255
+        city:
+          type: string
+          maxLength: 80
+        country:
+          type: string
+          readOnly: true
+        website:
+          type: string
+          format: uri
+          maxLength: 200
+        approved_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        kyc:
+          type: string
+          readOnly: true
+        credit:
+          type: string
+          readOnly: true
+        memberships:
+          type: array
+          items:
+            $ref: '#/components/schemas/AgencyMembership'
+          readOnly: true
+      required:
+      - code
+      - contact_email
+      - contact_name
+      - contact_phone
+      - country
+      - credit
+      - kyc
+      - memberships
+      - name
+    AgencyProfileStatusEnum:
+      enum:
+      - PENDING
+      - ACTIVE
+      - SUSPENDED
+      - CLOSED
+      type: string
+      description: |-
+        * `PENDING` - Pending approval
+        * `ACTIVE` - Active
+        * `SUSPENDED` - Suspended
+        * `CLOSED` - Closed
+    Attraction:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 140
+        slug:
+          type: string
+          maxLength: 160
+          pattern: ^[-a-zA-Z0-9_]+$
+        description:
+          type: string
+        entry_fee:
+          type:
+          - string
+          - 'null'
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        currency:
+          type: string
+          maxLength: 3
+        opening_hours:
+          type: string
+          maxLength: 120
+      required:
+      - name
+    BillingModeEnum:
+      enum:
+      - RESELLER
+      - AGENT
+      type: string
+      description: |-
+        * `RESELLER` - Reseller (net rate)
+        * `AGENT` - Agent (commission)
+    Booking:
+      type: object
+      properties:
+        reference:
+          type: string
+          maxLength: 24
+        product_type:
+          $ref: '#/components/schemas/ProductTypeEnum'
+        booking_type:
+          $ref: '#/components/schemas/BookingTypeEnum'
+        status:
+          $ref: '#/components/schemas/BookingStatusEnum'
+        payment_status:
+          $ref: '#/components/schemas/PaymentStatusEnum'
+        currency:
+          type: string
+          maxLength: 3
+        subtotal_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        discount_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        tax_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        service_fee_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        total_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        amount_paid:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          description: Cached sum of applied allocations (Rev 1.2 §5)
+        outstanding_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          readOnly: true
+        coupon_code:
+          type: string
+          maxLength: 32
+        contact_name:
+          type: string
+          maxLength: 160
+        contact_email:
+          type: string
+          format: email
+          maxLength: 254
+        contact_phone:
+          type: string
+          maxLength: 24
+        adults:
+          type: integer
+          maximum: 65535
+          minimum: 0
+        children:
+          type: integer
+          maximum: 65535
+          minimum: 0
+        infants:
+          type: integer
+          maximum: 65535
+          minimum: 0
+        rooms_total:
+          type: integer
+          maximum: 65535
+          minimum: 0
+        check_in:
+          type:
+          - string
+          - 'null'
+          format: date
+        check_out:
+          type:
+          - string
+          - 'null'
+          format: date
+        departure_date:
+          type:
+          - string
+          - 'null'
+          format: date
+        return_date:
+          type:
+          - string
+          - 'null'
+          format: date
+        special_requests:
+          type: string
+        expires_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        confirmed_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        cancelled_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        cancellation_reason:
+          type: string
+          maxLength: 255
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        package:
+          type: string
+          readOnly: true
+        hotel:
+          type: string
+          readOnly: true
+        quote:
+          type: string
+          readOnly: true
+        rooms:
+          type: array
+          items:
+            $ref: '#/components/schemas/BookingRoom'
+          readOnly: true
+        travelers:
+          type: array
+          items:
+            $ref: '#/components/schemas/BookingTraveler'
+          readOnly: true
+      required:
+      - contact_email
+      - contact_name
+      - created_at
+      - hotel
+      - outstanding_amount
+      - package
+      - quote
+      - rooms
+      - travelers
+    BookingRoom:
+      type: object
+      properties:
+        hotel:
+          type: string
+          readOnly: true
+        room_type:
+          type: string
+          readOnly: true
+        room_type_public_id:
+          type: string
+          readOnly: true
+        rooms:
+          type: integer
+          maximum: 65535
+          minimum: 0
+        check_in:
+          type: string
+          format: date
+        check_out:
+          type: string
+          format: date
+        adults:
+          type: integer
+          maximum: 65535
+          minimum: 0
+        children:
+          type: integer
+          maximum: 65535
+          minimum: 0
+        line_total:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        nightly_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        meal_plan:
+          type:
+          - integer
+          - 'null'
+      required:
+      - check_in
+      - check_out
+      - hotel
+      - room_type
+      - room_type_public_id
+    BookingStatusEnum:
+      enum:
+      - DRAFT
+      - PENDING_PAYMENT
+      - PAYMENT_RECEIVED_UNFULFILLED
+      - CONFIRMED
+      - CHECKED_IN
+      - CHECKED_OUT
+      - NO_SHOW
+      - IN_PROGRESS
+      - COMPLETED
+      - CANCELLED
+      - EXPIRED
+      - REFUNDED
+      type: string
+      description: |-
+        * `DRAFT` - Draft
+        * `PENDING_PAYMENT` - Pending payment
+        * `PAYMENT_RECEIVED_UNFULFILLED` - Payment received, inventory unavailable
+        * `CONFIRMED` - Confirmed
+        * `CHECKED_IN` - Checked in (hotel)
+        * `CHECKED_OUT` - Checked out (hotel)
+        * `NO_SHOW` - No show (hotel)
+        * `IN_PROGRESS` - In progress (package)
+        * `COMPLETED` - Completed
+        * `CANCELLED` - Cancelled
+        * `EXPIRED` - Expired
+        * `REFUNDED` - Refunded
+    BookingTraveler:
+      type: object
+      properties:
+        traveler_type:
+          $ref: '#/components/schemas/BookingTravelerTravelerTypeEnum'
+        first_name:
+          type: string
+          maxLength: 80
+        last_name:
+          type: string
+          maxLength: 80
+        nationality:
+          type: string
+          maxLength: 2
+        passport_number:
+          type: string
+          readOnly: true
+        is_lead:
+          type: boolean
+      required:
+      - first_name
+      - passport_number
+    BookingTravelerTravelerTypeEnum:
+      enum:
+      - ADULT
+      - CHILD
+      - INFANT
+      type: string
+      description: |-
+        * `ADULT` - Adult
+        * `CHILD` - Child
+        * `INFANT` - Infant
+    BookingTypeEnum:
+      enum:
+      - INSTANT
+      - QUOTE
+      - MANUAL
+      type: string
+      description: |-
+        * `INSTANT` - Instant booking
+        * `QUOTE` - Converted from quote
+        * `MANUAL` - Created manually by staff
+    CancellationRequestRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 3
+          maxLength: 255
+      required:
+      - reason
+    Destination:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 140
+        name_bn:
+          type: string
+          maxLength: 140
+        slug:
+          type: string
+          maxLength: 160
+          pattern: ^[-a-zA-Z0-9_]+$
+        country:
+          type: string
+          readOnly: true
+        country_code:
+          type: string
+          readOnly: true
+        city:
+          type: string
+          readOnly: true
+        short_description:
+          type: string
+          maxLength: 220
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/DestinationCategory'
+          readOnly: true
+        hotel_count:
+          type: integer
+          readOnly: true
+        package_count:
+          type: integer
+          readOnly: true
+        is_domestic:
+          type: boolean
+          description: Domestic to Bangladesh
+        is_featured:
+          type: boolean
+        url:
+          type: string
+          readOnly: true
+      required:
+      - categories
+      - city
+      - country
+      - country_code
+      - hotel_count
+      - name
+      - package_count
+      - public_id
+      - url
+    DestinationCategory:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 80
+        slug:
+          type: string
+          maxLength: 90
+          pattern: ^[-a-zA-Z0-9_]+$
+        icon:
+          type: string
+          description: Bootstrap icon name
+          maxLength: 40
+      required:
+      - name
+    DestinationDetail:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 140
+        name_bn:
+          type: string
+          maxLength: 140
+        slug:
+          type: string
+          maxLength: 160
+          pattern: ^[-a-zA-Z0-9_]+$
+        country:
+          type: string
+          readOnly: true
+        country_code:
+          type: string
+          readOnly: true
+        city:
+          type: string
+          readOnly: true
+        short_description:
+          type: string
+          maxLength: 220
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/DestinationCategory'
+          readOnly: true
+        hotel_count:
+          type: integer
+          readOnly: true
+        package_count:
+          type: integer
+          readOnly: true
+        is_domestic:
+          type: boolean
+          description: Domestic to Bangladesh
+        is_featured:
+          type: boolean
+        url:
+          type: string
+          readOnly: true
+        description:
+          type: string
+        description_bn:
+          type: string
+        best_season:
+          type: string
+          maxLength: 80
+        average_temp_c:
+          type:
+          - integer
+          - 'null'
+          maximum: 32767
+          minimum: -32768
+        latitude:
+          type:
+          - string
+          - 'null'
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+        longitude:
+          type:
+          - string
+          - 'null'
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+        attractions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Attraction'
+          readOnly: true
+        related_destinations:
+          type: string
+          readOnly: true
+        related_packages:
+          type: string
+          readOnly: true
+        meta_title:
+          type: string
+          maxLength: 160
+        meta_description:
+          type: string
+          maxLength: 320
+      required:
+      - attractions
+      - categories
+      - city
+      - country
+      - country_code
+      - hotel_count
+      - name
+      - package_count
+      - public_id
+      - related_destinations
+      - related_packages
+      - url
+    DirectionEnum:
+      enum:
+      - CREDIT
+      - DEBIT
+      type: string
+      description: |-
+        * `CREDIT` - Credit given to the agency
+        * `DEBIT` - Credit taken from the agency
+    EntryKindEnum:
+      enum:
+      - BOOKING_AUTHORISED
+      - BOOKING_RELEASED
+      - MANUAL_ADJUSTMENT
+      - REVERSAL
+      type: string
+      description: |-
+        * `BOOKING_AUTHORISED` - Credit authorised for a booking
+        * `BOOKING_RELEASED` - Credit released (cancellation/expiry)
+        * `MANUAL_ADJUSTMENT` - Manual adjustment by finance
+        * `REVERSAL` - Reversal of a previous entry
+    Facility:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 80
+        slug:
+          type: string
+          maxLength: 90
+          pattern: ^[-a-zA-Z0-9_]+$
+        icon:
+          type: string
+          maxLength: 40
+      required:
+      - name
+    Hotel:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 160
+        slug:
+          type: string
+          maxLength: 180
+          pattern: ^[-a-zA-Z0-9_]+$
+        destination:
+          type: string
+          readOnly: true
+        country:
+          type: string
+          readOnly: true
+        property_type:
+          $ref: '#/components/schemas/PropertyTypeEnum'
+        star_rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        short_description:
+          type: string
+          maxLength: 220
+        from_price:
+          type:
+          - string
+          - 'null'
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        facilities:
+          type: array
+          items:
+            $ref: '#/components/schemas/Facility'
+          readOnly: true
+        url:
+          type: string
+          readOnly: true
+      required:
+      - country
+      - destination
+      - facilities
+      - from_price
+      - name
+      - public_id
+      - url
+    HotelBookingCreateRequest:
+      type: object
+      properties:
+        hotel_slug:
+          type: string
+          minLength: 1
+          pattern: ^[-a-zA-Z0-9_]+$
+        room_type_id:
+          type: string
+          minLength: 1
+          maxLength: 64
+        meal_plan_id:
+          type: string
+          maxLength: 32
+        check_in:
+          type: string
+          format: date
+        check_out:
+          type: string
+          format: date
+        rooms:
+          type: integer
+          maximum: 20
+          minimum: 1
+          default: 1
+        adults:
+          type: integer
+          maximum: 50
+          minimum: 1
+          default: 2
+        children:
+          type: integer
+          maximum: 50
+          minimum: 0
+          default: 0
+        coupon_code:
+          type: string
+          maxLength: 32
+        contact_name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        contact_email:
+          type: string
+          format: email
+          minLength: 1
+        contact_phone:
+          type: string
+          maxLength: 24
+        special_requests:
+          type: string
+          maxLength: 2000
+        travellers:
+          type: array
+          items:
+            $ref: '#/components/schemas/TravellerInputRequest'
+        input_hash:
+          type: string
+          minLength: 1
+          maxLength: 80
+      required:
+      - check_in
+      - check_out
+      - contact_email
+      - contact_name
+      - hotel_slug
+      - input_hash
+      - room_type_id
+    HotelDetail:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 160
+        slug:
+          type: string
+          maxLength: 180
+          pattern: ^[-a-zA-Z0-9_]+$
+        destination:
+          type: string
+          readOnly: true
+        country:
+          type: string
+          readOnly: true
+        property_type:
+          $ref: '#/components/schemas/PropertyTypeEnum'
+        star_rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        short_description:
+          type: string
+          maxLength: 220
+        from_price:
+          type:
+          - string
+          - 'null'
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          readOnly: true
+        facilities:
+          type: array
+          items:
+            $ref: '#/components/schemas/Facility'
+          readOnly: true
+        url:
+          type: string
+          readOnly: true
+        description:
+          type: string
+        address:
+          type: string
+          maxLength: 255
+        phone:
+          type: string
+          maxLength: 24
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        check_in_time:
+          type: string
+          format: time
+        check_out_time:
+          type: string
+          format: time
+        latitude:
+          type:
+          - string
+          - 'null'
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+        longitude:
+          type:
+          - string
+          - 'null'
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+        room_types:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoomType'
+          readOnly: true
+      required:
+      - address
+      - country
+      - destination
+      - facilities
+      - from_price
+      - name
+      - public_id
+      - room_types
+      - url
+    ItineraryDay:
+      type: object
+      properties:
+        day_number:
+          type: integer
+          maximum: 65535
+          minimum: 1
+        title:
+          type: string
+          maxLength: 160
+        title_bn:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+        meals_included:
+          description: e.g. ['breakfast', 'dinner']
+        overnight_at:
+          type: string
+          maxLength: 160
+      required:
+      - day_number
+      - title
+    LedgerEntry:
+      type: object
+      properties:
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        reference:
+          type: string
+          maxLength: 32
+        entry_kind:
+          $ref: '#/components/schemas/EntryKindEnum'
+        direction:
+          $ref: '#/components/schemas/DirectionEnum'
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        reason:
+          type: string
+        balance_after:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        booking:
+          type: string
+          readOnly: true
+      required:
+      - amount
+      - booking
+      - created_at
+      - direction
+      - entry_kind
+      - reference
+    Locale27fEnum:
+      enum:
+      - en
+      - bn
+      type: string
+      description: |-
+        * `en` - English
+        * `bn` - বাংলা
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+        otp_code:
+          type: string
+          maxLength: 20
+      required:
+      - email
+      - password
+    MealPlan:
+      type: object
+      properties:
+        code:
+          type: string
+          description: EP, CP, MAP, AP
+          maxLength: 20
+        name:
+          type: string
+          maxLength: 60
+        price_per_person_per_night:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        currency:
+          type: string
+          maxLength: 3
+      required:
+      - code
+      - name
+    Package:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 180
+        slug:
+          type: string
+          maxLength: 200
+          pattern: ^[-a-zA-Z0-9_]+$
+        code:
+          type: string
+          maxLength: 16
+        summary:
+          type: string
+          maxLength: 280
+        package_type:
+          $ref: '#/components/schemas/PackageTypeEnum'
+        category:
+          allOf:
+          - $ref: '#/components/schemas/PackageCategory'
+          readOnly: true
+        destinations:
+          type: array
+          items:
+            $ref: '#/components/schemas/PackageDestination'
+          readOnly: true
+        duration_days:
+          type: integer
+          readOnly: true
+        duration_nights:
+          type: integer
+          readOnly: true
+        from_price:
+          type: string
+          readOnly: true
+        currency:
+          type: string
+          readOnly: true
+        is_featured:
+          type: boolean
+        url:
+          type: string
+          readOnly: true
+      required:
+      - category
+      - code
+      - currency
+      - destinations
+      - duration_days
+      - duration_nights
+      - from_price
+      - name
+      - public_id
+      - url
+    PackageBookingCreateRequest:
+      type: object
+      properties:
+        package_slug:
+          type: string
+          minLength: 1
+          pattern: ^[-a-zA-Z0-9_]+$
+        departure_date:
+          type: string
+          format: date
+        adults:
+          type: integer
+          maximum: 50
+          minimum: 1
+        children:
+          type: integer
+          maximum: 50
+          minimum: 0
+          default: 0
+        parties:
+          type: integer
+          maximum: 50
+          minimum: 1
+          default: 1
+        coupon_code:
+          type: string
+          maxLength: 32
+        contact_name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        contact_email:
+          type: string
+          format: email
+          minLength: 1
+        contact_phone:
+          type: string
+          maxLength: 24
+        special_requests:
+          type: string
+          maxLength: 2000
+        travellers:
+          type: array
+          items:
+            $ref: '#/components/schemas/TravellerInputRequest'
+        input_hash:
+          type: string
+          minLength: 1
+          maxLength: 80
+      required:
+      - adults
+      - contact_email
+      - contact_name
+      - departure_date
+      - input_hash
+      - package_slug
+    PackageCategory:
+      type: object
+      properties:
+        name:
+          type: string
+        slug:
+          type: string
+      required:
+      - name
+      - slug
+    PackageDestination:
+      type: object
+      properties:
+        name:
+          type: string
+        slug:
+          type: string
+      required:
+      - name
+      - slug
+    PackageDetail:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 180
+        slug:
+          type: string
+          maxLength: 200
+          pattern: ^[-a-zA-Z0-9_]+$
+        code:
+          type: string
+          maxLength: 16
+        summary:
+          type: string
+          maxLength: 280
+        package_type:
+          $ref: '#/components/schemas/PackageTypeEnum'
+        category:
+          allOf:
+          - $ref: '#/components/schemas/PackageCategory'
+          readOnly: true
+        destinations:
+          type: array
+          items:
+            $ref: '#/components/schemas/PackageDestination'
+          readOnly: true
+        duration_days:
+          type: integer
+          readOnly: true
+        duration_nights:
+          type: integer
+          readOnly: true
+        from_price:
+          type: string
+          readOnly: true
+        currency:
+          type: string
+          readOnly: true
+        is_featured:
+          type: boolean
+        url:
+          type: string
+          readOnly: true
+        description:
+          type: string
+        description_bn:
+          type: string
+        highlights:
+          readOnly: true
+        inclusions:
+          readOnly: true
+        exclusions:
+          readOnly: true
+        terms:
+          type: string
+          readOnly: true
+        cancellation_policy:
+          readOnly: true
+        itinerary:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItineraryDay'
+          readOnly: true
+        hotels:
+          type: string
+          readOnly: true
+        activities:
+          type: string
+          readOnly: true
+        traveller_profile:
+          type: string
+          readOnly: true
+        best_time:
+          type: string
+          readOnly: true
+        reviews:
+          type: string
+          readOnly: true
+        faqs:
+          type: string
+          readOnly: true
+        related_destinations:
+          type: string
+          readOnly: true
+        upcoming_departures:
+          type: string
+          readOnly: true
+        quote_request_url:
+          type: string
+          readOnly: true
+      required:
+      - activities
+      - best_time
+      - cancellation_policy
+      - category
+      - code
+      - currency
+      - destinations
+      - duration_days
+      - duration_nights
+      - exclusions
+      - faqs
+      - from_price
+      - highlights
+      - hotels
+      - inclusions
+      - itinerary
+      - name
+      - public_id
+      - quote_request_url
+      - related_destinations
+      - reviews
+      - terms
+      - traveller_profile
+      - upcoming_departures
+      - url
+    PackagePriceRequestRequest:
+      type: object
+      properties:
+        departure_date:
+          type: string
+          format: date
+        adults:
+          type: integer
+          maximum: 50
+          minimum: 1
+          default: 2
+        children:
+          type: integer
+          maximum: 50
+          minimum: 0
+          default: 0
+        parties:
+          type: integer
+          maximum: 50
+          minimum: 1
+          default: 1
+        coupon_code:
+          type: string
+          maxLength: 32
+        currency:
+          type: string
+          maxLength: 3
+      required:
+      - departure_date
+    PackageTypeEnum:
+      enum:
+      - DOMESTIC
+      - INTERNATIONAL
+      - COMBO
+      type: string
+      description: |-
+        * `DOMESTIC` - Domestic (Bangladesh)
+        * `INTERNATIONAL` - International
+        * `COMBO` - Combo (multi-country)
+    PaginatedBookingList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Booking'
+    PaginatedDestinationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Destination'
+    PaginatedHotelList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Hotel'
+    PaginatedPackageList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Package'
+    PartnerPackageBookingCreateRequest:
+      type: object
+      properties:
+        package_slug:
+          type: string
+          minLength: 1
+          pattern: ^[-a-zA-Z0-9_]+$
+        departure_date:
+          type: string
+          format: date
+        adults:
+          type: integer
+          maximum: 50
+          minimum: 1
+        children:
+          type: integer
+          maximum: 50
+          minimum: 0
+          default: 0
+        parties:
+          type: integer
+          maximum: 50
+          minimum: 1
+          default: 1
+        coupon_code:
+          type: string
+          maxLength: 32
+        contact_name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        contact_email:
+          type: string
+          format: email
+          minLength: 1
+        contact_phone:
+          type: string
+          maxLength: 24
+        special_requests:
+          type: string
+          maxLength: 2000
+        travellers:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+        input_hash:
+          type: string
+          minLength: 1
+          maxLength: 80
+      required:
+      - adults
+      - contact_email
+      - contact_name
+      - departure_date
+      - input_hash
+      - package_slug
+    PatchedProfileUpdateRequest:
+      type: object
+      properties:
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        last_name:
+          type: string
+          maxLength: 80
+        phone:
+          type: string
+          maxLength: 24
+        locale:
+          $ref: '#/components/schemas/Locale27fEnum'
+        preferred_currency:
+          type: string
+          minLength: 1
+          maxLength: 3
+    Payment:
+      type: object
+      properties:
+        reference:
+          type: string
+          maxLength: 32
+        booking:
+          type: string
+          readOnly: true
+        gateway:
+          type: string
+          maxLength: 20
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        currency:
+          type: string
+          maxLength: 3
+        status:
+          $ref: '#/components/schemas/StatusA0dEnum'
+        is_sandbox:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        verified_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        failure_reason:
+          type: string
+          maxLength: 255
+      required:
+      - amount
+      - booking
+      - created_at
+      - currency
+    PaymentInitiateRequest:
+      type: object
+      properties:
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+    PaymentStatusEnum:
+      enum:
+      - PENDING
+      - SUCCEEDED
+      - FAILED
+      - REFUNDED
+      - PARTIALLY_REFUNDED
+      type: string
+      description: |-
+        * `PENDING` - Pending
+        * `SUCCEEDED` - Succeeded
+        * `FAILED` - Failed
+        * `REFUNDED` - Refunded
+        * `PARTIALLY_REFUNDED` - Partially refunded
+    ProductTypeEnum:
+      enum:
+      - PACKAGE
+      - HOTEL
+      type: string
+      description: |-
+        * `PACKAGE` - Travel package
+        * `HOTEL` - Standalone hotel stay
+    PropertyTypeEnum:
+      enum:
+      - HOTEL
+      - RESORT
+      - GUESTHOUSE
+      - APARTMENT
+      - HOMESTAY
+      - VILLA
+      type: string
+      description: |-
+        * `HOTEL` - Hotel
+        * `RESORT` - Resort
+        * `GUESTHOUSE` - Guest house
+        * `APARTMENT` - Serviced apartment
+        * `HOMESTAY` - Homestay
+        * `VILLA` - Villa
+    Quote:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        reference:
+          type: string
+          maxLength: 24
+        version_number:
+          type: integer
+          maximum: 65535
+          minimum: 0
+        status:
+          $ref: '#/components/schemas/QuoteStatusEnum'
+        currency:
+          type: string
+          maxLength: 3
+        subtotal_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        tax_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        total_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        valid_until:
+          type: string
+          format: date
+        itinerary_snapshot: {}
+        notes:
+          type: string
+        is_expired:
+          type: boolean
+          readOnly: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuoteLineItem'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - is_expired
+      - items
+      - public_id
+      - valid_until
+    QuoteAcceptRequest:
+      type: object
+      properties:
+        contact_name:
+          type: string
+          maxLength: 160
+        contact_email:
+          type: string
+          format: email
+        contact_phone:
+          type: string
+          maxLength: 24
+    QuoteDeclineRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 255
+    QuoteLineItem:
+      type: object
+      properties:
+        description:
+          type: string
+          maxLength: 200
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        unit_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+      required:
+      - description
+    QuoteMessage:
+      type: object
+      properties:
+        body:
+          type: string
+        is_internal:
+          type: boolean
+        author:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - author
+      - body
+      - created_at
+    QuoteMessageCreateRequest:
+      type: object
+      properties:
+        body:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        internal:
+          type: boolean
+          default: false
+      required:
+      - body
+    QuoteRequest:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        reference:
+          type: string
+          maxLength: 24
+        status:
+          $ref: '#/components/schemas/QuoteStatusEnum'
+        contact_name:
+          type: string
+          maxLength: 160
+        contact_email:
+          type: string
+          format: email
+          maxLength: 254
+        contact_phone:
+          type: string
+          maxLength: 24
+        travel_date:
+          type:
+          - string
+          - 'null'
+          format: date
+        return_date:
+          type:
+          - string
+          - 'null'
+          format: date
+        adults:
+          type: integer
+          maximum: 65535
+          minimum: 0
+        children:
+          type: integer
+          maximum: 65535
+          minimum: 0
+        budget_amount:
+          type:
+          - string
+          - 'null'
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        currency:
+          type: string
+          maxLength: 3
+        message:
+          type: string
+        latest_quote:
+          allOf:
+          - $ref: '#/components/schemas/Quote'
+          readOnly: true
+        quotes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Quote'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - contact_email
+      - contact_name
+      - created_at
+      - latest_quote
+      - public_id
+      - quotes
+    QuoteRequestCreateRequest:
+      type: object
+      properties:
+        package_slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        destination_slug:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+        contact_name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        contact_email:
+          type: string
+          format: email
+          minLength: 1
+        contact_phone:
+          type: string
+          maxLength: 24
+        travel_date:
+          type:
+          - string
+          - 'null'
+          format: date
+        return_date:
+          type:
+          - string
+          - 'null'
+          format: date
+        adults:
+          type: integer
+          maximum: 50
+          minimum: 1
+          default: 2
+        children:
+          type: integer
+          maximum: 50
+          minimum: 0
+          default: 0
+        budget_amount:
+          type:
+          - string
+          - 'null'
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        currency:
+          type: string
+          minLength: 1
+          default: BDT
+          maxLength: 3
+        message:
+          type: string
+      required:
+      - contact_email
+      - contact_name
+    QuoteStatusEnum:
+      enum:
+      - REQUESTED
+      - IN_REVIEW
+      - PROPOSED
+      - ACCEPTED
+      - REJECTED
+      - EXPIRED
+      - CONVERTED
+      type: string
+      description: |-
+        * `REQUESTED` - Requested
+        * `IN_REVIEW` - In review
+        * `PROPOSED` - Proposed
+        * `ACCEPTED` - Accepted
+        * `REJECTED` - Rejected
+        * `EXPIRED` - Expired
+        * `CONVERTED` - Converted to booking
+    Refund:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        reference:
+          type: string
+          maxLength: 32
+        booking:
+          type: string
+          readOnly: true
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        currency:
+          type: string
+          maxLength: 3
+        reason:
+          $ref: '#/components/schemas/RefundReasonEnum'
+        status:
+          $ref: '#/components/schemas/RefundStatusEnum'
+        note:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        approved_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        completed_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+      required:
+      - amount
+      - booking
+      - created_at
+      - public_id
+      - reason
+    RefundReasonEnum:
+      enum:
+      - CUSTOMER_REQUEST
+      - OVERPAYMENT
+      - INVENTORY_LOST
+      - BOOKING_CANCELLED
+      - GOODWILL
+      - GATEWAY_DISPUTE
+      type: string
+      description: |-
+        * `CUSTOMER_REQUEST` - Customer request
+        * `OVERPAYMENT` - Overpayment
+        * `INVENTORY_LOST` - Inventory lost
+        * `BOOKING_CANCELLED` - Booking cancelled
+        * `GOODWILL` - Goodwill
+        * `GATEWAY_DISPUTE` - Gateway dispute
+    RefundRequestReasonEnum:
+      enum:
+      - CUSTOMER_REQUEST
+      - DUPLICATE
+      - SERVICE_NOT_RENDERED
+      type: string
+      description: |-
+        * `CUSTOMER_REQUEST` - CUSTOMER_REQUEST
+        * `DUPLICATE` - DUPLICATE
+        * `SERVICE_NOT_RENDERED` - SERVICE_NOT_RENDERED
+    RefundRequestRequest:
+      type: object
+      properties:
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        reason:
+          $ref: '#/components/schemas/RefundRequestReasonEnum'
+        note:
+          type: string
+          maxLength: 500
+      required:
+      - reason
+    RefundStatusEnum:
+      enum:
+      - PENDING
+      - APPROVED
+      - PROCESSING
+      - COMPLETED
+      - FAILED
+      - REJECTED
+      type: string
+      description: |-
+        * `PENDING` - Pending
+        * `APPROVED` - Approved
+        * `PROCESSING` - Processing
+        * `COMPLETED` - Completed
+        * `FAILED` - Failed
+        * `REJECTED` - Rejected
+    RegisterLocaleEnum:
+      enum:
+      - en
+      - bn
+      type: string
+      description: |-
+        * `en` - en
+        * `bn` - bn
+    RegisterRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        last_name:
+          type: string
+          maxLength: 80
+        phone:
+          type: string
+          maxLength: 24
+        locale:
+          allOf:
+          - $ref: '#/components/schemas/RegisterLocaleEnum'
+          default: en
+        agree_terms:
+          type: boolean
+      required:
+      - agree_terms
+      - email
+      - first_name
+      - password
+    RoleEnum:
+      enum:
+      - SUPER_ADMIN
+      - ADMIN
+      - CONTENT_MANAGER
+      - INVENTORY_MANAGER
+      - PACKAGE_MANAGER
+      - PRICING_MANAGER
+      - BOOKING_MANAGER
+      - FINANCE_MANAGER
+      - CUSTOMER
+      - AGENCY_OWNER
+      - AGENCY_MANAGER
+      - AGENCY_AGENT
+      - AGENCY_FINANCE
+      type: string
+      description: |-
+        * `SUPER_ADMIN` - Super Admin
+        * `ADMIN` - Admin
+        * `CONTENT_MANAGER` - Content Manager
+        * `INVENTORY_MANAGER` - Inventory Manager
+        * `PACKAGE_MANAGER` - Package Manager
+        * `PRICING_MANAGER` - Pricing Manager
+        * `BOOKING_MANAGER` - Booking Manager
+        * `FINANCE_MANAGER` - Finance Manager
+        * `CUSTOMER` - Customer
+        * `AGENCY_OWNER` - Agency Owner
+        * `AGENCY_MANAGER` - Agency Manager
+        * `AGENCY_AGENT` - Agency Agent
+        * `AGENCY_FINANCE` - Agency Finance
+    RoomType:
+      type: object
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+        code:
+          type: string
+          description: Unique within the hotel, e.g. DLX
+          maxLength: 20
+        description:
+          type: string
+        max_adults:
+          type: integer
+          maximum: 65535
+          minimum: 1
+        max_children:
+          type: integer
+          maximum: 65535
+          minimum: 0
+        max_occupancy:
+          type: integer
+          maximum: 65535
+          minimum: 1
+        bed_configuration:
+          type: string
+          description: e.g. 1 king or 2 twin
+          maxLength: 80
+        base_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        currency:
+          type: string
+          maxLength: 3
+        amenities:
+          type: array
+          items:
+            type: string
+        meal_plans:
+          type: array
+          items:
+            $ref: '#/components/schemas/MealPlan'
+          readOnly: true
+        extra_bed_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+      required:
+      - amenities
+      - base_price
+      - code
+      - meal_plans
+      - name
+      - public_id
+    StatusA0dEnum:
+      enum:
+      - PENDING
+      - SUCCEEDED
+      - FAILED
+      - REFUNDED
+      - PARTIALLY_REFUNDED
+      type: string
+      description: |-
+        * `PENDING` - Pending
+        * `SUCCEEDED` - Succeeded
+        * `FAILED` - Failed
+        * `REFUNDED` - Refunded
+        * `PARTIALLY_REFUNDED` - Partially refunded
+    TierEnum:
+      enum:
+      - STANDARD
+      - SILVER
+      - GOLD
+      - PLATINUM
+      type: string
+      description: |-
+        * `STANDARD` - Standard
+        * `SILVER` - Silver
+        * `GOLD` - Gold
+        * `PLATINUM` - Platinum
+    TransitionRequest:
+      type: object
+      properties:
+        to_status:
+          type: string
+          minLength: 1
+          maxLength: 32
+        reason:
+          type: string
+          default: ''
+          maxLength: 255
+      required:
+      - to_status
+    TravellerInputRequest:
+      type: object
+      properties:
+        traveler_type:
+          allOf:
+          - $ref: '#/components/schemas/TravellerInputTravelerTypeEnum'
+          default: ADULT
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        last_name:
+          type: string
+          maxLength: 80
+        date_of_birth:
+          type:
+          - string
+          - 'null'
+          format: date
+        nationality:
+          type: string
+          maxLength: 2
+        passport_number:
+          type: string
+          writeOnly: true
+          maxLength: 64
+      required:
+      - first_name
+    TravellerInputTravelerTypeEnum:
+      enum:
+      - ADULT
+      - CHILD
+      - INFANT
+      type: string
+      description: |-
+        * `ADULT` - ADULT
+        * `CHILD` - CHILD
+        * `INFANT` - INFANT
+    User:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          readOnly: true
+          title: Email address
+        first_name:
+          type: string
+          readOnly: true
+        last_name:
+          type: string
+          readOnly: true
+        phone:
+          type: string
+          readOnly: true
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          readOnly: true
+        locale:
+          allOf:
+          - $ref: '#/components/schemas/Locale27fEnum'
+          readOnly: true
+        preferred_currency:
+          type: string
+          readOnly: true
+        timezone:
+          type: string
+          readOnly: true
+        email_verified:
+          type: boolean
+          readOnly: true
+        agency:
+          type: string
+          readOnly: true
+        agency_role:
+          type: string
+          readOnly: true
+      required:
+      - agency
+      - agency_role
+      - email
+      - email_verified
+      - first_name
+      - last_name
+      - locale
+      - phone
+      - preferred_currency
+      - role
+      - timezone
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Atlas signed token
+      description: Access token from POST /api/v1/auth/login/.
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+      description: Same-origin Django session only; CSRF is enforced and a cross-origin
+        session mutation is refused.
+tags:
+- name: auth
+  description: Registration, token and account security
+- name: catalogue
+  description: Destinations, packages and hotels
+- name: pricing
+  description: Server-authoritative price quotes
+- name: bookings
+  description: Booking creation, status and cancellation
+- name: payments
+  description: Payment initiation, status and webhooks
+- name: refunds
+  description: Refund requests and status
+- name: quotes
+  description: Quote requests and offers
+- name: partner
+  description: Agency (B2B) commerce

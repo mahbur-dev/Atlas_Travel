@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Page not found" %}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="atlas-auth text-center">
+    <p class="atlas-eyebrow mb-2">404</p>
+    <h1 class="h3 mb-3">{% trans "Page not found" %}</h1>
+    <p class="atlas-muted">{% trans "The page you asked for does not exist or has moved. Try the search, or head back to the homepage." %}</p>
+    <div class="d-flex gap-2 justify-content-center mt-4">
+      <a class="btn btn-atlas-primary" href="{% url 'core:home' %}">{% trans "Back to home" %}</a>
+      <a class="btn btn-outline-secondary" href="{% url 'packages:list' %}">{% trans "Browse packages" %}</a>
+    </div>
+    {% if request_id %}<p class="small atlas-muted mt-4 mb-0">{% trans "Request" %}: {{ request_id }}</p>{% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

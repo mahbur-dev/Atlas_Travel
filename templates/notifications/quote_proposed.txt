@@ -1,0 +1,10 @@
+{% autoescape off %}Hello {{ booking.contact_name }},
+
+This is an Atlas notification about booking {{ booking.reference }} ({{ booking.get_status_display }}).
+
+Total: {{ booking.currency }} {{ booking.total_amount }}
+
+You can view the booking in your Atlas account.
+
+— Atlas
+{% endautoescape %}

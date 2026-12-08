@@ -1,0 +1,151 @@
+"""Technical SEO helpers: canonical URLs, hreflang alternates, JSON-LD.
+
+Every absolute URL is built from ``ATLAS_SITE_URL`` (``DJANGO_SITE_URL``), never
+from the request host, so a sitemap generated behind a proxy or in a local test
+run still points at the configured canonical domain.
+"""
+from __future__ import annotations
+
+import json
+from typing import Iterable
+
+from django.conf import settings
+from django.urls import reverse
+from django.utils import translation
+from django.utils.safestring import mark_safe
+
+from .i18n import current_language
+
+
+def site_url() -> str:
+    return settings.ATLAS_SITE_URL.rstrip("/")
+
+
+def absolute(path: str) -> str:
+    if not path.startswith("/"):
+        path = "/" + path
+    return f"{site_url()}{path}"
+
+
+def strip_language_prefix(path: str) -> str:
+    """Return ``/packages/x/`` for ``/en/packages/x/`` (and ``/bn/...``)."""
+    parts = path.split("?", 1)[0].split("/")
+    codes = {code for code, _ in settings.LANGUAGES}
+    if len(parts) > 1 and parts[1] in codes:
+        rest = "/".join(parts[2:])
+        return "/" + rest
+    return path.split("?", 1)[0]
+
+
+def localized_path(path: str, language: str) -> str:
+    stripped = strip_language_prefix(path)
+    if not stripped.endswith("/"):
+        stripped += "/"
+    return f"/{language}{stripped}" if stripped != "/" else f"/{language}/"
+
+
+def language_alternates(path: str) -> list[dict]:
+    """Reciprocal alternates plus an ``x-default`` pointing at English."""
+    alternates = []
+    for code, label in settings.LANGUAGES:
+        alternates.append({
+            "code": code,
+            "label": label,
+            "url": absolute(localized_path(path, code)),
+            "current": code == current_language(),
+        })
+    alternates.append({
+        "code": "x-default",
+        "label": "Default",
+        "url": absolute(localized_path(path, settings.LANGUAGE_CODE)),
+        "current": False,
+    })
+    return alternates
+
+
+def canonical_url(request) -> str:
+    return absolute(localized_path(request.path, current_language()))
+
+
+def language_switch_url(request) -> list[dict]:
+    return [
+        {"code": code, "label": label,
+         "url": localized_path(request.path, code) + (
+             ("?" + request.META["QUERY_STRING"]) if request.META.get("QUERY_STRING") else ""
+         )}
+        for code, label in settings.LANGUAGES
+    ]
+
+
+def jsonld(payload: dict | list) -> str:
+    """Serialise structured data safely for a ``<script type=application/ld+json>``."""
+    return mark_safe(json.dumps(payload, ensure_ascii=False).replace("</", "<\\/"))
+
+
+def organisation() -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "TravelAgency",
+        "name": settings.ATLAS.get("BRAND", "Atlas Travel Marketplace"),
+        "url": site_url() + "/",
+        "email": "support@atlas.local",
+        "areaServed": ["BD", "TH"],
+        "currenciesAccepted": "BDT",
+        "paymentAccepted": "Sandbox gateway (demo)",
+        "description": (
+            "Atlas plans and sells travel packages and hotel stays across "
+            "Bangladesh and selected international destinations."
+        ),
+    }
+
+
+def breadcrumbs(items: Iterable[tuple[str, str]]) -> dict:
+    """``items`` is (name, absolute-or-relative-url) pairs, outermost first."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": index, "name": name, "item": absolute(url)}
+            for index, (name, url) in enumerate(items, start=1)
+        ],
+    }
+
+
+def product_offer(*, name: str, description: str, url: str, price, currency: str,
+                  available: bool, category: str = "Travel package") -> dict:
+    """A real, currently-bookable offer.
+
+    Only call this where an actual price and availability are known; ratings and
+    reviews are deliberately never invented.
+    """
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": name,
+        "description": description[:500],
+        "url": absolute(url),
+        "category": category,
+        "brand": {"@type": "Brand", "name": settings.ATLAS.get("BRAND", "Atlas")},
+    }
+    if price is not None:
+        payload["offers"] = {
+            "@type": "Offer",
+            "price": str(price),
+            "priceCurrency": currency,
+            "availability": (
+                "https://schema.org/InStock" if available
+                else "https://schema.org/SoldOut"
+            ),
+            "url": absolute(url),
+        }
+    return payload
+
+
+def view_url(viewname: str, **kwargs) -> str:
+    """Reverse with the active language so alternates stay consistent."""
+    return reverse(viewname, kwargs=kwargs or None)
+
+
+def with_language(language: str, factory):
+    with translation.override(language):
+        return factory()
