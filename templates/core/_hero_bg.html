@@ -1,0 +1,355 @@
+{% load i18n %}
+<div class="atlas-hero-bg" aria-hidden="true">
+  <!-- ================= LEFT: airport boarding scene ================= -->
+  <div class="atlas-hero-bg-airport">
+    <svg class="airport-desktop" viewBox="0 0 800 720" preserveAspectRatio="xMidYMax slice" role="img" aria-label="{% trans 'Airport boarding scene' %}">
+      <defs>
+        <linearGradient id="apSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#a9d1f7"/>
+          <stop offset="52%" stop-color="#cfe6fc"/>
+          <stop offset="100%" stop-color="#eef6fe"/>
+        </linearGradient>
+        <linearGradient id="apBody" x1="0.1" y1="0" x2="0.9" y2="1">
+          <stop offset="0%" stop-color="#bcdaf8"/>
+          <stop offset="42%" stop-color="#84b6ea"/>
+          <stop offset="100%" stop-color="#548bcc"/>
+        </linearGradient>
+        <linearGradient id="apNoseShade" x1="1" y1="0" x2="0.2" y2="1">
+          <stop offset="0%" stop-color="#3a679d" stop-opacity=".42"/>
+          <stop offset="100%" stop-color="#3a679d" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="apGround" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c4b3a3"/>
+          <stop offset="100%" stop-color="#a08d7c"/>
+        </linearGradient>
+        <linearGradient id="apStair" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#e4edf6"/>
+        </linearGradient>
+        <radialGradient id="apSunGlow">
+          <stop offset="0%" stop-color="#ffeab8" stop-opacity=".95"/>
+          <stop offset="60%" stop-color="#ffe3a3" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#ffe3a3" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <rect width="800" height="720" fill="url(#apSky)"/>
+      <g class="hero-sun">
+        <circle cx="644" cy="124" r="98" fill="url(#apSunGlow)"/>
+        <circle cx="644" cy="124" r="33" fill="#fff2cf"/>
+      </g>
+
+      <g class="hero-cloud hero-cloud-1" fill="#ffffff" opacity=".92">
+        <ellipse cx="150" cy="140" rx="62" ry="20"/>
+        <ellipse cx="190" cy="128" rx="40" ry="16"/>
+        <ellipse cx="112" cy="130" rx="30" ry="13"/>
+      </g>
+      <g class="hero-cloud hero-cloud-2" fill="#ffffff" opacity=".78">
+        <ellipse cx="438" cy="206" rx="70" ry="18"/>
+        <ellipse cx="480" cy="196" rx="42" ry="14"/>
+        <ellipse cx="400" cy="198" rx="34" ry="12"/>
+      </g>
+      <g class="hero-cloud hero-cloud-3" fill="#ffffff" opacity=".62">
+        <ellipse cx="700" cy="272" rx="54" ry="14"/>
+        <ellipse cx="730" cy="264" rx="32" ry="11"/>
+      </g>
+
+      <g class="hero-distant-plane">
+        <path d="M0 0 L30 -2 L40 -10 L43 -10 L35 -1 L54 1 L54 4 L35 6 L43 15 L40 15 L30 6 L0 4 Z" fill="#ffffff" opacity=".95"/>
+      </g>
+
+      <path d="M0 524 C120 492 210 512 320 500 C440 487 540 504 640 494 C710 487 770 496 800 504 L800 566 L0 566 Z" fill="#c9dcef" opacity=".8"/>
+
+      <rect y="556" width="800" height="164" fill="url(#apGround)"/>
+      <rect y="556" width="800" height="5" fill="#d6c7b8"/>
+      <g fill="#f7f4ef" opacity=".92">
+        <path d="M228 704 L262 678 L296 704 Z"/>
+        <path d="M228 712 L262 686 L296 712 Z" opacity=".5"/>
+        <rect x="86" y="710" width="120" height="7" rx="3"/>
+        <rect x="330" y="716" width="120" height="7" rx="3"/>
+        <rect x="540" y="722" width="120" height="7" rx="3"/>
+      </g>
+
+      <!-- terminal, tower and radar -->
+      <g class="hero-terminal">
+        <rect x="556" y="426" width="196" height="134" rx="5" fill="#eef6fd" stroke="#d2e3f2"/>
+        <rect x="556" y="426" width="196" height="12" rx="5" fill="#d9e9f6"/>
+        <g fill="#a9cdea">
+          <rect x="572" y="452" width="26" height="18" rx="2"/>
+          <rect x="610" y="452" width="26" height="18" rx="2"/>
+          <rect x="648" y="452" width="26" height="18" rx="2"/>
+          <rect x="686" y="452" width="26" height="18" rx="2"/>
+          <rect x="572" y="484" width="26" height="18" rx="2"/>
+          <rect x="610" y="484" width="26" height="18" rx="2"/>
+          <rect x="648" y="484" width="26" height="18" rx="2"/>
+          <rect x="686" y="484" width="26" height="18" rx="2"/>
+        </g>
+        <rect x="620" y="518" width="52" height="42" fill="#c9def1"/>
+        <rect x="566" y="354" width="46" height="72" fill="#e6f1fa" stroke="#cfe2f2"/>
+        <rect x="558" y="336" width="62" height="24" rx="3" fill="#8fc2e6"/>
+        <rect x="564" y="332" width="50" height="6" rx="3" fill="#d6e8f6"/>
+        <rect x="588" y="302" width="4" height="32" fill="#c9dced"/>
+        <circle cx="590" cy="300" r="4" fill="#e05a3a"/>
+        <rect x="676" y="514" width="44" height="10" rx="3" fill="#d7e6f3"/>
+        <circle cx="698" cy="494" r="24" fill="#f6fafe" stroke="#cfe1ef"/>
+        <path d="M674 494 A24 24 0 0 1 722 494" fill="none" stroke="#c7dcec"/>
+        <path d="M698 470 L698 518 M678 482 L718 506 M678 506 L718 482" stroke="#dbe9f4" stroke-width="1.4"/>
+        <path d="M736 450 L752 450 L752 440 L736 440 Z" fill="#e05a3a"/>
+      </g>
+
+      <!-- airliner, front view -->
+      <ellipse cx="300" cy="642" rx="222" ry="20" fill="#6f5f51" opacity=".18"/>
+      <g class="hero-plane">
+        <!-- tail fin behind the fuselage -->
+        <path d="M300 318 L286 196 L310 196 L334 268 L334 318 Z" fill="#5e93cf" opacity=".9"/>
+        <!-- wings, swept and long -->
+        <path d="M18 470 C118 446 216 440 300 440 C384 440 482 446 582 470 L562 506 C474 484 386 480 300 480 C214 480 126 484 38 506 Z" fill="#c9e0f8" stroke="#9dc2e6" stroke-width="1.5"/>
+        <path d="M18 470 L38 506 L92 498 L64 474 Z" fill="#b6d5f1"/>
+        <path d="M582 470 L562 506 L508 498 L536 474 Z" fill="#b6d5f1"/>
+        <!-- wing-root fairings -->
+        <path d="M150 486 C168 480 188 482 198 490 C186 500 166 504 150 498 Z" fill="#b6d5f1" opacity=".9"/>
+        <path d="M450 486 C432 480 412 482 402 490 C414 500 434 504 450 498 Z" fill="#b6d5f1" opacity=".9"/>
+        <!-- fuselage -->
+        <path d="M300 296 C350 296 382 356 382 438 C382 510 350 568 300 568 C250 568 218 510 218 438 C218 356 250 296 300 296 Z" fill="url(#apBody)" stroke="#6ea3dc" stroke-width="1.5"/>
+        <path d="M300 296 C350 296 382 356 382 438 C382 510 350 568 300 568 C326 532 338 492 338 442 C338 368 324 326 300 296 Z" fill="url(#apNoseShade)"/>
+        <!-- cockpit windscreen: four panes in a white frame -->
+        <path d="M248 336 C270 322 330 322 352 336 L348 366 C326 376 274 376 252 366 Z" fill="#24445f" stroke="#eef6fd" stroke-width="4"/>
+        <g stroke="#e2eefa" stroke-width="3" opacity=".95">
+          <path d="M274 327 L272 373"/>
+          <path d="M300 323 L300 375"/>
+          <path d="M326 327 L328 373"/>
+        </g>
+        <path d="M248 336 C270 322 330 322 352 336" fill="none" stroke="#ffffff" stroke-width="2" opacity=".55"/>
+        <!-- nose highlight and chin panel -->
+        <ellipse cx="262" cy="430" rx="16" ry="34" fill="#ddecfa" opacity=".5"/>
+        <path d="M262 478 C282 470 318 470 338 478 L332 520 C314 528 286 528 268 520 Z" fill="#4a78a8" opacity=".55"/>
+        <rect x="278" y="492" width="44" height="8" rx="4" fill="#dbeaf9" opacity=".5"/>
+        <g stroke="#2f3a44" stroke-width="7" fill="none">
+          <path d="M252 552 L252 610"/>
+          <path d="M348 552 L348 610"/>
+        </g>
+        <g fill="#2b3138">
+          <circle cx="252" cy="618" r="13"/>
+          <circle cx="348" cy="618" r="13"/>
+          <circle cx="300" cy="620" r="9"/>
+        </g>
+      </g>
+
+      <!-- airstairs with handrails -->
+      <g class="hero-stairs">
+        <ellipse cx="492" cy="642" rx="98" ry="12" fill="#6f5f51" opacity=".18"/>
+        <path d="M384 398 L446 398 L568 632 L512 632 Z" fill="#9fb4c8"/>
+        <path d="M384 392 L442 392 L558 618 L506 618 Z" fill="url(#apStair)" stroke="#b7c8d9" stroke-width="2"/>
+        <g stroke="#c2d1e0" stroke-width="3">
+          <path d="M394 426 L452 426"/><path d="M403 456 L466 456"/><path d="M412 486 L480 486"/>
+          <path d="M421 516 L494 516"/><path d="M430 546 L508 546"/><path d="M439 576 L522 576"/>
+          <path d="M448 606 L536 606"/>
+        </g>
+        <g stroke="#8ea4b8" stroke-width="5" fill="none" stroke-linecap="round">
+          <path d="M380 388 L378 330"/>
+          <path d="M446 388 L494 330"/>
+          <path d="M378 338 L494 338"/>
+        </g>
+        <g stroke="#8ea4b8" stroke-width="3">
+          <path d="M378 356 L446 356"/><path d="M378 382 L446 382"/>
+        </g>
+        <g fill="#4b5a68">
+          <circle cx="520" cy="626" r="9"/>
+          <circle cx="542" cy="626" r="9"/>
+        </g>
+      </g>
+
+      <!-- passengers, ground crew and travellers -->
+      <g class="hero-boarding">
+        <g transform="translate(412,320)"><g class="hero-traveller d1">
+          <circle cx="0" cy="-21" r="6.5" fill="#3a2f2c"/>
+          <path d="M-7 -13 L7 -13 L6 4 L-6 4 Z" fill="#d94f3d"/>
+          <path d="M-6 4 L-1 4 L-1 16 L-5 16 Z" fill="#2b3138"/>
+          <path d="M3 4 L6 4 L7 16 L3 16 Z" fill="#2b3138"/>
+          <rect x="6" y="-9" width="12" height="9" rx="2" fill="#f0a23c"/>
+        </g></g>
+        <g transform="translate(447,384)"><g class="hero-traveller d2">
+          <circle cx="0" cy="-21" r="6.5" fill="#4a3a30"/>
+          <path d="M-7 -13 L7 -13 L6 4 L-6 4 Z" fill="#f0932f"/>
+          <path d="M-6 4 L-1 4 L-1 16 L-5 16 Z" fill="#30404d"/>
+          <path d="M3 4 L6 4 L7 16 L3 16 Z" fill="#30404d"/>
+          <rect x="-16" y="-6" width="10" height="12" rx="2" fill="#2f5f8f"/>
+        </g></g>
+        <g transform="translate(482,446)"><g class="hero-traveller d3">
+          <circle cx="0" cy="-21" r="6.5" fill="#33271f"/>
+          <path d="M-7 -13 L7 -13 L6 4 L-6 4 Z" fill="#dfe6ee"/>
+          <path d="M-6 4 L-1 4 L-1 16 L-5 16 Z" fill="#3a4652"/>
+          <path d="M3 4 L6 4 L7 16 L3 16 Z" fill="#3a4652"/>
+        </g></g>
+        <g transform="translate(510,506)"><g class="hero-traveller d4">
+          <circle cx="0" cy="-21" r="6.5" fill="#3a2f2c"/>
+          <path d="M-7 -13 L7 -13 L6 4 L-6 4 Z" fill="#d96a86"/>
+          <path d="M-6 4 L-1 4 L-1 16 L-5 16 Z" fill="#2b3138"/>
+          <path d="M3 4 L6 4 L7 16 L3 16 Z" fill="#2b3138"/>
+          <rect x="6" y="-10" width="11" height="8" rx="2" fill="#e8b23a"/>
+        </g></g>
+        <g transform="translate(392,552)"><g class="hero-traveller d2">
+          <circle cx="0" cy="-21" r="6.5" fill="#3a2f2c"/>
+          <path d="M-7 -14 L7 -14 L6 3 L-6 3 Z" fill="#f0a23c"/>
+          <path d="M-6 3 L-1 3 L-1 16 L-5 16 Z" fill="#2b3138"/>
+          <path d="M3 3 L6 3 L7 16 L3 16 Z" fill="#2b3138"/>
+          <rect x="-14" y="-8" width="8" height="12" rx="2" fill="#d94f3d"/>
+        </g></g>
+        <g transform="translate(606,560)"><g class="hero-traveller d3">
+          <circle cx="0" cy="-21" r="6.5" fill="#33271f"/>
+          <path d="M-7 -14 L7 -14 L6 3 L-6 3 Z" fill="#c0503f"/>
+          <path d="M-6 3 L-1 3 L-1 16 L-5 16 Z" fill="#2b3138"/>
+          <path d="M3 3 L6 3 L7 16 L3 16 Z" fill="#2b3138"/>
+          <rect x="9" y="0" width="12" height="16" rx="3" fill="#2f5f8f"/>
+        </g></g>
+        <g transform="translate(638,560)"><g class="hero-traveller d1">
+          <circle cx="0" cy="-21" r="6.5" fill="#3a2f2c"/>
+          <path d="M-7 -14 L7 -14 L6 3 L-6 3 Z" fill="#4b7f9f"/>
+          <path d="M-6 3 L-1 3 L-1 16 L-5 16 Z" fill="#3a4652"/>
+          <path d="M3 3 L6 3 L7 16 L3 16 Z" fill="#3a4652"/>
+          <rect x="-19" y="2" width="10" height="13" rx="3" fill="#8c5a3c"/>
+        </g></g>
+      </g>
+    </svg>
+
+    <!-- Compact mobile variant of the same scene -->
+    <svg class="airport-mobile" viewBox="0 0 400 280" preserveAspectRatio="xMidYMax slice" role="img" aria-label="{% trans 'Airport boarding scene' %}">
+      <defs>
+        <linearGradient id="apSkyM" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#a9d1f7"/><stop offset="100%" stop-color="#eaf4fe"/>
+        </linearGradient>
+        <linearGradient id="apBodyM" x1="0.1" y1="0" x2="0.9" y2="1">
+          <stop offset="0%" stop-color="#bcdaf8"/><stop offset="42%" stop-color="#84b6ea"/><stop offset="100%" stop-color="#548bcc"/>
+        </linearGradient>
+        <linearGradient id="apGroundM" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c4b3a3"/><stop offset="100%" stop-color="#a08d7c"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#apSkyM)"/>
+      <circle cx="330" cy="52" r="21" fill="#fff2cf"/>
+      <g class="hero-cloud hero-cloud-1" fill="#ffffff" opacity=".9">
+        <ellipse cx="86" cy="58" rx="34" ry="11"/><ellipse cx="108" cy="52" rx="22" ry="9"/>
+      </g>
+      <g class="hero-cloud hero-cloud-2" fill="#ffffff" opacity=".7">
+        <ellipse cx="286" cy="96" rx="30" ry="9"/><ellipse cx="306" cy="90" rx="18" ry="7"/>
+      </g>
+      <g transform="translate(150,40) scale(.55)"><g class="hero-distant-plane-m">
+        <path d="M0 0 L30 -2 L40 -10 L43 -10 L35 -1 L54 1 L54 4 L35 6 L43 15 L40 15 L30 6 L0 4 Z" fill="#ffffff"/>
+      </g></g>
+      <rect y="206" width="400" height="74" fill="url(#apGroundM)"/>
+      <rect y="206" width="400" height="3" fill="#d6c7b8"/>
+      <g fill="#f7f4ef" opacity=".9">
+        <path d="M108 268 L128 250 L148 268 Z"/>
+        <rect x="30" y="272" width="70" height="4" rx="2"/>
+        <rect x="210" y="270" width="80" height="4" rx="2"/>
+      </g>
+      <g>
+        <rect x="314" y="150" width="86" height="56" rx="3" fill="#eef6fd" stroke="#d2e3f2"/>
+        <g fill="#a9cdea"><rect x="324" y="160" width="14" height="11" rx="2"/><rect x="346" y="160" width="14" height="11" rx="2"/><rect x="368" y="160" width="14" height="11" rx="2"/></g>
+        <rect x="300" y="120" width="26" height="40" fill="#e6f1fa" stroke="#cfe2f2"/>
+        <rect x="296" y="110" width="34" height="14" rx="2" fill="#8fc2e6"/>
+      </g>
+      <ellipse cx="150" cy="222" rx="108" ry="10" fill="#6f5f51" opacity=".18"/>
+      <g class="hero-plane">
+        <path d="M22 190 C88 178 118 182 150 182 C182 182 212 178 278 190 L268 204 C212 196 182 198 150 198 C118 198 88 196 32 204 Z" fill="#cfe4f8" stroke="#9dc2e6" stroke-width="1.2"/>
+        <path d="M150 112 C192 112 214 152 214 192 C214 226 192 250 150 250 C108 250 86 226 86 192 C86 152 108 112 150 112 Z" fill="url(#apBodyM)" stroke="#6ea3dc"/>
+        <path d="M122 142 C134 132 166 132 178 142 L175 160 C164 166 136 166 125 160 Z" fill="#24445f" stroke="#eaf4fd" stroke-width="1.8"/>
+        <path d="M138 136 L136 164 M162 136 L164 164" stroke="#cfe3f5" stroke-width="1.2" opacity=".85"/>
+        <ellipse cx="150" cy="216" rx="16" ry="11" fill="#3a628b"/>
+        <ellipse cx="150" cy="216" rx="10" ry="6" fill="#22405c"/>
+        <g stroke="#2f3a44" stroke-width="4"><path d="M124 238 L124 258"/><path d="M176 238 L176 258"/></g>
+        <g fill="#2b3138"><circle cx="124" cy="262" r="7"/><circle cx="176" cy="262" r="7"/></g>
+      </g>
+      <g>
+        <path d="M206 158 L236 158 L288 266 L262 266 Z" fill="#9fb4c8"/>
+        <path d="M206 154 L234 154 L284 258 L256 258 Z" fill="#ffffff" stroke="#b7c8d9" stroke-width="1.4"/>
+        <g stroke="#c2d1e0" stroke-width="2"><path d="M214 180 L242 180"/><path d="M222 206 L252 206"/><path d="M230 232 L260 232"/></g>
+        <g stroke="#8ea4b8" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M203 151 L202 84"/><path d="M236 151 L262 84"/><path d="M202 90 L262 90"/></g>
+      </g>
+      <g class="hero-boarding">
+        <g transform="translate(220,162) scale(.8)"><g class="hero-traveller d1">
+          <circle cx="0" cy="-21" r="6.5" fill="#3a2f2c"/>
+          <path d="M-7 -13 L7 -13 L6 4 L-6 4 Z" fill="#d94f3d"/>
+          <path d="M-6 4 L-1 4 L-1 16 L-5 16 Z" fill="#2b3138"/><path d="M3 4 L6 4 L7 16 L3 16 Z" fill="#2b3138"/>
+        </g></g>
+        <g transform="translate(248,202) scale(.8)"><g class="hero-traveller d3">
+          <circle cx="0" cy="-21" r="6.5" fill="#33271f"/>
+          <path d="M-7 -13 L7 -13 L6 4 L-6 4 Z" fill="#f0932f"/>
+          <path d="M-6 4 L-1 4 L-1 16 L-5 16 Z" fill="#30404d"/><path d="M3 4 L6 4 L7 16 L3 16 Z" fill="#30404d"/>
+        </g></g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ================= RIGHT: animated world map ================= -->
+  <div class="atlas-hero-bg-map">
+    <svg class="world-map" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="{% trans 'Illustrative world map with flight routes' %}">
+      <defs>
+        <radialGradient id="mapGlow" cx="50%" cy="45%" r="68%">
+          <stop offset="0%" stop-color="#1285c9"/>
+          <stop offset="100%" stop-color="#0a5f9e"/>
+        </radialGradient>
+      </defs>
+      <rect width="600" height="420" fill="url(#mapGlow)"/>
+
+      <g class="hero-map-float" fill="#2bb6ea" stroke="#8fe0ff" stroke-opacity=".4" stroke-width="1.1">
+        <path d="M44 58 C74 34 128 30 168 44 C198 54 208 76 194 98 C182 118 160 126 152 148 C142 172 120 178 100 162 C84 148 96 126 78 112 C54 94 30 78 44 58 Z"/>
+        <path d="M120 34 C136 26 154 30 158 42 C162 54 148 62 136 58 C124 54 114 42 120 34 Z"/>
+        <path d="M148 190 C172 182 196 192 200 212 C204 234 190 248 188 270 C186 296 174 322 160 338 C150 348 140 342 138 326 C134 302 146 280 144 258 C142 236 134 222 140 206 Z"/>
+        <path d="M256 72 C276 56 310 54 328 66 C346 78 346 96 334 108 C322 122 304 128 288 120 C270 112 256 100 252 88 Z"/>
+        <path d="M250 130 C274 118 310 120 330 136 C350 152 352 176 342 200 C332 224 320 248 306 266 C294 282 278 280 272 262 C264 238 252 214 246 190 C240 168 238 146 250 130 Z"/>
+        <path d="M340 62 C374 40 426 36 470 48 C514 60 552 82 560 108 C568 136 548 158 520 166 C494 174 468 166 450 158 C432 150 412 154 396 146 C376 136 358 122 348 106 C338 92 334 76 340 62 Z"/>
+        <path d="M430 154 C444 148 458 156 458 172 C458 190 448 204 438 208 C428 200 422 182 424 168 Z"/>
+        <path d="M496 186 C510 178 526 186 528 200 C530 214 516 222 504 216 C492 210 490 192 496 186 Z"/>
+        <path d="M474 216 C482 212 494 216 494 226 C494 236 482 240 476 234 C470 230 470 220 474 216 Z"/>
+        <path d="M464 276 C488 262 528 264 550 280 C566 292 564 316 544 328 C524 340 492 338 476 322 C460 308 456 286 464 276 Z"/>
+        <path d="M568 332 C574 328 580 334 578 342 C576 350 568 352 566 346 Z"/>
+        <path d="M250 42 C256 38 262 42 261 48 C260 54 252 56 249 51 Z"/>
+        <path d="M570 118 C576 114 582 120 579 128 C576 136 568 134 567 128 Z"/>
+      </g>
+
+      <g class="routes" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-dasharray="5 6" stroke-linecap="round" opacity=".85">
+        <path id="hr1" d="M92 76 C60 40 118 14 176 34 C232 54 244 96 268 96"/>
+        <path id="hr2" d="M120 120 C150 150 176 146 190 122 C204 98 232 84 258 86"/>
+        <path id="hr3" d="M196 208 C172 190 150 206 146 240 C142 274 162 300 186 292"/>
+        <path id="hr4" d="M282 92 C322 74 360 86 372 112 C384 138 364 158 340 150"/>
+        <path id="hr5" d="M300 210 C342 232 388 218 416 190 C444 162 468 138 500 138"/>
+        <path id="hr6" d="M442 168 C470 200 512 206 540 188 C566 170 572 140 552 118"/>
+        <path id="hr7" d="M496 300 C520 332 486 356 452 342 C420 330 408 300 424 278"/>
+      </g>
+
+      <g class="plane-icon" transform="scale(.82)"><path d="M0 -2 L15 -2 L21 -9 L24 -9 L20 -2 L34 -1 L34 2 L20 3 L24 10 L21 10 L15 3 L0 3 Z" fill="#ffffff"/>
+        <animateMotion dur="13s" repeatCount="indefinite" rotate="auto"><mpath href="#hr1"/></animateMotion>
+      </g>
+      <g class="plane-icon" transform="scale(.82)"><path d="M0 -2 L15 -2 L21 -9 L24 -9 L20 -2 L34 -1 L34 2 L20 3 L24 10 L21 10 L15 3 L0 3 Z" fill="#ffffff"/>
+        <animateMotion dur="9s" repeatCount="indefinite" rotate="auto" begin="1.2s"><mpath href="#hr2"/></animateMotion>
+      </g>
+      <g class="plane-icon" transform="scale(.82)"><path d="M0 -2 L15 -2 L21 -9 L24 -9 L20 -2 L34 -1 L34 2 L20 3 L24 10 L21 10 L15 3 L0 3 Z" fill="#ffffff"/>
+        <animateMotion dur="11s" repeatCount="indefinite" rotate="auto" begin="2.4s"><mpath href="#hr3"/></animateMotion>
+      </g>
+      <g class="plane-icon" transform="scale(.82)"><path d="M0 -2 L15 -2 L21 -9 L24 -9 L20 -2 L34 -1 L34 2 L20 3 L24 10 L21 10 L15 3 L0 3 Z" fill="#ffffff"/>
+        <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" begin="0.6s"><mpath href="#hr4"/></animateMotion>
+      </g>
+      <g class="plane-icon" transform="scale(.82)"><path d="M0 -2 L15 -2 L21 -9 L24 -9 L20 -2 L34 -1 L34 2 L20 3 L24 10 L21 10 L15 3 L0 3 Z" fill="#ffffff"/>
+        <animateMotion dur="14s" repeatCount="indefinite" rotate="auto" begin="3s"><mpath href="#hr5"/></animateMotion>
+      </g>
+      <g class="plane-icon" transform="scale(.82)"><path d="M0 -2 L15 -2 L21 -9 L24 -9 L20 -2 L34 -1 L34 2 L20 3 L24 10 L21 10 L15 3 L0 3 Z" fill="#ffffff"/>
+        <animateMotion dur="8s" repeatCount="indefinite" rotate="auto" begin="1.8s"><mpath href="#hr6"/></animateMotion>
+      </g>
+      <g class="plane-icon" transform="scale(.82)"><path d="M0 -2 L15 -2 L21 -9 L24 -9 L20 -2 L34 -1 L34 2 L20 3 L24 10 L21 10 L15 3 L0 3 Z" fill="#ffffff"/>
+        <animateMotion dur="12s" repeatCount="indefinite" rotate="auto" begin="0.9s"><mpath href="#hr7"/></animateMotion>
+      </g>
+
+      <g class="pins">
+        <g transform="translate(96,96)"><circle class="pin-ring" cy="-26" r="11" fill="none" stroke="#ffb457" stroke-width="2"/><path d="M0 0 C-8 -12 -15 -18 -15 -27 A15 15 0 1 1 15 -27 C15 -18 8 -12 0 0 Z" fill="#ff8c1a" stroke="#ffffff" stroke-width="2"/><circle cy="-27" r="5.5" fill="#ffffff"/></g>
+        <g transform="translate(258,96)"><circle class="pin-ring" cy="-26" r="11" fill="none" stroke="#ffb457" stroke-width="2"/><path d="M0 0 C-8 -12 -15 -18 -15 -27 A15 15 0 1 1 15 -27 C15 -18 8 -12 0 0 Z" fill="#ff8c1a" stroke="#ffffff" stroke-width="2"/><circle cy="-27" r="5.5" fill="#ffffff"/></g>
+        <g transform="translate(312,196)"><circle class="pin-ring" cy="-26" r="11" fill="none" stroke="#ffb457" stroke-width="2"/><path d="M0 0 C-8 -12 -15 -18 -15 -27 A15 15 0 1 1 15 -27 C15 -18 8 -12 0 0 Z" fill="#ff8c1a" stroke="#ffffff" stroke-width="2"/><circle cy="-27" r="5.5" fill="#ffffff"/></g>
+        <g transform="translate(378,108)"><circle class="pin-ring" cy="-26" r="11" fill="none" stroke="#ffb457" stroke-width="2"/><path d="M0 0 C-8 -12 -15 -18 -15 -27 A15 15 0 1 1 15 -27 C15 -18 8 -12 0 0 Z" fill="#ff8c1a" stroke="#ffffff" stroke-width="2"/><circle cy="-27" r="5.5" fill="#ffffff"/></g>
+        <g transform="translate(444,150)"><circle class="pin-ring" cy="-26" r="11" fill="none" stroke="#ffb457" stroke-width="2"/><path d="M0 0 C-8 -12 -15 -18 -15 -27 A15 15 0 1 1 15 -27 C15 -18 8 -12 0 0 Z" fill="#ff8c1a" stroke="#ffffff" stroke-width="2"/><circle cy="-27" r="5.5" fill="#ffffff"/></g>
+        <g transform="translate(516,110)"><circle class="pin-ring" cy="-26" r="11" fill="none" stroke="#ffb457" stroke-width="2"/><path d="M0 0 C-8 -12 -15 -18 -15 -27 A15 15 0 1 1 15 -27 C15 -18 8 -12 0 0 Z" fill="#ff8c1a" stroke="#ffffff" stroke-width="2"/><circle cy="-27" r="5.5" fill="#ffffff"/></g>
+        <g transform="translate(484,296)"><circle class="pin-ring" cy="-26" r="11" fill="none" stroke="#ffb457" stroke-width="2"/><path d="M0 0 C-8 -12 -15 -18 -15 -27 A15 15 0 1 1 15 -27 C15 -18 8 -12 0 0 Z" fill="#ff8c1a" stroke="#ffffff" stroke-width="2"/><circle cy="-27" r="5.5" fill="#ffffff"/></g>
+        <g transform="translate(176,268)"><circle class="pin-ring" cy="-26" r="11" fill="none" stroke="#ffb457" stroke-width="2"/><path d="M0 0 C-8 -12 -15 -18 -15 -27 A15 15 0 1 1 15 -27 C15 -18 8 -12 0 0 Z" fill="#ff8c1a" stroke="#ffffff" stroke-width="2"/><circle cy="-27" r="5.5" fill="#ffffff"/></g>
+      </g>
+    </svg>
+  </div>
+</div>
