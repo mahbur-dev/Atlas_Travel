@@ -111,6 +111,32 @@ def breadcrumbs(items: Iterable[tuple[str, str]]) -> dict:
     }
 
 
+def tourist_destination(*, name: str, description: str, url: str, country: str = "",
+                        region: str = "", latitude=None, longitude=None,
+                        attractions: Iterable[dict] | None = None) -> dict:
+    """Structured data for a destination page, without invented ratings."""
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "TouristDestination",
+        "name": name,
+        "description": (description or "")[:500],
+        "url": absolute(url),
+    }
+    if country:
+        payload["address"] = {"@type": "PostalAddress", "addressCountry": country}
+    if region:
+        payload["containedInPlace"] = {"@type": "AdministrativeArea", "name": region}
+    if latitude is not None and longitude is not None:
+        payload["geo"] = {
+            "@type": "GeoCoordinates",
+            "latitude": str(latitude),
+            "longitude": str(longitude),
+        }
+    if attractions:
+        payload["includesAttraction"] = list(attractions)
+    return payload
+
+
 def product_offer(*, name: str, description: str, url: str, price, currency: str,
                   available: bool, category: str = "Travel package") -> dict:
     """A real, currently-bookable offer.

@@ -5,7 +5,7 @@
   <div class="container">
     <p class="atlas-eyebrow">{% trans "Where to next" %}</p>
     <h1 class="display-6 fw-bold mb-2">{% trans "Destinations we know by heart" %}</h1>
-    <p class="atlas-muted mb-4">{% trans "Bangladesh and beyond — filtered by season, budget and curiosity." %}</p>
+    <p class="atlas-muted mb-4">{% trans "Bangladesh and beyond — discover places through the packages that bring them to life." %}</p>
     <form class="atlas-search row g-2" method="get">
       <div class="col-12 col-lg-6"><label class="visually-hidden" for="q">{% trans "Search" %}</label>
         <input id="q" name="q" value="{{ query }}" class="form-control form-control-lg" placeholder="{% trans 'Search destinations' %}"></div>
@@ -24,23 +24,57 @@
     </form>
   </div>
 </section>
+
+{% if not has_filters and featured_destinations %}
+<section class="container pt-5">
+  <div class="atlas-section-head">
+    <div>
+      <p class="atlas-eyebrow mb-1">{% trans "Editor's picks" %}</p>
+      <h2 class="h3 mb-0">{% trans "Featured destinations" %}</h2>
+    </div>
+    <span class="atlas-muted small">{% trans "Hand-picked places with published packages" %}</span>
+  </div>
+  <div class="row g-4">
+    {% for destination in featured_destinations %}
+      <div class="col-12 col-md-6 col-lg-4">
+        {% include "destinations/_card.html" %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if not has_filters and popular_destinations %}
+<section class="container pt-5">
+  <div class="atlas-section-head">
+    <div>
+      <p class="atlas-eyebrow mb-1">{% trans "Traveller favourites" %}</p>
+      <h2 class="h3 mb-0">{% trans "Popular destinations" %}</h2>
+    </div>
+    <span class="atlas-muted small">{% trans "Ranked by published travel packages" %}</span>
+  </div>
+  <div class="row g-4">
+    {% for destination in popular_destinations %}
+      <div class="col-12 col-sm-6 col-lg-4">
+        {% include "destinations/_card.html" %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 <section class="container py-5">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="h5 mb-0">{{ total }} {% trans "destinations" %}</h2>
+  <div class="atlas-section-head">
+    <div>
+      <p class="atlas-eyebrow mb-1">{% if has_filters %}{% trans "Filtered results" %}{% else %}{% trans "Browse all" %}{% endif %}</p>
+      <h2 class="h3 mb-0">{% if has_filters %}{% trans "Destinations matching your filters" %}{% else %}{% trans "All destinations" %}{% endif %}</h2>
+    </div>
+    <span class="atlas-muted small">{{ total }} {% trans "destinations" %}</span>
   </div>
   <div class="row g-4">
     {% for destination in destinations %}
       <div class="col-12 col-sm-6 col-lg-4">
-        <article class="atlas-card h-100">
-          <a href="{{ destination.get_absolute_url }}" class="text-decoration-none">
-            {% if destination.hero_image %}<img src="{{ destination.hero_image.url }}" alt="{{ destination.display_name }}" class="atlas-card-img" loading="lazy">{% else %}<div class="atlas-card-img atlas-card-img-placeholder" aria-hidden="true">{{ destination.display_name|slice:":1" }}</div>{% endif %}
-            <div class="atlas-card-body">
-              <p class="atlas-eyebrow mb-1">{{ destination.country.display_name }}{% if destination.is_domestic %} · {% trans "Domestic" %}{% endif %}</p>
-              <h3 class="h5 mb-1">{{ destination.display_name }}</h3>
-              <p class="atlas-muted small mb-0">{{ destination.display_short_description|truncatechars:110 }}</p>
-            </div>
-          </a>
-        </article>
+        {% include "destinations/_card.html" %}
       </div>
     {% empty %}
       <div class="col-12"><div class="alert alert-light border">{% trans "No destinations match those filters yet." %}</div></div>

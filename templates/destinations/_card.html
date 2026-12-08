@@ -1,0 +1,32 @@
+{% load i18n %}
+<article class="atlas-card atlas-destination-card h-100">
+  <a href="{{ destination.get_absolute_url }}" class="text-decoration-none">
+    {% if destination.hero_image %}
+      <img src="{{ destination.hero_image.url }}" alt="{{ destination.display_name }}"
+           class="atlas-card-img" loading="lazy" width="640" height="400">
+    {% else %}
+      <div class="atlas-card-img atlas-card-img-placeholder" aria-hidden="true">
+        {{ destination.display_name|slice:":1" }}
+      </div>
+    {% endif %}
+    <div class="atlas-card-body d-flex flex-column">
+      <p class="atlas-eyebrow mb-1">
+        {{ destination.country.display_name }}{% if destination.is_domestic %} · {% trans "Domestic" %}{% endif %}
+      </p>
+      <h3 class="h5 mb-1">{{ destination.display_name }}</h3>
+      <p class="atlas-muted small mb-2">
+        {{ destination.display_short_description|default:destination.country.display_name|truncatechars:110 }}
+      </p>
+      <div class="d-flex flex-wrap gap-2 mt-auto">
+        {% if destination.package_count %}
+          <span class="atlas-chip atlas-chip-brand">
+            {% trans "Packages" %}: {{ destination.package_count }}
+          </span>
+        {% endif %}
+        {% if destination.best_season %}
+          <span class="atlas-chip">{{ destination.best_season }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </a>
+</article>
