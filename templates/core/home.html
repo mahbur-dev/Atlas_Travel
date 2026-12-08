@@ -1,38 +1,53 @@
 {% extends "base.html" %}
 {% load i18n humanize static %}
 
-{% block title %}{% trans "Travel packages and hotel stays" %}{% endblock %}
+{% block title %}{% trans "Travel packages, destinations and custom itineraries" %}{% endblock %}
 
 {% block content %}
 <section class="atlas-hero atlas-hero-premium" aria-label="{% trans 'Atlas travel search' %}">
   {% include "core/_hero_bg.html" %}
 
-  <!-- Foreground: centered search panel -->
+  <!-- Foreground: centered package-discovery panel -->
   <div class="atlas-hero-overlay">
-    <form class="atlas-search atlas-hero-search" method="get" action="{% url 'hotels:list' %}" aria-label="{% trans 'Hotel search' %}">
+    <form class="atlas-search atlas-hero-search" method="get" action="{% url 'packages:list' %}" aria-label="{% trans 'Package search' %}">
       <div class="row g-2">
         <div class="col-12">
-          <label class="form-label" for="home-destination">{% trans "Destination" %}</label>
-          <input class="form-control" id="home-destination" name="q" placeholder="{% trans 'Cox’s Bazar, Bangkok, Dubai…' %}">
+          <label class="form-label" for="home-destination">{% trans "Where to?" %}</label>
+          <input class="form-control" id="home-destination" name="q" placeholder="{% trans 'Cox’s Bazar, Bangkok, 5 days…' %}">
         </div>
         <div class="col-6">
-          <label class="form-label" for="home-checkin">{% trans "Check-in" %}</label>
-          <input class="form-control" type="date" id="home-checkin" name="check_in" data-check-in>
+          <label class="form-label" for="home-dest">{% trans "Destination" %}</label>
+          <select class="form-select" id="home-dest" name="destination">
+            <option value="">{% trans "Anywhere" %}</option>
+            {% for d in form_destinations %}
+              <option value="{{ d.slug }}">{{ d.display_name }}</option>
+            {% endfor %}
+          </select>
         </div>
         <div class="col-6">
-          <label class="form-label" for="home-checkout">{% trans "Check-out" %}</label>
-          <input class="form-control" type="date" id="home-checkout" name="check_out" data-check-out>
+          <label class="form-label" for="home-type">{% trans "Travel type" %}</label>
+          <select class="form-select" id="home-type" name="type">
+            <option value="">{% trans "All" %}</option>
+            {% for value, label in package_types %}
+              <option value="{{ value }}">{{ label }}</option>
+            {% endfor %}
+          </select>
         </div>
         <div class="col-6">
-          <label class="form-label" for="home-adults">{% trans "Adults" %}</label>
-          <input class="form-control" type="number" id="home-adults" name="adults" value="2" min="1" max="12">
+          <label class="form-label" for="home-duration">{% trans "Duration" %}</label>
+          <select class="form-select" id="home-duration" name="duration">
+            <option value="">{% trans "Any" %}</option>
+            <option value="short">1–4 {% trans "days" %}</option>
+            <option value="medium">5–8 {% trans "days" %}</option>
+            <option value="long">9+ {% trans "days" %}</option>
+          </select>
         </div>
         <div class="col-6">
-          <label class="form-label" for="home-children">{% trans "Children" %}</label>
-          <input class="form-control" type="number" id="home-children" name="children" value="0" min="0" max="8">
+          <label class="form-label" for="home-budget">{% trans "Budget (BDT)" %}</label>
+          <input class="form-control" type="number" id="home-budget" name="max_price" inputmode="numeric" placeholder="150000">
         </div>
         <div class="col-12 d-grid mt-2">
-          <button class="btn btn-atlas-primary" type="submit">{% trans "Search hotels" %}</button>
+          <button class="btn btn-atlas-primary" type="submit">{% trans "Find packages" %}</button>
         </div>
       </div>
     </form>
@@ -59,6 +74,34 @@
 
   <p class="atlas-hero-illustrative">{% trans "Illustrative routes only — not live flight schedules" %}</p>
 </section>
+
+{% if featured_packages %}
+<section class="container py-5">
+  <div class="d-flex justify-content-between align-items-end mb-3">
+    <div>
+      <p class="atlas-eyebrow mb-1">{% trans "Ready to book" %}</p>
+      <h2 class="h3 mb-0">{% trans "Featured packages" %}</h2>
+    </div>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'packages:list' %}">{% trans "All packages" %}</a>
+  </div>
+  <div class="row g-3">
+    {% for package in featured_packages|slice:":3" %}
+      <div class="col-md-6 col-lg-4">
+        <article class="atlas-card">
+          <div class="atlas-card-body d-flex flex-column h-100">
+            <span class="atlas-chip mb-2">{{ package.duration_nights }}N / {{ package.duration_days }}D</span>
+            <h3><a class="text-decoration-none text-reset" href="{{ package.get_absolute_url }}">{{ package.display_name }}</a></h3>
+            <p class="atlas-muted small">{{ package.display_summary|truncatechars:110 }}</p>
+            <div class="mt-auto">
+              <a class="btn btn-sm btn-atlas-primary" href="{{ package.get_absolute_url }}">{% trans "View itinerary" %}</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 
 <section class="container py-5">
   <div class="d-flex justify-content-between align-items-end mb-3">
@@ -93,40 +136,63 @@
   </div>
 </section>
 
-{% if featured_packages %}
 <section class="container pb-5">
   <div class="d-flex justify-content-between align-items-end mb-3">
     <div>
-      <p class="atlas-eyebrow mb-1">{% trans "Ready to book" %}</p>
-      <h2 class="h3 mb-0">{% trans "Published packages" %}</h2>
+      <p class="atlas-eyebrow mb-1">{% trans "Travel inspiration" %}</p>
+      <h2 class="h3 mb-0">{% trans "Ideas for your next trip" %}</h2>
     </div>
-    <a class="btn btn-sm btn-outline-secondary" href="{% url 'packages:list' %}">{% trans "All packages" %}</a>
   </div>
   <div class="row g-3">
-    {% for package in featured_packages %}
+    {% for package in featured_packages|slice:"3:6" %}
       <div class="col-md-6 col-lg-4">
         <article class="atlas-card">
           <div class="atlas-card-body d-flex flex-column h-100">
-            <span class="atlas-chip mb-2">{{ package.duration_nights }}N / {{ package.duration_days }}D</span>
-            <h3><a class="text-decoration-none text-reset" href="{{ package.get_absolute_url }}">{{ package.display_name }}</a></h3>
+            <span class="atlas-chip mb-2">{{ package.get_package_type_display }}</span>
+            <h3 class="h5 mb-1"><a class="text-decoration-none text-reset" href="{{ package.get_absolute_url }}">{{ package.display_name }}</a></h3>
             <p class="atlas-muted small">{{ package.display_summary|truncatechars:110 }}</p>
             <div class="mt-auto">
-              <a class="btn btn-sm btn-atlas-primary" href="{{ package.get_absolute_url }}">{% trans "View itinerary" %}</a>
+              <a class="btn btn-sm btn-outline-secondary" href="{{ package.get_absolute_url }}">{% trans "Read more" %}</a>
             </div>
           </div>
         </article>
       </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="atlas-card"><div class="atlas-card-body">
+          <p class="mb-0 atlas-muted">{% trans "Travel ideas will appear here as the catalogue grows." %}</p>
+        </div></div>
+      </div>
     {% endfor %}
   </div>
 </section>
-{% endif %}
+
+<section class="container pb-5">
+  <div class="d-flex justify-content-between align-items-end mb-3">
+    <div>
+      <p class="atlas-eyebrow mb-1">{% trans "Browse by experience" %}</p>
+      <h2 class="h3 mb-0">{% trans "Package categories" %}</h2>
+    </div>
+  </div>
+  <div class="row g-3">
+    {% for value, label in package_types %}
+      <div class="col-6 col-md-4">
+        <a class="text-decoration-none" href="{% url 'packages:list' %}?type={{ value }}">
+          <div class="atlas-card"><div class="atlas-card-body text-center">
+            <h3 class="h5 mb-0">{{ label }}</h3>
+          </div></div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
 
 <section class="container pb-5">
   <div class="row g-3">
     <div class="col-md-4">
       <div class="atlas-card"><div class="atlas-card-body">
-        <h3>{% trans "Real inventory" %}</h3>
-        <p class="atlas-muted small mb-0">{% trans "Rooms are held per night against a single ledger shared by packages and hotel bookings, so a room is never sold twice." %}</p>
+        <h3>{% trans "Curated departures" %}</h3>
+        <p class="atlas-muted small mb-0">{% trans "Every package lists real departure dates, capacity and per-party prices, so you always know what is available before you book." %}</p>
       </div></div>
     </div>
     <div class="col-md-4">
@@ -142,5 +208,16 @@
       </div></div>
     </div>
   </div>
+</section>
+
+<section class="container pb-5">
+  <div class="atlas-card"><div class="atlas-card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <p class="atlas-eyebrow mb-1">{% trans "Custom itinerary" %}</p>
+      <h2 class="h4 mb-0">{% trans "Want a trip built around you?" %}</h2>
+      <p class="atlas-muted small mb-0">{% trans "Tell us your dates, party and budget and a travel designer will send a written quote." %}</p>
+    </div>
+    <a class="btn btn-atlas-primary" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a>
+  </div></div>
 </section>
 {% endblock %}

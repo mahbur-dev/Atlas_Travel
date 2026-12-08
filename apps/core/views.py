@@ -27,26 +27,23 @@ logger = logging.getLogger("atlas.core")
 def home(request):
     """Storefront landing page with real, published catalogue content."""
     from apps.destinations.models import Destination
-    from apps.hotels.models import Hotel, HotelStatus
+    from apps.packages.models import PackageType
     from apps.packages.views import published_packages
 
     destinations = list(
         Destination.objects.filter(is_active=True).order_by("-is_featured", "sort_order")[:4]
     )
-    packages = list(published_packages().order_by("-is_featured", "sort_order")[:3])
-    hotels = list(
-        Hotel.objects.filter(status=HotelStatus.ACTIVE)
-        .select_related("destination").order_by("-is_featured", "sort_order")[:3]
-    )
+    packages = list(published_packages().order_by("-is_featured", "sort_order")[:6])
     context = {
         "featured_destinations": destinations,
-        "featured_hotels": hotels,
         "featured_packages": packages,
-        "seo_title": str(_("Travel packages, hotels and custom itineraries")),
+        "form_destinations": Destination.objects.filter(is_active=True).order_by("name"),
+        "package_types": PackageType.choices,
+        "seo_title": str(_("Travel packages, destinations and custom itineraries")),
         "seo_description": str(_(
-            "Atlas plans and sells travel packages and hotel stays across "
-            "Bangladesh and selected international destinations, with transparent "
-            "pricing and a human travel designer for custom trips."
+            "Atlas plans and sells curated travel packages across Bangladesh and "
+            "selected international destinations, with day-by-day itineraries, "
+            "transparent per-party pricing and human travel designers for custom trips."
         )),
         "seo_jsonld": jsonld(organisation()),
     }

@@ -118,7 +118,9 @@ def _detail_context(user, booking: Booking, *, error: str = "") -> dict:
         "payments": booking.payments.order_by("-created_at"),
         "refunds": booking.refunds.order_by("-created_at"),
         "can_pay": booking.status == BookingStatus.PENDING_PAYMENT
-        and booking.outstanding_amount > 0,
+        and booking.outstanding_amount > 0
+        and not (booking.departure_id is not None
+                 and getattr(booking.departure, "status", None) == "ON_REQUEST"),
         "can_cancel": booking.can_be_cancelled,
         "stay_actions": _stay_actions(user, booking),
         "error": error,
@@ -210,6 +212,12 @@ def pay(request, reference: str):
     booking = get_object_or_404(Booking, reference=reference)
     if not _can_view(request.user, booking):
         raise Http404("Booking not found")
+
+    if (booking.departure_id is not None
+            and getattr(booking.departure, "status", None) == "ON_REQUEST"):
+        messages.info(request, _("This booking is on request and cannot be paid online. "
+                                "Our travel designers will confirm availability and price."))
+        return redirect("bookings:detail", reference=booking.reference)
 
     if booking.status != BookingStatus.PENDING_PAYMENT or booking.outstanding_amount <= 0:
         messages.info(request, _("This booking does not need a payment right now."))

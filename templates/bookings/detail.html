@@ -71,6 +71,9 @@
       <div class="atlas-card"><div class="atlas-card-body">
         <h2 class="h6">{% trans "Actions" %}</h2>
         {% if error %}<div class="alert alert-danger small" role="alert">{{ error }}</div>{% endif %}
+        {% if booking.departure and booking.departure.status == "ON_REQUEST" %}
+          <div class="alert alert-info small" role="status">{% trans "This booking is on request — awaiting confirmation from our travel designers. No payment is due until it is confirmed." %}</div>
+        {% endif %}
         {% if can_pay %}<a class="btn btn-atlas-primary w-100 mb-2" href="{% url 'bookings:pay' booking.reference %}">{% trans "Pay now" %}</a>{% endif %}
         {% if can_cancel %}
           <form method="post" action="{% url 'bookings:cancel' booking.reference %}">

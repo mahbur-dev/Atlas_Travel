@@ -52,7 +52,7 @@
           <form method="get" class="mb-3">
             <label class="form-label small" for="departure">{% trans "Departure" %}</label>
             <select id="departure" name="departure" class="form-select js-autosubmit">
-              {% for departure in departures %}<option value="{{ departure.pk }}" {% if departure.pk == selected_departure.pk %}selected{% endif %}>{{ departure.departure_date|date:"d M Y" }} – {{ departure.return_date|date:"d M Y" }} ({{ departure.seats_available }} {% trans "seats left" %})</option>{% endfor %}
+              {% for departure in departures %}<option value="{{ departure.pk }}" {% if departure.pk == selected_departure.pk %}selected{% endif %}>{{ departure.departure_date|date:"d M Y" }} – {{ departure.return_date|date:"d M Y" }}{% if departure.status == "ON_REQUEST" %} — {% trans "On request — confirmation required" %}{% else %} ({{ departure.seats_available }} {% trans "seats left" %}){% endif %}</option>{% endfor %}
             </select>
           </form>
           {% if selected_departure.status == "ON_REQUEST" %}

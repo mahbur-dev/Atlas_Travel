@@ -66,8 +66,8 @@
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item"><a class="nav-link" href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'destinations:list' %}">{% trans "Destinations" %}</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'hotels:list' %}">{% trans "Hotels" %}</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'packages:list' %}">{% trans "Packages" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a></li>
         </ul>
         <form class="atlas-header-search d-none d-lg-flex" method="get" action="{% url 'core:search' %}" role="search" aria-label="{% trans 'Site search' %}">
           <input class="form-control" type="search" name="q" value="{{ query|default:'' }}" placeholder="{% trans 'Search destinations, packages, hotels' %}" aria-label="{% trans 'Search' %}">
@@ -155,8 +155,8 @@
           <h2 class="atlas-footer-heading">{% trans "Explore" %}</h2>
           <ul class="list-unstyled small">
             <li><a href="{% url 'destinations:list' %}">{% trans "Destinations" %}</a></li>
-            <li><a href="{% url 'hotels:list' %}">{% trans "Hotels" %}</a></li>
             <li><a href="{% url 'packages:list' %}">{% trans "Packages" %}</a></li>
+            <li><a href="{% url 'hotels:list' %}">{% trans "Hotel stays" %}</a></li>
           </ul>
         </div>
         <div class="col-6 col-md-2">

@@ -117,9 +117,6 @@ msgstr "একজন ট্রাভেল ডিজাইনার আপনা
 msgid "A withdrawal needs a reason (audit record)."
 msgstr "প্রত্যাহারের জন্য কারণ প্রয়োজন (অডিট রেকর্ড)।"
 
-msgid "ATLAS TERMINAL · GATE 12"
-msgstr "অ্যাটলাস টার্মিনাল · গেট ১২"
-
 msgid "About"
 msgstr "পরিচিতি"
 
@@ -246,8 +243,8 @@ msgstr "অনুমোদন করলে Atlas ওয়েবহুকে স
 msgid "At least 10 characters, not entirely numeric."
 msgstr "কমপক্ষে ১০ অক্ষর, সম্পূর্ণ সংখ্যা নয়।"
 
-msgid "Atlas plans and sells travel packages and hotel stays across Bangladesh and selected international destinations, with transparent pricing and a human travel designer for custom trips."
-msgstr "Atlas বাংলাদেশ ও নির্বাচিত আন্তর্জাতিক গন্তব্যে ভ্রমণ প্যাকেজ ও হোটেল অবস্থান বিক্রি করে — স্বচ্ছ মূল্য এবং কাস্টম ভ্রমণের জন্য একজন মানব ট্রাভেল ডিজাইনারসহ।"
+msgid "Atlas plans and sells curated travel packages across Bangladesh and selected international destinations, with day-by-day itineraries, transparent per-party pricing and human travel designers for custom trips."
+msgstr "Atlas বাংলাদেশ ও নির্বাচিত আন্তর্জাতিক গন্তব্যে বাছাই করা ভ্রমণ প্যাকেজ বিক্রি করে — দিনভিত্তিক ভ্রমণসূচি, স্বচ্ছ দলভিত্তিক মূল্য এবং কাস্টম ভ্রমণের জন্য মানব ট্রাভেল ডিজাইনারসহ।"
 
 msgid "Atlas travel search"
 msgstr "অ্যাটলাস ট্রাভেল সার্চ"
@@ -263,9 +260,6 @@ msgstr "অথেনটিকেটর কোড"
 
 msgid "Available credit"
 msgstr "উপলব্ধ ক্রেডিট"
-
-msgid "BOOKING CONFIRMED"
-msgstr "বুকিং নিশ্চিত"
 
 msgid "Back to dashboard"
 msgstr "ড্যাশবোর্ডে ফিরে যান"
@@ -312,6 +306,9 @@ msgstr "আজকের বুকিং"
 msgid "Browse Atlas travel packages with day-by-day itineraries, hotel details and transparent per-party pricing in BDT."
 msgstr "দিনভিত্তিক ভ্রমণসূচি, হোটেলের বিবরণ এবং BDT-তে স্বচ্ছ দলভিত্তিক মূল্যসহ Atlas-এর ভ্রমণ প্যাকেজ দেখুন।"
 
+msgid "Browse by experience"
+msgstr "অভিজ্ঞতা অনুযায়ী ব্রাউজ করুন"
+
 msgid "Browse hotels"
 msgstr "হোটেল দেখুন"
 
@@ -321,11 +318,8 @@ msgstr "প্যাকেজ দেখুন"
 msgid "Budget"
 msgstr "বাজেট"
 
-msgid "CHECK-IN"
-msgstr "চেক-ইন"
-
-msgid "CONFIRMED"
-msgstr "নিশ্চিত"
+msgid "Budget (BDT)"
+msgstr "বাজেট (BDT)"
 
 msgid "Cancellation policy"
 msgstr "বাতিলকরণ নীতি"
@@ -429,9 +423,6 @@ msgstr "কুপন"
 msgid "Cox’s Bazar, Bangkok, 5 days…"
 msgstr "কক্সবাজার, ব্যাংকক, ৫ দিন…"
 
-msgid "Cox’s Bazar, Bangkok, Dubai…"
-msgstr "কক্সবাজার, ব্যাংকক, দুবাই…"
-
 msgid "Cox’s Bazar, Bangkok, beach package, resort…"
 msgstr "কক্সবাজার, ব্যাংকক, বিচ প্যাকেজ, রিসোর্ট…"
 
@@ -458,6 +449,9 @@ msgstr "ক্রেডিট লেজার"
 
 msgid "Credit limit exceeded: approved %(limit)s, outstanding %(outstanding)s, requested %(requested)s, available %(available)s."
 msgstr "ক্রেডিট সীমা অতিক্রান্ত: অনুমোদিত %(limit)s, বকেয়া %(outstanding)s, অনুরোধ %(requested)s, প্রাপ্য %(available)s।"
+
+msgid "Curated departures"
+msgstr "বাছাই করা যাত্রা"
 
 msgid "Curated journeys"
 msgstr "বাছাই করা ভ্রমণ"
@@ -585,6 +579,9 @@ msgstr "বৈধ ভ্রমণ ও ফেরার তারিখ দিন�
 msgid "Event"
 msgstr "ইভেন্ট"
 
+msgid "Every package lists real departure dates, capacity and per-party prices, so you always know what is available before you book."
+msgstr "প্রতিটি প্যাকেজে প্রকৃত যাত্রার তারিখ, ধারণক্ষমতা ও দলভিত্তিক মূল্য দেওয়া থাকে, তাই বুক করার আগেই কী পাওয়া যাচ্ছে তা জানা যায়।"
+
 msgid "Every price is calculated from stored components, with tax, fees and discounts itemised before you pay."
 msgstr "প্রতিটি মূল্য সংরক্ষিত উপাদান থেকে গণনা করা হয়; পেমেন্টের আগে কর, ফি ও ছাড় আলাদাভাবে দেখানো হয়।"
 
@@ -599,6 +596,12 @@ msgstr "অতিরিক্ত বিছানা"
 
 msgid "Featured"
 msgstr "নির্বাচিত"
+
+msgid "Featured packages"
+msgstr "নির্বাচিত প্যাকেজ"
+
+msgid "Find packages"
+msgstr "প্যাকেজ খুঁজুন"
 
 msgid "Find trips"
 msgstr "ভ্রমণ খুঁজুন"
@@ -621,9 +624,6 @@ msgstr "ফ্রন্ট ডেস্ক"
 msgid "Full name"
 msgstr "পূর্ণ নাম"
 
-msgid "GATE 12"
-msgstr "গেট ১২"
-
 msgid "Guest details"
 msgstr "অতিথির তথ্য"
 
@@ -645,8 +645,8 @@ msgstr "হোম"
 msgid "Hotel"
 msgstr "হোটেল"
 
-msgid "Hotel search"
-msgstr "হোটেল অনুসন্ধান"
+msgid "Hotel stays"
+msgstr "হোটেল অবস্থান"
 
 msgid "Hotels"
 msgstr "হোটেল"
@@ -671,6 +671,9 @@ msgstr "মানুষের পরিকল্পিত ভ্রমণ"
 
 msgid "I accept the terms of service and privacy policy"
 msgstr "আমি সেবার শর্তাবলি ও গোপনীয়তা নীতি গ্রহণ করছি"
+
+msgid "Ideas for your next trip"
+msgstr "আপনার পরবর্তী ভ্রমণের ধারণা"
 
 msgid "Identity"
 msgstr "পরিচয়"
@@ -858,6 +861,9 @@ msgstr "ধারণক্ষমতা প্রাপ্তবয়স্ক�
 msgid "Occupancy cannot exceed adults + children."
 msgstr "ধারণক্ষমতা প্রাপ্তবয়স্ক ও শিশুর মোট সংখ্যার বেশি হতে পারে না।"
 
+msgid "On request — confirmation required"
+msgstr "অনুরোধে — নিশ্চিতকরণ প্রয়োজন"
+
 msgid "Only %(count)s room(s) of this type are available for those dates."
 msgstr "ঐ তারিখে এই ধরনের কেবল %(count)sটি রুম পাওয়া যাচ্ছে।"
 
@@ -929,6 +935,12 @@ msgstr "প্যাকেজ"
 
 msgid "Package (optional)"
 msgstr "প্যাকেজ (ঐচ্ছিক)"
+
+msgid "Package categories"
+msgstr "প্যাকেজ বিভাগ"
+
+msgid "Package search"
+msgstr "প্যাকেজ অনুসন্ধান"
 
 msgid "Packages"
 msgstr "প্যাকেজ"
@@ -1053,9 +1065,6 @@ msgstr "প্রকাশিত বা আর্কাইভ করা সং�
 msgid "Published or archived versions cannot change: %(fields)s."
 msgstr "প্রকাশিত বা আর্কাইভ করা সংস্করণে পরিবর্তন করা যায় না: %(fields)s।"
 
-msgid "Published packages"
-msgstr "প্রকাশিত প্যাকেজ"
-
 msgid "Qty"
 msgstr "পরিমাণ"
 
@@ -1068,11 +1077,11 @@ msgstr "কোটেশন অনুরোধ"
 msgid "Quotes are valid for seven days."
 msgstr "কোটেশন সাত দিন বৈধ।"
 
+msgid "Read more"
+msgstr "আরও পড়ুন"
+
 msgid "Ready to book"
 msgstr "বুকিংয়ের জন্য প্রস্তুত"
-
-msgid "Real inventory"
-msgstr "প্রকৃত ইনভেন্টরি"
 
 msgid "Real inventory, never overbooked"
 msgstr "আসল ইনভেন্টরি, কখনো ওভারবুক নয়"
@@ -1155,9 +1164,6 @@ msgstr "রুম"
 msgid "Rooms are held for 20 minutes while you pay."
 msgstr "পেমেন্ট করার সময় রুম ২০ মিনিট হোল্ড থাকে।"
 
-msgid "Rooms are held per night against a single ledger shared by packages and hotel bookings, so a room is never sold twice."
-msgstr "প্যাকেজ ও হোটেল বুকিংয়ের জন্য একই খতিয়ানে প্রতি রাতের রুম হোল্ড হয়, তাই একটি রুম দুইবার বিক্রি হয় না।"
-
 msgid "Rooms held for 20 minutes — booking %(reference)s."
 msgstr "রুম ২০ মিনিটের জন্য হোল্ড — বুকিং %(reference)s।"
 
@@ -1214,9 +1220,6 @@ msgstr "গন্তব্য, প্যাকেজ ও হোটেল অন�
 
 msgid "Search destinations, packages, hotels"
 msgstr "গন্তব্য, প্যাকেজ, হোটেল খুঁজুন"
-
-msgid "Search hotels"
-msgstr "হোটেল অনুসন্ধান"
 
 msgid "Search query"
 msgstr "অনুসন্ধান কোয়েরি"
@@ -1362,6 +1365,9 @@ msgstr "ভ্রমণটি সম্পর্কে বলুন। আমর
 msgid "Tell us your dates and party and a travel designer replies with an itemised quote."
 msgstr "আপনার তারিখ ও দলের আকার জানান, ট্রাভেল ডিজাইনার আইটেমভিত্তিক কোটেশন পাঠাবেন।"
 
+msgid "Tell us your dates, party and budget and a travel designer will send a written quote."
+msgstr "আপনার তারিখ, দল ও বাজেট জানান, একজন ট্রাভেল ডিজাইনার লিখিত কোটেশন পাঠাবেন।"
+
 msgid "Terms"
 msgstr "শর্তাবলি"
 
@@ -1433,6 +1439,12 @@ msgstr "এই এজেন্সির ক্রেডিট হোল্ডে
 
 msgid "This booking does not need a payment right now."
 msgstr "এই বুকিংয়ের জন্য এখন পেমেন্ট প্রয়োজন নেই।"
+
+msgid "This booking is on request and cannot be paid online. Our travel designers will confirm availability and price."
+msgstr "এই বুকিংটি অনুরোধের ভিত্তিতে এবং অনলাইনে পেমেন্ট করা যাবে না। আমাদের ট্রাভেল ডিজাইনাররা প্রাপ্যতা ও মূল্য নিশ্চিত করবেন।"
+
+msgid "This booking is on request — awaiting confirmation from our travel designers. No payment is due until it is confirmed."
+msgstr "এই বুকিংটি অনুরোধের ভিত্তিতে — ট্রাভেল ডিজাইনারদের নিশ্চিতকরণের অপেক্ষায়। নিশ্চিত না হওয়া পর্যন্ত কোনো পেমেন্ট দিতে হবে না।"
 
 msgid "This credit exceeds the outstanding balance: outstanding %(outstanding)s, credit %(amount)s."
 msgstr "এই ক্রেডিট বকেয়া ব্যালেন্স ছাড়িয়ে যায়: বকেয়া %(outstanding)s, ক্রেডিট %(amount)s।"
@@ -1515,20 +1527,26 @@ msgstr "স্বচ্ছ মূল্য"
 msgid "Travel date"
 msgstr "ভ্রমণের তারিখ"
 
+msgid "Travel ideas will appear here as the catalogue grows."
+msgstr "ক্যাটালগ বাড়ার সাথে সাথে ভ্রমণের ধারণা এখানে দেখা যাবে।"
+
+msgid "Travel inspiration"
+msgstr "ভ্রমণ অনুপ্রেরণা"
+
 msgid "Travel package"
 msgstr "ভ্রমণ প্যাকেজ"
 
 msgid "Travel packages"
 msgstr "ভ্রমণ প্যাকেজ"
 
-msgid "Travel packages and hotel stays"
-msgstr "ভ্রমণ প্যাকেজ ও হোটেল অবস্থান"
-
 msgid "Travel packages — day-by-day itineraries and real prices"
 msgstr "ভ্রমণ প্যাকেজ — দিনভিত্তিক ভ্রমণসূচি ও প্রকৃত মূল্য"
 
-msgid "Travel packages, hotels and custom itineraries"
-msgstr "ভ্রমণ প্যাকেজ, হোটেল ও কাস্টম ভ্রমণসূচি"
+msgid "Travel packages, destinations and custom itineraries"
+msgstr "ভ্রমণ প্যাকেজ, গন্তব্য ও কাস্টম ভ্রমণসূচি"
+
+msgid "Travel type"
+msgstr "ভ্রমণের ধরন"
 
 msgid "Try a different keyword, or browse the catalogue."
 msgstr "অন্য কোনো শব্দ চেষ্টা করুন, অথবা ক্যাটালগ ব্রাউজ করুন।"
@@ -1620,6 +1638,9 @@ msgstr "সব দেখুন"
 msgid "View itinerary"
 msgstr "ভ্রমণসূচি দেখুন"
 
+msgid "Want a trip built around you?"
+msgstr "আপনার মতো করে তৈরি একটি ভ্রমণ চান?"
+
 msgid "We will email you a secure link. It expires in 3 days."
 msgstr "আমরা আপনাকে একটি নিরাপদ লিংক ইমেইল করব। এর মেয়াদ ৩ দিন।"
 
@@ -1643,6 +1664,9 @@ msgstr "কোথায়"
 
 msgid "Where to next"
 msgstr "এরপর কোথায়"
+
+msgid "Where to?"
+msgstr "কোথায় যাবেন?"
 
 msgid "Where you stay"
 msgstr "কোথায় থাকবেন"
