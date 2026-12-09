@@ -169,6 +169,25 @@
       </section>
       {% endif %}
 
+      {% if related_guides %}
+      <section class="mt-5" aria-labelledby="destination-guides">
+        <div class="atlas-section-head">
+          <div>
+            <p class="atlas-eyebrow mb-1">{% trans "Go deeper" %}</p>
+            <h2 class="h3 mb-0" id="destination-guides">{% trans "Travel guides for" %} {{ destination.display_name }}</h2>
+          </div>
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'guides:list' %}?destination={{ destination.slug }}">
+            {% trans "All guides" %}
+          </a>
+        </div>
+        <div class="row g-3">
+          {% for guide in related_guides %}
+            <div class="col-md-6 col-lg-4">{% include "cms/partials/guide_card.html" with guide=guide %}</div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
       <section class="mt-5" aria-labelledby="destination-inspiration">
         <div class="atlas-card">
           <div class="atlas-card-body">

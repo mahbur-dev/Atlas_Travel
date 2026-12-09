@@ -12,6 +12,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "%(category)s travel guides"
+msgstr "%(category)s ভ্রমণ গাইড"
+
+msgid "%(count)s guide(s) updated."
+msgstr "%(count)sটি গাইড আপডেট হয়েছে।"
+
+msgid "%(field)s is required for publication."
+msgstr "প্রকাশনার জন্য %(field)s আবশ্যক।"
+
 msgid "%(hotel)s — rooms, rates and policies"
 msgstr "%(hotel)s — রুম, মূল্য ও নীতি"
 
@@ -180,6 +189,9 @@ msgstr "সব বুকিং"
 msgid "All destinations"
 msgstr "সব গন্তব্য"
 
+msgid "All guides"
+msgstr "সব গাইড"
+
 msgid "All packages"
 msgstr "সব প্যাকেজ"
 
@@ -191,6 +203,9 @@ msgstr "সব অবস্থা"
 
 msgid "Already registered?"
 msgstr "আগে থেকেই নিবন্ধিত?"
+
+msgid "Alt text is required when a featured image is set."
+msgstr "ফিচার্ড ছবি থাকলে অল্ট টেক্সট আবশ্যক।"
 
 msgid "Amount"
 msgstr "পরিমাণ"
@@ -234,8 +249,14 @@ msgstr "যেকোনো ধরন"
 msgid "Anywhere"
 msgstr "যেকোনো স্থান"
 
+msgid "Approve Bengali translation"
+msgstr "বাংলা অনুবাদ অনুমোদন করুন"
+
 msgid "Approve payment"
 msgstr "পেমেন্ট অনুমোদন করুন"
+
+msgid "Approved Bengali translation for %(count)s guide(s)."
+msgstr "%(count)sটি গাইডের বাংলা অনুবাদ অনুমোদিত হয়েছে।"
 
 msgid "Approved limit"
 msgstr "অনুমোদিত সীমা"
@@ -243,11 +264,26 @@ msgstr "অনুমোদিত সীমা"
 msgid "Approving sends a signed payment.succeeded callback to the Atlas webhook."
 msgstr "অনুমোদন করলে Atlas ওয়েবহুকে স্বাক্ষরিত payment.succeeded কলব্যাক পাঠানো হয়।"
 
+msgid "Archive selected guides"
+msgstr "নির্বাচিত গাইড আর্কাইভ করুন"
+
+msgid "Archived"
+msgstr "আর্কাইভ করা"
+
+msgid "Archived %(count)s guide(s)."
+msgstr "%(count)sটি গাইড আর্কাইভ করা হয়েছে।"
+
+msgid "Article body"
+msgstr "আর্টিকেলের মূল অংশ"
+
 msgid "At a glance"
 msgstr "এক নজরে"
 
 msgid "At least 10 characters, not entirely numeric."
 msgstr "কমপক্ষে ১০ অক্ষর, সম্পূর্ণ সংখ্যা নয়।"
+
+msgid "Atlas editorial team"
+msgstr "Atlas সম্পাদকীয় দল"
 
 msgid "Atlas plans and sells curated travel packages across Bangladesh and selected international destinations, with day-by-day itineraries, transparent per-party pricing and human travel designers for custom trips."
 msgstr "Atlas বাংলাদেশ ও নির্বাচিত আন্তর্জাতিক গন্তব্যে বাছাই করা ভ্রমণ প্যাকেজ বিক্রি করে — দিনভিত্তিক ভ্রমণসূচি, স্বচ্ছ দলভিত্তিক মূল্য এবং কাস্টম ভ্রমণের জন্য মানব ট্রাভেল ডিজাইনারসহ।"
@@ -261,8 +297,14 @@ msgstr "পর্যালোচনা শুরু করতে অন্তত
 msgid "Attractions"
 msgstr "দর্শনীয় স্থান"
 
+msgid "Audit"
+msgstr "অডিট"
+
 msgid "Authenticator code"
 msgstr "অথেনটিকেটর কোড"
+
+msgid "Author"
+msgstr "লেখক"
 
 msgid "Available credit"
 msgstr "উপলব্ধ ক্রেডিট"
@@ -285,6 +327,9 @@ msgstr "হোমে ফিরে যান"
 msgid "Back to sign in"
 msgstr "সাইন ইনে ফিরে যান"
 
+msgid "Back to travel guides"
+msgstr "ভ্রমণ গাইডে ফিরে যান"
+
 msgid "Bangladesh"
 msgstr "বাংলাদেশ"
 
@@ -293,6 +338,12 @@ msgstr "বাংলাদেশ ও তার বাইরে — যে প্
 
 msgid "Bangladesh and international travel, planned by people who answer the phone."
 msgstr "বাংলাদেশ ও আন্তর্জাতিক ভ্রমণ, এমন মানুষের পরিকল্পনায় যারা ফোন ধরেন।"
+
+msgid "Bengali copy is shown on /bn/ only after an editor approves it. Use the “Approve Bengali translation” action; empty Bengali fields fall back to English."
+msgstr "/bn/-এ বাংলা লেখা কেবল সম্পাদকের অনুমোদনের পর দেখানো হয়। “বাংলা অনুবাদ অনুমোদন করুন” অ্যাকশন ব্যবহার করুন; খালি বাংলা ফিল্ডে ইংরেজি দেখানো হবে।"
+
+msgid "Bengali editorial review"
+msgstr "বাংলা সম্পাদকীয় পর্যালোচনা"
 
 msgid "Best season"
 msgstr "সেরা সময়"
@@ -321,6 +372,9 @@ msgstr "বুকিং"
 msgid "Bookings today"
 msgstr "আজকের বুকিং"
 
+msgid "Browse"
+msgstr "ব্রাউজ করুন"
+
 msgid "Browse Atlas travel packages with day-by-day itineraries, hotel details and transparent per-party pricing in BDT."
 msgstr "দিনভিত্তিক ভ্রমণসূচি, হোটেলের বিবরণ এবং BDT-তে স্বচ্ছ দলভিত্তিক মূল্যসহ Atlas-এর ভ্রমণ প্যাকেজ দেখুন।"
 
@@ -344,6 +398,9 @@ msgstr "বাজেট (BDT)"
 
 msgid "Build the trip around"
 msgstr "ভ্রমণটি সাজান"
+
+msgid "By"
+msgstr "লিখেছেন"
 
 msgid "Cancellation policy"
 msgstr "বাতিলকরণ নীতি"
@@ -401,6 +458,9 @@ msgstr "বৈধ তারিখ বাছুন।"
 
 msgid "City, hotel or area"
 msgstr "শহর, হোটেল বা এলাকা"
+
+msgid "Clear filters"
+msgstr "ফিল্টার মুছুন"
 
 msgid "Close"
 msgstr "বন্ধ করুন"
@@ -492,6 +552,9 @@ msgstr "মুদ্রা"
 msgid "Current hero image"
 msgstr "বর্তমান হিরো ছবি"
 
+msgid "Current image"
+msgstr "বর্তমান ছবি"
+
 msgid "Current status"
 msgstr "বর্তমান অবস্থা"
 
@@ -528,11 +591,20 @@ msgstr "ব্যবহারকারী অ্যাডমিন সাইট�
 msgid "Destination"
 msgstr "গন্তব্য"
 
+msgid "Destination guides, practical tips and travel experiences that connect to packages you can book."
+msgstr "গন্তব্য গাইড, ব্যবহারিক টিপস ও ভ্রমণ অভিজ্ঞতা — বুক করার মতো প্যাকেজের সাথে যুক্ত।"
+
+msgid "Destination guides, travel tips and travel experiences from Atlas."
+msgstr "Atlas-এর গন্তব্য গাইড, ভ্রমণ টিপস ও ভ্রমণ অভিজ্ঞতা।"
+
 msgid "Destinations"
 msgstr "গন্তব্য"
 
 msgid "Destinations in Bangladesh and abroad"
 msgstr "বাংলাদেশ ও বিদেশের গন্তব্য"
+
+msgid "Destinations in this guide"
+msgstr "এই গাইডের গন্তব্য"
 
 msgid "Destinations matching your filters"
 msgstr "আপনার ফিল্টারে মেলা গন্তব্য"
@@ -572,6 +644,9 @@ msgstr "দেশীয় (বাংলাদেশ)"
 
 msgid "Download CSV"
 msgstr "CSV ডাউনলোড করুন"
+
+msgid "Draft"
+msgstr "খসড়া"
 
 msgid "Due now"
 msgstr "এখন প্রদেয়"
@@ -636,14 +711,29 @@ msgstr "বাংলাদেশ ও নির্বাচিত আন্তর
 msgid "Extra beds"
 msgstr "অতিরিক্ত বিছানা"
 
+msgid "Feature selected guides"
+msgstr "নির্বাচিত গাইড ফিচার করুন"
+
 msgid "Featured"
 msgstr "নির্বাচিত"
 
 msgid "Featured destinations"
 msgstr "নির্বাচিত গন্তব্য"
 
+msgid "Featured guides"
+msgstr "নির্বাচিত গাইড"
+
+msgid "Featured image"
+msgstr "ফিচার্ড ছবি"
+
 msgid "Featured packages"
 msgstr "নির্বাচিত প্যাকেজ"
+
+msgid "Featured travel guides"
+msgstr "নির্বাচিত ভ্রমণ গাইড"
+
+msgid "Filtered guides"
+msgstr "ফিল্টার করা গাইড"
 
 msgid "Filtered results"
 msgstr "ফিল্টার করা ফলাফল"
@@ -666,6 +756,9 @@ msgstr "পাসওয়ার্ড ভুলে গেছেন?"
 msgid "Free cancellation follows the hotel policy shown on the previous page. Cancelling after that window applies the penalty tiers."
 msgstr "বিনামূল্যে বাতিল আগের পৃষ্ঠায় দেখানো হোটেল নীতি অনুসরণ করে। সেই সময়ের পরে বাতিল করলে জরিমানার ধাপ প্রযোজ্য হবে।"
 
+msgid "Fresh from the road"
+msgstr "সদ্য ভ্রমণ থেকে"
+
 msgid "From"
 msgstr "থেকে"
 
@@ -675,11 +768,35 @@ msgstr "ফ্রন্ট ডেস্ক"
 msgid "Full name"
 msgstr "পূর্ণ নাম"
 
+msgid "Go deeper"
+msgstr "আরও জানুন"
+
 msgid "Guest details"
 msgstr "অতিথির তথ্য"
 
 msgid "Guests"
 msgstr "অতিথি"
+
+msgid "Guide categories"
+msgstr "গাইড বিভাগ"
+
+msgid "Guide category"
+msgstr "গাইড বিভাগ"
+
+msgid "Guide details"
+msgstr "গাইডের তথ্য"
+
+msgid "Guide pagination"
+msgstr "গাইড পৃষ্ঠা"
+
+msgid "Guide tag"
+msgstr "গাইড ট্যাগ"
+
+msgid "Guide tags"
+msgstr "গাইড ট্যাগ"
+
+msgid "Guides for this trip"
+msgstr "এই ভ্রমণের গাইড"
 
 msgid "Hand-picked places with published packages"
 msgstr "প্রকাশিত প্যাকেজসহ বাছাই করা জায়গা"
@@ -762,6 +879,9 @@ msgstr "আরও ঘুরে দেখুন"
 msgid "Keep me signed in"
 msgstr "আমাকে সাইন ইন রাখুন"
 
+msgid "Keep reading"
+msgstr "পড়া চালিয়ে যান"
+
 msgid "Kind"
 msgstr "ধরন"
 
@@ -774,6 +894,9 @@ msgstr "নামের শেষ অংশ"
 msgid "Latest bookings"
 msgstr "সাম্প্রতিক বুকিং"
 
+msgid "Latest guides"
+msgstr "সর্বশেষ গাইড"
+
 msgid "Lead traveller"
 msgstr "প্রধান ভ্রমণকারী"
 
@@ -785,6 +908,9 @@ msgstr "অথেনটিকেটর হারিয়েছেন?"
 
 msgid "Main navigation"
 msgstr "প্রধান নেভিগেশন"
+
+msgid "Make it a trip"
+msgstr "এটিকে ভ্রমণে পরিণত করুন"
 
 msgid "Manage KYC documents"
 msgstr "কেওয়াইসি নথি পরিচালনা করুন"
@@ -812,6 +938,12 @@ msgstr "খাবার"
 
 msgid "Member since"
 msgstr "সদস্য হয়েছেন"
+
+msgid "Most read"
+msgstr "সর্বাধিক পঠিত"
+
+msgid "Moved %(count)s guide(s) back to draft."
+msgstr "%(count)sটি গাইড খসড়ায় ফিরিয়ে নেওয়া হয়েছে।"
 
 msgid "My bookings"
 msgstr "আমার বুকিং"
@@ -881,6 +1013,9 @@ msgstr "এখনো কোনো পেমেন্ট বরাদ্দ হ�
 
 msgid "No payments yet."
 msgstr "এখনো কোনো পেমেন্ট নেই।"
+
+msgid "No published guides match these filters yet."
+msgstr "এই ফিল্টারে এখনো কোনো প্রকাশিত গাইড মেলেনি।"
 
 msgid "No published packages are linked to this destination yet."
 msgstr "এই গন্তব্যের সাথে এখনো কোনো প্রকাশিত প্যাকেজ যুক্ত নেই।"
@@ -956,6 +1091,9 @@ msgstr "কেবল অনুমোদিত KYC পর্যালোচক �
 
 msgid "Only package bookings carry hotel components."
 msgstr "কেবল প্যাকেজ বুকিংয়ে হোটেল উপাদান থাকে।"
+
+msgid "Only published packages and active destinations appear publicly."
+msgstr "কেবল প্রকাশিত প্যাকেজ ও সক্রিয় গন্তব্য প্রকাশ্যে দেখা যায়।"
 
 msgid "Open"
 msgstr "খুলুন"
@@ -1074,17 +1212,32 @@ msgstr "ফোন"
 msgid "Photos"
 msgstr "ছবি"
 
+msgid "Places in this guide"
+msgstr "এই গাইডের জায়গা"
+
 msgid "Plan around the seasons"
 msgstr "ঋতু অনুযায়ী পরিকল্পনা করুন"
 
 msgid "Plan this trip"
 msgstr "এই ভ্রমণ পরিকল্পনা করুন"
 
+msgid "Plan with a human"
+msgstr "একজন মানুষের সাথে পরিকল্পনা করুন"
+
 msgid "Please give us your name and email so we can reply."
 msgstr "উত্তর দেওয়ার জন্য আপনার নাম ও ইমেইল দিন।"
 
 msgid "Popular destinations"
 msgstr "জনপ্রিয় গন্তব্য"
+
+msgid "Popular guides"
+msgstr "জনপ্রিয় গাইড"
+
+msgid "Practical destination guides, travel tips and real travel experiences from Atlas, connected to packages you can book."
+msgstr "Atlas-এর ব্যবহারিক গন্তব্য গাইড, ভ্রমণ টিপস ও বাস্তব অভিজ্ঞতা — বুক করার মতো প্যাকেজের সাথে যুক্ত।"
+
+msgid "Preview"
+msgstr "প্রিভিউ"
 
 msgid "Previous"
 msgstr "পূর্ববর্তী"
@@ -1125,6 +1278,18 @@ msgstr "প্রভিশনিং URI"
 msgid "Publication"
 msgstr "প্রকাশনা"
 
+msgid "Publish selected guides"
+msgstr "নির্বাচিত গাইড প্রকাশ করুন"
+
+msgid "Published"
+msgstr "প্রকাশিত"
+
+msgid "Published %(count)s guide(s)."
+msgstr "%(count)sটি গাইড প্রকাশিত হয়েছে।"
+
+msgid "Published guides"
+msgstr "প্রকাশিত গাইড"
+
 msgid "Published or archived versions cannot be deleted."
 msgstr "প্রকাশিত বা আর্কাইভ করা সংস্করণ মুছে ফেলা যায় না।"
 
@@ -1136,6 +1301,9 @@ msgstr "প্রকাশিত বা আর্কাইভ করা সং�
 
 msgid "Published packages"
 msgstr "প্রকাশিত প্যাকেজ"
+
+msgid "Publishing"
+msgstr "প্রকাশনা"
 
 msgid "Qty"
 msgstr "পরিমাণ"
@@ -1152,8 +1320,14 @@ msgstr "কোটেশন সাত দিন বৈধ।"
 msgid "Ranked by published travel packages"
 msgstr "প্রকাশিত ভ্রমণ প্যাকেজের ভিত্তিতে সাজানো"
 
+msgid "Read guide"
+msgstr "গাইড পড়ুন"
+
 msgid "Read more"
 msgstr "আরও পড়ুন"
+
+msgid "Reading time"
+msgstr "পড়ার সময়"
 
 msgid "Ready to book"
 msgstr "বুকিংয়ের জন্য প্রস্তুত"
@@ -1175,6 +1349,12 @@ msgstr "রেফারেন্স"
 
 msgid "Refunds"
 msgstr "রিফান্ড"
+
+msgid "Related catalogue"
+msgstr "সম্পর্কিত ক্যাটালগ"
+
+msgid "Related guides"
+msgstr "সম্পর্কিত গাইড"
 
 msgid "Related packages"
 msgstr "সম্পর্কিত প্যাকেজ"
@@ -1257,6 +1437,9 @@ msgstr "বাংলাদেশ থেকে রুট"
 msgid "SEO"
 msgstr "SEO"
 
+msgid "Safe HTML only: headings, paragraphs, lists, links, emphasis and blockquotes. Scripts, iframes, styles and event handlers are removed."
+msgstr "কেবল নিরাপদ HTML: শিরোনাম, অনুচ্ছেদ, তালিকা, লিংক, গুরুত্ব ও উদ্ধৃতি। স্ক্রিপ্ট, আইফ্রেম, স্টাইল ও ইভেন্ট হ্যান্ডলার সরিয়ে দেওয়া হয়।"
+
 msgid "Sandbox gateway"
 msgstr "স্যান্ডবক্স গেটওয়ে"
 
@@ -1305,14 +1488,23 @@ msgstr "গন্তব্য, প্যাকেজ ও হোটেল অন�
 msgid "Search destinations, packages, hotels"
 msgstr "গন্তব্য, প্যাকেজ, হোটেল খুঁজুন"
 
+msgid "Search guides"
+msgstr "গাইড খুঁজুন"
+
 msgid "Search query"
 msgstr "অনুসন্ধান কোয়েরি"
+
+msgid "Search results"
+msgstr "অনুসন্ধানের ফলাফল"
 
 msgid "Search suggestions"
 msgstr "সার্চ সাজেশন"
 
 msgid "Search travel destinations, packages and hotels"
 msgstr "ভ্রমণ গন্তব্য, প্যাকেজ ও হোটেল অনুসন্ধান"
+
+msgid "Search travel guides"
+msgstr "ভ্রমণ গাইড খুঁজুন"
 
 msgid "Searching…"
 msgstr "খোঁজা হচ্ছে…"
@@ -1386,8 +1578,14 @@ msgstr "বিশেষ অনুরোধ"
 msgid "Staff accounts are created by a platform administrator."
 msgstr "স্টাফ অ্যাকাউন্ট প্ল্যাটফর্ম প্রশাসক তৈরি করেন।"
 
+msgid "Staff preview"
+msgstr "স্টাফ প্রিভিউ"
+
 msgid "Stars"
 msgstr "তারা"
+
+msgid "Start here"
+msgstr "এখান থেকে শুরু করুন"
 
 msgid "Start with a package"
 msgstr "প্যাকেজ দিয়ে শুরু করুন"
@@ -1442,6 +1640,12 @@ msgstr "TOTP ডিভাইস"
 
 msgid "TOTP devices"
 msgstr "TOTP ডিভাইস"
+
+msgid "Tagged"
+msgstr "ট্যাগ করা"
+
+msgid "Tags"
+msgstr "ট্যাগ"
 
 msgid "Tax"
 msgstr "কর"
@@ -1617,6 +1821,30 @@ msgstr "স্বচ্ছ মূল্য"
 msgid "Travel date"
 msgstr "ভ্রমণের তারিখ"
 
+msgid "Travel guide"
+msgstr "ভ্রমণ গাইড"
+
+msgid "Travel guides"
+msgstr "ভ্রমণ গাইড"
+
+msgid "Travel guides are being written. Explore destinations and packages in the meantime."
+msgstr "ভ্রমণ গাইড লেখা হচ্ছে। ততক্ষণে গন্তব্য ও প্যাকেজ দেখুন।"
+
+msgid "Travel guides for"
+msgstr "ভ্রমণ গাইড"
+
+msgid "Travel guides for real trips"
+msgstr "বাস্তব ভ্রমণের জন্য ভ্রমণ গাইড"
+
+msgid "Travel guides tagged %(tag)s"
+msgstr "%(tag)s ট্যাগের ভ্রমণ গাইড"
+
+msgid "Travel guides — destination guides, tips and experiences"
+msgstr "ভ্রমণ গাইড — গন্তব্য গাইড, টিপস ও অভিজ্ঞতা"
+
+msgid "Travel guides, tips and experiences tagged %(tag)s."
+msgstr "%(tag)s ট্যাগের ভ্রমণ গাইড, টিপস ও অভিজ্ঞতা।"
+
 msgid "Travel ideas will appear here as the catalogue grows."
 msgstr "ক্যাটালগ বাড়ার সাথে সাথে ভ্রমণের ধারণা এখানে দেখা যাবে।"
 
@@ -1665,6 +1893,9 @@ msgstr "ধরন"
 msgid "Unavailable"
 msgstr "অনুপলব্ধ"
 
+msgid "Unfeature selected guides"
+msgstr "নির্বাচিত গাইড আনফিচার করুন"
+
 msgid "Unified search"
 msgstr "একীভূত অনুসন্ধান"
 
@@ -1686,11 +1917,17 @@ msgstr "অজানা লেজার দিক।"
 msgid "Unknown ledger entry kind."
 msgstr "অজানা লেজার এন্ট্রির ধরন।"
 
+msgid "Unpublish selected guides"
+msgstr "নির্বাচিত গাইড অপ্রকাশিত করুন"
+
 msgid "Unread"
 msgstr "অপঠিত"
 
 msgid "Update"
 msgstr "হালনাগাদ"
+
+msgid "Updated"
+msgstr "আপডেট হয়েছে"
 
 msgid "Use PackageVersion.publish() or PackageVersion.archive() to change lifecycle state."
 msgstr "জীবনচক্র বদলাতে PackageVersion.publish() বা PackageVersion.archive() ব্যবহার করুন।"
@@ -1736,6 +1973,9 @@ msgstr "ভ্রমণসূচি দেখুন"
 
 msgid "Want a trip built around you?"
 msgstr "আপনার মতো করে তৈরি একটি ভ্রমণ চান?"
+
+msgid "Want this trip built around your dates?"
+msgstr "আপনার তারিখ অনুযায়ী এই ভ্রমণ সাজাতে চান?"
 
 msgid "We will email you a secure link. It expires in 3 days."
 msgstr "আমরা আপনাকে একটি নিরাপদ লিংক ইমেইল করব। এর মেয়াদ ৩ দিন।"
@@ -1875,6 +2115,9 @@ msgstr "নামের প্রথম অংশ"
 msgid "for"
 msgstr "জন্য"
 
+msgid "guide(s)"
+msgstr "গাইড"
+
 msgid "hotels"
 msgstr "হোটেল"
 
@@ -1889,6 +2132,12 @@ msgstr "লগইন প্রচেষ্টা"
 
 msgid "login attempts"
 msgstr "লগইন প্রচেষ্টা"
+
+msgid "min"
+msgstr "মিনিট"
+
+msgid "min read"
+msgstr "মিনিট পাঠ"
 
 msgid "night"
 msgstr "রাত"
@@ -1944,8 +2193,14 @@ msgstr "স্টাফ প্রোফাইল"
 msgid "staff status"
 msgstr "স্টাফ স্ট্যাটাস"
 
+msgid "this page is not public and is excluded from search engines."
+msgstr "এই পৃষ্ঠাটি প্রকাশ্য নয় এবং সার্চ ইঞ্জিন থেকে বাদ দেওয়া হয়েছে।"
+
 msgid "user"
 msgstr "ব্যবহারকারী"
 
 msgid "users"
 msgstr "ব্যবহারকারী"
+
+msgid "“%(title)s” was not published: %(errors)s"
+msgstr "“%(title)s” প্রকাশিত হয়নি: %(errors)s"

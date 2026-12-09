@@ -1059,3 +1059,45 @@ img, .atlas-card { max-width: 100%; }
   .atlas-autocomplete-list { max-height: 15rem; }
   .atlas-autocomplete-option { padding: .65rem .7rem; }
 }
+
+/* Phase 03B — travel guide reading experience */
+.atlas-guide-hero {
+  background: var(--atlas-ink);
+}
+.atlas-guide-hero img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+}
+.atlas-guide-hero + .container {
+  margin-top: -1.5rem;
+}
+.atlas-prose h2,
+.atlas-prose h3,
+.atlas-prose h4 {
+  margin-top: 1.75rem;
+  margin-bottom: .65rem;
+  color: var(--atlas-ink);
+}
+.atlas-prose ul,
+.atlas-prose ol {
+  padding-left: 1.25rem;
+}
+.atlas-prose blockquote {
+  border-left: 3px solid var(--atlas-teal);
+  margin: 1.25rem 0;
+  padding: .25rem 0 .25rem 1rem;
+  color: var(--atlas-ink-soft);
+}
+.atlas-prose a {
+  color: var(--atlas-teal-deep);
+}
+.atlas-chip.active {
+  background: var(--atlas-teal-soft);
+  color: var(--atlas-teal-deep);
+  border-color: var(--atlas-teal);
+}
+@media (max-width: 767.98px) {
+  .atlas-guide-hero img { max-height: 320px; }
+}

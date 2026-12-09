@@ -1,0 +1,171 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block content %}
+<section class="atlas-hero atlas-destination-hero-fallback">
+  <div class="container py-5">
+    <p class="atlas-eyebrow mb-2">{% trans "Travel guides" %}</p>
+    <div class="row align-items-end g-3">
+      <div class="col-lg-8">
+        <h1 class="display-6 fw-bold mb-2">{% trans "Travel guides for real trips" %}</h1>
+        <p class="lead atlas-muted mb-0">
+          {% trans "Destination guides, practical tips and travel experiences that connect to packages you can book." %}
+        </p>
+      </div>
+      <div class="col-lg-4">
+        <form method="get" action="{% url 'guides:list' %}" role="search">
+          <label class="visually-hidden" for="guide-search">{% trans "Search travel guides" %}</label>
+          <div class="input-group">
+            <input class="form-control" id="guide-search" type="search" name="q"
+                   value="{{ query }}" placeholder="{% trans 'Search guides' %}">
+            <button class="btn btn-atlas-primary" type="submit">{% trans "Search" %}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    {% if categories %}
+      <div class="d-flex flex-wrap gap-2 mt-4" aria-label="{% trans 'Guide categories' %}">
+        {% for category in categories %}
+          <a class="atlas-chip text-decoration-none{% if selected_category.pk == category.pk %} active{% endif %}"
+             href="{{ category.get_absolute_url }}">
+            {{ category.display_name }} <span class="atlas-muted">({{ category.published_count }})</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if tags %}
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+        <span class="small atlas-muted">{% trans "Tags" %}:</span>
+        {% for tag in tags %}
+          <a class="badge text-bg-light text-decoration-none"
+             href="{{ tag.get_absolute_url }}">{{ tag.display_name }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<div class="container py-5">
+  {% if has_filters %}
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+      <div>
+        <p class="atlas-eyebrow mb-1">{% trans "Filtered guides" %}</p>
+        <h2 class="h3 mb-0">
+          {% if selected_category %}{{ selected_category.display_name }}
+          {% elif selected_tag %}{% trans "Tagged" %} {{ selected_tag.display_name }}
+          {% elif selected_destination %}{{ selected_destination.display_name }}
+          {% else %}{% trans "Search results" %}{% endif %}
+        </h2>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="small atlas-muted">{{ total }} {% trans "guide(s)" %}</span>
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'guides:list' %}">{% trans "Clear filters" %}</a>
+      </div>
+    </div>
+    <div class="row g-3">
+      {% for guide in guides %}
+        <div class="col-md-6 col-lg-4">{% include "cms/partials/guide_card.html" with guide=guide %}</div>
+      {% empty %}
+        <div class="col-12">
+          <div class="atlas-card"><div class="atlas-card-body">
+            <p class="mb-0 atlas-muted">{% trans "No published guides match these filters yet." %}</p>
+          </div></div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    {% if featured_guides %}
+      <section aria-labelledby="featured-guides" class="mb-5">
+        <div class="atlas-section-head">
+          <div>
+            <p class="atlas-eyebrow mb-1">{% trans "Start here" %}</p>
+            <h2 class="h3 mb-0" id="featured-guides">{% trans "Featured guides" %}</h2>
+          </div>
+        </div>
+        <div class="row g-3">
+          {% for guide in featured_guides %}
+            <div class="col-md-6 col-lg-4">{% include "cms/partials/guide_card.html" with guide=guide %}</div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if popular_guides %}
+      <section aria-labelledby="popular-guides" class="mb-5">
+        <div class="atlas-section-head">
+          <div>
+            <p class="atlas-eyebrow mb-1">{% trans "Most read" %}</p>
+            <h2 class="h3 mb-0" id="popular-guides">{% trans "Popular guides" %}</h2>
+          </div>
+        </div>
+        <div class="row g-3">
+          {% for guide in popular_guides %}
+            <div class="col-md-6 col-lg-4">{% include "cms/partials/guide_card.html" with guide=guide %}</div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% for section in category_sections %}
+      <section aria-labelledby="category-{{ section.category.slug }}" class="mb-5">
+        <div class="atlas-section-head">
+          <div>
+            <p class="atlas-eyebrow mb-1">{% trans "Browse" %}</p>
+            <h2 class="h3 mb-0" id="category-{{ section.category.slug }}">{{ section.category.display_name }}</h2>
+          </div>
+          <a class="btn btn-sm btn-outline-secondary" href="{{ section.category.get_absolute_url }}">
+            {% trans "All" %} {{ section.category.display_name }}
+          </a>
+        </div>
+        <div class="row g-3">
+          {% for guide in section.guides %}
+            <div class="col-md-6 col-lg-4">{% include "cms/partials/guide_card.html" with guide=guide %}</div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+
+    <section aria-labelledby="latest-guides">
+      <div class="atlas-section-head">
+        <div>
+          <p class="atlas-eyebrow mb-1">{% trans "Fresh from the road" %}</p>
+          <h2 class="h3 mb-0" id="latest-guides">{% trans "Latest guides" %}</h2>
+        </div>
+      </div>
+      <div class="row g-3">
+        {% for guide in guides %}
+          <div class="col-md-6 col-lg-4">{% include "cms/partials/guide_card.html" with guide=guide %}</div>
+        {% empty %}
+          <div class="col-12">
+            <div class="atlas-card"><div class="atlas-card-body">
+              <p class="mb-0 atlas-muted">{% trans "Travel guides are being written. Explore destinations and packages in the meantime." %}</p>
+              <div class="d-flex flex-wrap gap-2 mt-3">
+                <a class="btn btn-atlas-primary" href="{% url 'destinations:list' %}">{% trans "Destinations" %}</a>
+                <a class="btn btn-outline-secondary" href="{% url 'packages:list' %}">{% trans "Packages" %}</a>
+              </div>
+            </div></div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="mt-4" aria-label="{% trans 'Guide pagination' %}">
+      <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if selected_category %}&category={{ selected_category.slug }}{% endif %}{% if selected_tag %}&tag={{ selected_tag.slug }}{% endif %}{% if selected_destination %}&destination={{ selected_destination.slug }}{% endif %}">{% trans "Previous" %}</a>
+          </li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if selected_category %}&category={{ selected_category.slug }}{% endif %}{% if selected_tag %}&tag={{ selected_tag.slug }}{% endif %}{% if selected_destination %}&destination={{ selected_destination.slug }}{% endif %}">{% trans "Next" %}</a>
+          </li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+</div>
+{% endblock %}

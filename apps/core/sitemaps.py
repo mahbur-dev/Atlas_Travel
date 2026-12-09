@@ -28,6 +28,7 @@ STATIC_PAGES = [
     ("core:home", {}, "daily", "1.0"),
     ("destinations:list", {}, "weekly", "0.9"),
     ("packages:list", {}, "daily", "0.9"),
+    ("guides:list", {}, "weekly", "0.8"),
     ("hotels:list", {}, "weekly", "0.8"),
     ("quotes:request", {}, "monthly", "0.6"),
 ]
@@ -43,6 +44,7 @@ def _localized(path: str, language: str) -> str:
 
 
 def _entries():
+    from apps.cms.models import BlogPost
     from apps.destinations.models import Destination
     from apps.hotels.models import Hotel, HotelStatus
     from apps.packages.models import Package, PackageStatus, VersionStatus
@@ -50,6 +52,15 @@ def _entries():
     for viewname, kwargs, changefreq, priority in STATIC_PAGES:
         yield {"path": _path(viewname, kwargs), "lastmod": None,
                "changefreq": changefreq, "priority": priority}
+
+    for guide in BlogPost.objects.published().only(
+        "slug", "updated_at", "published_at"
+    ).order_by("slug"):
+        yield {
+            "path": _path("guides:detail", {"slug": guide.slug}),
+            "lastmod": guide.updated_at or guide.published_at,
+            "changefreq": "monthly", "priority": "0.7",
+        }
 
     for destination in Destination.objects.filter(is_active=True).only(
         "slug", "updated_at"

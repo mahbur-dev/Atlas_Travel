@@ -190,9 +190,12 @@ def package_detail(request, slug: str):
             category=str(_("Travel package")),
         ))
 
+    from apps.cms.services import guides_for_package
+
     return render(request, "packages/detail.html", {
         "package": package,
         "version": version,
+        "related_guides": list(guides_for_package(package, limit=3)),
         "days": version.days.all(),
         "hotel_components": version.hotel_components.select_related("hotel", "room_type"),
         "departures": departures,

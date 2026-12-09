@@ -96,5 +96,22 @@
       </div></div>
     </aside>
   </div>
+
+  {% if related_guides %}
+    <section class="mt-5" aria-labelledby="package-guides">
+      <div class="atlas-section-head">
+        <div>
+          <p class="atlas-eyebrow mb-1">{% trans "Travel inspiration" %}</p>
+          <h2 class="h4 mb-0" id="package-guides">{% trans "Guides for this trip" %}</h2>
+        </div>
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'guides:list' %}">{% trans "All guides" %}</a>
+      </div>
+      <div class="row g-3">
+        {% for guide in related_guides %}
+          <div class="col-md-6 col-lg-4">{% include "cms/partials/guide_card.html" with guide=guide %}</div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
 </div>
 {% endblock %}

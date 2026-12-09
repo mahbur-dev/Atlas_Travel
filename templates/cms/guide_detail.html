@@ -1,0 +1,198 @@
+{% extends "base.html" %}{% load i18n humanize %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block extra_head %}
+  {% if seo_published_at %}<meta property="article:published_time" content="{{ seo_published_at|date:'c' }}">{% endif %}
+  {% if seo_modified_at %}<meta property="article:modified_time" content="{{ seo_modified_at|date:'c' }}">{% endif %}
+  {% if guide.author_name %}<meta property="article:author" content="{{ guide.author_name }}">{% endif %}
+  {% if guide.category %}<meta property="article:section" content="{{ guide.category.display_name }}">{% endif %}
+{% endblock %}
+{% block content %}
+{% if preview %}
+  <div class="alert alert-warning rounded-0 mb-0" role="status">
+    <div class="container">
+      <strong>{% trans "Staff preview" %}</strong> — {% trans "this page is not public and is excluded from search engines." %}
+    </div>
+  </div>
+{% endif %}
+
+<article>
+  {% if guide.hero_image %}
+    <div class="atlas-guide-hero">
+      <img src="{{ guide.hero_image.url }}"
+           alt="{{ guide.display_hero_alt|default:guide.display_title }}"
+           width="1600" height="900">
+    </div>
+  {% endif %}
+
+  <div class="container py-4 py-lg-5">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'guides:list' %}">{% trans "Travel guides" %}</a></li>
+        {% if guide.category %}
+          <li class="breadcrumb-item"><a href="{{ guide.category.get_absolute_url }}">{{ guide.category.display_name }}</a></li>
+        {% endif %}
+        <li class="breadcrumb-item active" aria-current="page">{{ guide.display_title }}</li>
+      </ol>
+    </nav>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <header class="mb-4">
+          <div class="d-flex flex-wrap gap-2 mb-2">
+            <span class="atlas-chip">{{ guide.category.display_name }}</span>
+            {% if guide.reading_minutes %}<span class="atlas-chip">{{ guide.reading_minutes }} {% trans "min read" %}</span>{% endif %}
+          </div>
+          <h1 class="display-6 fw-bold mb-3">{{ guide.display_title }}</h1>
+          <p class="lead atlas-muted">{{ guide.display_excerpt }}</p>
+          <p class="small atlas-muted mb-0">
+            {% trans "By" %} {{ guide.author_name }}
+            {% if guide.published_at %} · {{ guide.published_at|date:"d M Y" }}{% endif %}
+            {% if guide.updated_at %} · {% trans "Updated" %} {{ guide.updated_at|date:"d M Y" }}{% endif %}
+          </p>
+        </header>
+
+        <div class="atlas-prose">
+          {{ guide.display_body|safe }}
+        </div>
+
+        {% if guide.tags.all %}
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
+            <span class="small atlas-muted">{% trans "Tags" %}:</span>
+            {% for tag in guide.tags.all %}
+              <a class="badge text-bg-light text-decoration-none" href="{{ tag.get_absolute_url }}">{{ tag.display_name }}</a>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if guide_destinations %}
+          <section class="mt-5" aria-labelledby="guide-destinations">
+            <div class="atlas-section-head">
+              <div>
+                <p class="atlas-eyebrow mb-1">{% trans "Places in this guide" %}</p>
+                <h2 class="h4 mb-0" id="guide-destinations">{% trans "Destinations" %}</h2>
+              </div>
+            </div>
+            <div class="row g-3">
+              {% for destination in guide_destinations %}
+                <div class="col-sm-6">
+                  <a class="text-decoration-none" href="{{ destination.get_absolute_url }}">
+                    <article class="atlas-card h-100">
+                      {% if destination.hero_image %}
+                        <img src="{{ destination.hero_image.url }}" alt="{{ destination.display_name }}"
+                             class="atlas-card-img" loading="lazy" width="640" height="360">
+                      {% endif %}
+                      <div class="atlas-card-body">
+                        <h3 class="h6 mb-1">{{ destination.display_name }}</h3>
+                        <p class="small atlas-muted mb-0">{{ destination.display_short_description|default:destination.country.display_name|truncatechars:100 }}</p>
+                      </div>
+                    </article>
+                  </a>
+                </div>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+
+        {% if related_packages %}
+          <section class="mt-5" aria-labelledby="guide-packages">
+            <div class="atlas-section-head">
+              <div>
+                <p class="atlas-eyebrow mb-1">{% trans "Make it a trip" %}</p>
+                <h2 class="h4 mb-0" id="guide-packages">{% trans "Related packages" %}</h2>
+              </div>
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'packages:list' %}">{% trans "All packages" %}</a>
+            </div>
+            <div class="row g-3">
+              {% for package in related_packages %}
+                <div class="col-md-6">
+                  <article class="atlas-card h-100">
+                    <div class="atlas-card-body d-flex flex-column h-100">
+                      <span class="atlas-chip mb-2">{{ package.duration_nights }}N / {{ package.duration_days }}D</span>
+                      <h3 class="h6 mb-1">
+                        <a class="text-decoration-none text-reset" href="{{ package.get_absolute_url }}">{{ package.display_name }}</a>
+                      </h3>
+                      <p class="small atlas-muted">{{ package.display_summary|truncatechars:110 }}</p>
+                      <div class="mt-auto d-flex justify-content-between align-items-center gap-2">
+                        {% if package.from_price %}
+                          <span class="small"><strong>{{ package.from_price|floatformat:"2g" }}</strong> {{ package.currency }}</span>
+                        {% endif %}
+                        <a class="btn btn-sm btn-atlas-primary" href="{{ package.get_absolute_url }}">{% trans "View itinerary" %}</a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+
+        <section class="mt-5">
+          <div class="atlas-card"><div class="atlas-card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+              <p class="atlas-eyebrow mb-1">{% trans "Plan with a human" %}</p>
+              <h2 class="h5 mb-0">{% trans "Want this trip built around your dates?" %}</h2>
+            </div>
+            <a class="btn btn-atlas-primary" href="{% url 'quotes:request' %}">{% trans "Request a custom quote" %}</a>
+          </div></div>
+        </section>
+
+        <p class="mt-4 mb-0">
+          <a class="small text-decoration-none" href="{% url 'guides:list' %}">← {% trans "Back to travel guides" %}</a>
+        </p>
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="atlas-card">
+          <div class="atlas-card-body">
+            <p class="atlas-eyebrow mb-1">{% trans "At a glance" %}</p>
+            <h2 class="h6">{% trans "Guide details" %}</h2>
+            <dl class="row small mb-0">
+              <dt class="col-5 atlas-muted">{% trans "Category" %}</dt>
+              <dd class="col-7 text-end mb-1">{{ guide.category.display_name }}</dd>
+              {% if guide.published_at %}
+                <dt class="col-5 atlas-muted">{% trans "Published" %}</dt>
+                <dd class="col-7 text-end mb-1">{{ guide.published_at|date:"d M Y" }}</dd>
+              {% endif %}
+              {% if guide.reading_minutes %}
+                <dt class="col-5 atlas-muted">{% trans "Reading time" %}</dt>
+                <dd class="col-7 text-end mb-1">{{ guide.reading_minutes }} {% trans "min" %}</dd>
+              {% endif %}
+              <dt class="col-5 atlas-muted">{% trans "Author" %}</dt>
+              <dd class="col-7 text-end mb-0">{{ guide.author_name }}</dd>
+            </dl>
+          </div>
+        </div>
+        {% if guide_destinations %}
+          <div class="atlas-card mt-3">
+            <div class="atlas-card-body">
+              <h2 class="h6">{% trans "Destinations in this guide" %}</h2>
+              <ul class="list-unstyled small mb-0">
+                {% for destination in guide_destinations %}
+                  <li class="mb-1"><a href="{{ destination.get_absolute_url }}">{{ destination.display_name }}</a></li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        {% endif %}
+      </aside>
+    </div>
+
+    {% if related_guides %}
+      <section class="mt-5" aria-labelledby="related-guides">
+        <div class="atlas-section-head">
+          <div>
+            <p class="atlas-eyebrow mb-1">{% trans "Keep reading" %}</p>
+            <h2 class="h4 mb-0" id="related-guides">{% trans "Related guides" %}</h2>
+          </div>
+        </div>
+        <div class="row g-3">
+          {% for related in related_guides %}
+            <div class="col-md-6 col-lg-4">{% include "cms/partials/guide_card.html" with guide=related %}</div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

@@ -103,6 +103,23 @@
 </section>
 {% endif %}
 
+{% if featured_guides %}
+<section class="container py-5">
+  <div class="d-flex justify-content-between align-items-end mb-3">
+    <div>
+      <p class="atlas-eyebrow mb-1">{% trans "Travel guides" %}</p>
+      <h2 class="h3 mb-0">{% trans "Featured travel guides" %}</h2>
+    </div>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'guides:list' %}">{% trans "All guides" %}</a>
+  </div>
+  <div class="row g-3">
+    {% for guide in featured_guides %}
+      <div class="col-md-6 col-lg-4">{% include "cms/partials/guide_card.html" with guide=guide %}</div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 <section class="container py-5">
   <div class="d-flex justify-content-between align-items-end mb-3">
     <div>

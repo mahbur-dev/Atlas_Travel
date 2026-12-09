@@ -76,7 +76,10 @@ def destination_detail(request, slug: str):
     attractions = destination.attractions.filter(is_active=True).order_by(
         "sort_order", "name"
     )[:8]
+    from apps.cms.services import guides_for_destination
+
     related_packages = list(related_packages_for(destination, limit=6))
+    related_guides = list(guides_for_destination(destination, limit=3))
     siblings = list(related_destinations_for(destination, limit=4))
 
     title = localized(destination.name, destination.name_bn)
@@ -119,6 +122,7 @@ def destination_detail(request, slug: str):
         "destination": destination,
         "attractions": attractions,
         "related_packages": related_packages,
+        "related_guides": related_guides,
         "sibling_destinations": siblings,
         "has_hero_image": bool(destination.hero_image),
         "seo_title": seo_title,

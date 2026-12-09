@@ -111,6 +111,38 @@ def breadcrumbs(items: Iterable[tuple[str, str]]) -> dict:
     }
 
 
+def article(*, headline: str, description: str, url: str, image: str | None = None,
+            date_published=None, date_modified=None, author: str = "",
+            section: str = "", tags: Iterable[str] | None = None) -> dict:
+    """Editorial ``Article`` structured data without invented ratings or reviews."""
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": (headline or "")[:110],
+        "description": (description or "")[:500],
+        "url": absolute(url),
+        "mainEntityOfPage": {"@type": "WebPage", "@id": absolute(url)},
+        "publisher": {
+            "@type": "Organization",
+            "name": settings.ATLAS.get("BRAND", "Atlas Travel Marketplace"),
+            "url": site_url() + "/",
+        },
+    }
+    if image:
+        payload["image"] = [image] if isinstance(image, str) else list(image)
+    if date_published:
+        payload["datePublished"] = date_published.isoformat()
+    if date_modified:
+        payload["dateModified"] = date_modified.isoformat()
+    if author:
+        payload["author"] = {"@type": "Person", "name": author}
+    if section:
+        payload["articleSection"] = section
+    if tags:
+        payload["keywords"] = list(tags)
+    return payload
+
+
 def tourist_destination(*, name: str, description: str, url: str, country: str = "",
                         region: str = "", latitude=None, longitude=None,
                         attractions: Iterable[dict] | None = None) -> dict:
