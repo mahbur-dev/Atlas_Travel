@@ -96,7 +96,7 @@ Visual checks performed on the captured screenshots: card alignment, spacing, re
 
 ## 13. Git commit hash
 
-- 7918c3d6079a7fd4da03405d1e4cee4ff45be5fc
+- 1731f28d69e1a8bf468356e1f2479510e947342e
 
 ## 14. Remaining defects or blockers
 
