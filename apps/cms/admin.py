@@ -60,6 +60,7 @@ class BlogPostAdmin(admin.ModelAdmin):
     list_display = (
         "title", "category", "status", "is_featured", "bengali_reviewed",
         "author", "published_at", "destination_count", "package_count", "view_count",
+        "content_completeness_display", "completeness_display",
     )
     list_filter = ("status", "category", "is_featured", "bengali_reviewed", "author")
     search_fields = (
@@ -75,7 +76,7 @@ class BlogPostAdmin(admin.ModelAdmin):
         "public_id", "reading_minutes", "view_count", "preview_link",
         "hero_image_preview", "published_at", "published_by", "updated_by",
         "bengali_reviewed", "bengali_reviewed_by", "bengali_reviewed_at",
-        "created_at", "updated_at",
+        "created_at", "updated_at", "content_completeness",
     )
     fieldsets = (
         (_("Content"), {
@@ -115,7 +116,7 @@ class BlogPostAdmin(admin.ModelAdmin):
         }),
         (_("Audit"), {
             "fields": ("public_id", "reading_minutes", "view_count",
-                       "created_at", "updated_at"),
+                       "content_completeness", "created_at", "updated_at"),
         }),
     )
     actions = (
@@ -138,6 +139,32 @@ class BlogPostAdmin(admin.ModelAdmin):
     @admin.display(description=_("Packages"), ordering="_package_count")
     def package_count(self, obj):
         return obj._package_count
+
+    @admin.display(description=_("Content completeness"))
+    def content_completeness(self, obj):
+        if not obj or not obj.pk:
+            return "—"
+        errors = obj._publication_errors()
+        if not errors:
+            return format_html(
+                '<span class="text-success">{}</span>', _("Complete")
+            )
+        return format_html(
+            '<span class="text-warning">{}: {}</span>',
+            _("Incomplete"), ", ".join(errors.keys()),
+        )
+
+    @admin.display(description=_("Content"))
+    def content_completeness_display(self, obj):
+        if not obj or not obj.pk:
+            return "—"
+        errors = obj._publication_errors()
+        if not errors:
+            return "OK"
+        return ", ".join(errors.keys())
+
+    completeness = content_completeness
+    completeness_display = content_completeness_display
 
     @admin.display(description=_("Preview"))
     def preview_link(self, obj):

@@ -134,7 +134,8 @@ class PackageAdmin(admin.ModelAdmin):
     form = PackageAdminForm
     list_display = ("name", "code", "category", "package_type", "status", "current_version",
                     "versions_count", "from_price_display", "is_featured",
-                    "seo_completeness_display")
+                    "seo_completeness_display", "publish_readiness_display",
+                    "readiness_display")
     list_filter = ("status", "package_type", "category", "is_featured",
                    MissingPackageSeoFilter)
     search_fields = ("name", "code", "summary")
@@ -143,7 +144,8 @@ class PackageAdmin(admin.ModelAdmin):
     # Status and the live version are owned by PackageVersion.publish(); editing
     # them by hand could expose an unpublished draft (audit finding E).
     readonly_fields = ("public_id", "status", "current_version", "published_at",
-                       "created_at", "updated_at", "seo_completeness")
+                       "created_at", "updated_at", "seo_completeness",
+                       "publish_readiness")
     fieldsets = (
         ("Identity", {"fields": ("name", "name_bn", "slug", "code", "category",
                                  "package_type", "summary", "hero_image",
@@ -152,7 +154,8 @@ class PackageAdmin(admin.ModelAdmin):
                                 "inclusions", "exclusions", "terms",
                                 "cancellation_policy")}),
         ("Publishing", {"fields": ("status", "current_version", "destinations",
-                                   "is_featured", "sort_order", "published_at")}),
+                                   "is_featured", "sort_order", "published_at",
+                                   "publish_readiness")}),
         ("SEO", {"fields": ("meta_title", "meta_description", "seo_completeness"),
                  "description": _(
                      "Meta title and description improve search results. Leave them "
@@ -193,6 +196,63 @@ class PackageAdmin(admin.ModelAdmin):
             missing.append("image")
         return ", ".join(missing) if missing else "OK"
 
+    def _package_readiness_version(self, obj):
+        try:
+            versions = list(obj.versions.all())
+        except Exception:
+            versions = []
+        if not versions:
+            return None
+        return max(versions, key=lambda v: getattr(v, "version_number", 0))
+
+    @admin.display(description=_("Publish readiness"))
+    def publish_readiness(self, obj):
+        if not obj or not obj.pk:
+            return "—"
+        from .readiness import version_readiness
+
+        version = self._package_readiness_version(obj)
+        if version is None:
+            return format_html(
+                '<span class="text-warning">{}</span>', _("No versions")
+            )
+        try:
+            result = version_readiness(version, user=None)
+        except Exception as exc:  # pragma: no cover - defensive
+            return format_html(
+                '<span class="text-danger">{}</span>', str(exc)
+            )
+        if result.get("ready"):
+            return format_html(
+                '<span class="text-success">{}</span>', _("Ready")
+            )
+        problems = result.get("problems") or []
+        return format_html(
+            '<span class="text-warning">{}: {}</span>',
+            _("Incomplete"), ", ".join(problems),
+        )
+
+    @admin.display(description=_("Publish readiness"))
+    def publish_readiness_display(self, obj):
+        if not obj or not obj.pk:
+            return "—"
+        from .readiness import version_readiness
+
+        version = self._package_readiness_version(obj)
+        if version is None:
+            return "No versions"
+        try:
+            result = version_readiness(version, user=None)
+        except Exception:  # pragma: no cover - defensive
+            return "Error"
+        problems = result.get("problems") or []
+        if not problems:
+            return "OK"
+        return ", ".join(problems)
+
+    readiness = publish_readiness
+    readiness_display = publish_readiness_display
+
     def save_model(self, request, obj, form, change):
         super().save_model(request, obj, form, change)
         record_audit(
@@ -211,7 +271,21 @@ class PackageAdmin(admin.ModelAdmin):
         )
 
     def get_queryset(self, request):
-        return super().get_queryset(request).annotate(_versions=Count("versions"))
+        from django.db.models import Prefetch
+
+        from .models import PackageVersion
+
+        qs = super().get_queryset(request).annotate(_versions=Count("versions"))
+        return qs.prefetch_related(
+            Prefetch(
+                "versions",
+                queryset=PackageVersion.objects.order_by("-version_number")
+                .select_related("cost_sheet", "cost_sheet__pricing")
+                .prefetch_related(
+                    "days", "hotel_components", "cost_sheet__components"
+                ),
+            )
+        )
 
     def get_prepopulated_fields(self, request, obj=None):
         """Disable slug prepopulation once content is frozen (slug becomes readonly)."""
