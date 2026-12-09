@@ -152,6 +152,13 @@ class Package(UUIDModel, TimeStampedModel):
 
     hero_image = models.ImageField(upload_to="packages/", blank=True, null=True,
                                    validators=[validate_public_image])
+    hero_image_alt = models.CharField(
+        _("hero image alt text"), max_length=255, blank=True,
+        help_text=_("Alt text for the hero image. Leave blank to render an empty alt attribute."),
+    )
+    hero_image_alt_bn = models.CharField(
+        _("hero image alt text (Bengali)"), max_length=255, blank=True,
+    )
     status = models.CharField(max_length=10, choices=PackageStatus.choices,
                               default=PackageStatus.DRAFT, db_index=True)
     current_version = models.ForeignKey("packages.PackageVersion", null=True, blank=True,
@@ -271,6 +278,12 @@ class Package(UUIDModel, TimeStampedModel):
             or self.display_summary
             or self.display_description[:160]
         )
+
+    @property
+    def display_hero_alt(self) -> str:
+        from apps.core.i18n import localized
+
+        return localized(self.hero_image_alt, self.hero_image_alt_bn)
 
     # -- display helpers (read from the published version) -----------------
     @property

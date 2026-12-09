@@ -172,4 +172,10 @@ SYSTEM: dict[str, str] = {
     'incomplete': 'অসম্পূর্ণ',
     'meta description': 'মেটা বিবরণ',
     'meta title': 'মেটা শিরোনাম',
+    'Alt text for the attraction image. Leave blank to render an empty alt attribute.': 'আকর্ষণের ছবির বিকল্প টেক্সট। খালি রাখলে খালি alt অ্যাট্রিবিউট রেন্ডার হবে।',
+    'Alt text for the hero image. Leave blank to render an empty alt attribute.': 'হিরো ছবির বিকল্প টেক্সট। খালি রাখলে খালি alt অ্যাট্রিবিউট রেন্ডার হবে।',
+    'hero image alt text': 'হিরো ছবির বিকল্প টেক্সট',
+    'hero image alt text (Bengali)': 'হিরো ছবির বিকল্প টেক্সট (বাংলা)',
+    'image alt text': 'ছবির বিকল্প টেক্সট',
+    'image alt text (Bengali)': 'ছবির বিকল্প টেক্সট (বাংলা)',
 }

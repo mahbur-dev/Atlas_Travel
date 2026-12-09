@@ -115,6 +115,8 @@ PACKAGE_CONTENT_FIELDS = (
     "terms_bn",
     "cancellation_policy",
     "hero_image",
+    "hero_image_alt",
+    "hero_image_alt_bn",
     "meta_title",
     "meta_description",
 )

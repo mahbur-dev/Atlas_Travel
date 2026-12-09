@@ -234,7 +234,7 @@ def package_detail(request, slug: str):
         "seo_description": description,
         "seo_type": "product",
         "seo_image": site_url() + package.hero_image.url if package.hero_image else None,
-        "seo_image_alt": package.display_name if package.hero_image else None,
+        "seo_image_alt": (package.display_hero_alt or None) if package.hero_image else None,
         "seo_jsonld": jsonld(seo_payload),
     })
 
@@ -366,7 +366,7 @@ def package_preview(request, public_id: str):
         "seo_description": description,
         "seo_type": "product",
         "seo_image": site_url() + package.hero_image.url if package.hero_image else None,
-        "seo_image_alt": package.display_name if package.hero_image else None,
+        "seo_image_alt": (package.display_hero_alt or None) if package.hero_image else None,
         "seo_robots": "noindex,nofollow",
         "seo_jsonld": "",
     })

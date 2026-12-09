@@ -134,7 +134,7 @@
         <a class="text-decoration-none" href="{{ destination.get_absolute_url }}">
           <article class="atlas-card">
             {% if destination.hero_image %}
-              <img src="{{ destination.hero_image.url }}" alt="{{ destination.display_name }}" style="height:150px;object-fit:cover;width:100%">
+              <img src="{{ destination.hero_image.url }}" alt="{{ destination.display_hero_alt }}" style="height:150px;object-fit:cover;width:100%">
             {% endif %}
             <div class="atlas-card-body">
               <h3>{{ destination.display_name }}</h3>

@@ -246,10 +246,7 @@ def content_audit(request):
                 missing.append("Bengali content")
             if not (destination.short_description or "").strip() or not (destination.description or "").strip():
                 missing.append("Destination details")
-            schema_gaps = ["Hero image alt text (D2)", "Bengali SEO fields (D1)"]
-            # Only flag schema gaps when relevant (missing image or missing Bengali copy).
-            if destination.hero_image and (destination.meta_title or "").strip() and (destination.meta_description or "").strip():
-                schema_gaps = ["Hero image alt text (D2)", "Bengali SEO fields (D1)"]
+            schema_gaps = ["Bengali SEO fields (D1)"]
             add_row("Destination", destination, destination.display_name, destination.slug,
                     missing, schema_gaps)
 
@@ -271,7 +268,7 @@ def content_audit(request):
                 missing.append("Itinerary")
             if hasattr(package, "guides") and not package.guides.exists():
                 missing.append("Guide associations")
-            schema_gaps = ["Hero image alt text (D2)", "Bengali SEO fields (D1)"]
+            schema_gaps = ["Bengali SEO fields (D1)"]
             add_row("Package", package, package.display_name, package.slug,
                     missing, schema_gaps)
 

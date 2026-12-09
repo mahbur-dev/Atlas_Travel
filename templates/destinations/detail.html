@@ -5,7 +5,7 @@
 {% if destination.hero_image %}
 <section class="atlas-hero atlas-hero--media">
   <div class="atlas-hero-media">
-    <img src="{{ destination.hero_image.url }}" alt="{{ destination.display_name }}"
+    <img src="{{ destination.hero_image.url }}" alt="{{ destination.display_hero_alt }}"
          width="1600" height="900">
     <div class="atlas-hero-overlay">
       <div class="container">
@@ -64,7 +64,7 @@
               <article class="atlas-card h-100">
                 <a href="{{ package.get_absolute_url }}" class="text-decoration-none d-flex flex-column h-100">
                   {% if package.hero_image %}
-                    <img src="{{ package.hero_image.url }}" alt="{{ package.display_name }}"
+                    <img src="{{ package.hero_image.url }}" alt="{{ package.display_hero_alt }}"
                          class="atlas-card-img" loading="lazy" width="640" height="400">
                   {% else %}
                     <div class="atlas-card-img atlas-card-img-placeholder" aria-hidden="true">
@@ -127,7 +127,7 @@
             <div class="col-12 col-sm-6">
               <article class="atlas-card h-100">
                 {% if attraction.image %}
-                  <img src="{{ attraction.image.url }}" alt="{{ attraction.display_name }}"
+                  <img src="{{ attraction.image.url }}" alt="{{ attraction.display_image_alt }}"
                        class="atlas-card-img" loading="lazy" width="640" height="360">
                 {% endif %}
                 <div class="atlas-card-body">

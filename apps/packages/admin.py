@@ -146,7 +146,8 @@ class PackageAdmin(admin.ModelAdmin):
                        "created_at", "updated_at", "seo_completeness")
     fieldsets = (
         ("Identity", {"fields": ("name", "name_bn", "slug", "code", "category",
-                                 "package_type", "summary", "hero_image")}),
+                                 "package_type", "summary", "hero_image",
+                                 "hero_image_alt", "hero_image_alt_bn")}),
         ("Content", {"fields": ("description", "description_bn", "highlights",
                                 "inclusions", "exclusions", "terms",
                                 "cancellation_policy")}),

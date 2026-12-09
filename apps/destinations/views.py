@@ -131,7 +131,7 @@ def destination_detail(request, slug: str):
         "seo_description": description,
         "seo_image": site_url() + destination.hero_image.url
         if destination.hero_image else None,
-        "seo_image_alt": destination.display_name if destination.hero_image else None,
+        "seo_image_alt": (destination.display_hero_alt or None) if destination.hero_image else None,
         "seo_jsonld": jsonld(seo_payload),
     }
     return render(request, "destinations/detail.html", context)
@@ -184,7 +184,7 @@ def destination_preview(request, public_id: str):
         "seo_description": description,
         "seo_image": site_url() + destination.hero_image.url
         if destination.hero_image else None,
-        "seo_image_alt": destination.display_name if destination.hero_image else None,
+        "seo_image_alt": (destination.display_hero_alt or None) if destination.hero_image else None,
         "seo_robots": "noindex,nofollow",
         "seo_jsonld": "",
     }

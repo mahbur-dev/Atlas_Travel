@@ -129,6 +129,13 @@ class Destination(UUIDModel, TimeStampedModel):
     description_bn = models.TextField(blank=True)
     hero_image = models.ImageField(upload_to="destinations/", blank=True, null=True,
                                    validators=[validate_public_image])
+    hero_image_alt = models.CharField(
+        _("hero image alt text"), max_length=255, blank=True,
+        help_text=_("Alt text for the hero image. Leave blank to render an empty alt attribute."),
+    )
+    hero_image_alt_bn = models.CharField(
+        _("hero image alt text (Bengali)"), max_length=255, blank=True,
+    )
     latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     best_season = models.CharField(max_length=80, blank=True)
@@ -180,6 +187,12 @@ class Destination(UUIDModel, TimeStampedModel):
             or self.display_description[:160]
         )
 
+    @property
+    def display_hero_alt(self) -> str:
+        from apps.core.i18n import localized
+
+        return localized(self.hero_image_alt, self.hero_image_alt_bn)
+
 
 class Attraction(UUIDModel, TimeStampedModel):
     destination = models.ForeignKey(Destination, on_delete=models.CASCADE,
@@ -193,6 +206,13 @@ class Attraction(UUIDModel, TimeStampedModel):
     opening_hours = models.CharField(max_length=120, blank=True)
     image = models.ImageField(upload_to="attractions/", blank=True, null=True,
                               validators=[validate_public_image])
+    image_alt = models.CharField(
+        _("image alt text"), max_length=255, blank=True,
+        help_text=_("Alt text for the attraction image. Leave blank to render an empty alt attribute."),
+    )
+    image_alt_bn = models.CharField(
+        _("image alt text (Bengali)"), max_length=255, blank=True,
+    )
     latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     is_active = models.BooleanField(default=True, db_index=True)
@@ -213,3 +233,9 @@ class Attraction(UUIDModel, TimeStampedModel):
     @property
     def display_name(self) -> str:
         return localized(self.name, self.name_bn)
+
+    @property
+    def display_image_alt(self) -> str:
+        from apps.core.i18n import localized
+
+        return localized(self.image_alt, self.image_alt_bn)

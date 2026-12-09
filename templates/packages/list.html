@@ -31,7 +31,7 @@
       <div class="col-12 col-sm-6 col-lg-4">
         <article class="atlas-card h-100">
           <a href="{{ package.get_absolute_url }}" class="text-decoration-none">
-            {% if package.hero_image %}<img src="{{ package.hero_image.url }}" alt="{{ package.display_name }}" class="atlas-card-img" loading="lazy">{% else %}<div class="atlas-card-img atlas-card-img-placeholder" aria-hidden="true">{{ package.display_name|slice:":1" }}</div>{% endif %}
+            {% if package.hero_image %}<img src="{{ package.hero_image.url }}" alt="{{ package.display_hero_alt }}" class="atlas-card-img" loading="lazy">{% else %}<div class="atlas-card-img atlas-card-img-placeholder" aria-hidden="true">{{ package.display_name|slice:":1" }}</div>{% endif %}
             <div class="atlas-card-body">
               <p class="atlas-eyebrow mb-1">{{ package.get_package_type_display }} · {{ package.duration_days }} {% trans "days" %}</p>
               <h2 class="h5 mb-1">{{ package.display_name }}</h2>

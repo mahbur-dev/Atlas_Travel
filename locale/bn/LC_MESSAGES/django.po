@@ -213,6 +213,12 @@ msgstr "সব ধরন"
 msgid "Already registered?"
 msgstr "আগে থেকেই নিবন্ধিত?"
 
+msgid "Alt text for the attraction image. Leave blank to render an empty alt attribute."
+msgstr "আকর্ষণের ছবির বিকল্প টেক্সট। খালি রাখলে খালি alt অ্যাট্রিবিউট রেন্ডার হবে।"
+
+msgid "Alt text for the hero image. Leave blank to render an empty alt attribute."
+msgstr "হিরো ছবির বিকল্প টেক্সট। খালি রাখলে খালি alt অ্যাট্রিবিউট রেন্ডার হবে।"
+
 msgid "Alt text is required when a featured image is set."
 msgstr "ফিচার্ড ছবি থাকলে অল্ট টেক্সট আবশ্যক।"
 
@@ -2199,8 +2205,20 @@ msgstr "ঘণ্টা"
 msgid "hero image"
 msgstr "হিরো ছবি"
 
+msgid "hero image alt text"
+msgstr "হিরো ছবির বিকল্প টেক্সট"
+
+msgid "hero image alt text (Bengali)"
+msgstr "হিরো ছবির বিকল্প টেক্সট (বাংলা)"
+
 msgid "hotels"
 msgstr "হোটেল"
+
+msgid "image alt text"
+msgstr "ছবির বিকল্প টেক্সট"
+
+msgid "image alt text (Bengali)"
+msgstr "ছবির বিকল্প টেক্সট (বাংলা)"
 
 msgid "incomplete"
 msgstr "অসম্পূর্ণ"

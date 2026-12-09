@@ -2,7 +2,7 @@
 <article class="atlas-card atlas-destination-card h-100">
   <a href="{{ destination.get_absolute_url }}" class="text-decoration-none">
     {% if destination.hero_image %}
-      <img src="{{ destination.hero_image.url }}" alt="{{ destination.display_name }}"
+      <img src="{{ destination.hero_image.url }}" alt="{{ destination.display_hero_alt }}"
            class="atlas-card-img" loading="lazy" width="640" height="400">
     {% else %}
       <div class="atlas-card-img atlas-card-img-placeholder" aria-hidden="true">

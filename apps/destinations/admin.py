@@ -50,8 +50,8 @@ class AttractionInline(admin.TabularInline):
     model = Attraction
     form = AttractionAdminForm
     extra = 0
-    fields = ("name", "name_bn", "description", "image", "entry_fee", "currency",
-              "opening_hours", "is_active", "sort_order")
+    fields = ("name", "name_bn", "description", "image", "image_alt", "image_alt_bn",
+              "entry_fee", "currency", "opening_hours", "is_active", "sort_order")
 
 
 class MissingDestinationSeoFilter(admin.SimpleListFilter):
@@ -97,7 +97,8 @@ class DestinationAdmin(admin.ModelAdmin):
                            "categories", "is_domestic")}),
         (_("Content"), {"fields": ("short_description", "short_description_bn",
                                    "description", "description_bn", "hero_image",
-                                   "hero_image_preview", "best_season", "average_temp_c")}),
+                                   "hero_image_preview", "hero_image_alt",
+                                   "hero_image_alt_bn", "best_season", "average_temp_c")}),
         (_("Map"), {"fields": ("latitude", "longitude")}),
         (_("Publication"), {"fields": ("is_active", "is_featured", "sort_order")}),
         (_("Related packages"), {"fields": ("published_packages",)}),
