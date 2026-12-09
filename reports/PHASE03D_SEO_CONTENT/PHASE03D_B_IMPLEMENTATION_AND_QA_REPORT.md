@@ -48,7 +48,7 @@ Approved D2 only: optional hero/primary image alt-text fields for Destination, P
 
 ## Git
 - Baseline commit: `1c313343669d1251aa7d132493d4fb3ae424e6eb`.
-- Phase 03D-B commit: to be recorded in git log (HEAD of this change).
+- Phase 03D-B commit: `2d19c6d86543baed7d0d24e1ba6114bbaf03055e`.
 
 ## Limitations
 - QA data changes (destination/package/attraction rows and media files) are local dev data, not part of the commit.
