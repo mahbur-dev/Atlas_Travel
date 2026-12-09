@@ -1101,3 +1101,44 @@ img, .atlas-card { max-width: 100%; }
 @media (max-width: 767.98px) {
   .atlas-guide-hero img { max-height: 320px; }
 }
+
+/* --- Phase 03C itinerary timeline --- */
+.atlas-itinerary { margin: 0; padding: 0; }
+.atlas-itinerary-day {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: .75rem 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--atlas-border);
+  position: relative;
+}
+.atlas-itinerary-day:last-child { border-bottom: 0; }
+.atlas-itinerary-marker {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--atlas-teal);
+  color: #fff;
+  font-weight: 700;
+  font-size: .85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: .15rem;
+}
+.atlas-itinerary-body { min-width: 0; }
+.atlas-itinerary-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.atlas-itinerary-block {
+  margin-top: .75rem;
+  padding-top: .5rem;
+  border-top: 1px dashed var(--atlas-border);
+}
+.atlas-itinerary-block:first-of-type { border-top: 0; padding-top: 0; }
+@media (max-width: 575.98px) {
+  .atlas-itinerary-day { grid-template-columns: 1.85rem 1fr; gap: .5rem .75rem; padding: .85rem 0; }
+  .atlas-itinerary-marker { width: 1.85rem; height: 1.85rem; font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-itinerary-day { transition: none; }
+}

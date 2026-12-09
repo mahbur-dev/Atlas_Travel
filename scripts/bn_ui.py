@@ -315,4 +315,11 @@ UI: dict[str, str] = {
     "Try a different keyword, or browse the catalogue.": "অন্য কোনো শব্দ চেষ্টা করুন, অথবা ক্যাটালগ ব্রাউজ করুন।",
     "Unified search": "একীভূত অনুসন্ধান",
     "View all": "সব দেখুন",
+    "Accommodation": "আবাসন",
+    "Activities": "কার্যক্রম",
+    "Guide": "গাইড",
+    "Transport": "পরিবহন",
+    "h": "ঘণ্টা",
+    "pax": "জন",
+    "yrs experience": "বছরের অভিজ্ঞতা",
 }

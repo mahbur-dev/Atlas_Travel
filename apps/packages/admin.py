@@ -55,10 +55,16 @@ class PublishedVersionInlineGuard:
         return super().has_delete_permission(request, obj)
 
 
-class PackageDayInline(PublishedVersionInlineGuard, admin.TabularInline):
+class PackageDayInline(PublishedVersionInlineGuard, admin.StackedInline):
     model = PackageDay
     extra = 0
-    fields = ("day_number", "title", "meals_included", "overnight_at")
+    fields = ("day_number", "title", "title_bn", "description", "description_bn",
+              "meals_included", "overnight_at", "notes")
+    help_texts = {
+        "meals_included": "List of meals included on this day, for example ['breakfast', 'dinner'].",
+        "overnight_at": "Where the party stays overnight, for example 'Dhaka' or 'Cox's Bazar'.",
+        "notes": "Short editorial note shown to customers, for example 'Early start'.",
+    }
 
 
 class PackageHotelInline(PublishedVersionInlineGuard, InternalCostAdminMixin, admin.TabularInline):

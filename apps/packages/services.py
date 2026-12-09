@@ -12,6 +12,7 @@ from django.core.exceptions import ValidationError
 from django.db.models import Min, Prefetch, Q, QuerySet
 
 from apps.core.business_time import business_today
+from apps.core.i18n import localized
 from apps.core.enums import PriceSegment
 from apps.hotels.models import RoomType
 
@@ -299,3 +300,53 @@ def price_party(
         "override_applied": override_applied,
         "price_resolution": snapshot,
     }
+
+
+def itinerary_days(version: PackageVersion) -> list[dict]:
+    """Build a per-day view model for the public package itinerary.
+
+    Reuses the existing ``PackageDay`` rows and the component tables. No schema
+    change is involved: hotel/guide segments span ``day_from..day_to`` and the
+    other components are keyed by ``day_number``. Components are fetched once
+    and grouped in memory so the template never issues per-day queries.
+    """
+    from .models import (
+        PackageActivityComponent,
+        PackageDay,
+        PackageGuideComponent,
+        PackageHotelComponent,
+        PackageMealComponent,
+        PackageTransportComponent,
+    )
+
+    days = list(version.days.all().order_by("day_number"))
+    hotels = list(
+        version.hotel_components.select_related("hotel", "room_type", "meal_plan").all()
+    )
+    transports = list(
+        version.transport_components.select_related("service__route", "service__vehicle").all()
+    )
+    activities = list(
+        version.activity_components.select_related("activity__category").all()
+    )
+    meals = list(version.meal_components.select_related("restaurant").all())
+    guides = list(version.guide_components.select_related("guide").all())
+
+    result: list[dict] = []
+    for day in days:
+        number = day.day_number
+        result.append({
+            "day": day,
+            "number": number,
+            "title": localized(day.title, day.title_bn),
+            "description": localized(day.description, day.description_bn),
+            "meals_included": list(day.meals_included or []),
+            "overnight": day.overnight_at,
+            "notes": day.notes,
+            "hotels": [c for c in hotels if c.day_from <= number <= c.day_to],
+            "transport": [c for c in transports if c.day_number == number],
+            "activities": [c for c in activities if c.day_number == number],
+            "meals": [c for c in meals if c.day_number == number],
+            "guides": [c for c in guides if c.day_from <= number <= c.day_to],
+        })
+    return result

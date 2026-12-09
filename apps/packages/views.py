@@ -25,7 +25,7 @@ from apps.destinations.models import Destination
 from apps.pricing.models import PriceSegment
 
 from .models import Package, PackageStatus, PackageType, VersionStatus
-from .services import capacity_for_mix, price_party
+from .services import capacity_for_mix, itinerary_days, price_party
 
 
 def published_packages():
@@ -117,6 +117,10 @@ def package_detail(request, slug: str):
             "destinations", "current_version__days",
             "current_version__hotel_components__hotel",
             "current_version__hotel_components__room_type",
+            "current_version__transport_components__service",
+            "current_version__activity_components__activity",
+            "current_version__meal_components__restaurant",
+            "current_version__guide_components__guide",
         ),
         slug=slug,
     )
@@ -197,6 +201,7 @@ def package_detail(request, slug: str):
         "version": version,
         "related_guides": list(guides_for_package(package, limit=3)),
         "days": version.days.all(),
+        "itinerary_days": itinerary_days(version),
         "hotel_components": version.hotel_components.select_related("hotel", "room_type"),
         "departures": departures,
         "selected_departure": selected_departure,

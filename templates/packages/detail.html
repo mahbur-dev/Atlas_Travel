@@ -14,14 +14,93 @@
   <div class="row g-4">
     <div class="col-lg-7">
       <h2 class="h4">{% trans "Day by day" %}</h2>
-      <ol class="atlas-steps list-unstyled">
-        {% for day in days %}
-          <li class="atlas-card mb-3"><div class="atlas-card-body">
-            <p class="atlas-eyebrow mb-1">{% trans "Day" %} {{ day.day_number }}</p>
-            <h3 class="h6 mb-1">{{ day.display_title }}</h3>
-            <div class="small atlas-muted">{{ day.display_description|linebreaks }}</div>
-            {% if day.overnight_at %}<p class="small mb-0 mt-2">{% trans "Overnight" %}: {{ day.overnight_at }}</p>{% endif %}
-          </div></li>
+      <ol class="atlas-itinerary list-unstyled">
+        {% for entry in itinerary_days %}
+          <li class="atlas-itinerary-day" id="day-{{ entry.number }}">
+            <span class="atlas-itinerary-marker" aria-hidden="true">{{ entry.number }}</span>
+            <div class="atlas-itinerary-body">
+              <p class="atlas-eyebrow mb-1">{% trans "Day" %} {{ entry.number }}</p>
+              <h3 class="h6 mb-1">{{ entry.title }}</h3>
+              {% if entry.description %}
+                <div class="small atlas-muted">{{ entry.description|linebreaks }}</div>
+              {% endif %}
+              {% if entry.meals_included %}
+                <div class="atlas-itinerary-chips mt-2">
+                  {% for meal in entry.meals_included %}
+                    <span class="atlas-chip">{{ meal }}</span>
+                  {% endfor %}
+                </div>
+              {% endif %}
+              {% if entry.overnight %}
+                <p class="small mb-0 mt-2"><strong>{% trans "Overnight" %}:</strong> {{ entry.overnight }}</p>
+              {% endif %}
+              {% if entry.notes %}
+                <p class="small atlas-muted mb-0 mt-1">{{ entry.notes }}</p>
+              {% endif %}
+              {% if entry.transport %}
+                <div class="atlas-itinerary-block">
+                  <p class="atlas-eyebrow mb-1">{% trans "Transport" %}</p>
+                  {% for c in entry.transport %}
+                    <div class="small mb-1">
+                      <strong>{{ c.service.name }}</strong>
+                      {% if c.service.route %}<span class="atlas-muted"> · {{ c.service.route }}</span>{% endif %}
+                      {% if c.service.departure_time %}<span class="atlas-muted"> · {{ c.service.departure_time }}</span>{% endif %}
+                      {% if c.service.duration_minutes %}<span class="atlas-muted"> · {{ c.service.duration_minutes }} {% trans "min" %}</span>{% endif %}
+                      {% if c.note %}<span class="atlas-muted"> — {{ c.note }}</span>{% endif %}
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+              {% if entry.activities %}
+                <div class="atlas-itinerary-block">
+                  <p class="atlas-eyebrow mb-1">{% trans "Activities" %}</p>
+                  {% for c in entry.activities %}
+                    <div class="small mb-2">
+                      <strong>{{ c.activity.name }}</strong>
+                      {% if c.activity.category %}<span class="atlas-muted"> · {{ c.activity.category.name }}</span>{% endif %}
+                      {% if c.activity.duration_hours %}<span class="atlas-muted"> · {{ c.activity.duration_hours }} {% trans "h" %}</span>{% endif %}
+                      {% if c.activity.description %}<div class="atlas-muted">{{ c.activity.description|truncatechars:180 }}</div>{% endif %}
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+              {% if entry.meals %}
+                <div class="atlas-itinerary-block">
+                  <p class="atlas-eyebrow mb-1">{% trans "Meals" %}</p>
+                  {% for c in entry.meals %}
+                    <div class="small mb-1">
+                      {{ c.meal_type }}
+                      {% if c.restaurant %}<span class="atlas-muted"> · {{ c.restaurant.name }}</span>{% endif %}
+                      {% if c.pax %}<span class="atlas-muted"> · {{ c.pax }} {% trans "pax" %}</span>{% endif %}
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+              {% if entry.guides %}
+                <div class="atlas-itinerary-block">
+                  <p class="atlas-eyebrow mb-1">{% trans "Guide" %}</p>
+                  {% for c in entry.guides %}
+                    <div class="small mb-1">
+                      <strong>{{ c.guide.name }}</strong>
+                      {% if c.guide.languages %}<span class="atlas-muted"> · {{ c.guide.languages|join:", " }}</span>{% endif %}
+                      {% if c.guide.experience_years %}<span class="atlas-muted"> · {{ c.guide.experience_years }} {% trans "yrs experience" %}</span>{% endif %}
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+              {% if entry.hotels %}
+                <div class="atlas-itinerary-block">
+                  <p class="atlas-eyebrow mb-1">{% trans "Accommodation" %}</p>
+                  {% for c in entry.hotels %}
+                    <div class="small mb-1">
+                      {{ c.hotel.display_name }} · {{ c.room_type.display_name }} · {{ c.rooms }} {% trans "room(s)" %}
+                      {% if c.meal_plan %}<span class="atlas-muted"> · {{ c.meal_plan.name }}</span>{% endif %}
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          </li>
         {% empty %}
           <li class="atlas-muted">{% trans "The itinerary for this version is being written." %}</li>
         {% endfor %}
