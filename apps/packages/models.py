@@ -13,6 +13,7 @@ from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 
 from apps.core.models import TimeStampedModel, UUIDModel
+from apps.core.validators import validate_public_image
 from apps.destinations.models import Destination
 from apps.experiences.models import Activity, Guide, Restaurant
 from apps.hotels.models import Hotel, MealPlan, RoomType
@@ -149,7 +150,8 @@ class Package(UUIDModel, TimeStampedModel):
     terms_bn = models.TextField(blank=True)
     cancellation_policy = models.JSONField(default=list, blank=True)
 
-    hero_image = models.ImageField(upload_to="packages/", blank=True, null=True)
+    hero_image = models.ImageField(upload_to="packages/", blank=True, null=True,
+                                   validators=[validate_public_image])
     status = models.CharField(max_length=10, choices=PackageStatus.choices,
                               default=PackageStatus.DRAFT, db_index=True)
     current_version = models.ForeignKey("packages.PackageVersion", null=True, blank=True,
@@ -257,6 +259,18 @@ class Package(UUIDModel, TimeStampedModel):
         from apps.core.i18n import localized
 
         return localized(self.terms, self.terms_bn)
+
+    @property
+    def display_meta_title(self) -> str:
+        return self.meta_title.strip() or self.display_name
+
+    @property
+    def display_meta_description(self) -> str:
+        return (
+            self.meta_description.strip()
+            or self.display_summary
+            or self.display_description[:160]
+        )
 
     # -- display helpers (read from the published version) -----------------
     @property

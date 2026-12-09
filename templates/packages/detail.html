@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% load i18n %}
 {% block title %}{{ package.display_name }}{% endblock %}
 {% block content %}
+{% if preview %}<div class="alert alert-warning rounded-0 mb-0" role="status"><div class="container"><strong>{% trans "Staff preview" %}</strong> — {% trans "this page is not public and is excluded from search engines." %}</div></div>{% endif %}
 <section class="atlas-hero">
   <div class="container">
     <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="{% url 'packages:list' %}">{% trans "Packages" %}</a></li><li class="breadcrumb-item active" aria-current="page">{{ package.display_name }}</li></ol></nav>

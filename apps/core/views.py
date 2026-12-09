@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 
 from django.conf import settings
+from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import login_required
 from django.db import connection
 from django.http import JsonResponse
@@ -210,3 +211,99 @@ def error_500(request):
 @require_GET
 def api_health(request):
     return JsonResponse({"status": "ok", "version": "1.0.0"})
+
+
+@staff_member_required
+def content_audit(request):
+    """Read-only staff view listing incomplete content across the catalogue."""
+    from apps.cms.models import BlogPost
+    from apps.destinations.models import Destination
+    from apps.packages.models import Package, PackageStatus
+
+    type_filter = (request.GET.get("type") or "all").strip().lower()
+    rows = []
+
+    def add_row(kind, obj, name, slug, missing, schema_gaps):
+        rows.append({
+            "kind": kind,
+            "name": name,
+            "slug": slug,
+            "missing": missing,
+            "schema_gaps": schema_gaps,
+            "incomplete": bool(missing),
+        })
+
+    if type_filter in ("all", "destination", "destinations"):
+        for destination in Destination.objects.all().order_by("name"):
+            missing = []
+            if not (destination.meta_title or "").strip():
+                missing.append("SEO title")
+            if not (destination.meta_description or "").strip():
+                missing.append("SEO description")
+            if not destination.hero_image:
+                missing.append("Hero image")
+            if not (destination.name_bn or "").strip() or not (destination.short_description_bn or "").strip():
+                missing.append("Bengali content")
+            if not (destination.short_description or "").strip() or not (destination.description or "").strip():
+                missing.append("Destination details")
+            schema_gaps = ["Hero image alt text (D2)", "Bengali SEO fields (D1)"]
+            # Only flag schema gaps when relevant (missing image or missing Bengali copy).
+            if destination.hero_image and (destination.meta_title or "").strip() and (destination.meta_description or "").strip():
+                schema_gaps = ["Hero image alt text (D2)", "Bengali SEO fields (D1)"]
+            add_row("Destination", destination, destination.display_name, destination.slug,
+                    missing, schema_gaps)
+
+    if type_filter in ("all", "package", "packages"):
+        for package in Package.objects.all().order_by("name"):
+            missing = []
+            if not (package.meta_title or "").strip():
+                missing.append("SEO title")
+            if not (package.meta_description or "").strip():
+                missing.append("SEO description")
+            if not package.hero_image:
+                missing.append("Hero image")
+            if not (package.name_bn or "").strip() or not (package.summary_bn or "").strip():
+                missing.append("Bengali content")
+            if not package.destinations.exists():
+                missing.append("Destination links")
+            version = package.published_version
+            if version is None or not version.days.exists():
+                missing.append("Itinerary")
+            if hasattr(package, "guides") and not package.guides.exists():
+                missing.append("Guide associations")
+            schema_gaps = ["Hero image alt text (D2)", "Bengali SEO fields (D1)"]
+            add_row("Package", package, package.display_name, package.slug,
+                    missing, schema_gaps)
+
+    if type_filter in ("all", "guide", "guides"):
+        for guide in BlogPost.objects.all().order_by("-created_at"):
+            missing = []
+            if not (guide.meta_title or "").strip():
+                missing.append("SEO title")
+            if not (guide.meta_description or "").strip():
+                missing.append("SEO description")
+            if not guide.hero_image:
+                missing.append("Hero image")
+            elif not (guide.hero_image_alt or "").strip():
+                missing.append("Image alt text")
+            if not (guide.title_bn or "").strip() or not (guide.excerpt_bn or "").strip():
+                missing.append("Bengali content")
+            if not guide.destinations.exists() and not guide.packages.exists():
+                missing.append("Catalogue links")
+            add_row("Guide", guide, guide.display_title, guide.slug,
+                    missing, [])
+
+    incomplete_count = sum(1 for row in rows if row["incomplete"])
+    complete_count = len(rows) - incomplete_count
+
+    context = {
+        "rows": rows,
+        "type_filter": type_filter,
+        "incomplete_count": incomplete_count,
+        "complete_count": complete_count,
+        "seo_title": "Content completeness audit",
+        "seo_description": "Staff-only read-only audit of incomplete content.",
+        "seo_robots": "noindex,nofollow",
+        "seo_jsonld": "",
+    }
+    return render(request, "core/content_audit.html", context)

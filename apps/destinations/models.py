@@ -10,6 +10,7 @@ from django.utils.translation import gettext_lazy as _
 from apps.core.enums import ActiveStatus
 from apps.core.i18n import localized
 from apps.core.models import TimeStampedModel, UUIDModel
+from apps.core.validators import validate_public_image
 
 
 class Country(TimeStampedModel):
@@ -126,7 +127,8 @@ class Destination(UUIDModel, TimeStampedModel):
     short_description_bn = models.CharField(max_length=220, blank=True)
     description = models.TextField(blank=True)
     description_bn = models.TextField(blank=True)
-    hero_image = models.ImageField(upload_to="destinations/", blank=True, null=True)
+    hero_image = models.ImageField(upload_to="destinations/", blank=True, null=True,
+                                   validators=[validate_public_image])
     latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     best_season = models.CharField(max_length=80, blank=True)
@@ -166,6 +168,18 @@ class Destination(UUIDModel, TimeStampedModel):
     def display_description(self) -> str:
         return localized(self.description, self.description_bn)
 
+    @property
+    def display_meta_title(self) -> str:
+        return self.meta_title.strip() or self.display_name
+
+    @property
+    def display_meta_description(self) -> str:
+        return (
+            self.meta_description.strip()
+            or self.display_short_description
+            or self.display_description[:160]
+        )
+
 
 class Attraction(UUIDModel, TimeStampedModel):
     destination = models.ForeignKey(Destination, on_delete=models.CASCADE,
@@ -177,7 +191,8 @@ class Attraction(UUIDModel, TimeStampedModel):
     entry_fee = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     currency = models.CharField(max_length=3, default="BDT")
     opening_hours = models.CharField(max_length=120, blank=True)
-    image = models.ImageField(upload_to="attractions/", blank=True, null=True)
+    image = models.ImageField(upload_to="attractions/", blank=True, null=True,
+                              validators=[validate_public_image])
     latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     is_active = models.BooleanField(default=True, db_index=True)

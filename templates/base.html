@@ -19,6 +19,7 @@
   <meta property="og:description" content="{% block og_description %}{{ seo_description|default:"Atlas plans and sells travel packages and hotel stays across Bangladesh and beyond." }}{% endblock %}">
   <meta property="og:url" content="{{ canonical_url }}">
   <meta property="og:image" content="{% block og_image %}{{ seo_image|default:default_og_image }}{% endblock %}">
+  {% if seo_image_alt %}<meta property="og:image:alt" content="{{ seo_image_alt }}">{% endif %}
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="{% if LANGUAGE_CODE == 'bn' %}bn_BD{% else %}en_US{% endif %}">

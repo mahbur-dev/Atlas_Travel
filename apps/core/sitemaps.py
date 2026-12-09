@@ -62,6 +62,22 @@ def _entries():
             "changefreq": "monthly", "priority": "0.7",
         }
 
+    from apps.cms.models import BlogCategory, Tag
+
+    for category in BlogCategory.objects.filter(is_active=True).only("slug", "updated_at"):
+        yield {
+            "path": _path("guides:category", {"slug": category.slug}),
+            "lastmod": category.updated_at,
+            "changefreq": "weekly", "priority": "0.6",
+        }
+
+    for tag in Tag.objects.all().only("slug", "updated_at"):
+        yield {
+            "path": _path("guides:tag", {"slug": tag.slug}),
+            "lastmod": tag.updated_at,
+            "changefreq": "weekly", "priority": "0.5",
+        }
+
     for destination in Destination.objects.filter(is_active=True).only(
         "slug", "updated_at"
     ).order_by("slug"):

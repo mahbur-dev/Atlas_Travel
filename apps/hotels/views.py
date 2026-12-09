@@ -12,7 +12,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from apps.core.i18n import localized
-from apps.core.seo import breadcrumbs, jsonld, site_url
+from apps.core.seo import breadcrumbs, jsonld, lodging_business, site_url
 from apps.destinations.models import Destination
 from apps.hotels.models import HotelFacility, HotelStatus, MealPlan, PropertyType, RoomType
 from apps.hotels.services import (
@@ -164,19 +164,38 @@ def hotel_detail(request, slug: str):
             })
 
     title = localized(hotel.name, hotel.name_bn)
-    context = {
-        "hotel": hotel,
-        "seo_title": str(_("%(hotel)s — rooms, rates and policies") % {"hotel": title}),
-        "seo_description": (
-            localized(hotel.short_description, hotel.short_description_bn)
-            or localized(hotel.description, hotel.description_bn)[:160]
-        ),
-        "seo_image": site_url() + hotel.hero_image.url if hotel.hero_image else None,
-        "seo_jsonld": jsonld(breadcrumbs([
+    description = (
+        localized(hotel.short_description, hotel.short_description_bn)
+        or localized(hotel.description, hotel.description_bn)[:160]
+    )
+    seo_payload = [
+        breadcrumbs([
             (str(_("Home")), "/"),
             (str(_("Hotels")), reverse("hotels:list")),
             (title, hotel.get_absolute_url()),
-        ])),
+        ]),
+        lodging_business(
+            name=title,
+            description=description,
+            url=hotel.get_absolute_url(),
+            image=site_url() + hotel.hero_image.url if hotel.hero_image else None,
+            address=hotel.address,
+            city=hotel.city.name if hotel.city else "",
+            country=hotel.destination.country.name if hotel.destination_id else "",
+            latitude=hotel.latitude,
+            longitude=hotel.longitude,
+            telephone=hotel.phone,
+            email=hotel.email,
+            star_rating=hotel.star_rating,
+        ),
+    ]
+    context = {
+        "hotel": hotel,
+        "seo_title": str(_("%(hotel)s — rooms, rates and policies") % {"hotel": title}),
+        "seo_description": description,
+        "seo_image": site_url() + hotel.hero_image.url if hotel.hero_image else None,
+        "seo_image_alt": hotel.display_name if hotel.hero_image else None,
+        "seo_jsonld": jsonld(seo_payload),
         "room_offers": rooms_offers,
         "room_types": room_types,
         "check_in": check_in,

@@ -207,6 +207,9 @@ msgstr "সর্বস্বত্ব সংরক্ষিত।"
 msgid "All statuses"
 msgstr "সব অবস্থা"
 
+msgid "All types"
+msgstr "সব ধরন"
+
 msgid "Already registered?"
 msgstr "আগে থেকেই নিবন্ধিত?"
 
@@ -351,6 +354,9 @@ msgstr "/bn/-এ বাংলা লেখা কেবল সম্পাদক
 msgid "Bengali editorial review"
 msgstr "বাংলা সম্পাদকীয় পর্যালোচনা"
 
+msgid "Bengali name"
+msgstr "বাংলা নাম"
+
 msgid "Best season"
 msgstr "সেরা সময়"
 
@@ -477,6 +483,9 @@ msgstr "কম্বো (বহুদেশ)"
 msgid "Compare Atlas hotels and resorts with live room availability, meal plans and per-night pricing."
 msgstr "সরাসরি রুমের প্রাপ্যতা, খাবারের প্ল্যান ও প্রতি রাতের মূল্যসহ Atlas-এর হোটেল ও রিসোর্ট তুলনা করুন।"
 
+msgid "Complete"
+msgstr "সম্পূর্ণ"
+
 msgid "Complete your payment"
 msgstr "পেমেন্ট সম্পন্ন করুন"
 
@@ -494,6 +503,9 @@ msgstr "যোগাযোগ ও অবস্থান"
 
 msgid "Content"
 msgstr "বিষয়বস্তু"
+
+msgid "Content completeness audit"
+msgstr "কন্টেন্ট সম্পূর্ণতা অডিট"
 
 msgid "Continue"
 msgstr "চালিয়ে যান"
@@ -738,6 +750,9 @@ msgstr "নির্বাচিত প্যাকেজ"
 msgid "Featured travel guides"
 msgstr "নির্বাচিত ভ্রমণ গাইড"
 
+msgid "Filter"
+msgstr "ফিল্টার"
+
 msgid "Filtered guides"
 msgstr "ফিল্টার করা গাইড"
 
@@ -804,6 +819,9 @@ msgstr "গাইড ট্যাগ"
 msgid "Guide tags"
 msgstr "গাইড ট্যাগ"
 
+msgid "Guides"
+msgstr "গাইড"
+
 msgid "Guides for this trip"
 msgstr "এই ভ্রমণের গাইড"
 
@@ -869,6 +887,9 @@ msgstr "ফ্লাইট রুটসহ দৃষ্টান্তমূল�
 
 msgid "Included"
 msgstr "অন্তর্ভুক্ত"
+
+msgid "Incomplete"
+msgstr "অসম্পূর্ণ"
 
 msgid "International"
 msgstr "আন্তর্জাতিক"
@@ -947,6 +968,27 @@ msgstr "খাবার"
 
 msgid "Member since"
 msgstr "সদস্য হয়েছেন"
+
+msgid "Meta title and description improve search results. Leave them blank to fall back to the destination name and description. Warnings only: missing metadata does not block activation."
+msgstr "মেটা শিরোনাম ও বিবরণ অনুসন্ধান ফলাফল উন্নত করে। গন্তব্যের নাম ও বিবরণে ফিরে যেতে খালি রাখুন। শুধু সতর্কতা: মেটাডেটা অনুপস্থিত হলেও সক্রিয়করণ ব্লক হয় না।"
+
+msgid "Meta title and description improve search results. Leave them blank to fall back to the package name and summary. Warnings only: missing metadata does not block publication."
+msgstr "মেটা শিরোনাম ও বিবরণ অনুসন্ধান ফলাফল উন্নত করে। প্যাকেজের নাম ও সারাংশে ফিরে যেতে খালি রাখুন। শুধু সতর্কতা: মেটাডেটা অনুপস্থিত হলেও প্রকাশ ব্লক হয় না।"
+
+msgid "Missing any SEO field"
+msgstr "যেকোনো SEO ক্ষেত্র অনুপস্থিত"
+
+msgid "Missing content"
+msgstr "কন্টেন্ট অনুপস্থিত"
+
+msgid "Missing hero image"
+msgstr "হিরো ছবি অনুপস্থিত"
+
+msgid "Missing meta description"
+msgstr "মেটা বিবরণ অনুপস্থিত"
+
+msgid "Missing meta title"
+msgstr "মেটা শিরোনাম অনুপস্থিত"
 
 msgid "Most read"
 msgstr "সর্বাধিক পঠিত"
@@ -1034,6 +1076,9 @@ msgstr "এই গন্তব্যের সাথে কোনো প্র�
 
 msgid "No quote requests yet."
 msgstr "এখনো কোনো কোটেশন অনুরোধ নেই।"
+
+msgid "No records found."
+msgstr "কোনো রেকর্ড পাওয়া যায়নি।"
 
 msgid "No results found"
 msgstr "কোনো ফলাফল পাওয়া যায়নি"
@@ -1335,6 +1380,9 @@ msgstr "গাইড পড়ুন"
 msgid "Read more"
 msgstr "আরও পড়ুন"
 
+msgid "Read-only staff audit. No content, status or publication state is changed."
+msgstr "শুধুমাত্র পড়ার জন্য স্টাফ অডিট। কোনো কন্টেন্ট, স্ট্যাটাস বা প্রকাশনার অবস্থা বদলায় না।"
+
 msgid "Reading time"
 msgstr "পড়ার সময়"
 
@@ -1446,6 +1494,12 @@ msgstr "বাংলাদেশ থেকে রুট"
 msgid "SEO"
 msgstr "SEO"
 
+msgid "SEO completeness"
+msgstr "SEO সম্পূর্ণতা"
+
+msgid "SEO metadata"
+msgstr "SEO মেটাডেটা"
+
 msgid "Safe HTML only: headings, paragraphs, lists, links, emphasis and blockquotes. Scripts, iframes, styles and event handlers are removed."
 msgstr "কেবল নিরাপদ HTML: শিরোনাম, অনুচ্ছেদ, তালিকা, লিংক, গুরুত্ব ও উদ্ধৃতি। স্ক্রিপ্ট, আইফ্রেম, স্টাইল ও ইভেন্ট হ্যান্ডলার সরিয়ে দেওয়া হয়।"
 
@@ -1478,6 +1532,9 @@ msgstr "আগে গন্তব্যটি সংরক্ষণ করুন
 
 msgid "Save your recovery codes"
 msgstr "আপনার রিকভারি কোড সংরক্ষণ করুন"
+
+msgid "Schema enhancements required"
+msgstr "স্কিমা উন্নয়ন প্রয়োজন"
 
 msgid "Scope"
 msgstr "পরিধি"
@@ -1797,6 +1854,9 @@ msgstr "এই লিংকের মেয়াদ শেষ"
 msgid "This package has a published version; content cannot change: %(fields)s. Create a new version instead."
 msgstr "এই প্যাকেজের একটি প্রকাশিত সংস্করণ আছে; বিষয়বস্তু পরিবর্তন করা যাবে না: %(fields)s। বদলে নতুন সংস্করণ তৈরি করুন।"
 
+msgid "This package has no version to preview."
+msgstr "এই প্যাকেজের কোনো সংস্করণ প্রিভিউ করার নেই।"
+
 msgid "This package is not available for booking yet."
 msgstr "এই প্যাকেজ এখনো বুকিংয়ের জন্য প্রস্তুত নয়।"
 
@@ -2094,6 +2154,9 @@ msgstr "চেকআউট"
 msgid "children"
 msgstr "শিশু"
 
+msgid "complete"
+msgstr "সম্পূর্ণ"
+
 msgid "customer profile"
 msgstr "গ্রাহক প্রোফাইল"
 
@@ -2133,8 +2196,14 @@ msgstr "গাইড"
 msgid "h"
 msgstr "ঘণ্টা"
 
+msgid "hero image"
+msgstr "হিরো ছবি"
+
 msgid "hotels"
 msgstr "হোটেল"
+
+msgid "incomplete"
+msgstr "অসম্পূর্ণ"
 
 msgid "infants up to"
 msgstr "শিশুর সর্বোচ্চ বয়স"
@@ -2147,6 +2216,12 @@ msgstr "লগইন প্রচেষ্টা"
 
 msgid "login attempts"
 msgstr "লগইন প্রচেষ্টা"
+
+msgid "meta description"
+msgstr "মেটা বিবরণ"
+
+msgid "meta title"
+msgstr "মেটা শিরোনাম"
 
 msgid "min"
 msgstr "মিনিট"

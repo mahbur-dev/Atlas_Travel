@@ -199,6 +199,75 @@ def product_offer(*, name: str, description: str, url: str, price, currency: str
     return payload
 
 
+def lodging_business(*, name: str, description: str, url: str, image: str | None = None,
+                    address: str = "", city: str = "", country: str = "",
+                    latitude=None, longitude=None, telephone: str = "",
+                    email: str = "", star_rating=None) -> dict:
+    """Structured data for a hotel detail page, using only stored facts."""
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "LodgingBusiness",
+        "name": name,
+        "description": (description or "")[:500],
+        "url": absolute(url),
+    }
+    if image:
+        payload["image"] = image
+    address_payload = {}
+    if address:
+        address_payload["streetAddress"] = address
+    if city:
+        address_payload["addressLocality"] = city
+    if country:
+        address_payload["addressCountry"] = country
+    if address_payload:
+        address_payload["@type"] = "PostalAddress"
+        payload["address"] = address_payload
+    if latitude is not None and longitude is not None:
+        payload["geo"] = {
+            "@type": "GeoCoordinates",
+            "latitude": str(latitude),
+            "longitude": str(longitude),
+        }
+    if telephone:
+        payload["telephone"] = telephone
+    if email:
+        payload["email"] = email
+    if star_rating is not None:
+        payload["starRating"] = {
+            "@type": "Rating",
+            "ratingValue": str(star_rating),
+        }
+    return payload
+
+
+def tourist_trip(*, name: str, description: str, url: str,
+                 itinerary: list[dict] | None = None, image: str | None = None) -> dict:
+    """Structured data for a package itinerary, using only stored day data."""
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "TouristTrip",
+        "name": name,
+        "description": (description or "")[:500],
+        "url": absolute(url),
+    }
+    if image:
+        payload["image"] = image
+    if itinerary:
+        items = []
+        for index, day in enumerate(itinerary, start=1):
+            item = {
+                "@type": "ListItem",
+                "position": index,
+                "name": (day.get("title") or f"Day {day.get('number', index)}")[:120],
+            }
+            if day.get("description"):
+                item["description"] = str(day["description"])[:300]
+            items.append(item)
+        payload["itinerary"] = {"@type": "ItemList", "itemListElement": items}
+    return payload
+
+
 def view_url(viewname: str, **kwargs) -> str:
     """Reverse with the active language so alternates stay consistent."""
     return reverse(viewname, kwargs=kwargs or None)

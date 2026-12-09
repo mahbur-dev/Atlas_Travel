@@ -5,6 +5,7 @@ import uuid
 from datetime import date
 
 from django.contrib import messages
+from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Q
@@ -15,12 +16,12 @@ from django.views.decorators.http import require_POST
 
 from apps.bookings.models import Booking
 from apps.bookings.services import create_package_booking
-from django.core.exceptions import ValidationError
+from django.core.exceptions import PermissionDenied, ValidationError
 
 from apps.core.business_time import business_today
 from apps.core.exceptions import DepartureOnRequest, InsufficientInventory, PriceBookNotFound
 from apps.core.i18n import localized
-from apps.core.seo import breadcrumbs, jsonld, product_offer, site_url
+from apps.core.seo import breadcrumbs, jsonld, product_offer, site_url, tourist_trip
 from apps.destinations.models import Destination
 from apps.pricing.models import PriceSegment
 
@@ -171,7 +172,9 @@ def package_detail(request, slug: str):
     description = localized(package.meta_description, "") or summary or localized(
         package.description, package.description_bn
     )[:160]
+    itinerary = itinerary_days(version)
     offer_price = price["unit_price"] if priced else None
+    seo_title = package.meta_title.strip() or title
     seo_payload = [
         breadcrumbs([
             (str(_("Home")), "/"),
@@ -193,6 +196,19 @@ def package_detail(request, slug: str):
             available=bool(selected_departure.is_bookable),
             category=str(_("Travel package")),
         ))
+    # TouristTrip structured data from the existing itinerary (Phase 03C).
+    if itinerary:
+        seo_payload.append(tourist_trip(
+            name=title,
+            description=description,
+            url=package.get_absolute_url(),
+            itinerary=[
+                {"number": entry["number"], "title": entry["title"],
+                 "description": entry["description"]}
+                for entry in itinerary
+            ],
+            image=site_url() + package.hero_image.url if package.hero_image else None,
+        ))
 
     from apps.cms.services import guides_for_package
 
@@ -201,7 +217,7 @@ def package_detail(request, slug: str):
         "version": version,
         "related_guides": list(guides_for_package(package, limit=3)),
         "days": version.days.all(),
-        "itinerary_days": itinerary_days(version),
+        "itinerary_days": itinerary,
         "hotel_components": version.hotel_components.select_related("hotel", "room_type"),
         "departures": departures,
         "selected_departure": selected_departure,
@@ -214,10 +230,11 @@ def package_detail(request, slug: str):
         # One token per rendered booking form: a double submit replays the
         # booking instead of creating a second one.
         "idempotency_key": uuid.uuid4().hex,
-        "seo_title": title,
+        "seo_title": seo_title,
         "seo_description": description,
         "seo_type": "product",
         "seo_image": site_url() + package.hero_image.url if package.hero_image else None,
+        "seo_image_alt": package.display_name if package.hero_image else None,
         "seo_jsonld": jsonld(seo_payload),
     })
 
@@ -290,3 +307,66 @@ def book_package(request, slug: str):
 
     messages.success(request, _("Booking %(reference)s created. Complete payment to confirm.") % {"reference": booking.reference})
     return redirect("bookings:pay", reference=booking.reference)
+
+
+@staff_member_required
+def package_preview(request, public_id: str):
+    """Staff-only preview of an unpublished package; never indexed."""
+    if not (
+        request.user.has_perm("packages.change_package")
+        or request.user.has_perm("packages.view_package")
+        or request.user.is_superuser
+    ):
+        raise PermissionDenied("Package preview requires package access.")
+    package = get_object_or_404(
+        Package.objects.prefetch_related(
+            "destinations", "current_version__days",
+            "current_version__hotel_components__hotel",
+            "current_version__hotel_components__room_type",
+        ),
+        public_id=public_id,
+    )
+    version = package.current_version
+    if version is None:
+        version = package.versions.order_by("-version_number").first()
+    if version is None:
+        messages.error(request, _("This package has no version to preview."))
+        return redirect("packages:list")
+
+    from apps.cms.services import guides_for_package
+
+    related_guides = list(guides_for_package(package, limit=3))
+    itinerary = itinerary_days(version)
+    hotel_components = version.hotel_components.select_related("hotel", "room_type")
+    title = localized(package.name, package.name_bn)
+    summary = localized(package.summary, package.summary_bn)
+    description = localized(package.meta_description, "") or summary or localized(
+        package.description, package.description_bn
+    )[:160]
+    seo_title = package.meta_title.strip() or title
+
+    return render(request, "packages/detail.html", {
+        "package": package,
+        "version": version,
+        "related_guides": related_guides,
+        "days": version.days.all(),
+        "itinerary_days": itinerary,
+        "hotel_components": hotel_components,
+        "departures": version.departures.all(),
+        "selected_departure": None,
+        "price": None,
+        "priced": False,
+        "coverage_missing": False,
+        "sold_out": False,
+        "capacity": None,
+        "max_parties": 9,
+        "idempotency_key": uuid.uuid4().hex,
+        "preview": True,
+        "seo_title": seo_title,
+        "seo_description": description,
+        "seo_type": "product",
+        "seo_image": site_url() + package.hero_image.url if package.hero_image else None,
+        "seo_image_alt": package.display_name if package.hero_image else None,
+        "seo_robots": "noindex,nofollow",
+        "seo_jsonld": "",
+    })

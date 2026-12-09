@@ -1,0 +1,66 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ seo_title }}{% endblock %}
+{% block robots %}{{ seo_robots }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3 mb-3">{% trans "Content completeness audit" %}</h1>
+  <p class="atlas-muted mb-3">{% trans "Read-only staff audit. No content, status or publication state is changed." %}</p>
+  <div class="d-flex gap-3 mb-3">
+    <span class="badge text-bg-warning">{{ incomplete_count }} {% trans "incomplete" %}</span>
+    <span class="badge text-bg-success">{{ complete_count }} {% trans "complete" %}</span>
+  </div>
+  <form method="get" class="mb-3 d-flex gap-2">
+    <select name="type" class="form-select form-select-sm" style="max-width:200px">
+      <option value="all" {% if type_filter == "all" %}selected{% endif %}>{% trans "All types" %}</option>
+      <option value="destination" {% if type_filter == "destination" or type_filter == "destinations" %}selected{% endif %}>{% trans "Destinations" %}</option>
+      <option value="package" {% if type_filter == "package" or type_filter == "packages" %}selected{% endif %}>{% trans "Packages" %}</option>
+      <option value="guide" {% if type_filter == "guide" or type_filter == "guides" %}selected{% endif %}>{% trans "Guides" %}</option>
+    </select>
+    <button class="btn btn-sm btn-atlas-primary" type="submit">{% trans "Filter" %}</button>
+  </form>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle">
+      <thead>
+        <tr>
+          <th>{% trans "Type" %}</th>
+          <th>{% trans "Name" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th>{% trans "Missing content" %}</th>
+          <th>{% trans "Schema enhancements required" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td>{{ row.kind }}</td>
+          <td>{{ row.name }}</td>
+          <td>
+            {% if row.incomplete %}
+              <span class="badge text-bg-warning">{% trans "Incomplete" %}</span>
+            {% else %}
+              <span class="badge text-bg-success">{% trans "Complete" %}</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if row.missing %}
+              {{ row.missing|join:", " }}
+            {% else %}
+              <span class="atlas-muted">—</span>
+            {% endif %}
+          </td>
+          <td class="small atlas-muted">
+            {% if row.schema_gaps %}
+              {{ row.schema_gaps|join:", " }}
+            {% else %}
+              —
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="atlas-muted">{% trans "No records found." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

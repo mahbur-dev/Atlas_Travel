@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% load i18n humanize %}
 {% block title %}{{ seo_title }}{% endblock %}
 {% block content %}
+{% if preview %}<div class="alert alert-warning rounded-0 mb-0" role="status"><div class="container"><strong>{% trans "Staff preview" %}</strong> — {% trans "this page is not public and is excluded from search engines." %}</div></div>{% endif %}
 {% if destination.hero_image %}
 <section class="atlas-hero atlas-hero--media">
   <div class="atlas-hero-media">

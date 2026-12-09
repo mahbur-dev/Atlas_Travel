@@ -3,13 +3,16 @@ from __future__ import annotations
 
 from django.contrib import admin, messages
 from django.core.exceptions import ValidationError
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.urls import reverse
 from django.utils.html import format_html
+from django.utils.translation import gettext_lazy as _
 
 from apps.core.admin_mixins import InternalCostAdminMixin
+from apps.core.services import record_audit
 
 from .immutability import IMMUTABLE_VERSION_STATUSES, PACKAGE_CONTENT_FIELDS
+from .forms import PackageAdminForm
 from .models import (
     CostSheetStatus,
     Package,
@@ -101,18 +104,46 @@ class PackageCategoryAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ("name",)}
 
 
+class MissingPackageSeoFilter(admin.SimpleListFilter):
+    title = _("SEO metadata")
+    parameter_name = "seo"
+
+    def lookups(self, request, model_admin):
+        return [
+            ("missing_title", _("Missing meta title")),
+            ("missing_description", _("Missing meta description")),
+            ("missing_any", _("Missing any SEO field")),
+            ("missing_hero", _("Missing hero image")),
+        ]
+
+    def queryset(self, request, queryset):
+        value = self.value()
+        if value == "missing_title":
+            return queryset.filter(meta_title="")
+        if value == "missing_description":
+            return queryset.filter(meta_description="")
+        if value == "missing_any":
+            return queryset.filter(Q(meta_title="") | Q(meta_description=""))
+        if value == "missing_hero":
+            return queryset.filter(hero_image="")
+        return queryset
+
+
 @admin.register(Package)
 class PackageAdmin(admin.ModelAdmin):
+    form = PackageAdminForm
     list_display = ("name", "code", "category", "package_type", "status", "current_version",
-                    "versions_count", "from_price_display", "is_featured")
-    list_filter = ("status", "package_type", "category", "is_featured")
+                    "versions_count", "from_price_display", "is_featured",
+                    "seo_completeness_display")
+    list_filter = ("status", "package_type", "category", "is_featured",
+                   MissingPackageSeoFilter)
     search_fields = ("name", "code", "summary")
     prepopulated_fields = {"slug": ("name",)}
     autocomplete_fields = ("destinations",)
     # Status and the live version are owned by PackageVersion.publish(); editing
     # them by hand could expose an unpublished draft (audit finding E).
     readonly_fields = ("public_id", "status", "current_version", "published_at",
-                       "created_at", "updated_at")
+                       "created_at", "updated_at", "seo_completeness")
     fieldsets = (
         ("Identity", {"fields": ("name", "name_bn", "slug", "code", "category",
                                  "package_type", "summary", "hero_image")}),
@@ -121,12 +152,73 @@ class PackageAdmin(admin.ModelAdmin):
                                 "cancellation_policy")}),
         ("Publishing", {"fields": ("status", "current_version", "destinations",
                                    "is_featured", "sort_order", "published_at")}),
-        ("SEO", {"fields": ("meta_title", "meta_description")}),
+        ("SEO", {"fields": ("meta_title", "meta_description", "seo_completeness"),
+                 "description": _(
+                     "Meta title and description improve search results. Leave them "
+                     "blank to fall back to the package name and summary. Warnings "
+                     "only: missing metadata does not block publication."
+                 )}),
         ("Audit", {"fields": ("public_id", "created_at", "updated_at")}),
     )
 
+    @admin.display(description=_("SEO completeness"))
+    def seo_completeness(self, obj):
+        if not obj or not obj.pk:
+            return "—"
+        missing = []
+        if not (obj.meta_title or "").strip():
+            missing.append(str(_("meta title")))
+        if not (obj.meta_description or "").strip():
+            missing.append(str(_("meta description")))
+        if not obj.hero_image:
+            missing.append(str(_("hero image")))
+        if not (obj.name_bn or "").strip():
+            missing.append(str(_("Bengali name")))
+        if missing:
+            return format_html(
+                '<span class="text-warning">{}: {}</span>',
+                _("Incomplete"), ", ".join(missing),
+            )
+        return format_html('<span class="text-success">{}</span>', _("Complete"))
+
+    @admin.display(description=_("SEO"))
+    def seo_completeness_display(self, obj):
+        missing = []
+        if not (obj.meta_title or "").strip():
+            missing.append("title")
+        if not (obj.meta_description or "").strip():
+            missing.append("description")
+        if not obj.hero_image:
+            missing.append("image")
+        return ", ".join(missing) if missing else "OK"
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        record_audit(
+            actor=request.user,
+            action="packages.package." + ("create" if not change else "update"),
+            entity=obj,
+            summary=("Created" if not change else "Updated") + f" package: {obj.name}"[:255],
+            after={
+                "name": obj.name,
+                "status": obj.status,
+                "has_meta_title": bool((obj.meta_title or "").strip()),
+                "has_meta_description": bool((obj.meta_description or "").strip()),
+                "has_hero_image": bool(obj.hero_image),
+            },
+            request=request,
+        )
+
     def get_queryset(self, request):
         return super().get_queryset(request).annotate(_versions=Count("versions"))
+
+    def get_prepopulated_fields(self, request, obj=None):
+        """Disable slug prepopulation once content is frozen (slug becomes readonly)."""
+        if obj is not None and obj.versions.filter(
+            status__in=IMMUTABLE_VERSION_STATUSES
+        ).exists():
+            return {}
+        return super().get_prepopulated_fields(request, obj)
 
     def get_readonly_fields(self, request, obj=None):
         """Freeze customer-visible content once a version is published or archived.
@@ -200,6 +292,14 @@ class PackageVersionAdmin(admin.ModelAdmin):
                 self.message_user(request, f"{version}: {' '.join(exc.messages)}",
                                   messages.ERROR)
             else:
+                record_audit(
+                    actor=request.user,
+                    action="packages.version.publish",
+                    entity=version,
+                    summary=f"Published version: {version}"[:255],
+                    after={"status": version.status, "package": version.package.slug},
+                    request=request,
+                )
                 published += 1
         self.message_user(request, f"{published} version(s) published.", messages.SUCCESS)
 
@@ -214,6 +314,14 @@ class PackageVersionAdmin(admin.ModelAdmin):
                 self.message_user(request, f"{version}: {' '.join(exc.messages)}",
                                   messages.ERROR)
             else:
+                record_audit(
+                    actor=request.user,
+                    action="packages.version.archive",
+                    entity=version,
+                    summary=f"Archived version: {version}"[:255],
+                    after={"status": version.status},
+                    request=request,
+                )
                 archived += 1
         self.message_user(request, f"{archived} version(s) archived.", messages.SUCCESS)
 
