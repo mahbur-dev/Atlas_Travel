@@ -104,6 +104,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "apps.accounts.middleware.MFAEnforcementMiddleware",
+    "apps.accounts.middleware.MustChangePasswordMiddleware",
     "apps.accounts.session_policy.SessionPolicyMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
@@ -206,7 +207,10 @@ CSRF_COOKIE_HTTPONLY = False  # HTMX reads the token from the DOM
 CSRF_COOKIE_SAMESITE = "Lax"
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"
-X_FRAME_OPTIONS = "SAMEORIGIN"
+# Nothing in the storefront, the portal or the admin is framed. Production
+# refuses all framing (clickjacking, security.W019); development keeps
+# SAMEORIGIN so local tooling can embed pages.
+X_FRAME_OPTIONS = "DENY" if IS_PROD else "SAMEORIGIN"
 
 # TLS is normally terminated by the proxy. Only trust its forwarding header when
 # the deployment explicitly says the proxy is trusted (SECURITY.md §3).
@@ -501,7 +505,33 @@ ATLAS = {
         os.environ.get("API_WEBHOOK_TOLERANCE_SECONDS", "300")
     ),
     "MAX_HOTEL_NIGHTS": int(os.environ.get("MAX_HOTEL_NIGHTS", "30")),
+    # WhatsApp Business Platform (Cloud API). Disabled by default: no provider
+    # account or credential exists yet, so the transport runs in dry-run mode
+    # once ENABLED is true and no ACCESS_TOKEN is present.
+    "WHATSAPP": {
+        "ENABLED": env_bool("WHATSAPP_ENABLED", False),
+        "API_VERSION": os.environ.get("WHATSAPP_API_VERSION", "v23.0"),
+        "PHONE_NUMBER_ID": os.environ.get("WHATSAPP_PHONE_NUMBER_ID", ""),
+        "BUSINESS_ACCOUNT_ID": os.environ.get("WHATSAPP_BUSINESS_ACCOUNT_ID", ""),
+        "ACCESS_TOKEN": os.environ.get("WHATSAPP_ACCESS_TOKEN", ""),
+        "APP_SECRET": os.environ.get("WHATSAPP_APP_SECRET", ""),
+        "WEBHOOK_VERIFY_TOKEN": os.environ.get("WHATSAPP_WEBHOOK_VERIFY_TOKEN", ""),
+        "SUPPORT_NUMBER": os.environ.get("WHATSAPP_SUPPORT_NUMBER", ""),
+        "DEFAULT_COUNTRY_CODE": os.environ.get("WHATSAPP_DEFAULT_COUNTRY_CODE", "880"),
+        "AUTH_TEMPLATE": os.environ.get("WHATSAPP_AUTH_TEMPLATE", "atlas_verification_code"),
+        "CONSENT_VERSION": os.environ.get("WHATSAPP_CONSENT_VERSION", "2026-12"),
+        "OTP_TTL_SECONDS": int(os.environ.get("WHATSAPP_OTP_TTL_SECONDS", "300")),
+        "OTP_MAX_ATTEMPTS": int(os.environ.get("WHATSAPP_OTP_MAX_ATTEMPTS", "5")),
+        "OTP_RESEND_SECONDS": int(os.environ.get("WHATSAPP_OTP_RESEND_SECONDS", "60")),
+        "OTP_MAX_PER_DAY": int(os.environ.get("WHATSAPP_OTP_MAX_PER_DAY", "10")),
+    },
     "SANDBOX_SECRET": os.environ.get("SANDBOX_SECRET", "dev-sandbox-secret"),
+    # Legal documents. Empty until the owner supplies approved text and a URL.
+    # The templates only render a link when a value is present, so the site
+    # never shows a dead or invented policy page.
+    "TERMS_URL": os.environ.get("ATLAS_TERMS_URL", ""),
+    "PRIVACY_URL": os.environ.get("ATLAS_PRIVACY_URL", ""),
+    "REFUND_POLICY_URL": os.environ.get("ATLAS_REFUND_POLICY_URL", ""),
 }
 
 # ---------------------------------------------------------------------------

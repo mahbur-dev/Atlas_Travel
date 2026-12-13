@@ -41,3 +41,11 @@ qa/test-results/
 # Per-phase delivery archives stay in the workspace (deliverables, not source).
 atlas-*.zip
 atlas-*.sha256
+# Local release-candidate delivery archives (large binaries; never commit).
+ATLAS_*RELEASE_CANDIDATE*.zip
+ATLAS_*RELEASE_CANDIDATE*.sha256
+
+# B2C QA artifacts, database dumps and delivery archives (local only).
+qa_artifacts/
+dump.rdb
+DELIVERY/

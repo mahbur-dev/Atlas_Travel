@@ -99,6 +99,13 @@ def create_request(*, data: dict, customer=None, agency=None,
         return existing
     record_audit(actor=customer, action="quote.requested", entity=request,
                  summary=f"Quote request {request.reference}")
+    # Same transactional outbox as bookings: the customer is told the enquiry
+    # arrived, and the notification cannot block or undo the request.
+    from apps.core.models import OutboxEvent
+
+    OutboxEvent.objects.create(
+        event_type="enquiry.received", payload={"quote_request": request.reference}
+    )
     return request
 
 
@@ -144,6 +151,11 @@ def create_quote(*, request: QuoteRequest, items: list[dict], valid_days: int = 
     request.save(update_fields=["status", "updated_at"])
     record_audit(actor=actor, action="quote.proposed", entity=quote,
                  summary=f"Quote {quote.reference} proposed at {quote.total_amount}")
+    from apps.core.models import OutboxEvent
+
+    OutboxEvent.objects.create(
+        event_type="quote.proposed", payload={"quote": quote.reference}
+    )
     return quote
 
 

@@ -1,13 +1,14 @@
 {% extends "base.html" %}{% load i18n %}
 {% block title %}{{ seo_title }}{% endblock %}
 {% block content %}
-<section class="atlas-hero atlas-destination-hero-fallback">
-  <div class="container py-5">
-    <p class="atlas-eyebrow mb-2">{% trans "Travel guides" %}</p>
+<section class="atlas-hero atlas-hero--sm">
+  <div class="container">
+    <div class="atlas-page-head">
+    <span class="atlas-kicker">{% trans "Travel journal" %}</span>
     <div class="row align-items-end g-3">
       <div class="col-lg-8">
-        <h1 class="display-6 fw-bold mb-2">{% trans "Travel guides for real trips" %}</h1>
-        <p class="lead atlas-muted mb-0">
+        <h1>{% trans "Travel guides for real trips" %}</h1>
+        <p class="atlas-lede mb-0">
           {% trans "Destination guides, practical tips and travel experiences that connect to packages you can book." %}
         </p>
       </div>
@@ -21,6 +22,7 @@
           </div>
         </form>
       </div>
+    </div>
     </div>
 
     {% if categories %}

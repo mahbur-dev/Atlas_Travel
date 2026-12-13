@@ -16,42 +16,36 @@
 {% endif %}
 
 <article>
-  {% if guide.hero_image %}
-    <div class="atlas-guide-hero">
-      <img src="{{ guide.hero_image.url }}"
-           alt="{{ guide.display_hero_alt|default:guide.display_title }}"
-           width="1600" height="900">
-    </div>
-  {% endif %}
-
-  <div class="container py-4 py-lg-5">
-    <nav aria-label="breadcrumb">
-      <ol class="breadcrumb small">
-        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
-        <li class="breadcrumb-item"><a href="{% url 'guides:list' %}">{% trans "Travel guides" %}</a></li>
-        {% if guide.category %}
-          <li class="breadcrumb-item"><a href="{{ guide.category.get_absolute_url }}">{{ guide.category.display_name }}</a></li>
-        {% endif %}
-        <li class="breadcrumb-item active" aria-current="page">{{ guide.display_title }}</li>
-      </ol>
-    </nav>
-
-    <div class="row g-4">
-      <div class="col-lg-8">
-        <header class="mb-4">
-          <div class="d-flex flex-wrap gap-2 mb-2">
-            <span class="atlas-chip">{{ guide.category.display_name }}</span>
-            {% if guide.reading_minutes %}<span class="atlas-chip">{{ guide.reading_minutes }} {% trans "min read" %}</span>{% endif %}
-          </div>
-          <h1 class="display-6 fw-bold mb-3">{{ guide.display_title }}</h1>
-          <p class="lead atlas-muted">{{ guide.display_excerpt }}</p>
-          <p class="small atlas-muted mb-0">
+  <header class="atlas-hero atlas-hero--sm">
+    <div class="container">
+      <div class="atlas-hero-inner">
+        <div class="atlas-hero-copy">
+          <nav aria-label="{% trans 'Breadcrumb' %}">
+            <ol class="atlas-breadcrumb">
+              <li><a href="{% url 'guides:list' %}">{% trans "Travel guides" %}</a></li>
+              {% if guide.category %}<li><a href="{{ guide.category.get_absolute_url }}">{{ guide.category.display_name }}</a></li>{% endif %}
+            </ol>
+          </nav>
+          <span class="atlas-kicker">{% if guide.category %}{{ guide.category.display_name }}{% endif %}{% if guide.reading_minutes %} · {{ guide.reading_minutes }} {% trans "min read" %}{% endif %}</span>
+          <h1>{{ guide.display_title }}</h1>
+          <p class="atlas-lede">{{ guide.display_excerpt }}</p>
+          <p class="small atlas-muted mb-0 mt-3">
             {% trans "By" %} {{ guide.author_name }}
             {% if guide.published_at %} · {{ guide.published_at|date:"d M Y" }}{% endif %}
             {% if guide.updated_at %} · {% trans "Updated" %} {{ guide.updated_at|date:"d M Y" }}{% endif %}
           </p>
-        </header>
+        </div>
+        <figure class="atlas-hero-cover m-0">
+          {% include "partials/_plate.html" with image=guide.hero_image alt=guide.display_hero_alt|default:guide.display_title kicker=guide.category.display_name title=guide.display_title %}
+          <figcaption>{{ guide.display_title }}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
 
+  <div class="container atlas-section">
+    <div class="row g-4">
+      <div class="col-lg-8">
         <div class="atlas-prose">
           {{ guide.display_body|safe }}
         </div>

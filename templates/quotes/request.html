@@ -27,8 +27,8 @@
             <div class="col-md-6"><label class="form-label" for="destination">{% trans "Destination" %}</label>
               <select id="destination" name="destination" class="form-select"><option value="">{% trans "Not sure yet" %}</option>{% for d in destinations %}<option value="{{ d.pk }}">{{ d.name }}</option>{% endfor %}</select></div>
             <div class="col-md-6"><label class="form-label" for="currency">{% trans "Currency" %}</label><select id="currency" name="currency" class="form-select"><option>BDT</option><option>USD</option><option>EUR</option></select></div>
-            <div class="col-md-6"><label class="form-label" for="travel_date">{% trans "Travel date" %}</label><input id="travel_date" type="date" name="travel_date" class="form-control"></div>
-            <div class="col-md-6"><label class="form-label" for="return_date">{% trans "Return date" %}</label><input id="return_date" type="date" name="return_date" class="form-control"></div>
+            <div class="col-md-6"><label class="form-label" for="travel_date">{% trans "Travel date" %}</label><input id="travel_date" type="date" name="travel_date" class="form-control" value="{{ initial_travel_date }}"></div>
+            <div class="col-md-6"><label class="form-label" for="return_date">{% trans "Return date" %}</label><input id="return_date" type="date" name="return_date" class="form-control" value="{{ initial_return_date }}"></div>
             <div class="col-4"><label class="form-label" for="adults">{% trans "Adults" %}</label><input id="adults" type="number" min="1" name="adults" value="2" class="form-control"></div>
             <div class="col-4"><label class="form-label" for="children">{% trans "Children" %}</label><input id="children" type="number" min="0" name="children" value="0" class="form-control"></div>
             <div class="col-4"><label class="form-label" for="budget_amount">{% trans "Budget" %}</label><input id="budget_amount" name="budget_amount" class="form-control" inputmode="numeric"></div>

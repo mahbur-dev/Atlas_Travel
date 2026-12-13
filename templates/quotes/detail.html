@@ -1,47 +1,84 @@
 {% extends "base.html" %}{% load i18n %}
 {% block title %}{{ request_obj.reference }}{% endblock %}
 {% block content %}
-<div class="container py-5">
-  <div class="row g-4">
-    <div class="col-lg-8">
-      <p class="atlas-eyebrow mb-1">{% trans "Quote request" %}</p>
-      <h1 class="h3">{{ request_obj.reference }}</h1>
-      <p class="atlas-muted">{{ request_obj.adults }} {% trans "adults" %}{% if request_obj.children %}, {{ request_obj.children }} {% trans "children" %}{% endif %}{% if request_obj.travel_date %} · {{ request_obj.travel_date|date:"d M Y" }}{% if request_obj.return_date %} → {{ request_obj.return_date|date:"d M Y" }}{% endif %}{% endif %}</p>
+<div class="container atlas-section">
+  <nav aria-label="{% trans 'Breadcrumb' %}" class="mb-3">
+    <ol class="breadcrumb small mb-0">
+      <li class="breadcrumb-item"><a href="{% url 'quotes:my_quotes' %}">{% trans "My Enquiries" %}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ request_obj.reference }}</li>
+    </ol>
+  </nav>
+
+  <div class="atlas-page-head" style="padding-top:0;">
+    <span class="atlas-kicker">{% trans "Quote request" %}</span>
+    <h1 class="mb-1">{{ request_obj.reference }}</h1>
+    <p class="atlas-muted mb-0">{{ request_obj.adults }} {% trans "adults" %}{% if request_obj.children %}, {{ request_obj.children }} {% trans "children" %}{% endif %}{% if request_obj.travel_date %} · {{ request_obj.travel_date|date:"d M Y" }}{% if request_obj.return_date %} → {{ request_obj.return_date|date:"d M Y" }}{% endif %}{% endif %}</p>
+  </div>
+
+  <div class="atlas-detail-grid">
+    <div>
       {% if quote %}
-        <div class="atlas-card"><div class="atlas-card-body">
-          <div class="d-flex justify-content-between flex-wrap gap-2">
-            <h2 class="h6">{% trans "Proposal" %} v{{ quote.version_number }}</h2>
+        <section class="atlas-summary" aria-labelledby="quote-proposal">
+          <div class="atlas-summary-head d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+              <span class="atlas-kicker mb-1">{% trans "Proposal" %}</span>
+              <h2 id="quote-proposal" class="mb-0" style="font-size:1.35rem;">{% trans "Proposal" %} v{{ quote.version_number }}</h2>
+            </div>
             <span class="atlas-chip {% if quote.status == 'ACCEPTED' %}atlas-chip-ok{% elif quote.status == 'EXPIRED' or quote.status == 'REJECTED' %}atlas-chip-danger{% endif %}">{{ quote.get_status_display }}</span>
           </div>
-          {% if quote.notes %}<p class="small atlas-muted">{{ quote.notes }}</p>{% endif %}
-          <div class="table-responsive atlas-scroll-x"><table class="table table-sm atlas-table">
-            <thead><tr><th scope="col">{% trans "Item" %}</th><th scope="col" class="text-end">{% trans "Qty" %}</th><th scope="col" class="text-end">{% trans "Unit" %}</th><th scope="col" class="text-end">{% trans "Amount" %}</th></tr></thead>
-            <tbody>
-              {% for item in quote.items.all %}<tr><td>{{ item.description }}</td><td class="text-end">{{ item.quantity }}</td><td class="text-end">{{ item.unit_price }}</td><td class="text-end">{{ item.amount }}</td></tr>{% endfor %}
-            </tbody>
-            <tfoot>
-              <tr><th scope="row" colspan="3" class="text-end">{% trans "Subtotal" %}</th><td class="text-end">{{ quote.subtotal_amount }}</td></tr>
-              <tr><th scope="row" colspan="3" class="text-end">{% trans "Tax" %}</th><td class="text-end">{{ quote.tax_amount }}</td></tr>
-              <tr class="fw-bold"><th scope="row" colspan="3" class="text-end">{% trans "Total" %}</th><td class="text-end">{{ quote.total_amount }} {{ quote.currency }}</td></tr>
-            </tfoot>
-          </table></div>
-          <p class="small atlas-muted">{% trans "Valid until" %} {{ quote.valid_until|date:"d M Y" }}</p>
+          <div class="atlas-summary-body">
+            {% if quote.notes %}<p class="small atlas-muted">{{ quote.notes }}</p>{% endif %}
+            <div class="table-responsive atlas-scroll-x">
+              <table class="table table-sm atlas-table mb-0">
+                <thead><tr><th scope="col">{% trans "Item" %}</th><th scope="col" class="text-end">{% trans "Qty" %}</th><th scope="col" class="text-end">{% trans "Unit" %}</th><th scope="col" class="text-end">{% trans "Amount" %}</th></tr></thead>
+                <tbody>
+                  {% for item in quote.items.all %}<tr><td>{{ item.description }}</td><td class="text-end">{{ item.quantity }}</td><td class="text-end">{{ item.unit_price }}</td><td class="text-end">{{ item.amount }}</td></tr>{% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="atlas-summary-body pt-0">
+            <div class="atlas-summary-row"><span>{% trans "Subtotal" %}</span><span>{{ quote.subtotal_amount }}</span></div>
+            <div class="atlas-summary-row"><span>{% trans "Tax" %}</span><span>{{ quote.tax_amount }}</span></div>
+            <div class="atlas-summary-row atlas-summary-row--total"><span>{% trans "Total" %}</span><span>{{ quote.total_amount }} {{ quote.currency }}</span></div>
+            <p class="small atlas-muted mt-3">{% trans "Valid until" %} {{ quote.valid_until|date:"d M Y" }}</p>
+          </div>
           {% if quote.status == 'PROPOSED' and quote.valid_until >= today %}
-            <form method="post" action="{% url 'quotes:accept' quote.reference %}">{% csrf_token %}
-              <button class="btn btn-atlas-primary">{% trans "Accept this quote" %}</button>
-            </form>
+            <div class="atlas-summary-foot">
+              <form method="post" action="{% url 'quotes:accept' quote.reference %}">
+                {% csrf_token %}
+                <button class="btn btn-atlas-primary w-100">{% trans "Accept this quote" %}</button>
+              </form>
+            </div>
           {% elif quote.status == 'ACCEPTED' %}
-            <p class="small mb-0">{% trans "Accepted. Our team will issue the booking and payment link shortly." %}</p>
+            <div class="atlas-summary-foot">
+              <p class="small mb-0">{% trans "Accepted. Our team will issue the booking and payment link shortly." %}</p>
+            </div>
           {% endif %}
-        </div></div>
+        </section>
       {% else %}
-        <div class="alert alert-light border">{% trans "A travel designer is preparing your quote. You will get an email when it's ready." %}</div>
+        <div class="atlas-empty">
+          <h2>{% trans "Your quote is being prepared" %}</h2>
+          <p>{% trans "A travel designer is preparing your quote. You will get an email when it's ready." %}</p>
+          <a class="btn btn-atlas-secondary" href="{% url 'quotes:my_quotes' %}">{% trans "All enquiries" %}</a>
+        </div>
       {% endif %}
     </div>
-    <aside class="col-lg-4"><div class="atlas-card"><div class="atlas-card-body small">
-      <h2 class="h6">{% trans "Your brief" %}</h2>
-      <div class="atlas-muted">{{ request_obj.message|default:"—"|linebreaks }}</div>
-    </div></div></aside>
+
+    <aside class="atlas-rail">
+      <div class="atlas-summary">
+        <div class="atlas-summary-head">
+          <span class="atlas-kicker mb-1">{% trans "What you asked for" %}</span>
+          <h2 class="mb-0" style="font-size:1.25rem;">{% trans "Your brief" %}</h2>
+        </div>
+        <div class="atlas-summary-body small atlas-muted">
+          {{ request_obj.message|default:"—"|linebreaks }}
+        </div>
+        <div class="atlas-summary-foot">
+          <a class="btn btn-atlas-secondary w-100" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a>
+        </div>
+      </div>
+    </aside>
   </div>
 </div>
 {% endblock %}

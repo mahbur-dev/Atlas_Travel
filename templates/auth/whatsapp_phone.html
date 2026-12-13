@@ -1,0 +1,79 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "WhatsApp number" %}{% endblock %}
+{% block content %}
+<div class="container atlas-section">
+  <div class="atlas-auth" style="max-width:640px">
+    <p class="atlas-kicker">{% trans "Your account" %}</p>
+    <h1 class="mb-1">{% trans "WhatsApp number" %}</h1>
+    <p class="atlas-lede mb-4">{% trans "Verify the number we should use for booking and payment updates." %}</p>
+
+    {% if not state.available %}
+      <div class="atlas-empty mb-4" role="status">
+        <h2>{% trans "WhatsApp is not open yet" %}</h2>
+        <p>{% trans "We are finishing the WhatsApp connection. You can still use email for every update. Nothing is lost." %}</p>
+        <a class="btn btn-atlas-secondary" href="{% url 'accounts:settings' %}">{% trans "Back to account settings" %}</a>
+      </div>
+    {% endif %}
+
+    {% if state.verified_phone %}
+      <div class="atlas-card mb-4"><div class="atlas-card-body">
+        <h2 class="h6 mb-2">{% trans "Verified number" %}</h2>
+        <p class="mb-2"><strong>{{ state.verified_phone }}</strong>
+          {% if state.consent_active %}
+            <span class="atlas-chip atlas-chip-ok">{% trans "Opted in" %}</span>
+          {% else %}
+            <span class="atlas-chip">{% trans "Not opted in" %}</span>
+          {% endif %}
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          {% if state.consent_active %}
+            <form method="post" action="{% url 'accounts:whatsapp_opt_out' %}">
+              {% csrf_token %}
+              <button class="btn btn-outline-secondary" type="submit">{% trans "Stop WhatsApp messages" %}</button>
+            </form>
+          {% elif state.available %}
+            <form method="post" action="{% url 'accounts:whatsapp_opt_in' %}">
+              {% csrf_token %}
+              <button class="btn btn-atlas-primary" type="submit">{% trans "Start WhatsApp messages" %}</button>
+            </form>
+          {% endif %}
+        </div>
+      </div></div>
+    {% endif %}
+
+    {% if state.available %}
+      <div class="atlas-card"><div class="atlas-card-body">
+        <h2 class="h6 mb-3">
+          {% if state.verified_phone %}{% trans "Use a different number" %}{% else %}{% trans "Add your number" %}{% endif %}
+        </h2>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+            {{ form.phone }}
+            <div class="form-text">{{ form.phone.help_text }}</div>
+            {% for error in form.phone.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="form-check mb-3">
+            {{ form.consent }}
+            <label class="form-check-label small" for="{{ form.consent.id_for_label }}">
+              {{ form.consent.label }}
+            </label>
+            <div class="form-text">
+              {% blocktrans with version=state.consent_version %}Consent wording version {{ version }}. You can withdraw consent at any time from this page.{% endblocktrans %}
+            </div>
+            {% for error in form.consent.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+          </div>
+          <button class="btn btn-atlas-primary w-100 btn-lg" type="submit">{% trans "Send code on WhatsApp" %}</button>
+        </form>
+      </div></div>
+    {% endif %}
+
+    <p class="small atlas-muted mt-3 mb-0">
+      <a href="{% url 'accounts:settings' %}">{% trans "Back to account settings" %}</a>
+      {% if state.support_link %} · <a href="{{ state.support_link }}" rel="noopener" target="_blank">{% trans "Chat with our team on WhatsApp" %}</a>{% endif %}
+    </p>
+  </div>
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

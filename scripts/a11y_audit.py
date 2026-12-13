@@ -4,7 +4,7 @@ The browser is Playwright's Chromium; axe-core is injected from the local npm
 install so no network access is needed at run time.
 
     FONTCONFIG_FILE=$HOME/atlas-infra/fontconfig/fonts.conf \
-    LD_LIBRARY_PATH=$HOME/atlas-infra/browserlibs/usr/lib/x86_64-linux-gnu \
+    LD_LIBRARY_PATH=$(cat $HOME/atlas-infra/browserlibs.path) \
     MYSQL_DATABASE=atlas_r3 \
     AXE_PATH=$HOME/atlas-infra/a11y/node_modules/axe-core/axe.min.js \
     .venv/bin/python scripts/a11y_audit.py

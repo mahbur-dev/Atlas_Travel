@@ -22,6 +22,10 @@ def atlas_context(request):
             "currency": SiteSetting.get("DEFAULT_CURRENCY", "BDT"),
             "gateway": SiteSetting.get("PAYMENT_GATEWAY", "sandbox"),
             "support_email": "support@atlas.local",
+            # Empty until the owner supplies approved legal documents.
+            "terms_url": settings.ATLAS.get("TERMS_URL", ""),
+            "privacy_url": settings.ATLAS.get("PRIVACY_URL", ""),
+            "refund_policy_url": settings.ATLAS.get("REFUND_POLICY_URL", ""),
         },
         "site_url": site_url(),
         "default_og_image": site_url() + static("img/og-default.png"),

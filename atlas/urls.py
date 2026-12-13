@@ -7,6 +7,7 @@ from django.urls import include, path
 
 from apps.core import sitemaps as core_sitemaps
 from apps.core import views as core_views
+from apps.notifications.webhooks import whatsapp_webhook
 
 urlpatterns = [
     path("healthz/", core_views.healthz, name="healthz"),
@@ -16,6 +17,7 @@ urlpatterns = [
     path("i18n/", include("django.conf.urls.i18n")),
     path("admin/", admin.site.urls),
     path("api/v1/", include("apps.core.api_urls")),
+    path("webhooks/whatsapp/", whatsapp_webhook, name="whatsapp_webhook"),
 ]
 
 urlpatterns += i18n_patterns(

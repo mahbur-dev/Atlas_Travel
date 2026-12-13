@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+from datetime import date
 
 from django.conf import settings
 from django.contrib.admin.views.decorators import staff_member_required
@@ -92,13 +93,105 @@ def unified_search(request):
 
 @login_required
 def dashboard(request):
-    """Route each role to the surface it actually works in."""
+    """Customer home: real trips, payments and enquiries for this account.
+
+    Staff and agency users keep their existing landing surfaces. Everything
+    below is scoped to ``request.user``; no counter is global.
+    """
     user = request.user
     if user.is_staff:
         return redirect("core:staff_dashboard")
     if user.is_agency_user:
         return redirect("agencies:dashboard")
-    return redirect("bookings:my_bookings")
+
+    from apps.bookings.models import Booking
+    from apps.core.business_time import business_today
+    from apps.quotes.models import QuoteRequest
+
+    bookings = list(
+        Booking.objects.filter(customer=user)
+        .select_related("package_version__package", "hotel", "departure")
+        .prefetch_related("package_version__package__destinations")
+        .order_by("-created_at")
+    )
+    today = business_today()
+
+    def trip_date(booking):
+        return booking.departure_date or booking.check_in
+
+    upcoming = [
+        b for b in bookings
+        if b.status in {"CONFIRMED", "IN_PROGRESS"}
+        and (trip_date(b) is None or trip_date(b) >= today)
+    ]
+    upcoming.sort(key=lambda b: trip_date(b) or date.min)
+    past = [
+        b for b in bookings
+        if b.status in {"COMPLETED", "CHECKED_OUT"}
+        or (b.status in {"CONFIRMED", "IN_PROGRESS"}
+            and trip_date(b) is not None and trip_date(b) < today)
+    ]
+    pending = [
+        b for b in bookings
+        if b.status in {"DRAFT", "PENDING_PAYMENT", "PAYMENT_RECEIVED_UNFULFILLED"}
+    ]
+    pending_payments = [
+        b for b in bookings
+        if b.status == "PENDING_PAYMENT" and b.outstanding_amount > 0
+    ]
+    outstanding_total = sum((b.outstanding_amount for b in pending_payments), 0)
+
+    enquiry_qs = QuoteRequest.objects.filter(
+        customer=user, status__in=["REQUESTED", "IN_REVIEW", "PROPOSED"]
+    )
+    enquiry_count = enquiry_qs.count()
+    enquiries = list(
+        enquiry_qs.select_related("package").order_by("-updated_at")[:5]
+    )
+    recent = sorted(bookings, key=lambda b: b.updated_at, reverse=True)[:5]
+
+    context = {
+        "upcoming_trips": upcoming[:3],
+        "past_trips": past[:3],
+        "pending_bookings": pending[:3],
+        "pending_payments": pending_payments[:3],
+        "outstanding_total": outstanding_total,
+        "active_enquiries": enquiries,
+        "recent_bookings": recent,
+        "counts": {
+            "upcoming": len(upcoming),
+            "past": len(past),
+            "pending": len(pending),
+            "pending_payments": len(pending_payments),
+            "enquiries": enquiry_count,
+        },
+        "has_any_booking": bool(bookings),
+        "seo_title": str(_("Your Atlas account")),
+    }
+    with _customer_timezone(user):
+        return render(request, "core/dashboard.html", context)
+
+
+def _customer_timezone(user):
+    """Display-only timezone preference as a context manager.
+
+    Stored timestamps and business-date boundaries are never changed. The
+    context restores the previous zone when the response is built, so one
+    customer's preference cannot leak into another request.
+    """
+    from contextlib import nullcontext
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+    from django.utils import timezone as dj_timezone
+
+    zone = getattr(user, "timezone", "") or ""
+    if not zone:
+        return nullcontext()
+    try:
+        ZoneInfo(zone)
+    except (ZoneInfoNotFoundError, ValueError):
+        return nullcontext()
+    return dj_timezone.override(zone)
 
 
 @login_required

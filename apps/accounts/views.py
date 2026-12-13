@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 from django.contrib import messages
-from django.contrib.auth import login
+from django.contrib.auth import login, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import (
     LoginView,
+    LogoutView,
+    PasswordChangeView,
     PasswordResetCompleteView,
     PasswordResetConfirmView,
     PasswordResetDoneView,
@@ -14,14 +16,18 @@ from django.contrib.auth.views import (
 from django.core.exceptions import ValidationError
 from django.shortcuts import redirect, render
 from django.urls import reverse, reverse_lazy
+from django.utils import translation
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_http_methods, require_POST
 
 from apps.core.services import record_audit
+from apps.core.tokens import revoke_tokens
 
 from .forms import (
+    AccountSettingsForm,
     AtlasAuthenticationForm,
+    AtlasPasswordChangeForm,
     AtlasPasswordResetForm,
     AtlasSetPasswordForm,
     MFAForm,
@@ -99,8 +105,42 @@ def signup(request):
                 _("Welcome to Atlas. Check your inbox for the verification link — "
                   "you need it before your first booking."),
             )
-        return redirect("core:dashboard")
-    return render(request, "auth/signup.html", {"form": form})
+        # Preserve the page the visitor intended to reach. The destination is
+        # safe-checked here and again after e-mail verification.
+        next_url = _safe_next(request, default="core:dashboard")
+        request.session["post_signup_next"] = (
+            next_url if next_url != reverse("core:dashboard") else ""
+        )
+        return redirect(next_url)
+    return render(request, "auth/signup.html", {
+        "form": form,
+        # Keep the destination when a validation error re-renders the form.
+        "next": request.POST.get("next") or request.GET.get("next", ""),
+    })
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def account_settings(request):
+    """Central account settings: preferences plus links to security pages."""
+    form = AccountSettingsForm(request.POST or None, instance=request.user)
+    if request.method == "POST" and form.is_valid():
+        previous_locale = request.user.locale
+        form.save()
+        messages.success(request, _("Your account settings have been saved."))
+        new_locale = form.cleaned_data["locale"]
+        if new_locale != previous_locale:
+            # Presentation only: send the customer to the same page in the
+            # chosen language. ``override`` restores the previous language.
+            with translation.override(new_locale):
+                return redirect("accounts:settings")
+        return redirect("accounts:settings")
+    from .whatsapp_views import _whatsapp_state
+
+    return render(request, "auth/account_settings.html", {
+        "form": form,
+        "whatsapp": _whatsapp_state(request.user),
+    })
 
 
 @login_required
@@ -127,6 +167,11 @@ def verify_email(request, token: str):
                  summary=f"{user.email} verified their email", request=request)
     messages.success(request, _("Your email address is verified. You can book now."))
     if request.user.is_authenticated and request.user.pk == user.pk:
+        pending = request.session.pop("post_signup_next", "")
+        if pending and url_has_allowed_host_and_scheme(
+            pending, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+        ):
+            return redirect(pending)
         return redirect("core:dashboard")
     return redirect("accounts:login")
 
@@ -226,6 +271,51 @@ def mfa_disable(request):
 
 
 # ---------------------------------------------------------------------------
+# Password change (signed-in) and logout
+# ---------------------------------------------------------------------------
+class AtlasPasswordChangeView(PasswordChangeView):
+    """Change the password while signed in; requires the current password."""
+
+    template_name = "auth/password_change.html"
+    form_class = AtlasPasswordChangeForm
+    success_url = reverse_lazy("accounts:settings")
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        user = self.request.user
+        if user.must_change_password:
+            user.must_change_password = False
+            user.save(update_fields=["must_change_password"])
+        # A password change revokes every API token issued before it.
+        revoke_tokens(user)
+        record_audit(
+            actor=user,
+            action="auth.password_changed",
+            entity=user,
+            summary=f"{user.email} changed their password",
+            request=self.request,
+        )
+        messages.success(self.request, _("Your password has been changed."))
+        return response
+
+
+class AtlasLogoutView(LogoutView):
+    """Sign out of the web session and revoke issued API tokens.
+
+    Revoking bumps ``token_version``, so every refresh token issued before this
+    sign-out stops working. API clients must sign in again; that is the intended
+    effect of an explicit customer sign-out.
+    """
+
+    next_page = "core:home"
+
+    def post(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            revoke_tokens(request.user)
+        return super().post(request, *args, **kwargs)
+
+
+# ---------------------------------------------------------------------------
 # Password reset (built-in views; secure token + expiry configured in settings)
 # ---------------------------------------------------------------------------
 class AtlasPasswordResetView(PasswordResetView):
@@ -244,6 +334,18 @@ class AtlasPasswordResetConfirmView(PasswordResetConfirmView):
     template_name = "auth/password_reset_confirm.html"
     form_class = AtlasSetPasswordForm
     success_url = reverse_lazy("accounts:password_reset_complete")
+
+    def form_valid(self, form):
+        # A password reset is a full credential change: clear any forced-change
+        # flag and revoke every API token issued before it.
+        response = super().form_valid(form)
+        user = getattr(self, "user", None)
+        if user is not None:
+            if getattr(user, "must_change_password", False):
+                user.must_change_password = False
+                user.save(update_fields=["must_change_password"])
+            revoke_tokens(user)
+        return response
 
 
 class AtlasPasswordResetCompleteView(PasswordResetCompleteView):

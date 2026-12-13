@@ -237,3 +237,117 @@ def test_login_is_rate_limited(monkeypatch, db, customer):
     assert response.data["error"]["code"] == "RATE_LIMITED"
     assert response.data["error"]["request_id"]
     assert int(response["Retry-After"]) >= 0
+
+
+def test_must_change_password_blocks_api_access(db, customer):
+    cache.clear()
+    customer.must_change_password = True
+    customer.save(update_fields=["must_change_password"])
+    pair = issue_token_pair(customer)
+    client = APIClient()
+    client.credentials(HTTP_AUTHORIZATION=f"Bearer {pair['access_token']}")
+    response = client.get(ME)
+    assert response.status_code == 403
+    assert response.data["error"]["code"] == "PASSWORD_CHANGE_REQUIRED"
+
+
+def test_api_password_change_clears_must_change_flag(db, customer):
+    cache.clear()
+    customer.must_change_password = True
+    customer.save(update_fields=["must_change_password"])
+    pair = issue_token_pair(customer)
+    client = APIClient()
+    client.credentials(HTTP_AUTHORIZATION=f"Bearer {pair['access_token']}")
+    response = client.post(
+        "/api/v1/auth/password/change/",
+        {"old_password": "TestPass!2026", "new_password": "NewPass!2026x",
+         "new_password2": "NewPass!2026x"},
+        format="json",
+    )
+    assert response.status_code == 200, response.content
+    assert response.data["data"]["changed"] is True
+    customer.refresh_from_db()
+    assert customer.must_change_password is False
+
+
+def test_api_password_reset_confirm_clears_flag_and_invalidates_tokens(db, customer):
+    cache.clear()
+    from django.contrib.auth.tokens import default_token_generator
+    from django.utils.encoding import force_bytes
+    from django.utils.http import urlsafe_base64_encode
+
+    customer.must_change_password = True
+    customer.save(update_fields=["must_change_password"])
+    pair = issue_token_pair(customer)
+    before_version = customer.token_version
+
+    uid = urlsafe_base64_encode(force_bytes(customer.pk))
+    token = default_token_generator.make_token(customer)
+    client = APIClient()
+    response = client.post(
+        "/api/v1/auth/password/reset/confirm/",
+        {"uid": uid, "token": token, "new_password": "NewPass!2026x"},
+        format="json",
+    )
+    assert response.status_code == 200, response.content
+    customer.refresh_from_db()
+    assert customer.must_change_password is False
+    assert customer.check_password("NewPass!2026x")
+    assert customer.token_version == before_version + 1
+
+    # Old tokens are invalidated.
+    client.credentials(HTTP_AUTHORIZATION=f"Bearer {pair['access_token']}")
+    assert client.get(ME).status_code == 401
+
+
+def test_api_password_change_failure_does_not_modify_state(db, customer):
+    cache.clear()
+    customer.must_change_password = True
+    customer.save(update_fields=["must_change_password"])
+    pair = issue_token_pair(customer)
+    before_version = customer.token_version
+
+    client = APIClient()
+    client.credentials(HTTP_AUTHORIZATION=f"Bearer {pair['access_token']}")
+    response = client.post(
+        "/api/v1/auth/password/change/",
+        {"old_password": "wrong-password", "new_password": "NewPass!2026x",
+         "new_password2": "NewPass!2026x"},
+        format="json",
+    )
+    assert response.status_code == 400
+    customer.refresh_from_db()
+    assert customer.check_password("TestPass!2026")
+    assert customer.must_change_password is True
+    assert customer.token_version == before_version
+
+
+def test_api_allow_list_exact_prefixes():
+    from apps.core.permissions import MustChangePasswordPermission
+    from apps.core.exceptions import AtlasError
+
+    perm = MustChangePasswordPermission()
+    user = None
+    # Build a minimal request-like object.
+    class Req:
+        pass
+
+    flagged = type("U", (), {"is_authenticated": True, "must_change_password": True})()
+    allowed = ["/api/v1/auth/login/", "/api/v1/auth/login", "/api/v1/health/"]
+    # allowed exact prefixes
+    for path in ["/api/v1/auth/login/", "/api/v1/health/"]:
+        req = Req()
+        req.user = flagged
+        req.path_info = path
+        assert perm.has_permission(req, None) is True, path
+    # similar prefix and no-slash variants are not allowed
+    for path in ["/api/v1/auth/loginXYZ/", "/api/v1/auth/login", "/api/v1/me/", "/api/v1/me"]:
+        req = Req()
+        req.user = flagged
+        req.path_info = path
+        try:
+            perm.has_permission(req, None)
+            raised = False
+        except AtlasError as exc:
+            raised = (exc.code == "PASSWORD_CHANGE_REQUIRED")
+        assert raised, path

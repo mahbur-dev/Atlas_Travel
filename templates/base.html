@@ -11,7 +11,7 @@
   {% endfor %}
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
-  <meta name="theme-color" content="#0f6f6c">
+  <meta name="theme-color" content="#0f4a3c">
 
   <meta property="og:site_name" content="{{ ATLAS.brand }}">
   <meta property="og:type" content="{% block og_type %}{{ seo_type|default:"website" }}{% endblock %}">
@@ -30,7 +30,9 @@
   <meta name="twitter:description" content="{{ seo_description|default:"Atlas plans and sells travel packages and hotel stays across Bangladesh and beyond." }}">
   <meta name="twitter:image" content="{{ seo_image|default:default_og_image }}">
 
+  <link rel="preload" href="{% static 'fonts/newsreader-400.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/atlas-fonts.css' %}">
   <link rel="stylesheet" href="{% static 'css/atlas.css' %}">
   {% block extra_head %}{% endblock %}
 </head>
@@ -41,83 +43,111 @@
     <div class="container">
       <div class="atlas-topbar-inner">
         <div class="atlas-topbar-group">
-          <span>{% trans "Support" %}: {{ ATLAS.support_email }}</span>
+          <span>{{ ATLAS.support_email }}</span>
           <span class="d-none d-md-inline">{% trans "Saturday–Thursday, 9am–8pm (GMT+6)" %}</span>
         </div>
         <div class="atlas-topbar-group">
-          <a href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a>
-          <a href="{% url 'destinations:list' %}">{% trans "Destinations" %}</a>
+          <a href="{% url 'quotes:request' %}">{% trans "Plan a custom trip" %}</a>
+          <a href="{% url 'guides:list' %}">{% trans "Travel journal" %}</a>
         </div>
       </div>
     </div>
   </div>
 
-  <nav class="navbar navbar-expand-xl atlas-nav sticky-top" aria-label="{% trans 'Main navigation' %}">
+  <header class="atlas-header">
     <div class="container">
-      <a class="navbar-brand atlas-brand" href="{% url 'core:home' %}">
-        <span class="atlas-brand-mark" aria-hidden="true">A</span>
-        <span>{{ ATLAS.brand }}</span>
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-              data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false"
-              aria-label="{% trans 'Toggle navigation' %}">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'destinations:list' %}">{% trans "Destinations" %}</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'packages:list' %}">{% trans "Packages" %}</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'guides:list' %}">{% trans "Travel guides" %}</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a></li>
-        </ul>
+      <div class="atlas-header-inner">
+        <a class="atlas-brand" href="{% url 'core:home' %}">
+          <span class="atlas-brand-mark" aria-hidden="true">A</span>
+          <span>{{ ATLAS.brand }}</span>
+        </a>
+
         <form class="atlas-header-search d-none d-lg-flex" method="get" action="{% url 'core:search' %}" role="search" aria-label="{% trans 'Site search' %}">
-          <input class="form-control" type="search" name="q" value="{{ query|default:'' }}" placeholder="{% trans 'Search destinations, packages, hotels' %}" aria-label="{% trans 'Search' %}">
-          <button class="btn btn-atlas-primary" type="submit" aria-label="{% trans 'Search' %}">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="2"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <label class="visually-hidden" for="header-q">{% trans "Search" %}</label>
+          <input class="form-control" id="header-q" type="search" name="q" value="{{ query|default:'' }}" placeholder="{% trans 'Search destinations, packages, guides' %}">
+          <button class="btn" type="submit" aria-label="{% trans 'Search' %}">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
         </form>
-        <ul class="navbar-nav ms-auto align-items-lg-center">
+
+        <div class="d-flex align-items-center gap-3">
           {% if user.is_authenticated %}
-            {% if user.is_staff %}
-              <li class="nav-item"><a class="nav-link" href="{% url 'core:staff_dashboard' %}">{% trans "Dashboard" %}</a></li>
-              <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">{% trans "Admin" %}</a></li>
-            {% else %}
-              <li class="nav-item"><a class="nav-link" href="{% url 'bookings:my_bookings' %}">{% trans "My bookings" %}</a></li>
-            {% endif %}
-            <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                 aria-expanded="false">{{ user.get_short_name }}</a>
+            <div class="dropdown">
+              <a class="btn btn-sm btn-atlas-secondary dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                {{ user.get_short_name|default:user.email }}
+              </a>
               <ul class="dropdown-menu dropdown-menu-end">
+                {% if user.is_staff %}
+                  <li><a class="dropdown-item" href="{% url 'core:staff_dashboard' %}">{% trans "Staff dashboard" %}</a></li>
+                  <li><a class="dropdown-item" href="{% url 'admin:index' %}">{% trans "Admin" %}</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                {% endif %}
+                <li><a class="dropdown-item" href="{% url 'core:dashboard' %}">{% trans "Dashboard" %}</a></li>
+                <li><a class="dropdown-item" href="{% url 'bookings:my_bookings' %}">{% trans "My Trips" %}</a></li>
+                <li><a class="dropdown-item" href="{% url 'quotes:my_quotes' %}">{% trans "My Enquiries" %}</a></li>
+                <li><hr class="dropdown-divider"></li>
                 <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">{% trans "Profile" %}</a></li>
+                <li><a class="dropdown-item" href="{% url 'accounts:settings' %}">{% trans "Account Settings" %}</a></li>
+                <li><a class="dropdown-item" href="{% url 'notifications:preferences' %}">{% trans "Notification Preferences" %}</a></li>
                 <li><hr class="dropdown-divider"></li>
                 <li>
                   <form method="post" action="{% url 'accounts:logout' %}" class="px-3 py-1">
                     {% csrf_token %}
-                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">{% trans "Sign out" %}</button>
+                    <button type="submit" class="btn btn-sm btn-atlas-secondary w-100">{% trans "Sign out" %}</button>
                   </form>
                 </li>
               </ul>
-            </li>
+            </div>
           {% else %}
-            <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a></li>
-            <li class="nav-item ms-lg-2">
-              <a class="btn btn-atlas-primary btn-sm px-3" href="{% url 'accounts:signup' %}">{% trans "Create account" %}</a>
-            </li>
+            <a class="btn btn-sm btn-link d-none d-sm-inline-flex" href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a>
+            <a class="btn btn-sm btn-atlas-primary" href="{% url 'accounts:signup' %}">{% trans "Create account" %}</a>
           {% endif %}
-          <li class="nav-item ms-lg-3">
-            <form action="{% url 'set_language' %}" method="post" class="d-flex align-items-center gap-1">
-              {% csrf_token %}
-              <input type="hidden" name="next" value="{{ request.get_full_path }}">
-              <label class="visually-hidden" for="lang-select">{% trans "Language" %}</label>
-              <select id="lang-select" name="language" class="form-select form-select-sm atlas-lang js-autosubmit">
-                {% get_current_language as CURRENT_LANGUAGE %}
-                {% for switch in language_switch_urls %}
-                  <option value="{{ switch.code }}" data-url="{{ switch.url }}" {% if switch.code == CURRENT_LANGUAGE %}selected{% endif %}>{{ switch.label }}</option>
-                {% endfor %}
-              </select>
-            </form>
-          </li>
+          <form action="{% url 'set_language' %}" method="post" class="d-flex align-items-center">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <label class="visually-hidden" for="lang-select">{% trans "Language" %}</label>
+            <select id="lang-select" name="language" class="form-select form-select-sm atlas-lang js-autosubmit">
+              {% get_current_language as CURRENT_LANGUAGE %}
+              {% for switch in language_switch_urls %}
+                <option value="{{ switch.code }}" data-url="{{ switch.url }}" {% if switch.code == CURRENT_LANGUAGE %}selected{% endif %}>{{ switch.label }}</option>
+              {% endfor %}
+            </select>
+          </form>
+          <button class="navbar-toggler d-xl-none border-0 p-1" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false"
+                  aria-label="{% trans 'Toggle navigation' %}">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="navbar navbar-expand-xl atlas-nav" aria-label="{% trans 'Main navigation' %}">
+    <div class="container">
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="{% url 'destinations:list' %}">{% trans "Destinations" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'packages:list' %}">{% trans "Packages" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'hotels:list' %}">{% trans "Stays" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'guides:list' %}">{% trans "Travel guides" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a></li>
+        </ul>
+        <form class="atlas-header-search d-lg-none my-3" method="get" action="{% url 'core:search' %}" role="search" aria-label="{% trans 'Site search' %}">
+          <label class="visually-hidden" for="mobile-q">{% trans "Search" %}</label>
+          <input class="form-control" id="mobile-q" type="search" name="q" value="{{ query|default:'' }}" placeholder="{% trans 'Search destinations, packages, guides' %}">
+          <button class="btn" type="submit" aria-label="{% trans 'Search' %}">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </form>
+        <ul class="navbar-nav align-items-xl-center">
+          {% if user.is_authenticated %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'core:dashboard' %}">{% trans "Dashboard" %}</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'bookings:my_bookings' %}">{% trans "My Trips" %}</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'quotes:my_quotes' %}">{% trans "My Enquiries" %}</a></li>
+          {% else %}
+            <li class="nav-item d-xl-none"><a class="nav-link" href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a></li>
+          {% endif %}
         </ul>
       </div>
     </div>
@@ -132,7 +162,7 @@
   {% endif %}
 
   {% if messages %}
-    <div class="container mt-3">
+    <div class="container mt-4">
       {% for message in messages %}
         <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
           {{ message }}
@@ -146,44 +176,52 @@
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="atlas-footer mt-5">
-    <div class="container py-4">
+  <footer class="atlas-footer">
+    <div class="container">
       <div class="row gy-4">
-        <div class="col-md-4">
-          <div class="atlas-brand atlas-brand-light mb-2">{{ ATLAS.brand }}</div>
-          <p class="small text-white-50 mb-0">{{ ATLAS.tagline }}. {% trans "Bangladesh and international travel, planned by people who answer the phone." %}</p>
+        <div class="col-lg-4">
+          <div class="atlas-brand atlas-brand-light mb-3">{{ ATLAS.brand }}</div>
+          <p class="small mb-0" style="max-width: 34ch;">{{ ATLAS.tagline }}. {% trans "Bangladesh and international travel, planned by people who answer the phone." %}</p>
         </div>
-        <div class="col-6 col-md-2">
+        <div class="col-6 col-lg-2">
           <h2 class="atlas-footer-heading">{% trans "Explore" %}</h2>
-          <ul class="list-unstyled small">
+          <ul class="small">
             <li><a href="{% url 'destinations:list' %}">{% trans "Destinations" %}</a></li>
             <li><a href="{% url 'packages:list' %}">{% trans "Packages" %}</a></li>
-            <li><a href="{% url 'guides:list' %}">{% trans "Travel guides" %}</a></li>
             <li><a href="{% url 'hotels:list' %}">{% trans "Hotel stays" %}</a></li>
+            <li><a href="{% url 'guides:list' %}">{% trans "Travel guides" %}</a></li>
           </ul>
         </div>
-        <div class="col-6 col-md-2">
+        <div class="col-6 col-lg-2">
           <h2 class="atlas-footer-heading">{% trans "Account" %}</h2>
-          <ul class="list-unstyled small">
-            <li><a href="{% url 'bookings:my_bookings' %}">{% trans "My bookings" %}</a></li>
-            <li><a href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a></li>
+          <ul class="small">
+            <li><a href="{% url 'bookings:my_bookings' %}">{% trans "My Trips" %}</a></li>
+            <li><a href="{% url 'quotes:my_quotes' %}">{% trans "My Enquiries" %}</a></li>
+            <li><a href="{% url 'accounts:settings' %}">{% trans "Account Settings" %}</a></li>
             <li><a href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a></li>
           </ul>
         </div>
-        <div class="col-md-4">
+        <div class="col-lg-4">
           <h2 class="atlas-footer-heading">{% trans "Support" %}</h2>
-          <p class="small text-white-50 mb-1">{{ ATLAS.support_email }}</p>
-          <p class="small text-white-50">{% trans "Saturday–Thursday, 9am–8pm (GMT+6)" %}</p>
+          <p class="small mb-1">{{ ATLAS.support_email }}</p>
+          <p class="small mb-3">{% trans "Saturday–Thursday, 9am–8pm (GMT+6)" %}</p>
+          <a class="btn btn-sm btn-outline-light" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a>
         </div>
       </div>
-      <div class="atlas-trust-row mt-2 mb-3">
-        <span class="d-inline-flex align-items-center gap-2"><span class="atlas-trust-dot"></span>{% trans "Transparent pricing" %}</span>
-        <span class="d-inline-flex align-items-center gap-2"><span class="atlas-trust-dot"></span>{% trans "Real inventory, never overbooked" %}</span>
-        <span class="d-inline-flex align-items-center gap-2"><span class="atlas-trust-dot"></span>{% trans "Human travel designers on call" %}</span>
-        <span class="d-inline-flex align-items-center gap-2"><span class="atlas-trust-dot"></span>{% trans "Secure, PCI-free sandbox payments" %}</span>
+      <div class="atlas-trust-row">
+        <span>{% trans "Transparent pricing" %}</span>
+        <span>{% trans "Real inventory, never overbooked" %}</span>
+        <span>{% trans "Human travel designers on call" %}</span>
+        <span>{% trans "Sandbox payments in this environment" %}</span>
       </div>
-      <hr class="border-secondary">
-      <div class="d-flex flex-wrap justify-content-between small text-white-50">
+      {% if ATLAS.terms_url or ATLAS.privacy_url or ATLAS.refund_policy_url %}
+        <div class="d-flex flex-wrap gap-3 small mb-2">
+          {% if ATLAS.terms_url %}<a href="{{ ATLAS.terms_url }}" rel="noopener">{% trans "Terms of service" %}</a>{% endif %}
+          {% if ATLAS.privacy_url %}<a href="{{ ATLAS.privacy_url }}" rel="noopener">{% trans "Privacy policy" %}</a>{% endif %}
+          {% if ATLAS.refund_policy_url %}<a href="{{ ATLAS.refund_policy_url }}" rel="noopener">{% trans "Refund and cancellation policy" %}</a>{% endif %}
+        </div>
+      {% endif %}
+      <div class="d-flex flex-wrap justify-content-between small">
         <span>© {% now "Y" %} {{ ATLAS.brand }}. {% trans "All rights reserved." %}</span>
         <span>{% trans "Version" %} {{ ATLAS.version }}{% if request_id %} · {% trans "Request" %} {{ request_id }}{% endif %}</span>
       </div>

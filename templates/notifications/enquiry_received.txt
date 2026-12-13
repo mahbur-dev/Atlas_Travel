@@ -1,0 +1,14 @@
+Hello {{ customer.get_short_name|default:"there" }},
+
+We have your enquiry {{ quote_request.reference }}.
+
+Our travel designers reply with an itemised quote within one business day. The
+quote appears in My Enquiries on your account, and we will message you when it
+is ready.
+
+Trip: {% if quote_request.package %}{{ quote_request.package.display_name }}{% else %}Custom itinerary{% endif %}
+{% if quote_request.travel_date %}Dates: {{ quote_request.travel_date|date:"d M Y" }}{% if quote_request.return_date %} to {{ quote_request.return_date|date:"d M Y" }}{% endif %}{% endif %}
+
+No payment is due until you accept a quote.
+
+Atlas Travel Marketplace

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n %}{% load atlas_labels %}
 
 {% block title %}{% trans "Your profile" %}{% endblock %}
 
@@ -51,7 +51,7 @@
       <hr class="my-4">
       <dl class="row small mb-0">
         <dt class="col-5 atlas-muted">{% trans "Email" %}</dt><dd class="col-7">{{ user.email }}</dd>
-        <dt class="col-5 atlas-muted">{% trans "Role" %}</dt><dd class="col-7">{{ user.get_role_display }}</dd>
+        <dt class="col-5 atlas-muted">{% trans "Role" %}</dt><dd class="col-7">{{ user.role|role_label }}</dd>
         <dt class="col-5 atlas-muted">{% trans "Member since" %}</dt><dd class="col-7">{{ user.date_joined|date:"j M Y" }}</dd>
       </dl>
     </div></div>

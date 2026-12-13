@@ -39,7 +39,7 @@
 
       <hr class="my-4">
       <p class="small mb-0 text-center atlas-muted">
-        {% trans "New to Atlas?" %} <a href="{% url 'accounts:signup' %}">{% trans "Create an account" %}</a>
+        {% trans "New to Atlas?" %} <a href="{% url 'accounts:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% trans "Create an account" %}</a>
       </p>
     </div></div>
     <p class="text-center small atlas-muted mt-3 mb-0">

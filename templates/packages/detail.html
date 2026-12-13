@@ -2,196 +2,307 @@
 {% block title %}{{ package.display_name }}{% endblock %}
 {% block content %}
 {% if preview %}<div class="alert alert-warning rounded-0 mb-0" role="status"><div class="container"><strong>{% trans "Staff preview" %}</strong> — {% trans "this page is not public and is excluded from search engines." %}</div></div>{% endif %}
-<section class="atlas-hero">
+
+<section class="atlas-hero atlas-hero--sm">
   <div class="container">
-    <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="{% url 'packages:list' %}">{% trans "Packages" %}</a></li><li class="breadcrumb-item active" aria-current="page">{{ package.display_name }}</li></ol></nav>
-    <p class="atlas-eyebrow">{{ package.get_package_type_display }} · {{ version.duration_days }} {% trans "days" %} / {{ version.duration_nights }} {% trans "nights" %}</p>
-    <h1 class="display-6 fw-bold mb-2">{{ package.display_name }}</h1>
-    <p class="lead atlas-muted">{{ package.display_summary }}</p>
-    <div class="d-flex flex-wrap gap-2">{% for d in package.destinations.all %}<span class="atlas-chip">{{ d.display_name }}</span>{% endfor %}</div>
+    <div class="atlas-hero-inner">
+      <div class="atlas-hero-copy">
+        <nav aria-label="{% trans 'Breadcrumb' %}">
+          <ol class="atlas-breadcrumb">
+            <li><a href="{% url 'packages:list' %}">{% trans "Packages" %}</a></li>
+            <li>{{ package.display_name }}</li>
+          </ol>
+        </nav>
+        <span class="atlas-kicker">{{ package.get_package_type_display }} · {{ version.duration_days }} {% trans "days" %} / {{ version.duration_nights }} {% trans "nights" %}</span>
+        <h1>{{ package.display_name }}</h1>
+        <p class="atlas-lede">{{ package.display_summary }}</p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          {% for d in package.destinations.all %}<a class="atlas-chip text-decoration-none" href="{{ d.get_absolute_url }}">{{ d.display_name }}</a>{% endfor %}
+        </div>
+      </div>
+      <figure class="atlas-hero-cover m-0">
+        {% include "partials/_plate.html" with image=package.hero_image alt=package.display_hero_alt kicker=package.get_package_type_display title=package.display_name %}
+        <figcaption>{{ version.duration_days }} {% trans "days" %} · {{ version.party_adults }} {% trans "adults" %}{% if version.party_children %} + {{ version.party_children }} {% trans "children" %}{% endif %}</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
-<div class="container py-5">
-  <div class="row g-4">
-    <div class="col-lg-7">
-      <h2 class="h4">{% trans "Day by day" %}</h2>
-      <ol class="atlas-itinerary list-unstyled">
-        {% for entry in itinerary_days %}
-          <li class="atlas-itinerary-day" id="day-{{ entry.number }}">
-            <span class="atlas-itinerary-marker" aria-hidden="true">{{ entry.number }}</span>
-            <div class="atlas-itinerary-body">
-              <p class="atlas-eyebrow mb-1">{% trans "Day" %} {{ entry.number }}</p>
-              <h3 class="h6 mb-1">{{ entry.title }}</h3>
-              {% if entry.description %}
-                <div class="small atlas-muted">{{ entry.description|linebreaks }}</div>
-              {% endif %}
-              {% if entry.meals_included %}
-                <div class="atlas-itinerary-chips mt-2">
-                  {% for meal in entry.meals_included %}
-                    <span class="atlas-chip">{{ meal }}</span>
-                  {% endfor %}
-                </div>
-              {% endif %}
-              {% if entry.overnight %}
-                <p class="small mb-0 mt-2"><strong>{% trans "Overnight" %}:</strong> {{ entry.overnight }}</p>
-              {% endif %}
-              {% if entry.notes %}
-                <p class="small atlas-muted mb-0 mt-1">{{ entry.notes }}</p>
-              {% endif %}
-              {% if entry.transport %}
-                <div class="atlas-itinerary-block">
-                  <p class="atlas-eyebrow mb-1">{% trans "Transport" %}</p>
-                  {% for c in entry.transport %}
-                    <div class="small mb-1">
-                      <strong>{{ c.service.name }}</strong>
-                      {% if c.service.route %}<span class="atlas-muted"> · {{ c.service.route }}</span>{% endif %}
-                      {% if c.service.departure_time %}<span class="atlas-muted"> · {{ c.service.departure_time }}</span>{% endif %}
-                      {% if c.service.duration_minutes %}<span class="atlas-muted"> · {{ c.service.duration_minutes }} {% trans "min" %}</span>{% endif %}
-                      {% if c.note %}<span class="atlas-muted"> — {{ c.note }}</span>{% endif %}
-                    </div>
-                  {% endfor %}
-                </div>
-              {% endif %}
-              {% if entry.activities %}
-                <div class="atlas-itinerary-block">
-                  <p class="atlas-eyebrow mb-1">{% trans "Activities" %}</p>
-                  {% for c in entry.activities %}
-                    <div class="small mb-2">
-                      <strong>{{ c.activity.name }}</strong>
-                      {% if c.activity.category %}<span class="atlas-muted"> · {{ c.activity.category.name }}</span>{% endif %}
-                      {% if c.activity.duration_hours %}<span class="atlas-muted"> · {{ c.activity.duration_hours }} {% trans "h" %}</span>{% endif %}
-                      {% if c.activity.description %}<div class="atlas-muted">{{ c.activity.description|truncatechars:180 }}</div>{% endif %}
-                    </div>
-                  {% endfor %}
-                </div>
-              {% endif %}
-              {% if entry.meals %}
-                <div class="atlas-itinerary-block">
-                  <p class="atlas-eyebrow mb-1">{% trans "Meals" %}</p>
-                  {% for c in entry.meals %}
-                    <div class="small mb-1">
-                      {{ c.meal_type }}
-                      {% if c.restaurant %}<span class="atlas-muted"> · {{ c.restaurant.name }}</span>{% endif %}
-                      {% if c.pax %}<span class="atlas-muted"> · {{ c.pax }} {% trans "pax" %}</span>{% endif %}
-                    </div>
-                  {% endfor %}
-                </div>
-              {% endif %}
-              {% if entry.guides %}
-                <div class="atlas-itinerary-block">
-                  <p class="atlas-eyebrow mb-1">{% trans "Guide" %}</p>
-                  {% for c in entry.guides %}
-                    <div class="small mb-1">
-                      <strong>{{ c.guide.name }}</strong>
-                      {% if c.guide.languages %}<span class="atlas-muted"> · {{ c.guide.languages|join:", " }}</span>{% endif %}
-                      {% if c.guide.experience_years %}<span class="atlas-muted"> · {{ c.guide.experience_years }} {% trans "yrs experience" %}</span>{% endif %}
-                    </div>
-                  {% endfor %}
-                </div>
-              {% endif %}
-              {% if entry.hotels %}
-                <div class="atlas-itinerary-block">
-                  <p class="atlas-eyebrow mb-1">{% trans "Accommodation" %}</p>
-                  {% for c in entry.hotels %}
-                    <div class="small mb-1">
-                      {{ c.hotel.display_name }} · {{ c.room_type.display_name }} · {{ c.rooms }} {% trans "room(s)" %}
-                      {% if c.meal_plan %}<span class="atlas-muted"> · {{ c.meal_plan.name }}</span>{% endif %}
-                    </div>
-                  {% endfor %}
-                </div>
-              {% endif %}
-            </div>
-          </li>
-        {% empty %}
-          <li class="atlas-muted">{% trans "The itinerary for this version is being written." %}</li>
-        {% endfor %}
-      </ol>
+
+<div class="container atlas-section">
+  <div class="atlas-detail-grid">
+    <div>
+      <section aria-labelledby="package-itinerary">
+        <div class="atlas-section-head">
+          <div>
+            <span class="atlas-kicker">{% trans "The route" %}</span>
+            <h2 id="package-itinerary">{% trans "Day by day" %}</h2>
+          </div>
+        </div>
+        <ol class="atlas-itinerary list-unstyled">
+          {% for entry in itinerary_days %}
+            <li class="atlas-day" id="day-{{ entry.number }}">
+              <div class="atlas-day-label">
+                <strong>{{ entry.number|stringformat:"02d" }}</strong>
+                {% trans "Day" %}
+              </div>
+              <div>
+                <h3>{{ entry.title }}</h3>
+                {% if entry.description %}<div class="atlas-prose small">{{ entry.description|linebreaks }}</div>{% endif %}
+                {% if entry.meals_included %}
+                  <div class="d-flex flex-wrap gap-2 mt-2">
+                    {% for meal in entry.meals_included %}<span class="atlas-chip">{{ meal }}</span>{% endfor %}
+                  </div>
+                {% endif %}
+                {% if entry.overnight %}<p class="small mb-0 mt-2"><strong>{% trans "Overnight" %}:</strong> {{ entry.overnight }}</p>{% endif %}
+                {% if entry.notes %}<p class="small atlas-muted mb-0 mt-1">{{ entry.notes }}</p>{% endif %}
+                {% if entry.transport %}
+                  <div class="mt-3">
+                    <span class="atlas-kicker mb-1">{% trans "Transport" %}</span>
+                    {% for c in entry.transport %}
+                      <div class="small mb-1">
+                        <strong>{{ c.service.name }}</strong>
+                        {% if c.service.route %}<span class="atlas-muted"> · {{ c.service.route }}</span>{% endif %}
+                        {% if c.service.departure_time %}<span class="atlas-muted"> · {{ c.service.departure_time }}</span>{% endif %}
+                        {% if c.service.duration_minutes %}<span class="atlas-muted"> · {{ c.service.duration_minutes }} {% trans "min" %}</span>{% endif %}
+                        {% if c.note %}<span class="atlas-muted"> — {{ c.note }}</span>{% endif %}
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+                {% if entry.activities %}
+                  <div class="mt-3">
+                    <span class="atlas-kicker mb-1">{% trans "Activities" %}</span>
+                    {% for c in entry.activities %}
+                      <div class="small mb-2">
+                        <strong>{{ c.activity.name }}</strong>
+                        {% if c.activity.category %}<span class="atlas-muted"> · {{ c.activity.category.name }}</span>{% endif %}
+                        {% if c.activity.duration_hours %}<span class="atlas-muted"> · {{ c.activity.duration_hours }} {% trans "h" %}</span>{% endif %}
+                        {% if c.activity.description %}<div class="atlas-muted">{{ c.activity.description|truncatechars:180 }}</div>{% endif %}
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+                {% if entry.meals %}
+                  <div class="mt-3">
+                    <span class="atlas-kicker mb-1">{% trans "Meals" %}</span>
+                    {% for c in entry.meals %}
+                      <div class="small mb-1">
+                        {{ c.meal_type }}
+                        {% if c.restaurant %}<span class="atlas-muted"> · {{ c.restaurant.name }}</span>{% endif %}
+                        {% if c.pax %}<span class="atlas-muted"> · {{ c.pax }} {% trans "pax" %}</span>{% endif %}
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+                {% if entry.guides %}
+                  <div class="mt-3">
+                    <span class="atlas-kicker mb-1">{% trans "Guide" %}</span>
+                    {% for c in entry.guides %}
+                      <div class="small mb-1">
+                        <strong>{{ c.guide.name }}</strong>
+                        {% if c.guide.languages %}<span class="atlas-muted"> · {{ c.guide.languages|join:", " }}</span>{% endif %}
+                        {% if c.guide.experience_years %}<span class="atlas-muted"> · {{ c.guide.experience_years }} {% trans "yrs experience" %}</span>{% endif %}
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+                {% if entry.hotels %}
+                  <div class="mt-3">
+                    <span class="atlas-kicker mb-1">{% trans "Accommodation" %}</span>
+                    {% for c in entry.hotels %}
+                      <div class="small mb-1">
+                        {{ c.hotel.display_name }} · {{ c.room_type.display_name }} · {{ c.rooms }} {% trans "room(s)" %}
+                        {% if c.meal_plan %}<span class="atlas-muted"> · {{ c.meal_plan.name }}</span>{% endif %}
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            </li>
+          {% empty %}
+            <li class="atlas-day"><div class="atlas-day-label">—</div><div><p class="atlas-muted mb-0">{% trans "The itinerary for this version is being written." %}</p></div></li>
+          {% endfor %}
+        </ol>
+      </section>
+
       {% if hotel_components %}
-        <h2 class="h4 mt-5">{% trans "Where you stay" %}</h2>
-        <div class="d-grid gap-2">
+      <section class="mt-5" aria-labelledby="package-stays">
+        <div class="atlas-section-head">
+          <div>
+            <span class="atlas-kicker">{% trans "Where you stay" %}</span>
+            <h2 id="package-stays">{% trans "Accommodation" %}</h2>
+          </div>
+        </div>
+        <div class="atlas-index">
           {% for c in hotel_components %}
-            <div class="atlas-card"><div class="atlas-card-body d-flex justify-content-between gap-3 flex-wrap">
-              <div><h3 class="h6 mb-1">{{ c.hotel.display_name }}</h3><p class="small atlas-muted mb-0">{{ c.room_type.display_name }} · {{ c.rooms }} {% trans "room(s)" %} · {{ c.nights }} {% trans "nights" %}</p></div>
-              <p class="small atlas-muted mb-0">{% trans "Day" %} {{ c.day_from }}–{{ c.day_to }}{% if c.meal_plan %} · {{ c.meal_plan.name }}{% endif %}</p>
-            </div></div>
+            <div class="atlas-index-item" style="cursor:default;">
+              <span>
+                <span class="name">{{ c.hotel.display_name }}</span>
+                <span class="where">{{ c.room_type.display_name }} · {{ c.rooms }} {% trans "room(s)" %} · {{ c.nights }} {% trans "nights" %}</span>
+              </span>
+              <span class="count">{% trans "Day" %} {{ c.day_from }}–{{ c.day_to }}{% if c.meal_plan %} · {{ c.meal_plan.name }}{% endif %}</span>
+            </div>
           {% endfor %}
         </div>
+      </section>
       {% endif %}
+
       {% if package.display_highlights %}
-        <h2 class="h4 mt-5">{% trans "Highlights" %}</h2>
-        <ul class="small atlas-muted">{% for item in package.display_highlights %}<li>{{ item }}</li>{% endfor %}</ul>
+      <section class="mt-5" aria-labelledby="package-highlights">
+        <div class="atlas-section-head">
+          <div>
+            <span class="atlas-kicker">{% trans "What makes it" %}</span>
+            <h2 id="package-highlights">{% trans "Highlights" %}</h2>
+          </div>
+        </div>
+        <ul class="atlas-prose">
+          {% for item in package.display_highlights %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </section>
       {% endif %}
-      {% if package.display_inclusions %}<p class="small"><strong>{% trans "Included" %}:</strong> {% for item in package.display_inclusions %}{{ item }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
-      {% if package.display_exclusions %}<p class="small"><strong>{% trans "Not included" %}:</strong> {% for item in package.display_exclusions %}{{ item }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
-      {% if package.display_terms %}<h2 class="h6 mt-4">{% trans "Terms" %}</h2><div class="small atlas-muted">{{ package.display_terms|linebreaks }}</div>{% endif %}
-    </div>
-    <aside class="col-lg-5">
-      <div class="atlas-card"><div class="atlas-card-body">
-        <h2 class="h6">{% trans "Book this trip" %}</h2>
-        {% if selected_departure %}
-          <form method="get" class="mb-3">
-            <label class="form-label small" for="departure">{% trans "Departure" %}</label>
-            <select id="departure" name="departure" class="form-select js-autosubmit">
-              {% for departure in departures %}<option value="{{ departure.pk }}" {% if departure.pk == selected_departure.pk %}selected{% endif %}>{{ departure.departure_date|date:"d M Y" }} – {{ departure.return_date|date:"d M Y" }}{% if departure.status == "ON_REQUEST" %} — {% trans "On request — confirmation required" %}{% else %} ({{ departure.seats_available }} {% trans "seats left" %}){% endif %}</option>{% endfor %}
-            </select>
-          </form>
-          {% if selected_departure.status == "ON_REQUEST" %}
-          <div class="alert alert-info small mb-3" role="status">{% trans "This departure is available on request. Send us an enquiry and our travel designers will confirm availability and price for your dates." %}</div>
-          <a class="btn btn-atlas-primary btn-lg w-100" href="{% url 'quotes:request' %}?package={{ package.pk }}&departure={{ selected_departure.pk }}">{% trans "Request this departure" %}</a>
-          {% elif coverage_missing %}
-          <div class="alert alert-warning small mb-3" role="status">{% trans "This departure cannot be priced online yet. Send us an enquiry and our travel designers will confirm availability and price for your dates." %}</div>
-          <a class="btn btn-atlas-primary btn-lg w-100" href="{% url 'quotes:request' %}?package={{ package.pk }}&departure={{ selected_departure.pk }}">{% trans "Request this departure" %}</a>
-          {% elif sold_out %}
-          <div class="alert alert-secondary small mb-3" role="status">{% trans "This departure is sold out. Ask us about other dates or a private departure." %}</div>
-          <a class="btn btn-outline-secondary w-100" href="{% url 'quotes:request' %}?package={{ package.pk }}">{% trans "Request other dates" %}</a>
-          {% else %}
-          <p class="small atlas-muted mb-2">{% trans "From" %} <span class="atlas-price">{{ price.unit_price|floatformat:"2g" }}</span> {{ price.currency }} {% trans "per party" %}</p>
-          <form method="post" action="{% url 'packages:book' package.slug %}">
-            {% csrf_token %}
-            <input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
-            <input type="hidden" name="departure" value="{{ selected_departure.pk }}">
-            <div class="row g-2">
-              <div class="col-6"><label class="form-label small" for="parties">{% trans "Parties" %}</label><input id="parties" type="number" name="parties" value="1" min="1" max="{{ max_parties }}" class="form-control"></div>
-              <div class="col-6"><label class="form-label small" for="coupon_code">{% trans "Coupon" %}</label><input id="coupon_code" name="coupon_code" class="form-control" placeholder="{% trans 'Optional' %}"></div>
-              <div class="col-12"><label class="form-label small" for="contact_name">{% trans "Lead traveller" %}</label><input id="contact_name" name="contact_name" class="form-control" required value="{{ user.get_full_name }}"></div>
-              <div class="col-12"><label class="form-label small" for="contact_email">{% trans "Email" %}</label><input id="contact_email" type="email" name="contact_email" class="form-control" required value="{{ user.email }}"></div>
-              <div class="col-12"><label class="form-label small" for="contact_phone">{% trans "Phone" %}</label><input id="contact_phone" name="contact_phone" class="form-control"></div>
+
+      {% if package.display_inclusions or package.display_exclusions %}
+      <section class="mt-5" aria-labelledby="package-inclusions">
+        <div class="atlas-section-head">
+          <div>
+            <span class="atlas-kicker">{% trans "The detail" %}</span>
+            <h2 id="package-inclusions">{% trans "What is included" %}</h2>
+          </div>
+        </div>
+        <div class="atlas-grid atlas-grid--2">
+          {% if package.display_inclusions %}
+            <div>
+              <h3 class="atlas-kicker">{% trans "Included" %}</h3>
+              <ul class="atlas-prose small">
+                {% for item in package.display_inclusions %}<li>{{ item }}</li>{% endfor %}
+              </ul>
             </div>
-            {% if user.is_authenticated %}
-              <button class="btn btn-atlas-primary btn-lg w-100 mt-3">{% trans "Book now" %}</button>
-            {% else %}
-              <a class="btn btn-atlas-primary btn-lg w-100 mt-3" href="{% url 'accounts:login' %}?next={{ request.path }}">{% trans "Sign in to book" %}</a>
-            {% endif %}
-          </form>
-          <p class="small atlas-muted mt-2 mb-0">{% if capacity %}{{ capacity.sellable_parties }} {% trans "parties left" %} · {% endif %}{% trans "Prices are held for 20 minutes at checkout." %}</p>
           {% endif %}
-        {% else %}
-          <p class="small atlas-muted">{% trans "No scheduled departures yet — request a quote and we will build one around your dates." %}</p>
-        {% endif %}
-        <a class="btn btn-outline-secondary w-100 mt-2" href="{% url 'quotes:request' %}?package={{ package.pk }}">{% trans "Request a custom quote" %}</a>
-      </div></div>
-      <div class="atlas-card mt-3"><div class="atlas-card-body small atlas-muted">
-        <p class="mb-1"><strong>{{ version.party_adults }} {% trans "adults" %}{% if version.party_children %} + {{ version.party_children }} {% trans "children" %}{% endif %}</strong> {% trans "per party, sharing" %} {{ version.party_rooms }} {% trans "room(s)" %}.</p>
-        <p class="mb-0">{% trans "Tax" %} {{ version.tax_pct }}% {% trans "and service fee are added at checkout." %}</p>
-      </div></div>
+          {% if package.display_exclusions %}
+            <div>
+              <h3 class="atlas-kicker">{% trans "Not included" %}</h3>
+              <ul class="atlas-prose small">
+                {% for item in package.display_exclusions %}<li>{{ item }}</li>{% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if package.display_terms %}
+      <section class="mt-5" aria-labelledby="package-terms">
+        <div class="atlas-section-head">
+          <div>
+            <span class="atlas-kicker">{% trans "Before you book" %}</span>
+            <h2 id="package-terms">{% trans "Terms" %}</h2>
+          </div>
+        </div>
+        <div class="atlas-prose small">{{ package.display_terms|linebreaks }}</div>
+      </section>
+      {% endif %}
+
+      {% if related_guides %}
+        <section class="mt-5" aria-labelledby="package-guides">
+          <div class="atlas-section-head">
+            <div>
+              <span class="atlas-kicker">{% trans "Travel inspiration" %}</span>
+              <h2 id="package-guides">{% trans "Guides for this trip" %}</h2>
+            </div>
+            <a class="atlas-link-more" href="{% url 'guides:list' %}">{% trans "All guides" %}</a>
+          </div>
+          <div class="atlas-grid atlas-grid--3">
+            {% for guide in related_guides %}
+              {% include "cms/partials/guide_card.html" with guide=guide %}
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+    </div>
+
+    <aside class="atlas-rail">
+      <div class="atlas-summary">
+        <div class="atlas-summary-head">
+          <span class="atlas-kicker mb-1">{% trans "Book this trip" %}</span>
+          {% if selected_departure %}
+            <p class="atlas-price atlas-price-big mb-0">
+              {% if price %}{{ price.unit_price|floatformat:"2g" }} {{ price.currency }}{% else %}{% trans "On request" %}{% endif %}
+            </p>
+            <p class="small atlas-muted mb-0">{% trans "per party" %}</p>
+          {% else %}
+            <p class="atlas-price atlas-price-big mb-0">{% trans "On request" %}</p>
+          {% endif %}
+        </div>
+        <div class="atlas-summary-body">
+          {% if selected_departure %}
+            <form method="get" class="mb-3">
+              <label class="form-label" for="departure">{% trans "Departure" %}</label>
+              <select id="departure" name="departure" class="form-select js-autosubmit">
+                {% for departure in departures %}
+                  <option value="{{ departure.pk }}" {% if departure.pk == selected_departure.pk %}selected{% endif %}>
+                    {{ departure.departure_date|date:"d M Y" }} – {{ departure.return_date|date:"d M Y" }}{% if departure.status == "ON_REQUEST" %} — {% trans "On request — confirmation required" %}{% else %} ({{ departure.seats_available }} {% trans "seats left" %}){% endif %}
+                  </option>
+                {% endfor %}
+              </select>
+            </form>
+
+            {% if selected_departure.status == "ON_REQUEST" %}
+              <div class="alert alert-info small" role="status">{% trans "This departure is available on request. Send us an enquiry and our travel designers will confirm availability and price for your dates." %}</div>
+              <a class="btn btn-atlas-amber w-100" href="{% url 'quotes:request' %}?package={{ package.pk }}&departure={{ selected_departure.pk }}">{% trans "Request this departure" %}</a>
+            {% elif coverage_missing %}
+              <div class="alert alert-warning small" role="status">{% trans "This departure cannot be priced online yet. Send us an enquiry and our travel designers will confirm availability and price for your dates." %}</div>
+              <a class="btn btn-atlas-amber w-100" href="{% url 'quotes:request' %}?package={{ package.pk }}&departure={{ selected_departure.pk }}">{% trans "Request this departure" %}</a>
+            {% elif sold_out %}
+              <div class="alert alert-secondary small" role="status">{% trans "This departure is sold out. Ask us about other dates or a private departure." %}</div>
+              <a class="btn btn-atlas-secondary w-100" href="{% url 'quotes:request' %}?package={{ package.pk }}">{% trans "Request other dates" %}</a>
+            {% else %}
+              <form method="post" action="{% url 'packages:book' package.slug %}">
+                {% csrf_token %}
+                <input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
+                <input type="hidden" name="departure" value="{{ selected_departure.pk }}">
+                <div class="row g-2">
+                  <div class="col-6">
+                    <label class="form-label" for="parties">{% trans "Parties" %}</label>
+                    <input id="parties" type="number" name="parties" value="1" min="1" max="{{ max_parties }}" class="form-control">
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label" for="coupon_code">{% trans "Coupon" %}</label>
+                    <input id="coupon_code" name="coupon_code" class="form-control" placeholder="{% trans 'Optional' %}">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="contact_name">{% trans "Lead traveller" %}</label>
+                    <input id="contact_name" name="contact_name" class="form-control" required value="{{ user.get_full_name }}">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="contact_email">{% trans "Email" %}</label>
+                    <input id="contact_email" type="email" name="contact_email" class="form-control" required value="{{ user.email }}">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="contact_phone">{% trans "Phone" %}</label>
+                    <input id="contact_phone" name="contact_phone" class="form-control">
+                  </div>
+                </div>
+                {% if user.is_authenticated %}
+                  <button class="btn btn-atlas-primary btn-lg w-100 mt-3">{% trans "Book now" %}</button>
+                {% else %}
+                  <a class="btn btn-atlas-primary btn-lg w-100 mt-3" href="{% url 'accounts:login' %}?next={{ request.path }}">{% trans "Sign in to book" %}</a>
+                {% endif %}
+              </form>
+              <p class="small atlas-muted mt-2 mb-0">
+                {% if capacity %}{{ capacity.sellable_parties }} {% trans "parties left" %} · {% endif %}{% trans "Prices are held for 20 minutes at checkout." %}
+              </p>
+            {% endif %}
+          {% else %}
+            <p class="small atlas-muted">{% trans "No scheduled departures yet — request a quote and we will build one around your dates." %}</p>
+          {% endif %}
+          <a class="btn btn-atlas-secondary w-100 mt-2" href="{% url 'quotes:request' %}?package={{ package.pk }}">{% trans "Request a custom quote" %}</a>
+        </div>
+        <div class="atlas-summary-foot">
+          <p class="small mb-1"><strong>{{ version.party_adults }} {% trans "adults" %}{% if version.party_children %} + {{ version.party_children }} {% trans "children" %}{% endif %}</strong> {% trans "per party, sharing" %} {{ version.party_rooms }} {% trans "room(s)" %}.</p>
+          <p class="small atlas-muted mb-0">{% trans "Tax" %} {{ version.tax_pct }}% {% trans "and service fee are added at checkout." %}</p>
+        </div>
+      </div>
     </aside>
   </div>
-
-  {% if related_guides %}
-    <section class="mt-5" aria-labelledby="package-guides">
-      <div class="atlas-section-head">
-        <div>
-          <p class="atlas-eyebrow mb-1">{% trans "Travel inspiration" %}</p>
-          <h2 class="h4 mb-0" id="package-guides">{% trans "Guides for this trip" %}</h2>
-        </div>
-        <a class="btn btn-sm btn-outline-secondary" href="{% url 'guides:list' %}">{% trans "All guides" %}</a>
-      </div>
-      <div class="row g-3">
-        {% for guide in related_guides %}
-          <div class="col-md-6 col-lg-4">{% include "cms/partials/guide_card.html" with guide=guide %}</div>
-        {% endfor %}
-      </div>
-    </section>
-  {% endif %}
 </div>
 {% endblock %}

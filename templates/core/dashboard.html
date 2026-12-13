@@ -1,0 +1,149 @@
+{% extends "base.html" %}{% load i18n %}{% load atlas_labels %}
+{% block title %}{% trans "Your account" %}{% endblock %}
+{% block content %}
+<div class="container atlas-section">
+  <div class="atlas-page-head d-flex flex-wrap justify-content-between align-items-end gap-3" style="padding-top:0;">
+    <div>
+      <span class="atlas-kicker">{% trans "Your account" %}</span>
+      <h1 class="mb-1">{% trans "Welcome back" %}, {{ user.get_short_name }}</h1>
+      <p class="atlas-muted mb-0">{% trans "Your trips, payments and enquiries in one place." %}</p>
+    </div>
+    <a class="btn btn-atlas-secondary" href="{% url 'packages:list' %}">{% trans "Find a trip" %}</a>
+  </div>
+
+  <div class="atlas-grid atlas-grid--4 mb-5">
+    <div class="atlas-stat">
+      <span class="num">{{ counts.upcoming }}</span>
+      <span class="label">{% trans "Upcoming trips" %}</span>
+    </div>
+    <div class="atlas-stat">
+      <span class="num">{{ counts.pending_payments }}</span>
+      <span class="label">{% trans "Pending payments" %}</span>
+      {% if outstanding_total %}<span class="small atlas-muted">{{ outstanding_total }} BDT {% trans "due" %}</span>{% endif %}
+    </div>
+    <div class="atlas-stat">
+      <span class="num">{{ counts.enquiries }}</span>
+      <span class="label">{% trans "Active enquiries" %}</span>
+    </div>
+    <div class="atlas-stat">
+      <span class="num">{{ counts.past }}</span>
+      <span class="label">{% trans "Completed trips" %}</span>
+    </div>
+  </div>
+
+  <div class="atlas-detail-grid">
+    <div>
+      <section aria-labelledby="dashboard-upcoming">
+        <div class="atlas-section-head">
+          <div>
+            <span class="atlas-kicker">{% trans "Next up" %}</span>
+            <h2 id="dashboard-upcoming" class="mb-0">{% trans "Upcoming trips" %}</h2>
+          </div>
+          <a class="atlas-link-more" href="{% url 'bookings:my_bookings' %}">{% trans "All trips" %}</a>
+        </div>
+        {% for booking in upcoming_trips %}
+          <article class="atlas-booking-card">
+            <div>
+              <p class="atlas-entry-meta mb-1">{{ booking.reference }}</p>
+              <h3 class="atlas-entry-title" style="font-size:1.25rem;">
+                {% if booking.is_hotel %}{{ booking.hotel.display_name }}{% else %}{{ booking.package_version.package.display_name }}{% endif %}
+              </h3>
+              <p class="small atlas-muted mb-0">
+                {% if booking.departure_date %}{{ booking.departure_date|date:"d M Y" }}{% if booking.return_date %} → {{ booking.return_date|date:"d M Y" }}{% endif %}{% elif booking.check_in %}{{ booking.check_in|date:"d M Y" }} → {{ booking.check_out|date:"d M Y" }}{% endif %}
+              </p>
+            </div>
+            <div class="text-lg-end">
+              <span class="atlas-chip atlas-chip-ok">{{ booking.status|booking_status }}</span>
+              <div class="mt-2"><a class="btn btn-sm btn-atlas-secondary" href="{% url 'bookings:detail' booking.reference %}">{% trans "View booking" %}</a></div>
+            </div>
+          </article>
+        {% empty %}
+          <p class="atlas-muted">{% trans "No upcoming trips yet." %}</p>
+        {% endfor %}
+      </section>
+
+      <section class="mt-5" aria-labelledby="dashboard-enquiries">
+        <div class="atlas-section-head">
+          <div>
+            <span class="atlas-kicker">{% trans "In progress" %}</span>
+            <h2 id="dashboard-enquiries" class="mb-0">{% trans "Active enquiries" %}</h2>
+          </div>
+          <a class="atlas-link-more" href="{% url 'quotes:my_quotes' %}">{% trans "All enquiries" %}</a>
+        </div>
+        {% for enquiry in active_enquiries %}
+          <div class="atlas-booking-card">
+            <div>
+              <p class="atlas-entry-meta mb-1">{{ enquiry.reference }}</p>
+              <p class="small mb-0">{% if enquiry.package %}{{ enquiry.package.display_name }}{% else %}{% trans "Custom itinerary" %}{% endif %}{% if enquiry.travel_date %} · {{ enquiry.travel_date|date:"d M Y" }}{% endif %}</p>
+            </div>
+            <div class="text-lg-end"><span class="atlas-chip">{{ enquiry.status|quote_status }}</span></div>
+          </div>
+        {% empty %}
+          <p class="atlas-muted">{% trans "No active enquiries." %} <a href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a></p>
+        {% endfor %}
+      </section>
+
+      <section class="mt-5" aria-labelledby="dashboard-activity">
+        <div class="atlas-section-head">
+          <div>
+            <span class="atlas-kicker">{% trans "History" %}</span>
+            <h2 id="dashboard-activity" class="mb-0">{% trans "Recent booking activity" %}</h2>
+          </div>
+        </div>
+        {% for booking in recent_bookings %}
+          <div class="d-flex justify-content-between align-items-center border-bottom py-2 small gap-3">
+            <span><a href="{% url 'bookings:detail' booking.reference %}">{{ booking.reference }}</a> · {% if booking.is_hotel %}{{ booking.hotel.display_name }}{% else %}{{ booking.package_version.package.display_name }}{% endif %}</span>
+            <span class="atlas-muted">{{ booking.updated_at|date:"d M Y" }}</span>
+          </div>
+        {% empty %}
+          <p class="atlas-muted">{% trans "No activity yet." %}</p>
+        {% endfor %}
+      </section>
+    </div>
+
+    <aside class="atlas-rail">
+      <div class="atlas-summary">
+        <div class="atlas-summary-head">
+          <span class="atlas-kicker mb-1">{% trans "Quick links" %}</span>
+        </div>
+        <div class="atlas-summary-body d-grid gap-2">
+          <a class="btn btn-atlas-secondary text-start" href="{% url 'bookings:my_bookings' %}">{% trans "My Trips" %}</a>
+          <a class="btn btn-atlas-secondary text-start" href="{% url 'quotes:my_quotes' %}">{% trans "My Enquiries" %}</a>
+          <a class="btn btn-atlas-secondary text-start" href="{% url 'accounts:settings' %}">{% trans "Account Settings" %}</a>
+          <a class="btn btn-atlas-secondary text-start" href="{% url 'notifications:preferences' %}">{% trans "Notification Preferences" %}</a>
+        </div>
+      </div>
+
+      {% if pending_payments %}
+      <div class="atlas-summary mt-4">
+        <div class="atlas-summary-head">
+          <span class="atlas-kicker mb-1">{% trans "Payments due" %}</span>
+        </div>
+        <div class="atlas-summary-body">
+          {% for booking in pending_payments %}
+            <div class="border-bottom py-2 small">
+              <p class="mb-1">{{ booking.reference }} · {{ booking.outstanding_amount }} {{ booking.currency }}</p>
+              <a class="btn btn-sm btn-atlas-primary" href="{% url 'bookings:pay' booking.reference %}">{% trans "Pay now" %}</a>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if not has_any_booking %}
+      <div class="atlas-summary mt-4">
+        <div class="atlas-summary-head">
+          <span class="atlas-kicker mb-1">{% trans "Start planning" %}</span>
+        </div>
+        <div class="atlas-summary-body">
+          <p class="small atlas-muted">{% trans "You have no bookings yet. Browse curated packages or ask a travel designer for a custom trip." %}</p>
+          <a class="btn btn-atlas-primary w-100 mb-2" href="{% url 'packages:list' %}">{% trans "Browse packages" %}</a>
+          <a class="btn btn-atlas-secondary w-100" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a>
+        </div>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

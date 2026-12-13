@@ -1,21 +1,36 @@
 {% extends "base.html" %}{% load i18n %}
 {% block title %}{% trans "Sandbox gateway" %}{% endblock %}
 {% block content %}
-<div class="container py-5">
+<div class="container atlas-section">
   <div class="row justify-content-center">
     <div class="col-lg-6">
-      <div class="alert alert-warning small mb-3">{% trans "Sandbox gateway — this simulates a payment provider. No money moves and no card details are collected." %}</div>
-      <div class="atlas-card"><div class="atlas-card-body">
-        <p class="atlas-eyebrow mb-1">{{ gateway|upper }} {% trans "checkout" %}</p>
-        <h1 class="h4">{{ payment.amount }} {{ payment.currency }}</h1>
-        <p class="small atlas-muted">{{ payment.reference }}{% if booking %} · {% trans "booking" %} {{ booking.reference }}{% endif %}</p>
-        <form method="post" class="d-grid gap-2">
-          {% csrf_token %}
-          <button name="result" value="success" class="btn btn-atlas-primary btn-lg">{% trans "Approve payment" %}</button>
-          <button name="result" value="failure" class="btn btn-outline-danger">{% trans "Decline payment" %}</button>
-        </form>
-        <p class="small atlas-muted mt-3 mb-0">{% trans "Approving sends a signed payment.succeeded callback to the Atlas webhook." %}</p>
-      </div></div>
+      <div class="atlas-steps">
+        <span class="atlas-step atlas-step--done"><span class="num">1</span> {% trans "Trip" %}</span>
+        <span class="sep">/</span>
+        <span class="atlas-step atlas-step--done"><span class="num">2</span> {% trans "Payment" %}</span>
+        <span class="sep">/</span>
+        <span class="atlas-step atlas-step--active"><span class="num">3</span> {% trans "Gateway" %}</span>
+      </div>
+
+      <div class="alert alert-warning small mb-4" role="status">
+        {% trans "Sandbox gateway — this simulates a payment provider. No money moves and no card details are collected." %}
+      </div>
+
+      <div class="atlas-summary">
+        <div class="atlas-summary-head">
+          <span class="atlas-kicker mb-1">{{ gateway|upper }} {% trans "checkout" %}</span>
+          <p class="atlas-price atlas-price-big mb-0">{{ payment.amount }} {{ payment.currency }}</p>
+          <p class="small atlas-muted mb-0">{{ payment.reference }}{% if booking %} · {% trans "booking" %} {{ booking.reference }}{% endif %}</p>
+        </div>
+        <div class="atlas-summary-body">
+          <form method="post" class="d-grid gap-2">
+            {% csrf_token %}
+            <button name="result" value="success" class="btn btn-atlas-primary btn-lg">{% trans "Approve payment" %}</button>
+            <button name="result" value="failure" class="btn btn-atlas-secondary">{% trans "Decline payment" %}</button>
+          </form>
+          <p class="small atlas-muted mt-3 mb-0">{% trans "Approving sends a signed payment.succeeded callback to the Atlas webhook." %}</p>
+        </div>
+      </div>
     </div>
   </div>
 </div>

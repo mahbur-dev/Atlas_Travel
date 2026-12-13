@@ -1,32 +1,18 @@
 {% load i18n %}
-<article class="atlas-card h-100">
-  {% if guide.hero_image %}
-    <img src="{{ guide.hero_image.url }}"
-         alt="{{ guide.display_hero_alt|default:guide.display_title }}"
-         class="atlas-card-img" loading="lazy" width="640" height="360">
-  {% else %}
-    <div class="atlas-card-img atlas-card-img-placeholder" aria-hidden="true">{{ guide.display_title|slice:":1" }}</div>
-  {% endif %}
-  <div class="atlas-card-body d-flex flex-column h-100">
-    <div class="d-flex flex-wrap gap-1 mb-2">
-      <span class="atlas-chip">{{ guide.category.display_name }}</span>
-      {% if guide.reading_minutes %}
-        <span class="atlas-chip">{{ guide.reading_minutes }} {% trans "min read" %}</span>
-      {% endif %}
-    </div>
-    <h3 class="h5 mb-2">
-      <a class="text-decoration-none text-reset" href="{{ guide.get_absolute_url }}">
-        {{ guide.display_title }}
-      </a>
-    </h3>
-    <p class="atlas-muted small mb-3">{{ guide.display_excerpt|truncatechars:135 }}</p>
-    <div class="mt-auto d-flex justify-content-between align-items-center gap-2">
-      <span class="small atlas-muted">
-        {% if guide.published_at %}{{ guide.published_at|date:"d M Y" }}{% endif %}
-      </span>
-      <a class="btn btn-sm btn-outline-secondary" href="{{ guide.get_absolute_url }}">
-        {% trans "Read guide" %}
-      </a>
+<article class="atlas-entry h-100">
+  <a class="atlas-entry-media" href="{{ guide.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+    {% include "partials/_plate.html" with image=guide.hero_image alt=guide.display_hero_alt|default:guide.display_title kicker=guide.category.display_name title=guide.display_title class="atlas-card-img-wide" %}
+  </a>
+  <div class="atlas-entry-body">
+    <p class="atlas-entry-meta">
+      {% if guide.category %}{{ guide.category.display_name }}{% endif %}
+      {% if guide.reading_minutes %}<span class="sep">/</span>{{ guide.reading_minutes }} {% trans "min read" %}{% endif %}
+    </p>
+    <h3 class="atlas-entry-title"><a href="{{ guide.get_absolute_url }}">{{ guide.display_title }}</a></h3>
+    <p class="atlas-entry-summary">{{ guide.display_excerpt|truncatechars:135 }}</p>
+    <div class="atlas-entry-foot">
+      <span class="atlas-entry-meta">{% if guide.published_at %}{{ guide.published_at|date:"d M Y" }}{% endif %}</span>
+      <a class="atlas-text-link" href="{{ guide.get_absolute_url }}">{% trans "Read guide" %}</a>
     </div>
   </div>
 </article>

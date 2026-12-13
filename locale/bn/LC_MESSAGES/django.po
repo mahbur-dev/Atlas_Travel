@@ -1,4 +1,3 @@
-#
 msgid ""
 msgstr ""
 "Project-Id-Version: Atlas Travel Marketplace\n"
@@ -27,6 +26,9 @@ msgstr "%(hotel)s — রুম, মূল্য ও নীতি"
 
 msgid "%(place)s travel guide"
 msgstr "%(place)s ভ্রমণ নির্দেশিকা"
+
+msgid "6-digit code"
+msgstr "৬ সংখ্যার কোড"
 
 msgid "A KYC decision requires a written reason."
 msgstr "KYC সিদ্ধান্তের জন্য লিখিত কারণ প্রয়োজন।"
@@ -91,15 +93,10 @@ msgstr "রিভার্সাল এক এজেন্সির সীমা
 msgid "A reversal entry must name the entry it reverses."
 msgstr "রিভার্সাল এন্ট্রিতে যে এন্ট্রি রিভার্স করা হচ্ছে তা উল্লেখ করতে হবে।"
 
-msgid ""
-"A reversal of a reversal is not accepted by this helper; reverse the "
-"original instead."
-msgstr ""
-"এই সহায়ক রিভার্সালের রিভার্সাল গ্রহণ করে না; মূল এন্ট্রি রিভার্স করুন।"
+msgid "A reversal of a reversal is not accepted by this helper; reverse the original instead."
+msgstr "এই সহায়ক রিভার্সালের রিভার্সাল গ্রহণ করে না; মূল এন্ট্রি রিভার্স করুন।"
 
-msgid ""
-"A reversal of a reversal is not accepted; reverse the original entry "
-"instead."
+msgid "A reversal of a reversal is not accepted; reverse the original entry instead."
 msgstr "রিভার্সালের রিভার্সাল গ্রহণযোগ্য নয়; মূল এন্ট্রি রিভার্স করুন।"
 
 msgid "A reversal requires a reason."
@@ -117,12 +114,8 @@ msgstr "রিভোকের জন্য কারণ প্রয়োজন
 msgid "A staff role requires staff status."
 msgstr "স্টাফ ভূমিকার জন্য স্টাফ স্ট্যাটাস প্রয়োজন।"
 
-msgid ""
-"A submission is already under review. Our compliance team will contact you "
-"if more information is needed."
-msgstr ""
-"একটি জমা ইতিমধ্যে পর্যালোচনাধীন আছে। আরও তথ্য প্রয়োজন হলে আমাদের "
-"কমপ্লায়েন্স দল আপনার সঙ্গে যোগাযোগ করবে।"
+msgid "A submission is already under review. Our compliance team will contact you if more information is needed."
+msgstr "একটি জমা ইতিমধ্যে পর্যালোচনাধীন আছে। আরও তথ্য প্রয়োজন হলে আমাদের কমপ্লায়েন্স দল আপনার সঙ্গে যোগাযোগ করবে।"
 
 msgid "A submission is already under review; you cannot start another one."
 msgstr "একটি জমা ইতিমধ্যে পর্যালোচনাধীন; নতুন একটি শুরু করা যাবে না।"
@@ -130,12 +123,8 @@ msgstr "একটি জমা ইতিমধ্যে পর্যালোচ
 msgid "A submission must be named."
 msgstr "জমাদানের নাম উল্লেখ করতে হবে।"
 
-msgid ""
-"A travel designer is preparing your quote. You will get an email when it's "
-"ready."
-msgstr ""
-"একজন ট্রাভেল ডিজাইনার আপনার কোটেশন তৈরি করছেন। প্রস্তুত হলে ইমেইলে জানানো "
-"হবে।"
+msgid "A travel designer is preparing your quote. You will get an email when it's ready."
+msgstr "একজন ট্রাভেল ডিজাইনার আপনার কোটেশন তৈরি করছেন। প্রস্তুত হলে ইমেইলে জানানো হবে।"
 
 msgid "A withdrawal needs a reason (audit record)."
 msgstr "প্রত্যাহারের জন্য কারণ প্রয়োজন (অডিট রেকর্ড)।"
@@ -152,6 +141,9 @@ msgstr "অনলাইনে গ্রহণ করলে ভ্রমণসূ
 msgid "Accept this quote"
 msgstr "এই কোটেশন গ্রহণ করুন"
 
+msgid "Accepted"
+msgstr "গৃহীত"
+
 msgid "Accepted. Our team will issue the booking and payment link shortly."
 msgstr "গৃহীত হয়েছে। আমাদের দল শিগগিরই বুকিং ও পেমেন্ট লিংক পাঠাবে।"
 
@@ -161,27 +153,41 @@ msgstr "প্রবেশাধিকার প্রত্যাখ্যা�
 msgid "Accommodation"
 msgstr "আবাসন"
 
-msgid ""
-"Accommodation is included inside these packages; hotel details appear on "
-"each itinerary."
-msgstr ""
-"এই প্যাকেজগুলোর মধ্যে থাকার ব্যবস্থা অন্তর্ভুক্ত; হোটেলের বিবরণ প্রতিটি "
-"ভ্রমণসূচিতে দেখা যাবে।"
+msgid "Accommodation is included inside these packages; hotel details appear on each itinerary."
+msgstr "এই প্যাকেজগুলোর মধ্যে থাকার ব্যবস্থা অন্তর্ভুক্ত; হোটেলের বিবরণ প্রতিটি ভ্রমণসূচিতে দেখা যাবে।"
 
 msgid "Account"
 msgstr "অ্যাকাউন্ট"
 
+msgid "Account Settings"
+msgstr "অ্যাকাউন্ট সেটিংস"
+
+msgid "Account recovery"
+msgstr "অ্যাকাউন্ট পুনরুদ্ধার"
+
 msgid "Account security"
 msgstr "অ্যাকাউন্ট নিরাপত্তা"
 
+msgid "Account settings"
+msgstr "অ্যাকাউন্ট সেটিংস"
+
 msgid "Actions"
 msgstr "কার্যক্রম"
+
+msgid "Active enquiries"
+msgstr "সক্রিয় অনুরোধ"
 
 msgid "Active inventory holds"
 msgstr "সক্রিয় ইনভেন্টরি হোল্ড"
 
 msgid "Activities"
 msgstr "কার্যক্রম"
+
+msgid "Add your number"
+msgstr "আপনার নম্বর যোগ করুন"
+
+msgid "Adjustment document"
+msgstr "সমন্বয় নথি"
 
 msgid "Admin"
 msgstr "অ্যাডমিন"
@@ -192,8 +198,14 @@ msgstr "প্রাপ্তবয়স্ক"
 msgid "Agency KYC"
 msgstr "এজেন্সি কেওয়াইসি"
 
+msgid "Agency agent"
+msgstr "এজেন্সি এজেন্ট"
+
 msgid "Agency bookings"
 msgstr "এজেন্সি বুকিং"
+
+msgid "Agency owner"
+msgstr "এজেন্সি মালিক"
 
 msgid "Agency portal"
 msgstr "এজেন্সি পোর্টাল"
@@ -213,6 +225,9 @@ msgstr "সব বুকিং"
 msgid "All destinations"
 msgstr "সব গন্তব্য"
 
+msgid "All enquiries"
+msgstr "সব অনুরোধ"
+
 msgid "All guides"
 msgstr "সব গাইড"
 
@@ -225,22 +240,20 @@ msgstr "সর্বস্বত্ব সংরক্ষিত।"
 msgid "All statuses"
 msgstr "সব অবস্থা"
 
+msgid "All trips"
+msgstr "সব ভ্রমণ"
+
 msgid "All types"
 msgstr "সব ধরন"
 
 msgid "Already registered?"
 msgstr "আগে থেকেই নিবন্ধিত?"
 
-msgid ""
-"Alt text for the attraction image. Leave blank to render an empty alt "
-"attribute."
-msgstr ""
-"আকর্ষণের ছবির বিকল্প টেক্সট। খালি রাখলে খালি alt অ্যাট্রিবিউট রেন্ডার হবে।"
+msgid "Alt text for the attraction image. Leave blank to render an empty alt attribute."
+msgstr "আকর্ষণের ছবির বিকল্প টেক্সট। খালি রাখলে খালি alt অ্যাট্রিবিউট রেন্ডার হবে।"
 
-msgid ""
-"Alt text for the hero image. Leave blank to render an empty alt attribute."
-msgstr ""
-"হিরো ছবির বিকল্প টেক্সট। খালি রাখলে খালি alt অ্যাট্রিবিউট রেন্ডার হবে।"
+msgid "Alt text for the hero image. Leave blank to render an empty alt attribute."
+msgstr "হিরো ছবির বিকল্প টেক্সট। খালি রাখলে খালি alt অ্যাট্রিবিউট রেন্ডার হবে।"
 
 msgid "Alt text is required when a featured image is set."
 msgstr "ফিচার্ড ছবি থাকলে অল্ট টেক্সট আবশ্যক।"
@@ -248,18 +261,11 @@ msgstr "ফিচার্ড ছবি থাকলে অল্ট টেক�
 msgid "Amount"
 msgstr "পরিমাণ"
 
-msgid "An account with this email already exists."
-msgstr "এই ইমেইলে ইতিমধ্যে একটি অ্যাকাউন্ট আছে।"
-
 msgid "An agency owner cannot approve their own credit limit change."
 msgstr "এজেন্সি মালিক নিজের ক্রেডিট সীমা পরিবর্তন অনুমোদন করতে পারেন না।"
 
-msgid ""
-"An agency owner must name an independent platform administrator to approve a"
-" credit limit change."
-msgstr ""
-"ক্রেডিট সীমা পরিবর্তন অনুমোদনের জন্য এজেন্সি মালিককে একজন স্বতন্ত্র "
-"প্ল্যাটফর্ম প্রশাসকের নাম উল্লেখ করতে হবে।"
+msgid "An agency owner must name an independent platform administrator to approve a credit limit change."
+msgstr "ক্রেডিট সীমা পরিবর্তন অনুমোদনের জন্য এজেন্সি মালিককে একজন স্বতন্ত্র প্ল্যাটফর্ম প্রশাসকের নাম উল্লেখ করতে হবে।"
 
 msgid "An agency with that name already exists."
 msgstr "এই নামে একটি এজেন্সি ইতিমধ্যে আছে।"
@@ -279,12 +285,8 @@ msgstr "একজন প্রমাণিত প্ল্যাটফর্ম 
 msgid "An invitation needs a positive lifetime."
 msgstr "আমন্ত্রণের মেয়াদ ধনাত্মক হতে হবে।"
 
-msgid ""
-"An unexpected error occurred and has been logged. Our team can trace it with"
-" the request id shown below."
-msgstr ""
-"একটি অপ্রত্যাশিত ত্রুটি ঘটেছে এবং তা লগ করা হয়েছে। নিচে দেখানো রিকোয়েস্ট "
-"আইডি দিয়ে আমাদের দল এটি খুঁজে বের করতে পারবে।"
+msgid "An unexpected error occurred and has been logged. Our team can trace it with the request id shown below."
+msgstr "একটি অপ্রত্যাশিত ত্রুটি ঘটেছে এবং তা লগ করা হয়েছে। নিচে দেখানো রিকোয়েস্ট আইডি দিয়ে আমাদের দল এটি খুঁজে বের করতে পারবে।"
 
 msgid "Any"
 msgstr "যেকোনো"
@@ -294,6 +296,9 @@ msgstr "যেকোনো ধরন"
 
 msgid "Anywhere"
 msgstr "যেকোনো স্থান"
+
+msgid "Apply"
+msgstr "প্রয়োগ করুন"
 
 msgid "Approve Bengali translation"
 msgstr "বাংলা অনুবাদ অনুমোদন করুন"
@@ -307,11 +312,8 @@ msgstr "%(count)sটি গাইডের বাংলা অনুবাদ �
 msgid "Approved limit"
 msgstr "অনুমোদিত সীমা"
 
-msgid ""
-"Approving sends a signed payment.succeeded callback to the Atlas webhook."
-msgstr ""
-"অনুমোদন করলে Atlas ওয়েবহুকে স্বাক্ষরিত payment.succeeded কলব্যাক পাঠানো "
-"হয়।"
+msgid "Approving sends a signed payment.succeeded callback to the Atlas webhook."
+msgstr "অনুমোদন করলে Atlas ওয়েবহুকে স্বাক্ষরিত payment.succeeded কলব্যাক পাঠানো হয়।"
 
 msgid "Archive selected guides"
 msgstr "নির্বাচিত গাইড আর্কাইভ করুন"
@@ -325,23 +327,29 @@ msgstr "%(count)sটি গাইড আর্কাইভ করা হয়�
 msgid "Article body"
 msgstr "আর্টিকেলের মূল অংশ"
 
+msgid "Ask a travel designer to build one around your dates."
+msgstr "আপনার তারিখ অনুযায়ী একটি ভ্রমণ বানাতে ট্রাভেল ডিজাইনারকে বলুন।"
+
+msgid "Ask our travel designers for a custom itinerary or a date that is not on the website."
+msgstr "কাস্টম ভ্রমণসূচি বা ওয়েবসাইটে না থাকা তারিখের জন্য আমাদের ট্রাভেল ডিজাইনারদের কাছে জিজ্ঞাসা করুন।"
+
 msgid "At a glance"
 msgstr "এক নজরে"
 
 msgid "At least 10 characters, not entirely numeric."
 msgstr "কমপক্ষে ১০ অক্ষর, সম্পূর্ণ সংখ্যা নয়।"
 
+msgid "Atlas Travel Marketplace"
+msgstr "অ্যাটলাস ট্রাভেল মার্কেটপ্লেস"
+
+msgid "Atlas destination"
+msgstr "অ্যাটলাস গন্তব্য"
+
 msgid "Atlas editorial team"
 msgstr "Atlas সম্পাদকীয় দল"
 
-msgid ""
-"Atlas plans and sells curated travel packages across Bangladesh and selected"
-" international destinations, with day-by-day itineraries, transparent per-"
-"party pricing and human travel designers for custom trips."
-msgstr ""
-"Atlas বাংলাদেশ ও নির্বাচিত আন্তর্জাতিক গন্তব্যে বাছাই করা ভ্রমণ প্যাকেজ "
-"বিক্রি করে — দিনভিত্তিক ভ্রমণসূচি, স্বচ্ছ দলভিত্তিক মূল্য এবং কাস্টম ভ্রমণের"
-" জন্য মানব ট্রাভেল ডিজাইনারসহ।"
+msgid "Atlas plans and sells curated travel packages across Bangladesh and selected international destinations, with day-by-day itineraries, transparent per-party pricing and human travel designers for custom trips."
+msgstr "Atlas বাংলাদেশ ও নির্বাচিত আন্তর্জাতিক গন্তব্যে বাছাই করা ভ্রমণ প্যাকেজ বিক্রি করে — দিনভিত্তিক ভ্রমণসূচি, স্বচ্ছ দলভিত্তিক মূল্য এবং কাস্টম ভ্রমণের জন্য মানব ট্রাভেল ডিজাইনারসহ।"
 
 msgid "Atlas travel search"
 msgstr "অ্যাটলাস ট্রাভেল সার্চ"
@@ -370,6 +378,9 @@ msgstr "গড় তাপমাত্রা"
 msgid "Average temperature"
 msgstr "গড় তাপমাত্রা"
 
+msgid "Back to account settings"
+msgstr "অ্যাকাউন্ট সেটিংসে ফিরে যান"
+
 msgid "Back to dashboard"
 msgstr "ড্যাশবোর্ডে ফিরে যান"
 
@@ -388,24 +399,17 @@ msgstr "ভ্রমণ গাইডে ফিরে যান"
 msgid "Bangladesh"
 msgstr "বাংলাদেশ"
 
-msgid ""
-"Bangladesh and beyond — discover places through the packages that bring them"
-" to life."
-msgstr ""
-"বাংলাদেশ ও তার বাইরে — যে প্যাকেজগুলো গন্তব্যগুলোকে জীবন্ত করে, সেগুলোর মধ্য"
-" দিয়ে জায়গাগুলো আবিষ্কার করুন।"
+msgid "Bangladesh and beyond — discover places through the packages that bring them to life."
+msgstr "বাংলাদেশ ও তার বাইরে — যে প্যাকেজগুলো গন্তব্যগুলোকে জীবন্ত করে, সেগুলোর মধ্য দিয়ে জায়গাগুলো আবিষ্কার করুন।"
 
-msgid ""
-"Bangladesh and international travel, planned by people who answer the phone."
+msgid "Bangladesh and international travel, planned by people who answer the phone."
 msgstr "বাংলাদেশ ও আন্তর্জাতিক ভ্রমণ, এমন মানুষের পরিকল্পনায় যারা ফোন ধরেন।"
 
-msgid ""
-"Bengali copy is shown on /bn/ only after an editor approves it. Use the "
-"“Approve Bengali translation” action; empty Bengali fields fall back to "
-"English."
-msgstr ""
-"/bn/-এ বাংলা লেখা কেবল সম্পাদকের অনুমোদনের পর দেখানো হয়। “বাংলা অনুবাদ "
-"অনুমোদন করুন” অ্যাকশন ব্যবহার করুন; খালি বাংলা ফিল্ডে ইংরেজি দেখানো হবে।"
+msgid "Before you book"
+msgstr "বুকিংয়ের আগে"
+
+msgid "Bengali copy is shown on /bn/ only after an editor approves it. Use the “Approve Bengali translation” action; empty Bengali fields fall back to English."
+msgstr "/bn/-এ বাংলা লেখা কেবল সম্পাদকের অনুমোদনের পর দেখানো হয়। “বাংলা অনুবাদ অনুমোদন করুন” অ্যাকশন ব্যবহার করুন; খালি বাংলা ফিল্ডে ইংরেজি দেখানো হবে।"
 
 msgid "Bengali editorial review"
 msgstr "বাংলা সম্পাদকীয় পর্যালোচনা"
@@ -415,9 +419,6 @@ msgstr "বাংলা নাম"
 
 msgid "Best season"
 msgstr "সেরা সময়"
-
-msgid "Best time to visit"
-msgstr "ভ্রমণের সেরা সময়"
 
 msgid "Book faster, keep your documents and travellers in one place."
 msgstr "দ্রুত বুক করুন, নথি ও ভ্রমণকারীদের তথ্য এক জায়গায় রাখুন।"
@@ -434,21 +435,41 @@ msgstr "বুকিং"
 msgid "Booking %(reference)s created. Complete payment to confirm."
 msgstr "বুকিং %(reference)s তৈরি হয়েছে। নিশ্চিত করতে পেমেন্ট সম্পন্ন করুন।"
 
+msgid "Booking and payment messages are always sent. Choose the extra updates you want."
+msgstr "বুকিং ও পেমেন্টের বার্তা সবসময় পাঠানো হয়। অতিরিক্ত কোন আপডেট চান তা বেছে নিন।"
+
+msgid "Booking and payment updates will appear here."
+msgstr "বুকিং ও পেমেন্ট আপডেট এখানে দেখাবে।"
+
+msgid "Booking cancelled"
+msgstr "বুকিং বাতিল হয়েছে"
+
+msgid "Booking confirmations, payment receipts and trip updates reach you on WhatsApp once your number is verified."
+msgstr "আপনার নম্বর যাচাই হলে বুকিং নিশ্চিতকরণ, পেমেন্ট রসিদ ও ভ্রমণ আপডেট হোয়াটসঅ্যাপে পাবেন।"
+
+msgid "Booking confirmed"
+msgstr "বুকিং নিশ্চিত হয়েছে"
+
+msgid "Booking created"
+msgstr "বুকিং তৈরি হয়েছে"
+
+msgid "Booking manager"
+msgstr "বুকিং ম্যানেজার"
+
 msgid "Bookings"
 msgstr "বুকিং"
 
 msgid "Bookings today"
 msgstr "আজকের বুকিং"
 
+msgid "Breadcrumb"
+msgstr "ব্রেডক্রাম্ব"
+
 msgid "Browse"
 msgstr "ব্রাউজ করুন"
 
-msgid ""
-"Browse Atlas travel packages with day-by-day itineraries, hotel details and "
-"transparent per-party pricing in BDT."
-msgstr ""
-"দিনভিত্তিক ভ্রমণসূচি, হোটেলের বিবরণ এবং BDT-তে স্বচ্ছ দলভিত্তিক মূল্যসহ "
-"Atlas-এর ভ্রমণ প্যাকেজ দেখুন।"
+msgid "Browse Atlas travel packages with day-by-day itineraries, hotel details and transparent per-party pricing in BDT."
+msgstr "দিনভিত্তিক ভ্রমণসূচি, হোটেলের বিবরণ এবং BDT-তে স্বচ্ছ দলভিত্তিক মূল্যসহ Atlas-এর ভ্রমণ প্যাকেজ দেখুন।"
 
 msgid "Browse all"
 msgstr "সব দেখুন"
@@ -459,20 +480,11 @@ msgstr "অভিজ্ঞতা অনুযায়ী ব্রাউজ ক
 msgid "Browse packages"
 msgstr "প্যাকেজ দেখুন"
 
-msgid ""
-"Browse ready-made itineraries or ask a travel designer for a custom quote."
-msgstr ""
-"প্রস্তুত ভ্রমণসূচি দেখুন অথবা কাস্টম কোটেশনের জন্য ট্রাভেল ডিজাইনারের সাথে "
-"কথা বলুন।"
+msgid "Browse ready-made itineraries or ask a travel designer for a custom quote."
+msgstr "প্রস্তুত ভ্রমণসূচি দেখুন অথবা কাস্টম কোটেশনের জন্য ট্রাভেল ডিজাইনারের সাথে কথা বলুন।"
 
 msgid "Budget"
 msgstr "বাজেট"
-
-msgid "Budget (BDT)"
-msgstr "বাজেট (BDT)"
-
-msgid "Build the trip around"
-msgstr "ভ্রমণটি সাজান"
 
 msgid "By"
 msgstr "লিখেছেন"
@@ -483,11 +495,26 @@ msgstr "বাতিলকরণ নীতি"
 msgid "Cancellation reason"
 msgstr "বাতিলের কারণ"
 
+msgid "Cancelled"
+msgstr "বাতিল হয়েছে"
+
+msgid "Cancelled. Penalty %(penalty)s %(currency)s, refund %(refund)s %(currency)s queued."
+msgstr "বাতিল হয়েছে। জরিমানা %(penalty)s %(currency)s, ফেরত %(refund)s %(currency)s নির্ধারিত হয়েছে।"
+
 msgid "Category"
 msgstr "বিভাগ"
 
+msgid "Change or re-verify number"
+msgstr "নম্বর পরিবর্তন বা পুনরায় যাচাই"
+
+msgid "Change password"
+msgstr "পাসওয়ার্ড পরিবর্তন করুন"
+
 msgid "Channel"
 msgstr "চ্যানেল"
+
+msgid "Chat with our team on WhatsApp"
+msgstr "হোয়াটসঅ্যাপে আমাদের দলের সঙ্গে কথা বলুন"
 
 msgid "Check availability"
 msgstr "প্রাপ্যতা দেখুন"
@@ -501,6 +528,9 @@ msgstr "চেক-আউট"
 msgid "Check the guest counts."
 msgstr "অতিথির সংখ্যা যাচাই করুন।"
 
+msgid "Check your WhatsApp"
+msgstr "আপনার হোয়াটসঅ্যাপ দেখুন"
+
 msgid "Check your email"
 msgstr "আপনার ইমেইল দেখুন"
 
@@ -512,6 +542,12 @@ msgstr "চেক-আউট"
 
 msgid "Check-out must be after check-in."
 msgstr "চেক-আউট চেক-ইনের পরে হতে হবে।"
+
+msgid "Checked in (hotel)"
+msgstr "চেক-ইন (হোটেল)"
+
+msgid "Checked out (hotel)"
+msgstr "চেক-আউট (হোটেল)"
 
 msgid "Checkout day must be after check-in day."
 msgstr "চেক-আউটের দিন চেক-ইনের পরের দিন হতে হবে।"
@@ -531,6 +567,9 @@ msgstr "আগে বৈধ চেক-ইন ও চেক-আউট তার�
 msgid "Choose valid dates."
 msgstr "বৈধ তারিখ বাছুন।"
 
+msgid "Choose which booking and payment e-mails you receive."
+msgstr "কোন বুকিং ও পেমেন্ট ইমেইল পাবেন তা বেছে নিন।"
+
 msgid "City, hotel or area"
 msgstr "শহর, হোটেল বা এলাকা"
 
@@ -543,18 +582,20 @@ msgstr "বন্ধ করুন"
 msgid "Combo (multi-country)"
 msgstr "কম্বো (বহুদেশ)"
 
-msgid ""
-"Compare Atlas hotels and resorts with live room availability, meal plans and"
-" per-night pricing."
-msgstr ""
-"সরাসরি রুমের প্রাপ্যতা, খাবারের প্ল্যান ও প্রতি রাতের মূল্যসহ Atlas-এর হোটেল"
-" ও রিসোর্ট তুলনা করুন।"
+msgid "Compare Atlas hotels and resorts with live room availability, meal plans and per-night pricing."
+msgstr "সরাসরি রুমের প্রাপ্যতা, খাবারের প্ল্যান ও প্রতি রাতের মূল্যসহ Atlas-এর হোটেল ও রিসোর্ট তুলনা করুন।"
 
 msgid "Complete"
 msgstr "সম্পূর্ণ"
 
 msgid "Complete your payment"
 msgstr "পেমেন্ট সম্পন্ন করুন"
+
+msgid "Completed"
+msgstr "সম্পন্ন হয়েছে"
+
+msgid "Completed trips"
+msgstr "সম্পন্ন ভ্রমণ"
 
 msgid "Confirm new password"
 msgstr "নতুন পাসওয়ার্ড নিশ্চিত করুন"
@@ -565,17 +606,29 @@ msgstr "পাসওয়ার্ড নিশ্চিত করুন"
 msgid "Confirmed"
 msgstr "নিশ্চিত হয়েছে"
 
+msgid "Consent wording version {{ version }}. You can withdraw consent at any time from this page."
+msgstr "সম্মতির পাঠ সংস্করণ {{ version }}। আপনি যেকোনো সময় এই পৃষ্ঠা থেকে সম্মতি প্রত্যাহার করতে পারেন।"
+
 msgid "Contact & location"
 msgstr "যোগাযোগ ও অবস্থান"
 
 msgid "Content"
 msgstr "বিষয়বস্তু"
 
+msgid "Content completeness"
+msgstr "কন্টেন্ট সম্পূর্ণতা"
+
 msgid "Content completeness audit"
 msgstr "কন্টেন্ট সম্পূর্ণতা অডিট"
 
 msgid "Continue"
 msgstr "চালিয়ে যান"
+
+msgid "Converted from quote"
+msgstr "কোটেশন থেকে রূপান্তরিত"
+
+msgid "Converted to booking"
+msgstr "বুকিংয়ে রূপান্তরিত"
 
 msgid "Cost components of a published version cannot be changed."
 msgstr "প্রকাশিত সংস্করণের খরচের উপাদান পরিবর্তন করা যায় না।"
@@ -585,9 +638,6 @@ msgstr "এজেন্সি কোড বরাদ্দ করা যায�
 
 msgid "Country"
 msgstr "দেশ"
-
-msgid "Country destinations"
-msgstr "গন্তব্য দেশসমূহ"
 
 msgid "Coupon"
 msgstr "কুপন"
@@ -616,21 +666,26 @@ msgstr "আপনার অ্যাকাউন্ট তৈরি করুন
 msgid "Created"
 msgstr "তৈরি হয়েছে"
 
+msgid "Created manually by staff"
+msgstr "স্টাফ কর্তৃক তৈরি"
+
 msgid "Credit ledger"
 msgstr "ক্রেডিট লেজার"
 
-msgid ""
-"Credit limit exceeded: approved %(limit)s, outstanding %(outstanding)s, "
-"requested %(requested)s, available %(available)s."
-msgstr ""
-"ক্রেডিট সীমা অতিক্রান্ত: অনুমোদিত %(limit)s, বকেয়া %(outstanding)s, অনুরোধ "
-"%(requested)s, প্রাপ্য %(available)s।"
+msgid "Credit limit exceeded: approved %(limit)s, outstanding %(outstanding)s, requested %(requested)s, available %(available)s."
+msgstr "ক্রেডিট সীমা অতিক্রান্ত: অনুমোদিত %(limit)s, বকেয়া %(outstanding)s, অনুরোধ %(requested)s, প্রাপ্য %(available)s।"
+
+msgid "Credit note"
+msgstr "ক্রেডিট নোট"
 
 msgid "Curated departures"
 msgstr "বাছাই করা যাত্রা"
 
 msgid "Curated journeys"
 msgstr "বাছাই করা ভ্রমণ"
+
+msgid "Curated packages across Bangladesh and beyond, with day-by-day itineraries, real departure dates and prices you can read before you commit."
+msgstr "বাংলাদেশ ও তার বাইরের বাছাই করা প্যাকেজ, দিনভিত্তিক ভ্রমণসূচি, সত্যিকারের যাত্রার তারিখ এবং বুকিংয়ের আগেই দেখা যায় এমন মূল্য।"
 
 msgid "Curated travel packages"
 msgstr "বাছাই করা ভ্রমণ প্যাকেজ"
@@ -644,22 +699,20 @@ msgstr "বর্তমান হিরো ছবি"
 msgid "Current image"
 msgstr "বর্তমান ছবি"
 
+msgid "Current password"
+msgstr "বর্তমান পাসওয়ার্ড"
+
 msgid "Current status"
 msgstr "বর্তমান অবস্থা"
 
-msgid ""
-"Custom itineraries get a written quote with a validity date, and a human "
-"reviews every cancellation."
-msgstr ""
-"কাস্টম ভ্রমণসূচির জন্য বৈধতার তারিখসহ লিখিত কোটেশন দেওয়া হয়, আর প্রতিটি "
-"বাতিল আবেদন একজন মানুষ পর্যালোচনা করেন।"
+msgid "Custom itineraries and dates we are pricing for you."
+msgstr "আপনার জন্য তৈরি করা কাস্টম ভ্রমণসূচি ও মূল্য নির্ধারণ চলছে এমন তারিখ।"
 
-msgid ""
-"Custom itineraries, unusual party sizes, multi-country combos — a travel "
-"designer replies with an itemised quote within one business day."
-msgstr ""
-"কাস্টম ভ্রমণসূচি, অস্বাভাবিক দলের আকার, একাধিক দেশের কম্বো — এক কর্মদিবসের "
-"মধ্যে ট্রাভেল ডিজাইনার আইটেমভিত্তিক কোটেশন পাঠান।"
+msgid "Custom itineraries get a written quote with a validity date, and a human reviews every cancellation."
+msgstr "কাস্টম ভ্রমণসূচির জন্য বৈধতার তারিখসহ লিখিত কোটেশন দেওয়া হয়, আর প্রতিটি বাতিল আবেদন একজন মানুষ পর্যালোচনা করেন।"
+
+msgid "Custom itineraries, unusual party sizes, multi-country combos — a travel designer replies with an itemised quote within one business day."
+msgstr "কাস্টম ভ্রমণসূচি, অস্বাভাবিক দলের আকার, একাধিক দেশের কম্বো — এক কর্মদিবসের মধ্যে ট্রাভেল ডিজাইনার আইটেমভিত্তিক কোটেশন পাঠান।"
 
 msgid "Custom itinerary"
 msgstr "কাস্টম ভ্রমণসূচি"
@@ -676,6 +729,9 @@ msgstr "দিন"
 msgid "Day by day"
 msgstr "দিনভিত্তিক"
 
+msgid "Day-by-day itineraries, real departure dates and per-party prices. Book online when a departure is scheduled, or ask for a quote when it is on request."
+msgstr "দিনভিত্তিক ভ্রমণসূচি, সত্যিকারের যাত্রার তারিখ ও দলপ্রতি মূল্য। নির্ধারিত যাত্রায় অনলাইনে বুক করুন, অনুরোধভিত্তিক হলে কোটেশন চান।"
+
 msgid "Decline payment"
 msgstr "পেমেন্ট প্রত্যাখ্যান করুন"
 
@@ -688,15 +744,14 @@ msgstr "ব্যবহারকারী অ্যাডমিন সাইট�
 msgid "Destination"
 msgstr "গন্তব্য"
 
-msgid ""
-"Destination guides, practical tips and travel experiences that connect to "
-"packages you can book."
-msgstr ""
-"গন্তব্য গাইড, ব্যবহারিক টিপস ও ভ্রমণ অভিজ্ঞতা — বুক করার মতো প্যাকেজের সাথে "
-"যুক্ত।"
+msgid "Destination guides, practical tips and travel experiences that connect to packages you can book."
+msgstr "গন্তব্য গাইড, ব্যবহারিক টিপস ও ভ্রমণ অভিজ্ঞতা — বুক করার মতো প্যাকেজের সাথে যুক্ত।"
 
 msgid "Destination guides, travel tips and travel experiences from Atlas."
 msgstr "Atlas-এর গন্তব্য গাইড, ভ্রমণ টিপস ও ভ্রমণ অভিজ্ঞতা।"
+
+msgid "Destination search"
+msgstr "গন্তব্য অনুসন্ধান"
 
 msgid "Destinations"
 msgstr "গন্তব্য"
@@ -710,14 +765,11 @@ msgstr "এই গাইডের গন্তব্য"
 msgid "Destinations matching your filters"
 msgstr "আপনার ফিল্টারে মেলা গন্তব্য"
 
-msgid "Destinations our travellers ask for"
-msgstr "আমাদের ভ্রমণকারীরা যেসব গন্তব্য চান"
-
 msgid "Destinations we know by heart"
 msgstr "যে গন্তব্যগুলো আমরা হৃদয় দিয়ে চিনি"
 
-msgid "Destinations will appear here as soon as the catalogue is published."
-msgstr "ক্যাটালগ প্রকাশিত হলে গন্তব্যগুলো এখানে দেখা যাবে।"
+msgid "Details"
+msgstr "বিস্তারিত"
 
 msgid "Discount"
 msgstr "ছাড়"
@@ -731,12 +783,8 @@ msgstr "নথি"
 msgid "Documents appear once the booking is confirmed."
 msgstr "বুকিং নিশ্চিত হলে নথি দেখা যাবে।"
 
-msgid ""
-"Documents are stored privately and reviewed by our compliance team. They are"
-" never served from a public link."
-msgstr ""
-"নথিগুলো ব্যক্তিগতভাবে সংরক্ষিত থাকে এবং আমাদের কমপ্লায়েন্স দল পর্যালোচনা "
-"করে। কোনো পাবলিক লিংক থেকে এগুলো কখনো দেখা যায় না।"
+msgid "Documents are stored privately and reviewed by our compliance team. They are never served from a public link."
+msgstr "নথিগুলো ব্যক্তিগতভাবে সংরক্ষিত থাকে এবং আমাদের কমপ্লায়েন্স দল পর্যালোচনা করে। কোনো পাবলিক লিংক থেকে এগুলো কখনো দেখা যায় না।"
 
 msgid "Documents in this submission"
 msgstr "এই জমার নথিসমূহ"
@@ -759,12 +807,14 @@ msgstr "এখন প্রদেয়"
 msgid "Duration"
 msgstr "সময়কাল"
 
-msgid ""
-"Each code works once if you lose your authenticator. They are shown only "
-"now."
-msgstr ""
-"অথেনটিকেটর হারালে প্রতিটি কোড একবার কাজ করবে। কোডগুলো কেবল এখনই দেখানো "
-"হচ্ছে।"
+msgid "E-mail"
+msgstr "ইমেইল"
+
+msgid "Each code works once if you lose your authenticator. They are shown only now."
+msgstr "অথেনটিকেটর হারালে প্রতিটি কোড একবার কাজ করবে। কোডগুলো কেবল এখনই দেখানো হচ্ছে।"
+
+msgid "Edit profile"
+msgstr "প্রোফাইল সম্পাদনা করুন"
 
 msgid "Editor's picks"
 msgstr "সম্পাদকের পছন্দ"
@@ -787,21 +837,32 @@ msgstr "দুই-ধাপ প্রমাণীকরণ চালু কর�
 msgid "Enabled"
 msgstr "চালু"
 
-msgid ""
-"Enter at least 2 characters to search destinations, packages and hotels."
+msgid "Enter a number you already verified. We send a 6-digit code on WhatsApp."
+msgstr "আপনি আগে যাচাই করেছেন এমন একটি নম্বর দিন। আমরা হোয়াটসঅ্যাপে ৬ সংখ্যার কোড পাঠাব।"
+
+msgid "Enter a valid phone number with its country code."
+msgstr "দেশের কোডসহ সঠিক ফোন নম্বর দিন।"
+
+msgid "Enter at least 2 characters to search destinations, packages and hotels."
 msgstr "গন্তব্য, প্যাকেজ ও হোটেল অনুসন্ধানের জন্য অন্তত ২টি অক্ষর দিন।"
 
-msgid ""
-"Enter the 6-digit code from your authenticator app, or a recovery code."
+msgid "Enter the 6-digit code from the message."
+msgstr "বার্তার ৬ সংখ্যার কোডটি দিন।"
+
+msgid "Enter the 6-digit code from your authenticator app, or a recovery code."
 msgstr "আপনার অথেনটিকেটর অ্যাপের ৬ সংখ্যার কোড অথবা একটি রিকভারি কোড দিন।"
 
-msgid ""
-"Enter the current code from your authenticator app, or one of your recovery "
-"codes."
+msgid "Enter the current code from your authenticator app, or one of your recovery codes."
 msgstr "আপনার অথেনটিকেটর অ্যাপের চলতি কোড অথবা রিকভারি কোডের একটি দিন।"
 
 msgid "Enter valid travel and return dates."
 msgstr "বৈধ ভ্রমণ ও ফেরার তারিখ দিন।"
+
+msgid "Enter your code"
+msgstr "আপনার কোড দিন"
+
+msgid "Enter your current password, then choose a new one."
+msgstr "বর্তমান পাসওয়ার্ড দিন, তারপর নতুন একটি বেছে নিন।"
 
 msgid "Entry"
 msgstr "প্রবেশমূল্য"
@@ -809,32 +870,23 @@ msgstr "প্রবেশমূল্য"
 msgid "Event"
 msgstr "ইভেন্ট"
 
-msgid ""
-"Every package lists real departure dates, capacity and per-party prices, so "
-"you always know what is available before you book."
-msgstr ""
-"প্রতিটি প্যাকেজে প্রকৃত যাত্রার তারিখ, ধারণক্ষমতা ও দলভিত্তিক মূল্য দেওয়া "
-"থাকে, তাই বুক করার আগেই কী পাওয়া যাচ্ছে তা জানা যায়।"
+msgid "Every package lists real departure dates, capacity and per-party prices, so you know what is available before you book."
+msgstr "প্রতিটি প্যাকেজে সত্যিকারের যাত্রার তারিখ, আসনসংখ্যা ও দলপ্রতি মূল্য থাকে, তাই বুকিংয়ের আগেই সব জানা যায়।"
 
-msgid ""
-"Every price is calculated from stored components, with tax, fees and "
-"discounts itemised before you pay."
-msgstr ""
-"প্রতিটি মূল্য সংরক্ষিত উপাদান থেকে গণনা করা হয়; পেমেন্টের আগে কর, ফি ও ছাড়"
-" আলাদাভাবে দেখানো হয়।"
+msgid "Expired"
+msgstr "মেয়াদোত্তীর্ণ"
 
 msgid "Explore"
 msgstr "ঘুরে দেখুন"
 
-msgid ""
-"Explore Atlas destinations across Bangladesh and selected international "
-"places, with curated travel packages, seasons and attractions."
-msgstr ""
-"বাংলাদেশ ও নির্বাচিত আন্তর্জাতিক জায়গায় Atlas-এর গন্তব্য দেখুন — বাছাই করা"
-" ভ্রমণ প্যাকেজ, ঋতু ও দর্শনীয় স্থানসহ।"
+msgid "Explore Atlas destinations across Bangladesh and selected international places, with curated travel packages, seasons and attractions."
+msgstr "বাংলাদেশ ও নির্বাচিত আন্তর্জাতিক জায়গায় Atlas-এর গন্তব্য দেখুন — বাছাই করা ভ্রমণ প্যাকেজ, ঋতু ও দর্শনীয় স্থানসহ।"
 
 msgid "Extra beds"
 msgstr "অতিরিক্ত বিছানা"
+
+msgid "Failed"
+msgstr "ব্যর্থ"
 
 msgid "Feature selected guides"
 msgstr "নির্বাচিত গাইড ফিচার করুন"
@@ -866,6 +918,12 @@ msgstr "ফিল্টার করা গাইড"
 msgid "Filtered results"
 msgstr "ফিল্টার করা ফলাফল"
 
+msgid "Finance"
+msgstr "ফিন্যান্স"
+
+msgid "Find a trip"
+msgstr "একটি ভ্রমণ খুঁজুন"
+
 msgid "Find packages"
 msgstr "প্যাকেজ খুঁজুন"
 
@@ -878,15 +936,14 @@ msgstr "ভ্রমণ খুঁজুন"
 msgid "First name"
 msgstr "নামের প্রথম অংশ"
 
+msgid "Flexible"
+msgstr "নমনীয়"
+
 msgid "Forgot password?"
 msgstr "পাসওয়ার্ড ভুলে গেছেন?"
 
-msgid ""
-"Free cancellation follows the hotel policy shown on the previous page. "
-"Cancelling after that window applies the penalty tiers."
-msgstr ""
-"বিনামূল্যে বাতিল আগের পৃষ্ঠায় দেখানো হোটেল নীতি অনুসরণ করে। সেই সময়ের পরে "
-"বাতিল করলে জরিমানার ধাপ প্রযোজ্য হবে।"
+msgid "Free cancellation follows the hotel policy shown on the previous page. Cancelling after that window applies the penalty tiers."
+msgstr "বিনামূল্যে বাতিল আগের পৃষ্ঠায় দেখানো হোটেল নীতি অনুসরণ করে। সেই সময়ের পরে বাতিল করলে জরিমানার ধাপ প্রযোজ্য হবে।"
 
 msgid "Fresh from the road"
 msgstr "সদ্য ভ্রমণ থেকে"
@@ -899,6 +956,9 @@ msgstr "ফ্রন্ট ডেস্ক"
 
 msgid "Full name"
 msgstr "পূর্ণ নাম"
+
+msgid "Gateway"
+msgstr "গেটওয়ে"
 
 msgid "Go deeper"
 msgstr "আরও জানুন"
@@ -978,27 +1038,38 @@ msgstr "মানুষের পরিকল্পিত ভ্রমণ"
 msgid "I accept the terms of service and privacy policy"
 msgstr "আমি সেবার শর্তাবলি ও গোপনীয়তা নীতি গ্রহণ করছি"
 
-msgid "Ideas for your next trip"
-msgstr "আপনার পরবর্তী ভ্রমণের ধারণা"
-
 msgid "Identity"
 msgstr "পরিচয়"
 
 msgid "Identity and company verification"
 msgstr "পরিচয় ও প্রতিষ্ঠান যাচাই"
 
-msgid ""
-"If an account exists for that address, a reset link is on its way. Check "
-"spam if it does not arrive within a few minutes."
-msgstr ""
-"এই ঠিকানায় অ্যাকাউন্ট থাকলে একটি রিসেট লিংক পাঠানো হয়েছে। কয়েক মিনিটে না "
-"এলে স্প্যাম ফোল্ডার দেখুন।"
+msgid "If an account exists for that address, a reset link is on its way. Check spam if it does not arrive within a few minutes."
+msgstr "এই ঠিকানায় অ্যাকাউন্ট থাকলে একটি রিসেট লিংক পাঠানো হয়েছে। কয়েক মিনিটে না এলে স্প্যাম ফোল্ডার দেখুন।"
 
-msgid "Illustrative routes only — not live flight schedules"
-msgstr "শুধুমাত্র দৃষ্টান্তমূলক রুট — লাইভ ফ্লাইট সময়সূচি নয়"
+msgid "If the number is not on an account, no message is sent. The next screen looks the same either way."
+msgstr "নম্বরটি কোনো অ্যাকাউন্টে না থাকলে কোনো বার্তা পাঠানো হয় না। পরের পৃষ্ঠা দুই ক্ষেত্রেই একই দেখায়।"
+
+msgid "If {{ phone }} is on an Atlas account, a 6-digit code is on its way."
+msgstr "{{ phone }} কোনো অ্যাটলাস অ্যাকাউন্টে থাকলে ৬ সংখ্যার কোড পাঠানো হয়েছে।"
 
 msgid "Illustrative world map with flight routes"
 msgstr "ফ্লাইট রুটসহ দৃষ্টান্তমূলক বিশ্ব মানচিত্র"
+
+msgid "In progress"
+msgstr "চলমান"
+
+msgid "In progress (package)"
+msgstr "চলমান (প্যাকেজ)"
+
+msgid "In review"
+msgstr "পর্যালোচনায়"
+
+msgid "In-app"
+msgstr "অ্যাপের ভিতরে"
+
+msgid "Include the country code, for example +8801XXXXXXXXX."
+msgstr "দেশের কোডসহ দিন, যেমন +8801XXXXXXXXX।"
 
 msgid "Included"
 msgstr "অন্তর্ভুক্ত"
@@ -1006,14 +1077,23 @@ msgstr "অন্তর্ভুক্ত"
 msgid "Incomplete"
 msgstr "অসম্পূর্ণ"
 
+msgid "Instant booking"
+msgstr "তাৎক্ষণিক বুকিং"
+
 msgid "International"
 msgstr "আন্তর্জাতিক"
 
 msgid "Invitation not found."
 msgstr "আমন্ত্রণ পাওয়া যায়নি।"
 
+msgid "Invoice"
+msgstr "ইনভয়েস"
+
 msgid "Item"
 msgstr "আইটেম"
+
+msgid "Itinerary"
+msgstr "ভ্রমণসূচি"
 
 msgid "KYC status"
 msgstr "KYC অবস্থা"
@@ -1033,6 +1113,9 @@ msgstr "ধরন"
 msgid "Language"
 msgstr "ভাষা"
 
+msgid "Language changes the site language. Currency and timezone change how information is shown; prices are always charged in the booking currency."
+msgstr "ভাষা সাইটের ভাষা বদলায়। মুদ্রা ও সময় অঞ্চল তথ্য যেভাবে দেখানো হয় তা বদলায়; মূল্য সবসময় বুকিংয়ের মুদ্রায় নেওয়া হয়।"
+
 msgid "Last name"
 msgstr "নামের শেষ অংশ"
 
@@ -1044,6 +1127,9 @@ msgstr "সর্বশেষ গাইড"
 
 msgid "Lead traveller"
 msgstr "প্রধান ভ্রমণকারী"
+
+msgid "Length"
+msgstr "সময়কাল"
 
 msgid "Longest"
 msgstr "দীর্ঘতম"
@@ -1084,22 +1170,14 @@ msgstr "খাবার"
 msgid "Member since"
 msgstr "সদস্য হয়েছেন"
 
-msgid ""
-"Meta title and description improve search results. Leave them blank to fall "
-"back to the destination name and description. Warnings only: missing "
-"metadata does not block activation."
-msgstr ""
-"মেটা শিরোনাম ও বিবরণ অনুসন্ধান ফলাফল উন্নত করে। গন্তব্যের নাম ও বিবরণে ফিরে "
-"যেতে খালি রাখুন। শুধু সতর্কতা: মেটাডেটা অনুপস্থিত হলেও সক্রিয়করণ ব্লক হয় "
-"না।"
+msgid "Message opt-in"
+msgstr "বার্তায় সম্মতি"
 
-msgid ""
-"Meta title and description improve search results. Leave them blank to fall "
-"back to the package name and summary. Warnings only: missing metadata does "
-"not block publication."
-msgstr ""
-"মেটা শিরোনাম ও বিবরণ অনুসন্ধান ফলাফল উন্নত করে। প্যাকেজের নাম ও সারাংশে ফিরে"
-" যেতে খালি রাখুন। শুধু সতর্কতা: মেটাডেটা অনুপস্থিত হলেও প্রকাশ ব্লক হয় না।"
+msgid "Meta title and description improve search results. Leave them blank to fall back to the destination name and description. Warnings only: missing metadata does not block activation."
+msgstr "মেটা শিরোনাম ও বিবরণ অনুসন্ধান ফলাফল উন্নত করে। গন্তব্যের নাম ও বিবরণে ফিরে যেতে খালি রাখুন। শুধু সতর্কতা: মেটাডেটা অনুপস্থিত হলেও সক্রিয়করণ ব্লক হয় না।"
+
+msgid "Meta title and description improve search results. Leave them blank to fall back to the package name and summary. Warnings only: missing metadata does not block publication."
+msgstr "মেটা শিরোনাম ও বিবরণ অনুসন্ধান ফলাফল উন্নত করে। প্যাকেজের নাম ও সারাংশে ফিরে যেতে খালি রাখুন। শুধু সতর্কতা: মেটাডেটা অনুপস্থিত হলেও প্রকাশ ব্লক হয় না।"
 
 msgid "Missing any SEO field"
 msgstr "যেকোনো SEO ক্ষেত্র অনুপস্থিত"
@@ -1122,17 +1200,20 @@ msgstr "সর্বাধিক পঠিত"
 msgid "Moved %(count)s guide(s) back to draft."
 msgstr "%(count)sটি গাইড খসড়ায় ফিরিয়ে নেওয়া হয়েছে।"
 
+msgid "My Enquiries"
+msgstr "আমার অনুরোধ"
+
+msgid "My Trips"
+msgstr "আমার ভ্রমণ"
+
 msgid "My bookings"
 msgstr "আমার বুকিং"
 
-msgid "My quote requests"
-msgstr "আমার কোটেশন অনুরোধ"
-
-msgid "My quotes"
-msgstr "আমার কোটেশন"
-
 msgid "Name"
 msgstr "নাম"
+
+msgid "Name, phone and preferred currency are managed on your profile page."
+msgstr "নাম, ফোন ও পছন্দের মুদ্রা আপনার প্রোফাইল পৃষ্ঠায় পরিচালিত হয়।"
 
 msgid "Nearby destinations"
 msgstr "কাছাকাছি গন্তব্য"
@@ -1149,11 +1230,23 @@ msgstr "Atlas-এ নতুন?"
 msgid "Next"
 msgstr "পরবর্তী"
 
+msgid "Next step"
+msgstr "পরবর্তী ধাপ"
+
+msgid "Next up"
+msgstr "পরবর্তী"
+
 msgid "Nights"
 msgstr "রাত"
 
 msgid "No actions available for this booking."
 msgstr "এই বুকিংয়ের জন্য কোনো কার্যক্রম নেই।"
+
+msgid "No active enquiries."
+msgstr "কোনো সক্রিয় অনুরোধ নেই।"
+
+msgid "No activity yet."
+msgstr "এখনো কোনো কার্যকলাপ নেই।"
 
 msgid "No bookings match this filter."
 msgstr "এই ফিল্টারে কোনো বুকিং মেলেনি।"
@@ -1170,6 +1263,9 @@ msgstr "এখনো কোনো ক্রেডিট এন্ট্রি �
 msgid "No destinations match those filters yet."
 msgstr "এই ফিল্টারে এখনো কোনো গন্তব্য মেলেনি।"
 
+msgid "No enquiries yet"
+msgstr "এখনো কোনো অনুরোধ নেই"
+
 msgid "No hotels match those filters. Try fewer filters or different dates."
 msgstr "এই ফিল্টারে কোনো হোটেল মেলেনি। ফিল্টার কমিয়ে বা তারিখ বদলে দেখুন।"
 
@@ -1179,15 +1275,11 @@ msgstr "কোনো ছবি আপলোড করা হয়নি"
 msgid "No matches yet."
 msgstr "এখনো কোনো মিল পাওয়া যায়নি।"
 
-msgid "No notifications."
-msgstr "কোনো বিজ্ঞপ্তি নেই।"
+msgid "No notifications"
+msgstr "কোনো বিজ্ঞপ্তি নেই"
 
-msgid ""
-"No packages match those filters yet. Try a different destination or clear "
-"the price filter."
-msgstr ""
-"এই ফিল্টারে এখনো কোনো প্যাকেজ মেলেনি। অন্য গন্তব্য দেখুন বা মূল্যের ফিল্টার "
-"সরিয়ে দিন।"
+msgid "No packages match those filters yet."
+msgstr "এই ফিল্টারে এখন কোনো প্যাকেজ নেই।"
 
 msgid "No payments allocated yet."
 msgstr "এখনো কোনো পেমেন্ট বরাদ্দ হয়নি।"
@@ -1204,9 +1296,6 @@ msgstr "এই গন্তব্যের সাথে এখনো কোন�
 msgid "No published packages linked to this destination."
 msgstr "এই গন্তব্যের সাথে কোনো প্রকাশিত প্যাকেজ যুক্ত নেই।"
 
-msgid "No quote requests yet."
-msgstr "এখনো কোনো কোটেশন অনুরোধ নেই।"
-
 msgid "No records found."
 msgstr "কোনো রেকর্ড পাওয়া যায়নি।"
 
@@ -1216,11 +1305,23 @@ msgstr "কোনো ফলাফল পাওয়া যায়নি"
 msgid "No room lines."
 msgstr "কোনো রুম লাইন নেই।"
 
-msgid ""
-"No scheduled departures yet — request a quote and we will build one around "
-"your dates."
-msgstr ""
-"এখনো নির্ধারিত যাত্রা নেই — কোটেশন চাইলে আপনার তারিখ অনুযায়ী একটি তৈরি করব।"
+msgid "No scheduled departures yet — request a quote and we will build one around your dates."
+msgstr "এখনো নির্ধারিত যাত্রা নেই — কোটেশন চাইলে আপনার তারিখ অনুযায়ী একটি তৈরি করব।"
+
+msgid "No show (hotel)"
+msgstr "না-এসেছে (হোটেল)"
+
+msgid "No trips match this status."
+msgstr "এই অবস্থার সাথে কোনো ভ্রমণ মেলেনি।"
+
+msgid "No trips yet"
+msgstr "এখনো কোনো ভ্রমণ নেই"
+
+msgid "No upcoming trips yet."
+msgstr "এখনো কোনো আসন্ন ভ্রমণ নেই।"
+
+msgid "No versions"
+msgstr "কোনো সংস্করণ নেই"
 
 msgid "Not an agency role."
 msgstr "এজেন্সি ভূমিকা নয়।"
@@ -1228,11 +1329,23 @@ msgstr "এজেন্সি ভূমিকা নয়।"
 msgid "Not included"
 msgstr "অন্তর্ভুক্ত নয়"
 
+msgid "Not opted in"
+msgstr "সম্মতি দেওয়া হয়নি"
+
+msgid "Not quoted yet"
+msgstr "এখনো কোটেশন হয়নি"
+
 msgid "Not submitted yet."
 msgstr "এখনো জমা দেওয়া হয়নি।"
 
 msgid "Not sure yet"
 msgstr "এখনো নিশ্চিত নই"
+
+msgid "Not verified"
+msgstr "যাচাই করা হয়নি"
+
+msgid "Notification Preferences"
+msgstr "বিজ্ঞপ্তি পছন্দ"
 
 msgid "Notification preferences"
 msgstr "বিজ্ঞপ্তি পছন্দ"
@@ -1246,8 +1359,14 @@ msgstr "ধারণক্ষমতা প্রাপ্তবয়স্ক�
 msgid "Occupancy cannot exceed adults + children."
 msgstr "ধারণক্ষমতা প্রাপ্তবয়স্ক ও শিশুর মোট সংখ্যার বেশি হতে পারে না।"
 
+msgid "On request"
+msgstr "অনুরোধে"
+
 msgid "On request — confirmation required"
 msgstr "অনুরোধে — নিশ্চিতকরণ প্রয়োজন"
+
+msgid "One more step"
+msgstr "আরেকটি ধাপ"
 
 msgid "Only %(count)s room(s) of this type are available for those dates."
 msgstr "ঐ তারিখে এই ধরনের কেবল %(count)sটি রুম পাওয়া যাচ্ছে।"
@@ -1255,10 +1374,8 @@ msgstr "ঐ তারিখে এই ধরনের কেবল %(count)sট�
 msgid "Only a pending invitation can be revoked."
 msgstr "কেবল অপেক্ষমাণ আমন্ত্রণ রিভোক করা যায়।"
 
-msgid ""
-"Only a platform credit administrator may approve a credit limit change."
-msgstr ""
-"কেবল প্ল্যাটফর্ম ক্রেডিট প্রশাসক ক্রেডিট সীমা পরিবর্তন অনুমোদন করতে পারেন।"
+msgid "Only a platform credit administrator may approve a credit limit change."
+msgstr "কেবল প্ল্যাটফর্ম ক্রেডিট প্রশাসক ক্রেডিট সীমা পরিবর্তন অনুমোদন করতে পারেন।"
 
 msgid "Only a platform finance administrator may move agency credit."
 msgstr "কেবল প্ল্যাটফর্ম অর্থ প্রশাসক এজেন্সি ক্রেডিট সরাতে পারেন।"
@@ -1299,8 +1416,14 @@ msgstr "কার্যক্রম"
 msgid "Operations dashboard"
 msgstr "কার্যক্রম ড্যাশবোর্ড"
 
+msgid "Opted in"
+msgstr "সম্মতি দেওয়া হয়েছে"
+
 msgid "Optional"
 msgstr "ঐচ্ছিক"
+
+msgid "Our first channel"
+msgstr "আমাদের প্রধান মাধ্যম"
 
 msgid "Outstanding"
 msgstr "বাকি"
@@ -1329,11 +1452,17 @@ msgstr "প্যাকেজ (ঐচ্ছিক)"
 msgid "Package categories"
 msgstr "প্যাকেজ বিভাগ"
 
+msgid "Package filters"
+msgstr "প্যাকেজ ফিল্টার"
+
 msgid "Package search"
 msgstr "প্যাকেজ অনুসন্ধান"
 
 msgid "Packages"
 msgstr "প্যাকেজ"
+
+msgid "Packages on request"
+msgstr "অনুরোধভিত্তিক প্যাকেজ"
 
 msgid "Packages with the details already worked out"
 msgstr "যে প্যাকেজের সব বিবরণ আগেই ঠিক করা"
@@ -1346,6 +1475,9 @@ msgstr "পৃষ্ঠা বিভাজন"
 
 msgid "Paid"
 msgstr "পরিশোধিত"
+
+msgid "Partially refunded"
+msgstr "আংশিক ফেরত"
 
 msgid "Parties"
 msgstr "দল"
@@ -1371,15 +1503,23 @@ msgstr "এখন পেমেন্ট করুন"
 msgid "Payment"
 msgstr "পেমেন্ট"
 
-msgid ""
-"Payment captured. The booking is awaiting inventory confirmation; our team "
-"will confirm it shortly."
-msgstr ""
-"পেমেন্ট গৃহীত হয়েছে। বুকিংটি ইনভেন্টরি নিশ্চিতকরণের অপেক্ষায় আছে; আমাদের "
-"দল শিগগিরই এটি নিশ্চিত করবে।"
+msgid "Payment captured. The booking is awaiting inventory confirmation; our team will confirm it shortly."
+msgstr "পেমেন্ট গৃহীত হয়েছে। বুকিংটি ইনভেন্টরি নিশ্চিতকরণের অপেক্ষায় আছে; আমাদের দল শিগগিরই এটি নিশ্চিত করবে।"
+
+msgid "Payment pending"
+msgstr "পেমেন্ট অপেক্ষমাণ"
+
+msgid "Payment receipt"
+msgstr "পেমেন্ট রসিদ"
+
+msgid "Payment received, inventory unavailable"
+msgstr "পেমেন্ট পাওয়া গেছে, ইনভেন্টরি নেই"
 
 msgid "Payment recorded."
 msgstr "পেমেন্ট রেকর্ড হয়েছে।"
+
+msgid "Payment succeeded"
+msgstr "পেমেন্ট সফল"
 
 msgid "Payment successful. %(reference)s is confirmed."
 msgstr "পেমেন্ট সফল। %(reference)s নিশ্চিত হয়েছে।"
@@ -1390,16 +1530,32 @@ msgstr "পেমেন্ট"
 msgid "Payments allocated"
 msgstr "বরাদ্দকৃত পেমেন্ট"
 
+msgid "Payments due"
+msgstr "পরিশোধযোগ্য পেমেন্ট"
+
 msgid "Payments to verify"
 msgstr "যাচাইয়ের অপেক্ষায় পেমেন্ট"
 
 msgid "Penalty follows the booked policy; refunds are queued for finance."
-msgstr ""
-"বুক করা নীতি অনুযায়ী জরিমানা প্রযোজ্য; রিফান্ড অর্থ বিভাগের সারিতে যুক্ত "
-"হয়েছে।"
+msgstr "বুক করা নীতি অনুযায়ী জরিমানা প্রযোজ্য; রিফান্ড অর্থ বিভাগের সারিতে যুক্ত হয়েছে।"
+
+msgid "Pending"
+msgstr "অপেক্ষমাণ"
+
+msgid "Pending confirmation"
+msgstr "নিশ্চিতকরণের অপেক্ষায়"
+
+msgid "Pending payment"
+msgstr "পেমেন্টের অপেক্ষায়"
+
+msgid "Pending payments"
+msgstr "অপেক্ষমাণ পেমেন্ট"
 
 msgid "People, not chatbots"
 msgstr "মানুষ, চ্যাটবট নয়"
+
+msgid "Personal information"
+msgstr "ব্যক্তিগত তথ্য"
 
 msgid "Phone"
 msgstr "ফোন"
@@ -1410,8 +1566,8 @@ msgstr "ছবি"
 msgid "Places in this guide"
 msgstr "এই গাইডের জায়গা"
 
-msgid "Plan around the seasons"
-msgstr "ঋতু অনুযায়ী পরিকল্পনা করুন"
+msgid "Plan a custom trip"
+msgstr "কাস্টম ভ্রমণ পরিকল্পনা"
 
 msgid "Plan this trip"
 msgstr "এই ভ্রমণ পরিকল্পনা করুন"
@@ -1422,18 +1578,26 @@ msgstr "একজন মানুষের সাথে পরিকল্পন
 msgid "Please give us your name and email so we can reply."
 msgstr "উত্তর দেওয়ার জন্য আপনার নাম ও ইমেইল দিন।"
 
+msgid "Please wait a moment before asking for another code."
+msgstr "আরেকটি কোড চাওয়ার আগে একটু অপেক্ষা করুন।"
+
+msgid "Popular"
+msgstr "জনপ্রিয়"
+
 msgid "Popular destinations"
 msgstr "জনপ্রিয় গন্তব্য"
 
 msgid "Popular guides"
 msgstr "জনপ্রিয় গাইড"
 
-msgid ""
-"Practical destination guides, travel tips and real travel experiences from "
-"Atlas, connected to packages you can book."
-msgstr ""
-"Atlas-এর ব্যবহারিক গন্তব্য গাইড, ভ্রমণ টিপস ও বাস্তব অভিজ্ঞতা — বুক করার মতো"
-" প্যাকেজের সাথে যুক্ত।"
+msgid "Practical destination guides, travel tips and real travel experiences from Atlas, connected to packages you can book."
+msgstr "Atlas-এর ব্যবহারিক গন্তব্য গাইড, ভ্রমণ টিপস ও বাস্তব অভিজ্ঞতা — বুক করার মতো প্যাকেজের সাথে যুক্ত।"
+
+msgid "Preferences"
+msgstr "পছন্দসমূহ"
+
+msgid "Preferred currency"
+msgstr "পছন্দের মুদ্রা"
 
 msgid "Preview"
 msgstr "প্রিভিউ"
@@ -1447,20 +1611,29 @@ msgstr "মূল্য"
 msgid "Price breakdown"
 msgstr "মূল্য বিভাজন"
 
-msgid "Price on request"
-msgstr "মূল্য অনুরোধে"
-
 msgid "Price: high to low"
 msgstr "মূল্য: বেশি থেকে কম"
 
 msgid "Price: low to high"
 msgstr "মূল্য: কম থেকে বেশি"
 
+msgid "Prices are calculated from stored components, with tax, fees and discounts itemised before you pay."
+msgstr "মূল্য সংরক্ষিত উপাদান থেকে হিসাব করা হয়; কর, ফি ও ছাড় পেমেন্টের আগে আলাদা করে দেখানো হয়।"
+
 msgid "Prices are held for 20 minutes at checkout."
 msgstr "চেকআউটে মূল্য ২০ মিনিটের জন্য ধরে রাখা হয়।"
 
+msgid "Prices are per party unless stated on the itinerary."
+msgstr "ভ্রমণসূচিতে অন্যথা না থাকলে মূল্য দলপ্রতি।"
+
+msgid "Prices held until"
+msgstr "মূল্য ধরে রাখা হবে"
+
 msgid "Pricing of a published version cannot be changed."
 msgstr "প্রকাশিত সংস্করণের মূল্য পরিবর্তন করা যায় না।"
+
+msgid "Privacy policy"
+msgstr "গোপনীয়তা নীতি"
 
 msgid "Product"
 msgstr "পণ্য"
@@ -1471,11 +1644,17 @@ msgstr "প্রোফাইল"
 msgid "Proposal"
 msgstr "প্রস্তাব"
 
+msgid "Proposed"
+msgstr "প্রস্তাব দেওয়া হয়েছে"
+
 msgid "Provisioning URI"
 msgstr "প্রভিশনিং URI"
 
 msgid "Publication"
 msgstr "প্রকাশনা"
+
+msgid "Publish readiness"
+msgstr "প্রকাশনা প্রস্তুতি"
 
 msgid "Publish selected guides"
 msgstr "নির্বাচিত গাইড প্রকাশ করুন"
@@ -1510,6 +1689,12 @@ msgstr "পরিমাণ"
 msgid "Queues"
 msgstr "সারি"
 
+msgid "Quick links"
+msgstr "দ্রুত লিংক"
+
+msgid "Quote"
+msgstr "কোটেশন"
+
 msgid "Quote request"
 msgstr "কোটেশন অনুরোধ"
 
@@ -1522,23 +1707,29 @@ msgstr "প্রকাশিত ভ্রমণ প্যাকেজের ভ
 msgid "Read guide"
 msgstr "গাইড পড়ুন"
 
-msgid "Read more"
-msgstr "আরও পড়ুন"
+msgid "Read the privacy policy"
+msgstr "গোপনীয়তা নীতি পড়ুন"
 
-msgid ""
-"Read-only staff audit. No content, status or publication state is changed."
-msgstr ""
-"শুধুমাত্র পড়ার জন্য স্টাফ অডিট। কোনো কন্টেন্ট, স্ট্যাটাস বা প্রকাশনার "
-"অবস্থা বদলায় না।"
+msgid "Read the terms of service"
+msgstr "সেবার শর্তাবলি পড়ুন"
+
+msgid "Read-only staff audit. No content, status or publication state is changed."
+msgstr "শুধুমাত্র পড়ার জন্য স্টাফ অডিট। কোনো কন্টেন্ট, স্ট্যাটাস বা প্রকাশনার অবস্থা বদলায় না।"
 
 msgid "Reading time"
 msgstr "পড়ার সময়"
+
+msgid "Ready"
+msgstr "প্রস্তুত"
 
 msgid "Ready to book"
 msgstr "বুকিংয়ের জন্য প্রস্তুত"
 
 msgid "Real inventory, never overbooked"
 msgstr "আসল ইনভেন্টরি, কখনো ওভারবুক নয়"
+
+msgid "Recent booking activity"
+msgstr "সাম্প্রতিক বুকিং কার্যকলাপ"
 
 msgid "Recent bookings"
 msgstr "সাম্প্রতিক বুকিং"
@@ -1552,8 +1743,26 @@ msgstr "রিকভারি কোড"
 msgid "Reference"
 msgstr "রেফারেন্স"
 
+msgid "Refund and cancellation policy"
+msgstr "রিফান্ড ও বাতিলকরণ নীতি"
+
+msgid "Refund completed"
+msgstr "ফেরত সম্পন্ন"
+
+msgid "Refund initiated"
+msgstr "ফেরত শুরু হয়েছে"
+
+msgid "Refund note"
+msgstr "ফেরত নোট"
+
+msgid "Refunded"
+msgstr "ফেরত দেওয়া হয়েছে"
+
 msgid "Refunds"
 msgstr "রিফান্ড"
+
+msgid "Rejected"
+msgstr "প্রত্যাখ্যাত"
 
 msgid "Related catalogue"
 msgstr "সম্পর্কিত ক্যাটালগ"
@@ -1569,6 +1778,9 @@ msgstr "ক্রেডিট হোল্ড ছাড়ার জন্য �
 
 msgid "Request"
 msgstr "অনুরোধ"
+
+msgid "Request %(reference)s received. Our travel designers reply within one business day."
+msgstr "অনুরোধ %(reference)s পাওয়া গেছে। আমাদের ট্রাভেল ডিজাইনাররা এক কর্মদিবসের মধ্যে উত্তর দেবেন।"
 
 msgid "Request a custom itinerary"
 msgstr "কাস্টম ভ্রমণসূচির অনুরোধ করুন"
@@ -1591,23 +1803,38 @@ msgstr "অন্য তারিখের জন্য অনুরোধ ক�
 msgid "Request this departure"
 msgstr "এই যাত্রার অনুরোধ করুন"
 
+msgid "Requested"
+msgstr "অনুরোধ করা হয়েছে"
+
 msgid "Requeue selected events"
 msgstr "নির্বাচিত ইভেন্ট আবার সারিতে দিন"
 
 msgid "Resend verification"
 msgstr "যাচাই আবার পাঠান"
 
+msgid "Reset by email instead"
+msgstr "পরিবর্তে ইমেইলে রিসেট করুন"
+
 msgid "Reset links are single-use and time-limited."
 msgstr "রিসেট লিংক একবারই ব্যবহারযোগ্য এবং সময়সীমাবদ্ধ।"
 
+msgid "Reset with WhatsApp"
+msgstr "হোয়াটসঅ্যাপে রিসেট করুন"
+
 msgid "Reset your password"
 msgstr "আপনার পাসওয়ার্ড রিসেট করুন"
+
+msgid "Return"
+msgstr "ফেরা"
 
 msgid "Return date"
 msgstr "ফেরার তারিখ"
 
 msgid "Review"
 msgstr "পর্যালোচনা"
+
+msgid "Review the summary, then continue to the sandbox gateway. No card details are collected in this environment."
+msgstr "সারসংক্ষেপ দেখে স্যান্ডবক্স গেটওয়েতে যান। এই পরিবেশে কোনো কার্ডের তথ্য নেওয়া হয় না।"
 
 msgid "Review your stay"
 msgstr "আপনার অবস্থান পর্যালোচনা করুন"
@@ -1636,9 +1863,6 @@ msgstr "রুম ২০ মিনিটের জন্য হোল্ড — 
 msgid "Rooms held until"
 msgstr "রুম হোল্ড থাকবে"
 
-msgid "Routes from Bangladesh to"
-msgstr "বাংলাদেশ থেকে রুট"
-
 msgid "SEO"
 msgstr "SEO"
 
@@ -1648,33 +1872,26 @@ msgstr "SEO সম্পূর্ণতা"
 msgid "SEO metadata"
 msgstr "SEO মেটাডেটা"
 
-msgid ""
-"Safe HTML only: headings, paragraphs, lists, links, emphasis and "
-"blockquotes. Scripts, iframes, styles and event handlers are removed."
-msgstr ""
-"কেবল নিরাপদ HTML: শিরোনাম, অনুচ্ছেদ, তালিকা, লিংক, গুরুত্ব ও উদ্ধৃতি। "
-"স্ক্রিপ্ট, আইফ্রেম, স্টাইল ও ইভেন্ট হ্যান্ডলার সরিয়ে দেওয়া হয়।"
+msgid "SMS"
+msgstr "এসএমএস"
+
+msgid "Safe HTML only: headings, paragraphs, lists, links, emphasis and blockquotes. Scripts, iframes, styles and event handlers are removed."
+msgstr "কেবল নিরাপদ HTML: শিরোনাম, অনুচ্ছেদ, তালিকা, লিংক, গুরুত্ব ও উদ্ধৃতি। স্ক্রিপ্ট, আইফ্রেম, স্টাইল ও ইভেন্ট হ্যান্ডলার সরিয়ে দেওয়া হয়।"
 
 msgid "Sandbox gateway"
 msgstr "স্যান্ডবক্স গেটওয়ে"
 
-msgid ""
-"Sandbox gateway — this simulates a payment provider. No money moves and no "
-"card details are collected."
-msgstr ""
-"স্যান্ডবক্স গেটওয়ে — এটি একটি পেমেন্ট প্রোভাইডারের অনুকরণ। কোনো টাকা চলে না"
-" এবং কার্ডের তথ্য নেওয়া হয় না।"
+msgid "Sandbox gateway — this simulates a payment provider. No money moves and no card details are collected."
+msgstr "স্যান্ডবক্স গেটওয়ে — এটি একটি পেমেন্ট প্রোভাইডারের অনুকরণ। কোনো টাকা চলে না এবং কার্ডের তথ্য নেওয়া হয় না।"
 
 msgid "Sandbox mode — payments are simulated locally. No real money moves."
-msgstr ""
-"স্যান্ডবক্স মোড — পেমেন্ট স্থানীয়ভাবে অনুকরণ করা হয়। প্রকৃত টাকা চলে না।"
+msgstr "স্যান্ডবক্স মোড — পেমেন্ট স্থানীয়ভাবে অনুকরণ করা হয়। প্রকৃত টাকা চলে না।"
 
-msgid ""
-"Sandbox mode: no card is charged. The gateway signs a callback so the real "
-"webhook path is exercised."
-msgstr ""
-"স্যান্ডবক্স মোড: কোনো কার্ডে চার্জ হয় না। প্রকৃত ওয়েবহুক পথ পরীক্ষার জন্য "
-"গেটওয়ে একটি স্বাক্ষরিত কলব্যাক পাঠায়।"
+msgid "Sandbox mode: no card is charged. The gateway signs a callback so the real webhook path is exercised."
+msgstr "স্যান্ডবক্স মোড: কোনো কার্ডে চার্জ হয় না। প্রকৃত ওয়েবহুক পথ পরীক্ষার জন্য গেটওয়ে একটি স্বাক্ষরিত কলব্যাক পাঠায়।"
+
+msgid "Sandbox payments in this environment"
+msgstr "এই পরিবেশে স্যান্ডবক্স পেমেন্ট"
 
 msgid "Saturday–Thursday, 9am–8pm (GMT+6)"
 msgstr "শনিবার–বৃহস্পতিবার, সকাল ৯টা–রাত ৮টা (GMT+6)"
@@ -1685,8 +1902,14 @@ msgstr "সংরক্ষণ"
 msgid "Save changes"
 msgstr "পরিবর্তন সংরক্ষণ করুন"
 
+msgid "Save new password"
+msgstr "নতুন পাসওয়ার্ড সংরক্ষণ করুন"
+
 msgid "Save password"
 msgstr "পাসওয়ার্ড সংরক্ষণ করুন"
+
+msgid "Save preferences"
+msgstr "পছন্দ সংরক্ষণ করুন"
 
 msgid "Save the destination first."
 msgstr "আগে গন্তব্যটি সংরক্ষণ করুন।"
@@ -1712,8 +1935,8 @@ msgstr "গন্তব্য অনুসন্ধান"
 msgid "Search destinations, packages and hotels"
 msgstr "গন্তব্য, প্যাকেজ ও হোটেল অনুসন্ধান"
 
-msgid "Search destinations, packages, hotels"
-msgstr "গন্তব্য, প্যাকেজ, হোটেল খুঁজুন"
+msgid "Search destinations, packages, guides"
+msgstr "গন্তব্য, প্যাকেজ ও গাইড খুঁজুন"
 
 msgid "Search guides"
 msgstr "গাইড খুঁজুন"
@@ -1739,14 +1962,23 @@ msgstr "খোঁজা হচ্ছে…"
 msgid "Secret key"
 msgstr "গোপন কী"
 
-msgid "Secure, PCI-free sandbox payments"
-msgstr "নিরাপদ, PCI-মুক্ত স্যান্ডবক্স পেমেন্ট"
-
 msgid "Security"
 msgstr "নিরাপত্তা"
 
 msgid "Select"
 msgstr "নির্বাচন করুন"
+
+msgid "Send a new code"
+msgstr "নতুন কোড পাঠান"
+
+msgid "Send code"
+msgstr "কোড পাঠান"
+
+msgid "Send code on WhatsApp"
+msgstr "হোয়াটসঅ্যাপে কোড পাঠান"
+
+msgid "Send me booking, payment and trip updates on WhatsApp. You can stop at any time."
+msgstr "বুকিং, পেমেন্ট ও ভ্রমণ আপডেট হোয়াটসঅ্যাপে পাঠান। আপনি যেকোনো সময় বন্ধ করতে পারেন।"
 
 msgid "Send request"
 msgstr "অনুরোধ পাঠান"
@@ -1805,14 +2037,26 @@ msgstr "বিশেষ অনুরোধ"
 msgid "Staff accounts are created by a platform administrator."
 msgstr "স্টাফ অ্যাকাউন্ট প্ল্যাটফর্ম প্রশাসক তৈরি করেন।"
 
+msgid "Staff dashboard"
+msgstr "স্টাফ ড্যাশবোর্ড"
+
 msgid "Staff preview"
 msgstr "স্টাফ প্রিভিউ"
+
+msgid "Standalone hotel stay"
+msgstr "শুধু হোটেল অবস্থান"
 
 msgid "Stars"
 msgstr "তারা"
 
+msgid "Start WhatsApp messages"
+msgstr "হোয়াটসঅ্যাপ বার্তা শুরু করুন"
+
 msgid "Start here"
 msgstr "এখান থেকে শুরু করুন"
+
+msgid "Start planning"
+msgstr "পরিকল্পনা শুরু করুন"
 
 msgid "Start with a package"
 msgstr "প্যাকেজ দিয়ে শুরু করুন"
@@ -1835,8 +2079,14 @@ msgstr "ভালো জায়গায় থাকুন"
 msgid "Stay status updated to %(status)s."
 msgstr "স্টেয়ে স্থিতি হালনাগাদ হলো: %(status)s"
 
+msgid "Stays"
+msgstr "থাকার ব্যবস্থা"
+
 msgid "Step 2 of 2"
 msgstr "ধাপ ২/২"
+
+msgid "Stop WhatsApp messages"
+msgstr "হোয়াটসঅ্যাপ বার্তা বন্ধ করুন"
 
 msgid "Submission not found."
 msgstr "জমাদান পাওয়া যায়নি।"
@@ -1850,11 +2100,17 @@ msgstr "পর্যালোচনার জন্য জমা দিন"
 msgid "Subtotal"
 msgstr "উপমোট"
 
+msgid "Succeeded"
+msgstr "সফল"
+
 msgid "Suggestions are unavailable right now. Press Search to continue."
 msgstr "সাজেশন এখন পাওয়া যাচ্ছে না। চালিয়ে যেতে অনুসন্ধান চাপুন।"
 
 msgid "Summary"
 msgstr "সারসংক্ষেপ"
+
+msgid "Super admin"
+msgstr "সুপার অ্যাডমিন"
 
 msgid "Support"
 msgstr "সহায়তা"
@@ -1880,21 +2136,20 @@ msgstr "কর"
 msgid "Tell us the trip. We'll price it properly."
 msgstr "ভ্রমণটি সম্পর্কে বলুন। আমরা সঠিক মূল্য নির্ধারণ করব।"
 
-msgid ""
-"Tell us your dates, party and budget and a travel designer will send a "
-"written quote."
-msgstr ""
-"আপনার তারিখ, দল ও বাজেট জানান, একজন ট্রাভেল ডিজাইনার লিখিত কোটেশন পাঠাবেন।"
-
-msgid ""
-"Tell us your dates, party and budget and a travel designer will shape an "
-"itinerary around this destination."
-msgstr ""
-"আপনার তারিখ, দল ও বাজেট জানান, একজন ট্রাভেল ডিজাইনার এই গন্তব্যকে ঘিরে "
-"ভ্রমণসূচি সাজাবেন।"
+msgid "Tell us your dates, party and budget. A travel designer replies with a written, itemised quote — valid for seven days, with no card needed to ask."
+msgstr "আপনার তারিখ, দলের আকার ও বাজেট জানান। ট্রাভেল ডিজাইনার লিখিত, আইটেমভিত্তিক কোটেশন দেবেন — সাত দিন বৈধ, জানতে কোনো কার্ড লাগে না।"
 
 msgid "Terms"
 msgstr "শর্তাবলি"
+
+msgid "Terms of service"
+msgstr "সেবার শর্তাবলি"
+
+msgid "That code has expired. Request a new one."
+msgstr "কোডটির মেয়াদ শেষ। নতুন কোড চান।"
+
+msgid "That code is not correct. Check it and try again."
+msgstr "কোডটি সঠিক নয়। দেখে আবার চেষ্টা করুন।"
 
 msgid "That code is not valid. Try the next one."
 msgstr "কোডটি সঠিক নয়। পরের কোডটি চেষ্টা করুন।"
@@ -1905,18 +2160,20 @@ msgstr "ওই যাত্রায় এই আকারের দল নে�
 msgid "That departure is not open for booking."
 msgstr "ওই যাত্রাটি বুকিংয়ের জন্য খোলা নেই।"
 
+msgid "That number is too short. Include the country code."
+msgstr "নম্বরটি খুব ছোট। দেশের কোডসহ দিন।"
+
 msgid "That quote does not belong to your account."
 msgstr "এই কোটেশনটি আপনার অ্যাকাউন্টের নয়।"
+
+msgid "That reset session ended. Start again to continue."
+msgstr "রিসেট সেশন শেষ হয়েছে। চালিয়ে যেতে আবার শুরু করুন।"
 
 msgid "That role cannot be invited."
 msgstr "এই ভূমিকায় আমন্ত্রণ পাঠানো যায় না।"
 
-msgid ""
-"The approved limit cannot be reduced below the outstanding credit: "
-"outstanding %(outstanding)s, requested %(limit)s."
-msgstr ""
-"অনুমোদিত সীমা বকেয়া ক্রেডিটের নিচে কমানো যায় না: বকেয়া %(outstanding)s, "
-"অনুরোধ %(limit)s।"
+msgid "The approved limit cannot be reduced below the outstanding credit: outstanding %(outstanding)s, requested %(limit)s."
+msgstr "অনুমোদিত সীমা বকেয়া ক্রেডিটের নিচে কমানো যায় না: বকেয়া %(outstanding)s, অনুরোধ %(limit)s।"
 
 msgid "The approving administrator does not exist."
 msgstr "অনুমোদনকারী প্রশাসক বিদ্যমান নেই।"
@@ -1924,29 +2181,44 @@ msgstr "অনুমোদনকারী প্রশাসক বিদ্য�
 msgid "The booking amount changed after its credit was authorised."
 msgstr "ক্রেডিট অনুমোদনের পর বুকিংয়ের পরিমাণ পরিবর্তিত হয়েছে।"
 
+msgid "The code expires five minutes after we send it."
+msgstr "কোড পাঠানোর পাঁচ মিনিট পর এর মেয়াদ শেষ হয়।"
+
+msgid "The code was accepted. Set a new password to finish. This step closes in 15 minutes."
+msgstr "কোড গৃহীত হয়েছে। শেষ করতে নতুন পাসওয়ার্ড দিন। এই ধাপ ১৫ মিনিট পর বন্ধ হয়।"
+
+msgid "The code works once and expires after five minutes."
+msgstr "কোডটি একবারই কাজ করে এবং পাঁচ মিনিট পর মেয়াদ শেষ হয়।"
+
+msgid "The collection"
+msgstr "সংগ্রহ"
+
 msgid "The cost sheet of a published version cannot be changed."
 msgstr "প্রকাশিত সংস্করণের কস্ট শিট পরিবর্তন করা যায় না।"
 
 msgid "The credit limit is already this value."
 msgstr "ক্রেডিট সীমা ইতিমধ্যেই এই মানে আছে।"
 
+msgid "The detail"
+msgstr "বিস্তারিত"
+
 msgid "The itinerary for this version is being written."
 msgstr "এই সংস্করণের ভ্রমণসূচি লেখা হচ্ছে।"
 
-msgid ""
-"The page you asked for does not exist or has moved. Try the search, or head "
-"back to the homepage."
-msgstr ""
-"আপনি যে পৃষ্ঠাটি চেয়েছেন তা নেই বা সরিয়ে ফেলা হয়েছে। অনুসন্ধান করুন, অথবা"
-" হোমপেজে ফিরে যান।"
+msgid "The page you asked for does not exist or has moved. Try the search, or head back to the homepage."
+msgstr "আপনি যে পৃষ্ঠাটি চেয়েছেন তা নেই বা সরিয়ে ফেলা হয়েছে। অনুসন্ধান করুন, অথবা হোমপেজে ফিরে যান।"
 
-msgid ""
-"The payment could not be applied automatically. Our team will reconcile it."
-msgstr ""
-"পেমেন্ট স্বয়ংক্রিয়ভাবে প্রয়োগ করা যায়নি। আমাদের দল এটি মিলিয়ে দেখবে।"
+msgid "The payment could not be applied automatically. Our team will reconcile it."
+msgstr "পেমেন্ট স্বয়ংক্রিয়ভাবে প্রয়োগ করা যায়নি। আমাদের দল এটি মিলিয়ে দেখবে।"
+
+msgid "The place"
+msgstr "গন্তব্যটি"
 
 msgid "The return date cannot be before the travel date."
 msgstr "ফেরার তারিখ ভ্রমণের তারিখের আগে হতে পারে না।"
+
+msgid "The route"
+msgstr "পথচলা"
 
 msgid "The two passwords do not match."
 msgstr "দুটি পাসওয়ার্ড মিলছে না।"
@@ -1978,54 +2250,26 @@ msgstr "এই এজেন্সির ক্রেডিট হোল্ডে
 msgid "This booking does not need a payment right now."
 msgstr "এই বুকিংয়ের জন্য এখন পেমেন্ট প্রয়োজন নেই।"
 
-msgid ""
-"This booking is on request and cannot be paid online. Our travel designers "
-"will confirm availability and price."
-msgstr ""
-"এই বুকিংটি অনুরোধের ভিত্তিতে এবং অনলাইনে পেমেন্ট করা যাবে না। আমাদের ট্রাভেল"
-" ডিজাইনাররা প্রাপ্যতা ও মূল্য নিশ্চিত করবেন।"
+msgid "This booking is on request and cannot be paid online. Our travel designers will confirm availability and price."
+msgstr "এই বুকিংটি অনুরোধের ভিত্তিতে এবং অনলাইনে পেমেন্ট করা যাবে না। আমাদের ট্রাভেল ডিজাইনাররা প্রাপ্যতা ও মূল্য নিশ্চিত করবেন।"
 
-msgid ""
-"This booking is on request — awaiting confirmation from our travel "
-"designers. No payment is due until it is confirmed."
-msgstr ""
-"এই বুকিংটি অনুরোধের ভিত্তিতে — ট্রাভেল ডিজাইনারদের নিশ্চিতকরণের অপেক্ষায়। "
-"নিশ্চিত না হওয়া পর্যন্ত কোনো পেমেন্ট দিতে হবে না।"
+msgid "This booking is on request — awaiting confirmation from our travel designers. No payment is due until it is confirmed."
+msgstr "এই বুকিংটি অনুরোধের ভিত্তিতে — ট্রাভেল ডিজাইনারদের নিশ্চিতকরণের অপেক্ষায়। নিশ্চিত না হওয়া পর্যন্ত কোনো পেমেন্ট দিতে হবে না।"
 
-msgid ""
-"This credit exceeds the outstanding balance: outstanding %(outstanding)s, "
-"credit %(amount)s."
-msgstr ""
-"এই ক্রেডিট বকেয়া ব্যালেন্স ছাড়িয়ে যায়: বকেয়া %(outstanding)s, ক্রেডিট "
-"%(amount)s।"
+msgid "This credit exceeds the outstanding balance: outstanding %(outstanding)s, credit %(amount)s."
+msgstr "এই ক্রেডিট বকেয়া ব্যালেন্স ছাড়িয়ে যায়: বকেয়া %(outstanding)s, ক্রেডিট %(amount)s।"
 
-msgid ""
-"This departure cannot be priced online right now. Request a quote and our "
-"travel designers will confirm the price before you pay."
-msgstr ""
-"এই যাত্রার মূল্য এখন অনলাইনে নির্ধারণ করা যাচ্ছে না। কোটেশনের অনুরোধ করুন, "
-"আমাদের ট্রাভেল ডিজাইনাররা পেমেন্টের আগে মূল্য নিশ্চিত করবেন।"
+msgid "This departure cannot be priced online right now. Request a quote and our travel designers will confirm the price before you pay."
+msgstr "এই যাত্রার মূল্য এখন অনলাইনে নির্ধারণ করা যাচ্ছে না। কোটেশনের অনুরোধ করুন, আমাদের ট্রাভেল ডিজাইনাররা পেমেন্টের আগে মূল্য নিশ্চিত করবেন।"
 
-msgid ""
-"This departure cannot be priced online yet. Send us an enquiry and our "
-"travel designers will confirm availability and price for your dates."
-msgstr ""
-"এই যাত্রার মূল্য এখনো অনলাইনে নির্ধারণ করা যায়নি। আমাদের কাছে একটি অনুরোধ "
-"পাঠান, ট্রাভেল ডিজাইনাররা উপলব্ধতা ও মূল্য নিশ্চিত করবেন।"
+msgid "This departure cannot be priced online yet. Send us an enquiry and our travel designers will confirm availability and price for your dates."
+msgstr "এই যাত্রার মূল্য এখনো অনলাইনে নির্ধারণ করা যায়নি। আমাদের কাছে একটি অনুরোধ পাঠান, ট্রাভেল ডিজাইনাররা উপলব্ধতা ও মূল্য নিশ্চিত করবেন।"
 
-msgid ""
-"This departure is available on request. Send us an enquiry and our travel "
-"designers will confirm availability and price for your dates."
-msgstr ""
-"এই যাত্রাটি অনুরোধের ভিত্তিতে পাওয়া যায়। আমাদের কাছে একটি অনুসন্ধান পাঠান,"
-" আমাদের ট্রাভেল ডিজাইনাররা আপনার তারিখের জন্য প্রাপ্যতা ও মূল্য নিশ্চিত "
-"করবেন।"
+msgid "This departure is available on request. Send us an enquiry and our travel designers will confirm availability and price for your dates."
+msgstr "এই যাত্রাটি অনুরোধের ভিত্তিতে পাওয়া যায়। আমাদের কাছে একটি অনুসন্ধান পাঠান, আমাদের ট্রাভেল ডিজাইনাররা আপনার তারিখের জন্য প্রাপ্যতা ও মূল্য নিশ্চিত করবেন।"
 
-msgid ""
-"This departure is sold out. Ask us about other dates or a private departure."
-msgstr ""
-"এই যাত্রাটি সম্পূর্ণ বুক হয়ে গেছে। অন্য তারিখ বা ব্যক্তিগত যাত্রার জন্য "
-"আমাদের জিজ্ঞাসা করুন।"
+msgid "This departure is sold out. Ask us about other dates or a private departure."
+msgstr "এই যাত্রাটি সম্পূর্ণ বুক হয়ে গেছে। অন্য তারিখ বা ব্যক্তিগত যাত্রার জন্য আমাদের জিজ্ঞাসা করুন।"
 
 msgid "This email already has a pending invitation."
 msgstr "এই ইমেইলে ইতিমধ্যে একটি অপেক্ষমাণ আমন্ত্রণ আছে।"
@@ -2057,12 +2301,8 @@ msgstr "এই লেজার রেফারেন্স আগে অন্�
 msgid "This link has expired"
 msgstr "এই লিংকের মেয়াদ শেষ"
 
-msgid ""
-"This package has a published version; content cannot change: %(fields)s. "
-"Create a new version instead."
-msgstr ""
-"এই প্যাকেজের একটি প্রকাশিত সংস্করণ আছে; বিষয়বস্তু পরিবর্তন করা যাবে না: "
-"%(fields)s। বদলে নতুন সংস্করণ তৈরি করুন।"
+msgid "This package has a published version; content cannot change: %(fields)s. Create a new version instead."
+msgstr "এই প্যাকেজের একটি প্রকাশিত সংস্করণ আছে; বিষয়বস্তু পরিবর্তন করা যাবে না: %(fields)s। বদলে নতুন সংস্করণ তৈরি করুন।"
 
 msgid "This package has no version to preview."
 msgstr "এই প্যাকেজের কোনো সংস্করণ প্রিভিউ করার নেই।"
@@ -2073,12 +2313,8 @@ msgstr "এই প্যাকেজ এখনো বুকিংয়ের �
 msgid "This package is not bookable."
 msgstr "এই প্যাকেজ বুক করা যাবে না।"
 
-msgid ""
-"This package version is published or archived and immutable. Create a new "
-"version instead."
-msgstr ""
-"এই প্যাকেজ সংস্করণটি প্রকাশিত বা আর্কাইভ করা ও অপরিবর্তনীয়। বদলে নতুন "
-"সংস্করণ তৈরি করুন।"
+msgid "This package version is published or archived and immutable. Create a new version instead."
+msgstr "এই প্যাকেজ সংস্করণটি প্রকাশিত বা আর্কাইভ করা ও অপরিবর্তনীয়। বদলে নতুন সংস্করণ তৈরি করুন।"
 
 msgid "This payment was already processed."
 msgstr "এই পেমেন্ট আগেই প্রক্রিয়া করা হয়েছে।"
@@ -2086,11 +2322,23 @@ msgstr "এই পেমেন্ট আগেই প্রক্রিয়া
 msgid "This status cannot be applied to this product type."
 msgstr "এই পণ্যের ধরনে এই অবস্থা প্রযোজ্য নয়।"
 
+msgid "Timezone"
+msgstr "সময় অঞ্চল"
+
 msgid "Today at a glance"
 msgstr "আজ এক নজরে"
 
 msgid "Toggle navigation"
 msgstr "নেভিগেশন টগল করুন"
+
+msgid "Too many codes were sent to this number today. Try again tomorrow."
+msgstr "আজ এই নম্বরে অনেক কোড পাঠানো হয়েছে। কাল আবার চেষ্টা করুন।"
+
+msgid "Too many reset requests from this connection. Try again later."
+msgstr "এই সংযোগ থেকে অনেক রিসেট অনুরোধ হয়েছে। পরে আবার চেষ্টা করুন।"
+
+msgid "Too many wrong codes. Request a new code to continue."
+msgstr "অনেকবার ভুল কোড। চালিয়ে যেতে নতুন কোড চান।"
 
 msgid "Total"
 msgstr "মোট"
@@ -2113,9 +2361,7 @@ msgstr "ভ্রমণ গাইড"
 msgid "Travel guides"
 msgstr "ভ্রমণ গাইড"
 
-msgid ""
-"Travel guides are being written. Explore destinations and packages in the "
-"meantime."
+msgid "Travel guides are being written. Explore destinations and packages in the meantime."
 msgstr "ভ্রমণ গাইড লেখা হচ্ছে। ততক্ষণে গন্তব্য ও প্যাকেজ দেখুন।"
 
 msgid "Travel guides for"
@@ -2133,11 +2379,11 @@ msgstr "ভ্রমণ গাইড — গন্তব্য গাইড, ট
 msgid "Travel guides, tips and experiences tagged %(tag)s."
 msgstr "%(tag)s ট্যাগের ভ্রমণ গাইড, টিপস ও অভিজ্ঞতা।"
 
-msgid "Travel ideas will appear here as the catalogue grows."
-msgstr "ক্যাটালগ বাড়ার সাথে সাথে ভ্রমণের ধারণা এখানে দেখা যাবে।"
-
 msgid "Travel inspiration"
 msgstr "ভ্রমণ অনুপ্রেরণা"
+
+msgid "Travel journal"
+msgstr "ভ্রমণ জার্নাল"
 
 msgid "Travel package"
 msgstr "ভ্রমণ প্যাকেজ"
@@ -2154,14 +2400,26 @@ msgstr "ভ্রমণ প্যাকেজ — দিনভিত্তিক
 msgid "Travel packages, destinations and custom itineraries"
 msgstr "ভ্রমণ প্যাকেজ, গন্তব্য ও কাস্টম ভ্রমণসূচি"
 
-msgid "Travel type"
-msgstr "ভ্রমণের ধরন"
+msgid "Travel, planned properly"
+msgstr "ভ্রমণ, যথাযথ পরিকল্পনায়"
 
 msgid "Traveller favourites"
 msgstr "ভ্রমণার্থীদের পছন্দ"
 
+msgid "Trip"
+msgstr "ভ্রমণ"
+
+msgid "Try a different destination or clear the price filter. A travel designer can also build a custom itinerary."
+msgstr "অন্য গন্তব্য বাছুন বা মূল্যের ফিল্টার মুছুন। ট্রাভেল ডিজাইনার কাস্টম ভ্রমণসূচিও বানাতে পারেন।"
+
 msgid "Try a different keyword, or browse the catalogue."
 msgstr "অন্য কোনো শব্দ চেষ্টা করুন, অথবা ক্যাটালগ ব্রাউজ করুন।"
+
+msgid "Try a different status or clear the filter to see all your trips."
+msgstr "অন্য অবস্থা বাছুন বা সব ভ্রমণ দেখতে ফিল্টার মুছুন।"
+
+msgid "Try a wider scope, or ask a travel designer to build a trip around your dates."
+msgstr "আরও বিস্তৃত অনুসন্ধান করুন, বা আপনার তারিখ অনুযায়ী ভ্রমণ বানাতে ট্রাভেল ডিজাইনারকে বলুন।"
 
 msgid "Two-factor authentication"
 msgstr "দুই-ধাপ প্রমাণীকরণ"
@@ -2177,6 +2435,9 @@ msgstr "দুই-ধাপ যাচাই"
 
 msgid "Type"
 msgstr "ধরন"
+
+msgid "Type two or more characters, then press Search."
+msgstr "দুই অক্ষর বা বেশি লিখে সার্চ চাপুন।"
 
 msgid "Unavailable"
 msgstr "অনুপলব্ধ"
@@ -2211,18 +2472,20 @@ msgstr "নির্বাচিত গাইড অপ্রকাশিত ক
 msgid "Unread"
 msgstr "অপঠিত"
 
+msgid "Upcoming"
+msgstr "আসন্ন"
+
+msgid "Upcoming trips"
+msgstr "আসন্ন ভ্রমণ"
+
 msgid "Update"
 msgstr "হালনাগাদ"
 
 msgid "Updated"
 msgstr "আপডেট হয়েছে"
 
-msgid ""
-"Use PackageVersion.publish() or PackageVersion.archive() to change lifecycle"
-" state."
-msgstr ""
-"জীবনচক্র বদলাতে PackageVersion.publish() বা PackageVersion.archive() ব্যবহার"
-" করুন।"
+msgid "Use PackageVersion.publish() or PackageVersion.archive() to change lifecycle state."
+msgstr "জীবনচক্র বদলাতে PackageVersion.publish() বা PackageVersion.archive() ব্যবহার করুন।"
 
 msgid "Use PackageVersion.publish() so readiness is checked."
 msgstr "প্রস্তুতি যাচাইয়ের জন্য PackageVersion.publish() ব্যবহার করুন।"
@@ -2236,6 +2499,9 @@ msgstr "প্যাকেজ প্রকাশ করতে PackageVersion.pub
 msgid "Use PackageVersion.publish()/archive() to change lifecycle state."
 msgstr "জীবনচক্র বদলাতে PackageVersion.publish()/archive() ব্যবহার করুন।"
 
+msgid "Use a different number"
+msgstr "অন্য নম্বর ব্যবহার করুন"
+
 msgid "Valid until"
 msgstr "বৈধতার শেষ তারিখ"
 
@@ -2248,11 +2514,26 @@ msgstr "যাচাই"
 msgid "Verified"
 msgstr "যাচাইকৃত"
 
+msgid "Verified number"
+msgstr "যাচাই করা নম্বর"
+
 msgid "Verify"
 msgstr "যাচাই করুন"
 
+msgid "Verify WhatsApp number"
+msgstr "হোয়াটসঅ্যাপ নম্বর যাচাই করুন"
+
 msgid "Verify and publish selected hotels"
 msgstr "নির্বাচিত হোটেল যাচাই ও প্রকাশ করুন"
+
+msgid "Verify number"
+msgstr "নম্বর যাচাই করুন"
+
+msgid "Verify the number we should use for booking and payment updates."
+msgstr "বুকিং ও পেমেন্ট আপডেটের জন্য যে নম্বর ব্যবহার করব, সেটি যাচাই করুন।"
+
+msgid "Verify your WhatsApp number before you opt in."
+msgstr "সম্মতি দেওয়ার আগে আপনার হোয়াটসঅ্যাপ নম্বর যাচাই করুন।"
 
 msgid "Version"
 msgstr "সংস্করণ"
@@ -2260,8 +2541,17 @@ msgstr "সংস্করণ"
 msgid "View all"
 msgstr "সব দেখুন"
 
+msgid "View and cancel"
+msgstr "দেখুন ও বাতিল করুন"
+
+msgid "View booking"
+msgstr "বুকিং দেখুন"
+
 msgid "View itinerary"
 msgstr "ভ্রমণসূচি দেখুন"
+
+msgid "Voucher"
+msgstr "ভাউচার"
 
 msgid "Want a trip built around you?"
 msgstr "আপনার মতো করে তৈরি একটি ভ্রমণ চান?"
@@ -2269,27 +2559,74 @@ msgstr "আপনার মতো করে তৈরি একটি ভ্র�
 msgid "Want this trip built around your dates?"
 msgstr "আপনার তারিখ অনুযায়ী এই ভ্রমণ সাজাতে চান?"
 
+msgid "We are finishing the WhatsApp connection. You can still use email for every update. Nothing is lost."
+msgstr "আমরা হোয়াটসঅ্যাপ সংযোগ শেষ করছি। সব আপডেট এখনো ইমেইলে পাবেন। কিছুই হারায় না।"
+
+msgid "We could not complete that. Please try again."
+msgstr "আমরা এটি সম্পন্ন করতে পারিনি। আবার চেষ্টা করুন।"
+
+msgid "We could not create an account with these details. If you already have an account, sign in or reset your password."
+msgstr "এই তথ্য দিয়ে অ্যাকাউন্ট তৈরি করা যায়নি। আপনার অ্যাকাউন্ট থাকলে সাইন ইন করুন বা পাসওয়ার্ড রিসেট করুন।"
+
+msgid "We could not send the code. Check the number and try again."
+msgstr "কোড পাঠানো যায়নি। নম্বর দেখে আবার চেষ্টা করুন।"
+
+msgid "We sent a 6-digit code to %(phone)s on WhatsApp."
+msgstr "আমরা %(phone)s নম্বরে হোয়াটসঅ্যাপে ৬ সংখ্যার কোড পাঠিয়েছি।"
+
+msgid "We sent a 6-digit code to {{ phone }} on WhatsApp."
+msgstr "আমরা {{ phone }} নম্বরে হোয়াটসঅ্যাপে ৬ সংখ্যার কোড পাঠিয়েছি।"
+
+msgid "We sent a new code on WhatsApp."
+msgstr "আমরা হোয়াটসঅ্যাপে নতুন কোড পাঠিয়েছি।"
+
 msgid "We will email you a secure link. It expires in 3 days."
 msgstr "আমরা আপনাকে একটি নিরাপদ লিংক ইমেইল করব। এর মেয়াদ ৩ দিন।"
 
 msgid "Welcome back"
 msgstr "আবার স্বাগতম"
 
-msgid ""
-"Welcome to Atlas. Check your inbox for the verification link — you need it "
-"before your first booking."
-msgstr ""
-"Atlas-এ স্বাগতম। যাচাইয়ের লিংকের জন্য আপনার ইনবক্স দেখুন — প্রথম বুকিংয়ের "
-"আগে এটি প্রয়োজন।"
+msgid "Welcome to Atlas. Check your inbox for the verification link — you need it before your first booking."
+msgstr "Atlas-এ স্বাগতম। যাচাইয়ের লিংকের জন্য আপনার ইনবক্স দেখুন — প্রথম বুকিংয়ের আগে এটি প্রয়োজন।"
+
+msgid "What is included"
+msgstr "যা অন্তর্ভুক্ত"
+
+msgid "What makes it"
+msgstr "বিশেষত্ব"
 
 msgid "What matters to you?"
 msgstr "আপনার কাছে কী গুরুত্বপূর্ণ?"
 
+msgid "What you asked for"
+msgstr "আপনি যা চেয়েছেন"
+
 msgid "What you booked"
 msgstr "আপনি যা বুক করেছেন"
 
+msgid "WhatsApp"
+msgstr "হোয়াটসঅ্যাপ"
+
+msgid "WhatsApp is not open yet"
+msgstr "হোয়াটসঅ্যাপ এখনো চালু হয়নি"
+
+msgid "WhatsApp is not open yet. Booking and payment updates use email for now."
+msgstr "হোয়াটসঅ্যাপ এখনো চালু হয়নি। বুকিং ও পেমেন্ট আপডেট এখন ইমেইলে যায়।"
+
+msgid "WhatsApp number"
+msgstr "হোয়াটসঅ্যাপ নম্বর"
+
+msgid "WhatsApp recovery is not open yet. Reset your password by email."
+msgstr "হোয়াটসঅ্যাপে পুনরুদ্ধার এখনো চালু হয়নি। ইমেইলে পাসওয়ার্ড রিসেট করুন।"
+
+msgid "WhatsApp verification is not open yet. Please try again later."
+msgstr "হোয়াটসঅ্যাপ যাচাই এখনো চালু হয়নি। পরে আবার চেষ্টা করুন।"
+
 msgid "When"
 msgstr "কখন"
+
+msgid "When you book a package or send an enquiry, it appears here."
+msgstr "আপনি প্যাকেজ বুক করলে বা অনুরোধ পাঠালে তা এখানে দেখা যাবে।"
 
 msgid "Where"
 msgstr "কোথায়"
@@ -2303,6 +2640,15 @@ msgstr "কোথায় যাবেন?"
 msgid "Where you stay"
 msgstr "কোথায় থাকবেন"
 
+msgid "Wording version {{ version }}"
+msgstr "পাঠ সংস্করণ {{ version }}"
+
+msgid "You asked for several codes in the last hour. Try again later."
+msgstr "গত এক ঘণ্টায় আপনি কয়েকটি কোড চেয়েছেন। পরে আবার চেষ্টা করুন।"
+
+msgid "You can ask for a new code in {{ seconds }} seconds."
+msgstr "আপনি {{ seconds }} সেকেন্ড পর নতুন কোড চাইতে পারবেন।"
+
 msgid "You can now sign in with your new password."
 msgstr "এখন আপনি নতুন পাসওয়ার্ড দিয়ে সাইন ইন করতে পারেন।"
 
@@ -2315,18 +2661,32 @@ msgstr "আপনার এজেন্সির আর্থিক তথ্য
 msgid "You do not have permission to view agency finances."
 msgstr "এজেন্সির আর্থিক তথ্য দেখার অনুমতি আপনার নেই।"
 
-msgid ""
-"You do not have permission to view this page. If you believe this is a "
-"mistake, contact your administrator."
-msgstr ""
-"এই পৃষ্ঠা দেখার অনুমতি আপনার নেই। এটি ভুল মনে হলে আপনার প্রশাসকের সাথে "
-"যোগাযোগ করুন।"
+msgid "You do not have permission to view this page. If you believe this is a mistake, contact your administrator."
+msgstr "এই পৃষ্ঠা দেখার অনুমতি আপনার নেই। এটি ভুল মনে হলে আপনার প্রশাসকের সাথে যোগাযোগ করুন।"
+
+msgid "You have no bookings yet. Browse curated packages or ask a travel designer for a custom trip."
+msgstr "আপনার এখনো কোনো বুকিং নেই। কিউরেট করা প্যাকেজ দেখুন বা কাস্টম ভ্রমণের জন্য ট্রাভেল ডিজাইনারের কাছে জিজ্ঞাসা করুন।"
 
 msgid "You must accept the terms to create an account."
 msgstr "অ্যাকাউন্ট তৈরি করতে শর্তাবলি গ্রহণ করতে হবে।"
 
+msgid "You will no longer receive WhatsApp messages."
+msgstr "আপনি আর হোয়াটসঅ্যাপে বার্তা পাবেন না।"
+
+msgid "You will receive updates on WhatsApp."
+msgstr "আপনি হোয়াটসঅ্যাপে আপডেট পাবেন।"
+
+msgid "Your Atlas account"
+msgstr "আপনার Atlas অ্যাকাউন্ট"
+
 msgid "Your KYC documents were submitted for review (%(reference)s)."
 msgstr "আপনার কেওয়াইসি নথি পর্যালোচনার জন্য জমা হয়েছে (%(reference)s)।"
+
+msgid "Your WhatsApp number is verified and you are opted in."
+msgstr "আপনার হোয়াটসঅ্যাপ নম্বর যাচাই হয়েছে এবং আপনি সম্মতি দিয়েছেন।"
+
+msgid "Your WhatsApp number is verified."
+msgstr "আপনার হোয়াটসঅ্যাপ নম্বর যাচাই হয়েছে।"
 
 msgid "Your account"
 msgstr "আপনার অ্যাকাউন্ট"
@@ -2337,12 +2697,11 @@ msgstr "আপনার অ্যাকাউন্ট কোনো এজেন
 msgid "Your account is not linked to this agency."
 msgstr "আপনার অ্যাকাউন্ট এই এজেন্সির সঙ্গে যুক্ত নয়।"
 
-msgid ""
-"Your account is ready, but we could not send the verification email. Use "
-"“Resend verification” from your profile."
-msgstr ""
-"আপনার অ্যাকাউন্ট তৈরি, তবে যাচাইয়ের ইমেইল পাঠানো যায়নি। প্রোফাইল থেকে "
-"“যাচাই আবার পাঠান” ব্যবহার করুন।"
+msgid "Your account is ready, but we could not send the verification email. Use “Resend verification” from your profile."
+msgstr "আপনার অ্যাকাউন্ট তৈরি, তবে যাচাইয়ের ইমেইল পাঠানো যায়নি। প্রোফাইল থেকে “যাচাই আবার পাঠান” ব্যবহার করুন।"
+
+msgid "Your account settings have been saved."
+msgstr "আপনার অ্যাকাউন্ট সেটিংস সংরক্ষণ হয়েছে।"
 
 msgid "Your brief"
 msgstr "আপনার সংক্ষিপ্ত বিবরণ"
@@ -2359,18 +2718,29 @@ msgstr "আপনার সদস্যপদ সক্রিয় নয়।
 msgid "Your name"
 msgstr "আপনার নাম"
 
+msgid "Your password has been changed."
+msgstr "আপনার পাসওয়ার্ড পরিবর্তন হয়েছে।"
+
+msgid "Your password has been changed. Sign in."
+msgstr "আপনার পাসওয়ার্ড পরিবর্তন হয়েছে। সাইন ইন করুন।"
+
 msgid "Your profile"
 msgstr "আপনার প্রোফাইল"
 
 msgid "Your profile has been updated."
 msgstr "আপনার প্রোফাইল হালনাগাদ হয়েছে।"
 
-msgid ""
-"Your role requires a second factor. Add this account to an authenticator "
-"app, then enter the current code."
-msgstr ""
-"আপনার ভূমিকার জন্য দ্বিতীয় ধাপ প্রয়োজন। এই অ্যাকাউন্টটি একটি অথেনটিকেটর "
-"অ্যাপে যোগ করে চলতি কোডটি দিন।"
+msgid "Your quote is being prepared"
+msgstr "আপনার কোটেশন তৈরি হচ্ছে"
+
+msgid "Your role requires a second factor. Add this account to an authenticator app, then enter the current code."
+msgstr "আপনার ভূমিকার জন্য দ্বিতীয় ধাপ প্রয়োজন। এই অ্যাকাউন্টটি একটি অথেনটিকেটর অ্যাপে যোগ করে চলতি কোডটি দিন।"
+
+msgid "Your trip"
+msgstr "আপনার ভ্রমণ"
+
+msgid "Your trips, payments and enquiries in one place."
+msgstr "আপনার ভ্রমণ, পেমেন্ট ও অনুরোধ এক জায়গায়।"
 
 msgid "active"
 msgstr "সক্রিয়"
@@ -2408,6 +2778,9 @@ msgstr "আগমনের আগে দিন"
 msgid "destinations"
 msgstr "গন্তব্য"
 
+msgid "due"
+msgstr "বাকি"
+
 msgid "email address"
 msgstr "ইমেইল ঠিকানা"
 
@@ -2416,9 +2789,6 @@ msgstr "ইমেইল যাচাই টোকেন"
 
 msgid "email verification tokens"
 msgstr "ইমেইল যাচাই টোকেন"
-
-msgid "find a hotel"
-msgstr "হোটেল খুঁজুন"
 
 msgid "first name"
 msgstr "নামের প্রথম অংশ"
@@ -2483,9 +2853,6 @@ msgstr "রাত"
 msgid "nights"
 msgstr "রাত"
 
-msgid "or"
-msgstr "অথবা"
-
 msgid "packages"
 msgstr "প্যাকেজ"
 
@@ -2548,15 +2915,3 @@ msgstr "বছরের অভিজ্ঞতা"
 
 msgid "“%(title)s” was not published: %(errors)s"
 msgstr "“%(title)s” প্রকাশিত হয়নি: %(errors)s"
-
-msgid "Content completeness"
-msgstr "কন্টেন্ট সম্পূর্ণতা"
-
-msgid "No versions"
-msgstr "কোনো সংস্করণ নেই"
-
-msgid "Publish readiness"
-msgstr "প্রকাশনা প্রস্তুতি"
-
-msgid "Ready"
-msgstr "প্রস্তুত"

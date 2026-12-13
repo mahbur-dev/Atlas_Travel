@@ -147,6 +147,23 @@ def extract(names: list[str], index: dict[str, dict[str, str]]) -> None:
     print(f"[libs] extracted {ok} packages, {failed} failed", flush=True)
 
 
+def write_library_path() -> str:
+    """Record every library directory the extracted packages use.
+
+    Debian ships some libraries under ``/usr/lib`` and others under ``/lib``;
+    Chromium links against both, so a single directory in ``LD_LIBRARY_PATH``
+    leaves libdbus (and anything else in ``/lib``) unresolved.
+    """
+    dirs = [
+        PREFIX / "usr/lib/x86_64-linux-gnu",
+        PREFIX / "lib/x86_64-linux-gnu",
+    ]
+    present = [str(path) for path in dirs if path.is_dir()]
+    (INFRA / "browserlibs.path").write_text(":".join(present) + "\n", encoding="utf-8")
+    print(f"[libs] LD_LIBRARY_PATH={':'.join(present)}", flush=True)
+    return ":".join(present)
+
+
 def main() -> int:
     index = load_index()
     names = resolve(index)
@@ -155,6 +172,12 @@ def main() -> int:
     libdir = PREFIX / "usr/lib/x86_64-linux-gnu"
     count = len(list(libdir.glob("*"))) if libdir.is_dir() else 0
     print(f"[libs] {count} library files in {libdir}", flush=True)
+    write_library_path()
+    print(
+        "[libs] a fontconfig file with real fonts is required too; see "
+        "scripts/browser_libs_setup.sh",
+        flush=True,
+    )
     return 0 if count else 1
 
 

@@ -1,37 +1,105 @@
-{% extends "base.html" %}{% load i18n %}
-{% block title %}{% trans "My bookings" %}{% endblock %}
+{% extends "base.html" %}{% load i18n %}{% load atlas_labels %}
+{% block title %}{% trans "My Trips" %}{% endblock %}
 {% block content %}
-<div class="container py-5">
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-    <div><p class="atlas-eyebrow mb-1">{% trans "Your account" %}</p><h1 class="h3 mb-0">{% trans "My bookings" %}</h1></div>
-    <form method="get" class="d-flex gap-2">
-      <label class="visually-hidden" for="status">{% trans "Status" %}</label>
-      <select id="status" name="status" class="form-select form-select-sm js-autosubmit">
+<div class="container atlas-section">
+  <div class="atlas-page-head d-flex flex-wrap justify-content-between align-items-end gap-3" style="padding-top:0;">
+    <div>
+      <span class="atlas-kicker">{% trans "Your account" %}</span>
+      <h1 class="mb-0">{% trans "My Trips" %}</h1>
+    </div>
+    <a class="btn btn-atlas-secondary" href="{% url 'packages:list' %}">{% trans "Find a trip" %}</a>
+  </div>
+
+  {% if statuses %}
+  <form method="get" class="d-flex align-items-end gap-3 mb-4">
+    <div>
+      <label class="form-label" for="trip-status-filter">{% trans "Status" %}</label>
+      <select id="trip-status-filter" name="status" class="form-select form-select-sm" style="max-width: 16rem;" onchange="this.form.submit()">
         <option value="">{% trans "All statuses" %}</option>
-        {% for value, label in statuses %}<option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        {% for value, label in statuses %}
+          <option value="{{ value }}" {% if value == status %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
       </select>
-    </form>
-  </div>
-  <div class="d-grid gap-3">
-    {% for booking in bookings %}
-      <a class="atlas-card text-decoration-none" href="{% url 'bookings:detail' booking.reference %}">
-        <div class="atlas-card-body d-flex justify-content-between align-items-start gap-3 flex-wrap">
+    </div>
+  </form>
+  {% endif %}
+
+  {% if not has_any_booking %}
+    <div class="atlas-empty">
+      <h2>{% trans "No trips yet" %}</h2>
+      <p>{% trans "When you book a package or send an enquiry, it appears here." %}</p>
+      <div class="d-flex flex-wrap gap-2 justify-content-center">
+        <a class="btn btn-atlas-primary" href="{% url 'packages:list' %}">{% trans "Browse packages" %}</a>
+        <a class="btn btn-atlas-secondary" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a>
+      </div>
+    </div>
+  {% else %}
+    {% for group in groups %}
+      {% if group.bookings %}
+      <section class="mb-5" aria-labelledby="trip-group-{{ group.key }}">
+        <div class="atlas-section-head">
           <div>
-            <p class="atlas-eyebrow mb-1">{{ booking.get_product_type_display }} · {{ booking.created_at|date:"d M Y" }}</p>
-            <h2 class="h6 mb-1">{{ booking.reference }}</h2>
-            <p class="small atlas-muted mb-0">{% if booking.is_hotel %}{{ booking.hotel.display_name }}{% else %}{{ booking.package_version.package.display_name }}{% endif %}</p>
+            <h2 id="trip-group-{{ group.key }}" class="mb-0">{{ group.title }}</h2>
           </div>
-          <div class="text-end">
-            <span class="atlas-chip {% if booking.status == 'CONFIRMED' %}atlas-chip-ok{% elif booking.status == 'CANCELLED' or booking.status == 'EXPIRED' %}atlas-chip-danger{% else %}atlas-chip-warn{% endif %}">{{ booking.get_status_display }}</span>
-            <p class="atlas-price mb-0 mt-1">{{ booking.total_amount }} {{ booking.currency }}</p>
-          </div>
+          <span class="atlas-muted small">{{ group.bookings|length }}</span>
         </div>
-      </a>
-    {% empty %}
-      <div class="alert alert-light border">{% trans "No bookings yet." %} <a href="{% url 'packages:list' %}">{% trans "Browse packages" %}</a> {% trans "or" %} <a href="{% url 'hotels:list' %}">{% trans "find a hotel" %}</a>.</div>
+
+        {% for booking in group.bookings %}
+          <article class="atlas-booking-card">
+            <div>
+              <p class="atlas-entry-meta mb-1">{{ booking.reference }}</p>
+              <h3 class="atlas-entry-title" style="font-size:1.25rem;">
+                {% if booking.is_hotel %}{{ booking.hotel.display_name }}{% else %}{{ booking.package_version.package.display_name }}{% endif %}
+              </h3>
+              {% if booking.customer_destination %}<p class="atlas-entry-meta mb-1">{{ booking.customer_destination }}</p>{% endif %}
+              <p class="small mb-0">
+                {% if booking.departure_date %}
+                  <strong>{% trans "Departure" %}:</strong> {{ booking.departure_date|date:"d M Y" }}
+                  {% if booking.return_date %} · <strong>{% trans "Return" %}:</strong> {{ booking.return_date|date:"d M Y" }}{% endif %}
+                {% elif booking.check_in %}
+                  <strong>{% trans "Check-in" %}:</strong> {{ booking.check_in|date:"d M Y" }} · <strong>{% trans "Check-out" %}:</strong> {{ booking.check_out|date:"d M Y" }}
+                {% endif %}
+              </p>
+            </div>
+            <div class="text-lg-end">
+              <div class="d-flex flex-wrap gap-2 justify-content-lg-end mb-2">
+                <span class="atlas-chip {% if booking.status == 'CONFIRMED' %}atlas-chip-ok{% elif booking.status == 'CANCELLED' or booking.status == 'EXPIRED' %}atlas-chip-danger{% else %}atlas-chip-warn{% endif %}">{{ booking.status|booking_status }}</span>
+                <span class="atlas-chip">{{ booking.payment_status|payment_status }}</span>
+              </div>
+              <p class="atlas-price mb-2">{{ booking.total_amount }} {{ booking.currency }}</p>
+              <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                <a class="btn btn-sm {% if booking.customer_next_action.style == 'primary' %}btn-atlas-primary{% else %}btn-atlas-secondary{% endif %}"
+                   href="{{ booking.customer_next_action.url }}">{{ booking.customer_next_action.label }}</a>
+                <a class="btn btn-sm btn-link" href="{% url 'bookings:detail' booking.reference %}">{% trans "Details" %}</a>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+
+        {% if group.page_obj.paginator.num_pages > 1 %}
+        <nav class="mt-3" aria-label="{% trans 'Pagination' %}">
+          <ul class="pagination justify-content-center">
+            {% if group.page_obj.has_previous %}
+            <li class="page-item"><a class="page-link" href="?{% if status %}status={{ status }}&amp;{% endif %}{% for g in groups %}{% if g.key != group.key %}{{ g.key }}_page={{ g.page_obj.number }}&amp;{% endif %}{% endfor %}{{ group.key }}_page={{ group.page_obj.previous_page_number }}">{% trans "Previous" %}</a></li>
+            {% endif %}
+            <li class="page-item disabled"><span class="page-link">{{ group.page_obj.number }} / {{ group.page_obj.paginator.num_pages }}</span></li>
+            {% if group.page_obj.has_next %}
+            <li class="page-item"><a class="page-link" href="?{% if status %}status={{ status }}&amp;{% endif %}{% for g in groups %}{% if g.key != group.key %}{{ g.key }}_page={{ g.page_obj.number }}&amp;{% endif %}{% endfor %}{{ group.key }}_page={{ group.page_obj.next_page_number }}">{% trans "Next" %}</a></li>
+            {% endif %}
+          </ul>
+        </nav>
+        {% endif %}
+      </section>
+      {% endif %}
     {% endfor %}
-  </div>
-  {% include "partials/pagination.html" %}
+    {% if status and total == 0 %}
+      <div class="atlas-empty">
+        <h2>{% trans "No trips match this status." %}</h2>
+        <p>{% trans "Try a different status or clear the filter to see all your trips." %}</p>
+        <a class="btn btn-atlas-primary" href="{% url 'bookings:my_bookings' %}">{% trans "Clear filters" %}</a>
+      </div>
+    {% endif %}
+  {% endif %}
 </div>
 {% endblock %}
 {% block robots %}noindex,nofollow{% endblock %}

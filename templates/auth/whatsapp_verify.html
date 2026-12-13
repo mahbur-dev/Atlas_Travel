@@ -1,0 +1,75 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Enter your code" %}{% endblock %}
+{% block content %}
+<div class="container atlas-section">
+  <div class="atlas-auth" style="max-width:560px">
+    <p class="atlas-kicker">{% trans "One more step" %}</p>
+    <h1 class="mb-1">{% trans "Enter your code" %}</h1>
+    <p class="atlas-lede mb-4">
+      {% blocktrans with phone=phone %}We sent a 6-digit code to {{ phone }} on WhatsApp.{% endblocktrans %}
+    </p>
+
+    <div class="atlas-card"><div class="atlas-card-body">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.code.id_for_label }}">{{ form.code.label }}</label>
+          {{ form.code }}
+          <div class="form-text">{{ form.code.help_text }}</div>
+          {% for error in form.code.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+        </div>
+        <button class="btn btn-atlas-primary w-100 btn-lg" type="submit">{% trans "Verify number" %}</button>
+      </form>
+
+      <hr class="my-4">
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <form method="post" action="{% url 'accounts:whatsapp_resend' %}">
+          {% csrf_token %}
+          <button class="btn btn-outline-secondary btn-sm" type="submit"
+                  {% if resend_wait %}disabled data-resend-wait="{{ resend_wait }}"{% endif %}>
+            <span data-resend-label>{% trans "Send a new code" %}</span>
+          </button>
+        </form>
+        <a class="small" href="{% url 'accounts:whatsapp_phone' %}">{% trans "Use a different number" %}</a>
+      </div>
+      {% if resend_wait %}
+        <p class="small atlas-muted mt-2 mb-0" data-resend-hint>
+          {% blocktrans with seconds=resend_wait %}You can ask for a new code in {{ seconds }} seconds.{% endblocktrans %}
+        </p>
+      {% endif %}
+    </div></div>
+
+    <p class="small atlas-muted mt-3 mb-0">
+      {% trans "The code works once and expires after five minutes." %}
+    </p>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+  (function () {
+    var button = document.querySelector("[data-resend-wait]");
+    if (!button) { return; }
+    var hint = document.querySelector("[data-resend-hint]");
+    var label = button.querySelector("[data-resend-label]");
+    var base = label ? label.textContent : "";
+    var left = parseInt(button.getAttribute("data-resend-wait"), 10) || 0;
+    function render() {
+      if (left > 0) {
+        if (label) { label.textContent = base + " (" + left + ")"; }
+        if (hint) { hint.textContent = hint.textContent.replace(/\d+/, String(left)); }
+        left -= 1;
+        window.setTimeout(render, 1000);
+      } else {
+        button.disabled = false;
+        button.removeAttribute("data-resend-wait");
+        if (label) { label.textContent = base; }
+        if (hint) { hint.textContent = ""; }
+      }
+    }
+    render();
+  })();
+</script>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

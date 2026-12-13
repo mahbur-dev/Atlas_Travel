@@ -106,6 +106,43 @@ done
 
 [[ ${#failed[@]} -gt 0 ]] && printf '[browserlibs] unavailable: %s\n' "${failed[*]}"
 
-LIBDIR="$PREFIX/usr/lib/x86_64-linux-gnu"
-[[ -d "$LIBDIR" ]] && printf '%s\n' "$LIBDIR" > "$INFRA/browserlibs.path"
-echo "[browserlibs] extracted $(ls "$LIBDIR" 2>/dev/null | wc -l) libraries into $LIBDIR"
+# Chromium links libraries from both /usr/lib and /lib, so both directories
+# must be on LD_LIBRARY_PATH. With only the first one, libdbus-1.so.3 stays
+# unresolved and the browser exits before it can open a page.
+LIBDIRS=()
+for dir in "$PREFIX/usr/lib/x86_64-linux-gnu" "$PREFIX/lib/x86_64-linux-gnu"; do
+  [[ -d "$dir" ]] && LIBDIRS+=("$dir")
+done
+IFS=':' ; printf '%s\n' "${LIBDIRS[*]}" > "$INFRA/browserlibs.path"; unset IFS
+echo "[browserlibs] LD_LIBRARY_PATH=$(cat "$INFRA/browserlibs.path")"
+echo "[browserlibs] extracted $(ls "${LIBDIRS[0]}" 2>/dev/null | wc -l) libraries into ${LIBDIRS[0]}"
+
+# Fonts are mandatory: with no fontconfig file and no fonts, Skia aborts the
+# renderer (SkFontMgr_FontConfigInterface not implemented) and every page
+# crashes as soon as it draws text.
+FONT_ROOT="${ATLAS_FONTS:-$INFRA/fonts}"
+FONT_DIR="$FONT_ROOT/usr/share/fonts"
+if [[ ! -d "$FONT_DIR" ]]; then
+  FONT_DEB=$(curl -fsSL "http://deb.debian.org/debian/pool/main/f/fonts-liberation2/" \
+    | grep -o 'fonts-liberation2_[0-9][^"]*_all\.deb' | sort -uV | tail -1)
+  if [[ -n "$FONT_DEB" ]]; then
+    curl -fsSL -o "$INFRA/debs/$FONT_DEB" \
+      "http://deb.debian.org/debian/pool/main/f/fonts-liberation2/$FONT_DEB" \
+      && dpkg-deb -x "$INFRA/debs/$FONT_DEB" "$FONT_ROOT" \
+      && rm -f "$INFRA/debs/$FONT_DEB"
+  fi
+fi
+if [[ -d "$FONT_DIR" ]]; then
+  mkdir -p "$INFRA/fontconfig/cache"
+  cat > "$INFRA/fontconfig/fonts.conf" <<EOF
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+<fontconfig>
+  <dir>$FONT_DIR</dir>
+  <cachedir>$INFRA/fontconfig/cache</cachedir>
+</fontconfig>
+EOF
+  echo "[browserlibs] fontconfig=$INFRA/fontconfig/fonts.conf"
+else
+  echo "[browserlibs] no fonts extracted; Chromium will crash when it draws text"
+fi

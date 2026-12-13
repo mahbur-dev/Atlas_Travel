@@ -11,6 +11,7 @@
       <p class="atlas-muted small mb-4">{% trans "Book faster, keep your documents and travellers in one place." %}</p>
       <form method="post" novalidate>
         {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
         {% if form.non_field_errors %}<div class="alert alert-danger py-2 small">{{ form.non_field_errors|join:" " }}</div>{% endif %}
         <div class="row g-3">
           <div class="col-sm-6">
@@ -52,6 +53,13 @@
               {{ form.agree_terms }}
               <label class="form-check-label small" for="{{ form.agree_terms.id_for_label }}">{{ form.agree_terms.label }}</label>
             </div>
+            {% if ATLAS.terms_url or ATLAS.privacy_url %}
+              <p class="form-text mb-0">
+                {% if ATLAS.terms_url %}<a href="{{ ATLAS.terms_url }}" rel="noopener">{% trans "Read the terms of service" %}</a>{% endif %}
+                {% if ATLAS.terms_url and ATLAS.privacy_url %} · {% endif %}
+                {% if ATLAS.privacy_url %}<a href="{{ ATLAS.privacy_url }}" rel="noopener">{% trans "Read the privacy policy" %}</a>{% endif %}
+              </p>
+            {% endif %}
             {% for error in form.agree_terms.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
           </div>
         </div>

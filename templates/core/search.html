@@ -4,8 +4,12 @@
 {% block title %}{% trans "Search" %}{% endblock %}
 
 {% block content %}
-<div class="container py-4">
-  <h1 class="h3 mb-3">{% trans "Search destinations, packages and hotels" %}</h1>
+<div class="container atlas-section">
+  <div class="atlas-page-head" style="padding-top:0;">
+    <span class="atlas-kicker">{% trans "Search" %}</span>
+    <h1 class="mb-1">{% trans "Search destinations, packages and hotels" %}</h1>
+    <p class="atlas-muted mb-0">{% trans "Type two or more characters, then press Search." %}</p>
+  </div>
 
         <form method="get" action="{% url 'core:search' %}" class="mb-4" role="search" aria-label="{% trans 'Unified search' %}">
     <div class="atlas-autocomplete position-relative" data-autocomplete

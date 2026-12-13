@@ -1,50 +1,106 @@
 {% extends "base.html" %}{% load i18n %}
 {% block title %}{% trans "Travel packages" %}{% endblock %}
 {% block content %}
-<section class="atlas-hero atlas-hero-sm">
+<section class="atlas-hero atlas-hero--sm">
   <div class="container">
-    <p class="atlas-eyebrow">{% trans "Curated journeys" %}</p>
-    <h1 class="display-6 fw-bold mb-4">{% trans "Packages with the details already worked out" %}</h1>
-    <form class="atlas-search" method="get">
-      <div class="row g-2">
-        <div class="col-12 col-lg-4"><label class="form-label small" for="q">{% trans "Search" %}</label><input id="q" name="q" value="{{ query }}" class="form-control" placeholder="{% trans 'Cox’s Bazar, Bangkok, 5 days…' %}"></div>
-        <div class="col-6 col-lg-2"><label class="form-label small" for="destination">{% trans "Destination" %}</label>
-          <select id="destination" name="destination" class="form-select"><option value="">{% trans "Anywhere" %}</option>{% for d in destinations %}<option value="{{ d.slug }}" {% if destination == d.slug %}selected{% endif %}>{{ d.display_name }}</option>{% endfor %}</select></div>
-        <div class="col-6 col-lg-2"><label class="form-label small" for="type">{% trans "Type" %}</label>
-          <select id="type" name="type" class="form-select"><option value="">{% trans "All" %}</option>{% for value, label in package_types %}<option value="{{ value }}" {% if ptype == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
-        <div class="col-6 col-lg-2"><label class="form-label small" for="duration">{% trans "Duration" %}</label>
-          <select id="duration" name="duration" class="form-select"><option value="">{% trans "Any" %}</option><option value="short" {% if duration == 'short' %}selected{% endif %}>1–4 {% trans "days" %}</option><option value="medium" {% if duration == 'medium' %}selected{% endif %}>5–8 {% trans "days" %}</option><option value="long" {% if duration == 'long' %}selected{% endif %}>9+ {% trans "days" %}</option></select></div>
-        <div class="col-6 col-lg-2 d-flex align-items-end"><button class="btn btn-atlas-amber w-100">{% trans "Find trips" %}</button></div>
+    <div class="atlas-page-head">
+      <span class="atlas-kicker">{% trans "Curated journeys" %}</span>
+      <h1>{% trans "Packages with the details already worked out" %}</h1>
+      <p class="atlas-lede">{% trans "Day-by-day itineraries, real departure dates and per-party prices. Book online when a departure is scheduled, or ask for a quote when it is on request." %}</p>
+    </div>
+    <form class="atlas-search mb-4" method="get" aria-label="{% trans 'Package filters' %}">
+      <div class="atlas-search-row">
+        <div class="atlas-search-cell">
+          <label for="q">{% trans "Search" %}</label>
+          <input id="q" name="q" value="{{ query }}" class="form-control" placeholder="{% trans 'Cox’s Bazar, Bangkok, 5 days…' %}">
+        </div>
+        <div class="atlas-search-cell">
+          <label for="destination">{% trans "Destination" %}</label>
+          <select id="destination" name="destination" class="form-select">
+            <option value="">{% trans "Anywhere" %}</option>
+            {% for d in destinations %}<option value="{{ d.slug }}" {% if destination == d.slug %}selected{% endif %}>{{ d.display_name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="atlas-search-cell">
+          <label for="type">{% trans "Type" %}</label>
+          <select id="type" name="type" class="form-select">
+            <option value="">{% trans "All" %}</option>
+            {% for value, label in package_types %}<option value="{{ value }}" {% if ptype == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+        <button class="btn btn-atlas-primary">{% trans "Find trips" %}</button>
       </div>
-      <div class="row g-2 mt-1">
-        <div class="col-6 col-lg-3"><label class="form-label small" for="max_price">{% trans "Max price" %}</label><input id="max_price" name="max_price" value="{{ max_price }}" class="form-control" inputmode="numeric" placeholder="150000"></div>
-        <div class="col-6 col-lg-3"><label class="form-label small" for="sort">{% trans "Sort" %}</label>
-          <select id="sort" name="sort" class="form-select"><option value="featured">{% trans "Featured" %}</option><option value="price_low" {% if ordering == 'price_low' %}selected{% endif %}>{% trans "Price: low to high" %}</option><option value="price_high" {% if ordering == 'price_high' %}selected{% endif %}>{% trans "Price: high to low" %}</option><option value="duration" {% if ordering == 'duration' %}selected{% endif %}>{% trans "Longest" %}</option></select></div>
+      <div class="d-flex flex-wrap gap-3 align-items-end mt-3">
+        <div>
+          <label class="form-label" for="duration">{% trans "Duration" %}</label>
+          <select id="duration" name="duration" class="form-select form-select-sm">
+            <option value="">{% trans "Any" %}</option>
+            <option value="short" {% if duration == 'short' %}selected{% endif %}>1–4 {% trans "days" %}</option>
+            <option value="medium" {% if duration == 'medium' %}selected{% endif %}>5–8 {% trans "days" %}</option>
+            <option value="long" {% if duration == 'long' %}selected{% endif %}>9+ {% trans "days" %}</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="max_price">{% trans "Max price" %}</label>
+          <input id="max_price" name="max_price" value="{{ max_price }}" class="form-control form-control-sm" inputmode="numeric" placeholder="150000">
+        </div>
+        <div>
+          <label class="form-label" for="sort">{% trans "Sort" %}</label>
+          <select id="sort" name="sort" class="form-select form-select-sm">
+            <option value="featured">{% trans "Featured" %}</option>
+            <option value="price_low" {% if ordering == 'price_low' %}selected{% endif %}>{% trans "Price: low to high" %}</option>
+            <option value="price_high" {% if ordering == 'price_high' %}selected{% endif %}>{% trans "Price: high to low" %}</option>
+            <option value="duration" {% if ordering == 'duration' %}selected{% endif %}>{% trans "Longest" %}</option>
+          </select>
+        </div>
+        <button class="btn btn-sm btn-atlas-secondary">{% trans "Apply" %}</button>
       </div>
     </form>
   </div>
 </section>
-<section class="container py-5">
-  <p class="atlas-muted small">{{ total }} {% trans "packages" %}</p>
-  <div class="row g-4">
-    {% for package in packages %}
-      <div class="col-12 col-sm-6 col-lg-4">
-        <article class="atlas-card h-100">
-          <a href="{{ package.get_absolute_url }}" class="text-decoration-none">
-            {% if package.hero_image %}<img src="{{ package.hero_image.url }}" alt="{{ package.display_hero_alt }}" class="atlas-card-img" loading="lazy">{% else %}<div class="atlas-card-img atlas-card-img-placeholder" aria-hidden="true">{{ package.display_name|slice:":1" }}</div>{% endif %}
-            <div class="atlas-card-body">
-              <p class="atlas-eyebrow mb-1">{{ package.get_package_type_display }} · {{ package.duration_days }} {% trans "days" %}</p>
-              <h2 class="h5 mb-1">{{ package.display_name }}</h2>
-              <p class="atlas-muted small mb-2">{{ package.display_summary|truncatechars:100 }}</p>
-              <p class="atlas-price mb-0">{% if package.from_price %}{{ package.from_price }} BDT{% else %}{% trans "Price on request" %}{% endif %}</p>
-            </div>
-          </a>
-        </article>
+
+<section class="atlas-section">
+  <div class="container">
+    <div class="atlas-section-head">
+      <div>
+        <span class="atlas-kicker">{% trans "The collection" %}</span>
+        <h2>{{ total }} {% trans "packages" %}</h2>
       </div>
-    {% empty %}
-      <div class="col-12"><div class="alert alert-light border">{% trans "No packages match those filters yet. Try a different destination or clear the price filter." %}</div></div>
-    {% endfor %}
+      <span class="atlas-muted small">{% trans "Prices are per party unless stated on the itinerary." %}</span>
+    </div>
+
+    <div class="atlas-grid atlas-grid--3">
+      {% for package in packages %}
+        <article class="atlas-entry">
+          <a class="atlas-entry-media" href="{{ package.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+            {% include "partials/_plate.html" with image=package.hero_image alt=package.display_hero_alt kicker=package.get_package_type_display title=package.display_name class="atlas-card-img" %}
+          </a>
+          <div class="atlas-entry-body">
+            <p class="atlas-entry-meta">
+              {{ package.get_package_type_display }}
+              <span class="sep">/</span>{{ package.duration_days }} {% trans "days" %}
+              {% if package.destinations.all %}<span class="sep">/</span>{{ package.destinations.all.0.display_name }}{% endif %}
+            </p>
+            <h2 class="atlas-entry-title"><a href="{{ package.get_absolute_url }}">{{ package.display_name }}</a></h2>
+            <p class="atlas-entry-summary">{{ package.display_summary|truncatechars:100 }}</p>
+            <div class="atlas-entry-foot">
+              <span>
+                <span class="atlas-price-label">{% trans "From" %}</span>
+                <span class="atlas-price">{% if package.from_price %}{{ package.from_price }} BDT{% else %}{% trans "On request" %}{% endif %}</span>
+              </span>
+              <a class="atlas-text-link" href="{{ package.get_absolute_url }}">{% trans "Itinerary" %}</a>
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <div class="atlas-empty" style="grid-column: 1 / -1;">
+          <h2>{% trans "No packages match those filters yet." %}</h2>
+          <p>{% trans "Try a different destination or clear the price filter. A travel designer can also build a custom itinerary." %}</p>
+          <a class="btn btn-atlas-primary" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a>
+        </div>
+      {% endfor %}
+    </div>
+    {% include "partials/pagination.html" %}
   </div>
-  {% include "partials/pagination.html" %}
 </section>
 {% endblock %}

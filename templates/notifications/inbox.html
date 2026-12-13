@@ -2,30 +2,47 @@
 {% load i18n %}
 {% block title %}{% trans "Notifications" %}{% endblock %}
 {% block content %}
-<div class="container py-4">
-  <h1 class="h3">{% trans "Notifications" %}</h1>
-  <p class="text-muted">{% trans "Unread" %}: {{ unread_count }}</p>
-  <form method="post" action="{% url 'notifications:mark_all_read' %}" class="mb-3">
-    {% csrf_token %}
-    <button class="btn btn-sm btn-outline-secondary" type="submit">{% trans "Mark all read" %}</button>
-  </form>
-  <ul class="list-group">
-    {% for n in notifications %}
-      <li class="list-group-item {% if not n.is_read %}fw-bold{% endif %}">
-        <div>{{ n.title }}</div>
-        <small class="text-muted">{{ n.created_at }}</small>
-        {% if n.body %}<div class="small">{{ n.body }}</div>{% endif %}
-        {% if n.link %}<a href="{{ n.link }}" class="small">{% trans "Open" %}</a>{% endif %}
-        {% if not n.is_read %}
-          <form method="post" action="{% url 'notifications:mark_read' n.pk %}" class="d-inline">
-            {% csrf_token %}
-            <button class="btn btn-link btn-sm" type="submit">{% trans "Mark read" %}</button>
-          </form>
-        {% endif %}
-      </li>
-    {% empty %}
-      <li class="list-group-item">{% trans "No notifications." %}</li>
-    {% endfor %}
-  </ul>
+<div class="container atlas-section">
+  <div class="atlas-page-head d-flex flex-wrap justify-content-between align-items-end gap-3" style="padding-top:0;">
+    <div>
+      <span class="atlas-kicker">{% trans "Your account" %}</span>
+      <h1 class="mb-1">{% trans "Notifications" %}</h1>
+      <p class="atlas-muted mb-0">{% trans "Unread" %}: {{ unread_count }}</p>
+    </div>
+    <form method="post" action="{% url 'notifications:mark_all_read' %}">
+      {% csrf_token %}
+      <button class="btn btn-atlas-secondary" type="submit">{% trans "Mark all read" %}</button>
+    </form>
+  </div>
+
+  {% if notifications %}
+    <div class="atlas-index">
+      {% for n in notifications %}
+        <div class="atlas-index-item" style="align-items:start;">
+          <span class="atlas-enquiry-main">
+            <span class="atlas-entry-meta">{{ n.created_at|date:"d M Y H:i" }}</span>
+            <span class="name">{% if not n.is_read %}<span class="visually-hidden">{% trans "Unread" %}: </span>{% endif %}{{ n.title }}</span>
+            {% if n.body %}<span class="where">{{ n.body }}</span>{% endif %}
+          </span>
+          <span class="atlas-enquiry-side">
+            {% if n.link %}<a class="btn btn-sm btn-atlas-secondary" href="{{ n.link }}">{% trans "Open" %}</a>{% endif %}
+            {% if not n.is_read %}
+              <form method="post" action="{% url 'notifications:mark_read' n.pk %}" class="mt-2">
+                {% csrf_token %}
+                <button class="btn btn-link btn-sm p-0" type="submit">{% trans "Mark read" %}</button>
+              </form>
+            {% endif %}
+          </span>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="atlas-empty">
+      <h2>{% trans "No notifications" %}</h2>
+      <p>{% trans "Booking and payment updates will appear here." %}</p>
+      <a class="btn btn-atlas-secondary" href="{% url 'bookings:my_bookings' %}">{% trans "My Trips" %}</a>
+    </div>
+  {% endif %}
 </div>
 {% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

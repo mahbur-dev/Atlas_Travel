@@ -162,7 +162,11 @@ def claims_match_user(claims: dict, user) -> bool:
 
 def revoke_tokens(user) -> None:
     """Invalidate every token issued to the user so far."""
+    from django.contrib.auth import get_user_model
     from django.db.models import F
 
-    type(user).objects.filter(pk=user.pk).update(token_version=F("token_version") + 1)
+    # ``request.user`` can be a SimpleLazyObject; resolve the real model class.
+    get_user_model().objects.filter(pk=user.pk).update(
+        token_version=F("token_version") + 1
+    )
     user.refresh_from_db(fields=["token_version"])

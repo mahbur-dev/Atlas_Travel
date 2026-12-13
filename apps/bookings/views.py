@@ -11,6 +11,7 @@ from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
@@ -260,8 +261,12 @@ def cancel(request, reference: str):
     else:
         messages.success(
             request,
-            f"Cancelled. Penalty {cancellation.penalty_amount} {booking.currency}, "
-            f"refund {cancellation.refund_amount} {booking.currency} queued.",
+            _("Cancelled. Penalty %(penalty)s %(currency)s, refund %(refund)s "
+              "%(currency)s queued.") % {
+                "penalty": cancellation.penalty_amount,
+                "refund": cancellation.refund_amount,
+                "currency": booking.currency,
+            },
         )
     return redirect("bookings:detail", reference=booking.reference)
 
@@ -285,16 +290,128 @@ def download_document(request, reference: str, document_id: str):
 
 @login_required
 def my_bookings(request):
-    bookings = Booking.objects.filter(customer=request.user).select_related(
-        "hotel", "package_version__package"
-    ).order_by("-created_at")
-    status = request.GET.get("status", "").strip()
-    if status in BookingStatus.values:
-        bookings = bookings.filter(status=status)
-    paginator = Paginator(bookings, 10)
-    return render(request, "bookings/my_bookings.html", {
-        "page_obj": paginator.get_page(request.GET.get("page")),
-        "bookings": paginator.get_page(request.GET.get("page")).object_list,
-        "status": status,
-        "statuses": BookingStatus.choices,
-    })
+    """My Trips: the customer's own bookings, grouped by journey stage.
+
+    Grouping is presentation only. Cancellation eligibility, payment state and
+    refund rules still come from the booking model and services.
+    """
+    from apps.core.business_time import business_today
+    from apps.core.views import _customer_timezone
+
+    status_filter = (request.GET.get("status") or "").strip()
+    if status_filter not in {value for value, _ in BookingStatus.choices}:
+        status_filter = ""
+
+    base_qs = Booking.objects.filter(customer=request.user)
+    if status_filter:
+        base_qs = base_qs.filter(status=status_filter)
+    base_qs = (
+        base_qs.select_related("hotel", "package_version__package", "departure")
+        .prefetch_related("package_version__package__destinations")
+        .order_by("-created_at")
+    )
+
+    bookings = list(base_qs)
+    today = business_today()
+
+    def trip_date(booking):
+        return booking.departure_date or booking.check_in
+
+    # Every valid BookingStatus lands in exactly one group. CONFIRMED and
+    # IN_PROGRESS are Upcoming while the trip is still ahead (or its date is
+    # unknown); once the trip date is in the past they move to Completed/Past
+    # instead of disappearing from every group. No booking is ever dropped.
+    upcoming = [
+        b for b in bookings
+        if b.status == "CHECKED_IN"
+        or (b.status in {"CONFIRMED", "IN_PROGRESS"}
+            and (trip_date(b) is None or trip_date(b) >= today))
+    ]
+    upcoming.sort(key=lambda b: (trip_date(b) is None, trip_date(b) or date.min))
+    pending = [
+        b for b in bookings
+        if b.status in {"DRAFT", "PENDING_PAYMENT", "PAYMENT_RECEIVED_UNFULFILLED"}
+    ]
+    completed = [
+        b for b in bookings
+        if b.status in {"COMPLETED", "CHECKED_OUT", "NO_SHOW"}
+        or (b.status in {"CONFIRMED", "IN_PROGRESS"}
+            and trip_date(b) is not None and trip_date(b) < today)
+    ]
+    cancelled = [
+        b for b in bookings if b.status in {"CANCELLED", "EXPIRED", "REFUNDED"}
+    ]
+
+    groups = [
+        {"key": "upcoming", "title": _("Upcoming"), "bookings": upcoming},
+        {"key": "pending", "title": _("Pending confirmation"), "bookings": pending},
+        {"key": "completed", "title": _("Completed"), "bookings": completed},
+        {"key": "cancelled", "title": _("Cancelled"), "bookings": cancelled},
+    ]
+    for group in groups:
+        for booking in group["bookings"]:
+            booking.customer_next_action = _customer_next_action(booking)
+            booking.customer_destination = _booking_destination(booking)
+
+    # Independent pagination per group. A legacy ``?page=`` parameter is applied
+    # to the first non-empty group so old links keep working.
+    from django.core.paginator import Paginator
+
+    page_size = 10
+    first_nonempty = next(
+        (group["key"] for group in groups if group["bookings"]), None
+    )
+    legacy_page = request.GET.get("page")
+    for group in groups:
+        paginator = Paginator(group["bookings"], page_size)
+        page_param = f"{group['key']}_page"
+        page_number = request.GET.get(page_param)
+        if page_number is None and legacy_page is not None and group["key"] == first_nonempty:
+            page_number = legacy_page
+        page = paginator.get_page(page_number)
+        group["page_obj"] = page
+        group["bookings"] = list(page.object_list)
+
+    total = len(bookings)
+    has_any_booking = Booking.objects.filter(customer=request.user).exists()
+
+    top_page = (
+        next(group["page_obj"] for group in groups if group["key"] == first_nonempty)
+        if first_nonempty else Paginator([], page_size).get_page(1)
+    )
+
+    with _customer_timezone(request.user):
+        return render(request, "bookings/my_bookings.html", {
+            "groups": groups,
+            "total": total,
+            "has_any_booking": has_any_booking,
+            "status": status_filter,
+            "statuses": BookingStatus.choices,
+            "page_obj": top_page,
+            "bookings": list(top_page.object_list),
+        })
+
+
+def _booking_destination(booking: Booking) -> str:
+    if booking.is_hotel and booking.hotel_id:
+        return booking.hotel.display_name
+    if booking.package_version_id:
+        destination = booking.package_version.package.destinations.first()
+        if destination is not None:
+            return destination.display_name
+        return booking.package_version.package.display_name
+    return ""
+
+
+def _customer_next_action(booking: Booking) -> dict:
+    """The one action a customer can take now, using existing rules."""
+    if booking.status == BookingStatus.PENDING_PAYMENT and booking.outstanding_amount > 0:
+        return {"label": _("Pay now"), "url": reverse("bookings:pay", args=[booking.reference]),
+                "style": "primary"}
+    if booking.can_be_cancelled:
+        return {"label": _("View and cancel"),
+                "url": reverse("bookings:detail", args=[booking.reference]),
+                "style": "outline"}
+    return {"label": _("View booking"),
+            "url": reverse("bookings:detail", args=[booking.reference]),
+            "style": "outline"}

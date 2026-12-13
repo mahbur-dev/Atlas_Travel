@@ -1,109 +1,170 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n %}{% load atlas_labels %}
 {% block title %}{{ booking.reference }}{% endblock %}
 {% block content %}
-<div class="container py-5">
-  <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="{% url 'portal:my_bookings' %}">{% trans "My bookings" %}</a></li><li class="breadcrumb-item active" aria-current="page">{{ booking.reference }}</li></ol></nav>
-  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+<div class="container atlas-section">
+  <nav aria-label="{% trans 'Breadcrumb' %}" class="mb-3">
+    <ol class="breadcrumb small mb-0">
+      <li class="breadcrumb-item"><a href="{% url 'portal:my_bookings' %}">{% trans "My bookings" %}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ booking.reference }}</li>
+    </ol>
+  </nav>
+
+  <div class="atlas-page-head d-flex flex-wrap justify-content-between align-items-end gap-3" style="padding-top:0;">
     <div>
-      <p class="atlas-eyebrow mb-1">{{ booking.get_product_type_display }} · {{ booking.get_booking_type_display }}</p>
-      <h1 class="h3 mb-1">{{ booking.reference }}</h1>
+      <span class="atlas-kicker">{{ booking.product_type|product_type }} · {{ booking.booking_type|booking_type }}</span>
+      <h1 class="mb-1">{{ booking.reference }}</h1>
       <p class="atlas-muted mb-0">{{ booking.contact_name }} · {{ booking.contact_email }}</p>
     </div>
-    <div class="text-end">
-      <span class="atlas-chip {% if booking.status == 'CONFIRMED' %}atlas-chip-ok{% elif booking.status == 'CANCELLED' or booking.status == 'EXPIRED' %}atlas-chip-danger{% else %}atlas-chip-warn{% endif %}">{{ booking.get_status_display }}</span>
+    <div class="text-lg-end">
+      <span class="atlas-chip {% if booking.status == 'CONFIRMED' %}atlas-chip-ok{% elif booking.status == 'CANCELLED' or booking.status == 'EXPIRED' %}atlas-chip-danger{% else %}atlas-chip-warn{% endif %}">{{ booking.status|booking_status }}</span>
       <p class="atlas-price mb-0 mt-2">{{ booking.total_amount }} {{ booking.currency }}</p>
     </div>
   </div>
-  <div class="row g-4">
-    <div class="col-lg-8">
-      <div class="atlas-card"><div class="atlas-card-body">
-        <h2 class="h6">{% trans "What you booked" %}</h2>
-        {% if booking.is_hotel %}
-          <p class="mb-1"><strong>{{ booking.hotel.display_name }}</strong></p>
-          <p class="small atlas-muted">{{ booking.check_in|date:"D d M Y" }} → {{ booking.check_out|date:"D d M Y" }} · {{ booking.adults }} {% trans "adults" %}{% if booking.children %}, {{ booking.children }} {% trans "children" %}{% endif %}</p>
-        {% else %}
-          <p class="mb-1"><strong>{% if booking.is_custom %}{% trans "Custom itinerary" %} {{ booking.quote.reference }}{% else %}{{ booking.package_version.package.display_name }}{% endif %}</strong></p>
-          <p class="small atlas-muted">{% if booking.departure %}{{ booking.departure.departure_date|date:"d M Y" }} → {{ booking.departure.return_date|date:"d M Y" }} · {% endif %}{{ booking.adults }} {% trans "adults" %}{% if booking.children %}, {{ booking.children }} {% trans "children" %}{% endif %}</p>
-        {% endif %}
-        <div class="table-responsive atlas-scroll-x"><table class="table table-sm atlas-table mb-0">
-          <thead><tr><th scope="col">{% trans "Room" %}</th><th scope="col">{% trans "Stay" %}</th><th scope="col" class="text-end">{% trans "Rooms" %}</th></tr></thead>
-          <tbody>
-            {% for room in booking.rooms.all %}
-              <tr><td>{{ room.room_type.display_name }}<br><span class="small atlas-muted">{{ room.hotel.display_name }}</span></td><td class="small">{{ room.check_in|date:"d M" }} → {{ room.check_out|date:"d M Y" }}</td><td class="text-end">{{ room.rooms }}</td></tr>
-            {% empty %}<tr><td colspan="3" class="atlas-muted small">{% trans "No room lines." %}</td></tr>{% endfor %}
-          </tbody>
-        </table></div>
-      </div></div>
 
-      <div class="atlas-card mt-3"><div class="atlas-card-body">
-        <h2 class="h6">{% trans "Payments" %}</h2>
-        <div class="table-responsive atlas-scroll-x"><table class="table table-sm atlas-table mb-0">
-          <thead><tr><th scope="col">{% trans "Reference" %}</th><th scope="col">{% trans "Status" %}</th><th scope="col">{% trans "Amount" %}</th><th scope="col">{% trans "When" %}</th></tr></thead>
-          <tbody>
-            {% for payment in payments %}
-              <tr><td>{{ payment.reference }}{% if payment.is_sandbox %} <span class="atlas-chip">sandbox</span>{% endif %}</td><td>{{ payment.get_status_display }}</td><td>{{ payment.amount }} {{ payment.currency }}</td><td class="small">{{ payment.created_at|date:"d M Y H:i" }}</td></tr>
-            {% empty %}<tr><td colspan="4" class="atlas-muted small">{% trans "No payments yet." %}</td></tr>{% endfor %}
-          </tbody>
-        </table></div>
-        {% if refunds %}
-          <h3 class="h6 mt-4">{% trans "Refunds" %}</h3>
-          <ul class="small mb-0">{% for refund in refunds %}<li>{{ refund.amount }} {{ refund.currency }} — {{ refund.get_status_display }} ({{ refund.get_reason_display }})</li>{% endfor %}</ul>
-        {% endif %}
-      </div></div>
+  <div class="atlas-detail-grid">
+    <div>
+      <section class="atlas-summary mb-4" aria-labelledby="booking-what">
+        <div class="atlas-summary-head">
+          <span class="atlas-kicker">{% trans "Itinerary" %}</span>
+          <h2 id="booking-what" class="mb-0" style="font-size:1.35rem;">{% trans "What you booked" %}</h2>
+        </div>
+        <div class="atlas-summary-body">
+          {% if booking.is_hotel %}
+            <p class="mb-1"><strong>{{ booking.hotel.display_name }}</strong></p>
+            <p class="small atlas-muted">{{ booking.check_in|date:"D d M Y" }} → {{ booking.check_out|date:"D d M Y" }} · {{ booking.adults }} {% trans "adults" %}{% if booking.children %}, {{ booking.children }} {% trans "children" %}{% endif %}</p>
+          {% else %}
+            <p class="mb-1"><strong>{% if booking.is_custom %}{% trans "Custom itinerary" %} {{ booking.quote.reference }}{% else %}{{ booking.package_version.package.display_name }}{% endif %}</strong></p>
+            <p class="small atlas-muted">{% if booking.departure %}{{ booking.departure.departure_date|date:"d M Y" }} → {{ booking.departure.return_date|date:"d M Y" }} · {% endif %}{{ booking.adults }} {% trans "adults" %}{% if booking.children %}, {{ booking.children }} {% trans "children" %}{% endif %}</p>
+          {% endif %}
+          <div class="table-responsive atlas-scroll-x">
+            <table class="table table-sm atlas-table mb-0">
+              <thead><tr><th scope="col">{% trans "Room" %}</th><th scope="col">{% trans "Stay" %}</th><th scope="col" class="text-end">{% trans "Rooms" %}</th></tr></thead>
+              <tbody>
+                {% for room in booking.rooms.all %}
+                  <tr>
+                    <td>{{ room.room_type.display_name }}<br><span class="small atlas-muted">{{ room.hotel.display_name }}</span></td>
+                    <td class="small">{{ room.check_in|date:"d M" }} → {{ room.check_out|date:"d M Y" }}</td>
+                    <td class="text-end">{{ room.rooms }}</td>
+                  </tr>
+                {% empty %}
+                  <tr><td colspan="3" class="atlas-muted small">{% trans "No room lines." %}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-      <div class="atlas-card mt-3"><div class="atlas-card-body">
-        <h2 class="h6">{% trans "Documents" %}</h2>
-        <ul class="list-unstyled small mb-0">
-          {% for document in documents %}
-            <li class="d-flex justify-content-between border-bottom py-2"><span>{{ document.get_document_type_display }} {{ document.number }}</span><a href="{% url 'bookings:document' booking.reference document.public_id %}">{% trans "PDF" %}</a></li>
-          {% empty %}<li class="atlas-muted">{% trans "Documents appear once the booking is confirmed." %}</li>{% endfor %}
-        </ul>
-      </div></div>
+      <section class="atlas-summary mb-4" aria-labelledby="booking-payments">
+        <div class="atlas-summary-head">
+          <h2 id="booking-payments" class="mb-0" style="font-size:1.35rem;">{% trans "Payments" %}</h2>
+        </div>
+        <div class="atlas-summary-body">
+          <div class="table-responsive atlas-scroll-x">
+            <table class="table table-sm atlas-table mb-0">
+              <thead><tr><th scope="col">{% trans "Reference" %}</th><th scope="col">{% trans "Status" %}</th><th scope="col">{% trans "Amount" %}</th><th scope="col">{% trans "When" %}</th></tr></thead>
+              <tbody>
+                {% for payment in payments %}
+                  <tr>
+                    <td>{{ payment.reference }}{% if payment.is_sandbox %} <span class="atlas-chip">sandbox</span>{% endif %}</td>
+                    <td>{{ payment.status|payment_status }}</td>
+                    <td>{{ payment.amount }} {{ payment.currency }}</td>
+                    <td class="small">{{ payment.created_at|date:"d M Y H:i" }}</td>
+                  </tr>
+                {% empty %}
+                  <tr><td colspan="4" class="atlas-muted small">{% trans "No payments yet." %}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% if refunds %}
+            <h3 class="atlas-kicker mt-4">{% trans "Refunds" %}</h3>
+            <ul class="list-unstyled small mb-0">
+              {% for refund in refunds %}<li class="border-bottom py-2">{{ refund.amount }} {{ refund.currency }} — {{ refund.get_status_display }} ({{ refund.get_reason_display }})</li>{% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      </section>
 
-      <div class="atlas-card mt-3"><div class="atlas-card-body">
-        <h2 class="h6">{% trans "History" %}</h2>
-        <ul class="list-unstyled small mb-0">
-          {% for change in booking.status_history.all %}<li class="border-bottom py-2"><span class="atlas-muted">{{ change.created_at|date:"d M Y H:i" }}</span> — {{ change.from_status|default:"—" }} → <strong>{{ change.to_status }}</strong>{% if change.reason %} · {{ change.reason }}{% endif %}</li>{% endfor %}
-        </ul>
-      </div></div>
+      <section class="atlas-summary mb-4" aria-labelledby="booking-documents">
+        <div class="atlas-summary-head">
+          <h2 id="booking-documents" class="mb-0" style="font-size:1.35rem;">{% trans "Documents" %}</h2>
+        </div>
+        <div class="atlas-summary-body">
+          <ul class="list-unstyled small mb-0">
+            {% for document in documents %}
+              <li class="d-flex justify-content-between border-bottom py-2">
+                <span>{{ document.document_type|document_type }} {{ document.number }}</span>
+                <a href="{% url 'bookings:document' booking.reference document.public_id %}">{% trans "PDF" %}</a>
+              </li>
+            {% empty %}
+              <li class="atlas-muted">{% trans "Documents appear once the booking is confirmed." %}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </section>
+
+      <section class="atlas-summary" aria-labelledby="booking-history">
+        <div class="atlas-summary-head">
+          <h2 id="booking-history" class="mb-0" style="font-size:1.35rem;">{% trans "History" %}</h2>
+        </div>
+        <div class="atlas-summary-body">
+          <ul class="list-unstyled small mb-0">
+            {% for change in booking.status_history.all %}
+              <li class="border-bottom py-2">
+                <span class="atlas-muted">{{ change.created_at|date:"d M Y H:i" }}</span> — {{ change.from_status|default:"—"|booking_status }} → <strong>{{ change.to_status|booking_status }}</strong>{% if change.reason %} · {{ change.reason }}{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </section>
     </div>
-    <aside class="col-lg-4">
-      <div class="atlas-card"><div class="atlas-card-body">
-        <h2 class="h6">{% trans "Actions" %}</h2>
-        {% if error %}<div class="alert alert-danger small" role="alert">{{ error }}</div>{% endif %}
-        {% if booking.departure and booking.departure.status == "ON_REQUEST" %}
-          <div class="alert alert-info small" role="status">{% trans "This booking is on request — awaiting confirmation from our travel designers. No payment is due until it is confirmed." %}</div>
-        {% endif %}
-        {% if can_pay %}<a class="btn btn-atlas-primary w-100 mb-2" href="{% url 'bookings:pay' booking.reference %}">{% trans "Pay now" %}</a>{% endif %}
-        {% if can_cancel %}
-          <form method="post" action="{% url 'bookings:cancel' booking.reference %}">
-            {% csrf_token %}
-            <label class="form-label small" for="reason">{% trans "Cancellation reason" %}</label>
-            <textarea id="reason" name="reason" rows="2" class="form-control mb-2"></textarea>
-            <button class="btn btn-outline-danger w-100">{% trans "Request cancellation" %}</button>
-          </form>
-          <p class="small atlas-muted mt-2 mb-0">{% trans "Penalty follows the booked policy; refunds are queued for finance." %}</p>
-        {% endif %}
-        {% if stay_actions %}
-          <h3 class="h6 mt-4">{% trans "Front desk" %}</h3>
-          {% for item in stay_actions %}
-            <form method="post" action="{% url 'bookings:stay_action' booking.reference item.action %}" class="mb-2">
+
+    <aside class="atlas-rail">
+      <div class="atlas-summary">
+        <div class="atlas-summary-head">
+          <span class="atlas-kicker mb-1">{% trans "Next step" %}</span>
+          <h2 class="mb-0" style="font-size:1.25rem;">{% trans "Actions" %}</h2>
+        </div>
+        <div class="atlas-summary-body">
+          {% if error %}<div class="alert alert-danger small" role="alert">{{ error }}</div>{% endif %}
+          {% if booking.departure and booking.departure.status == "ON_REQUEST" %}
+            <div class="alert alert-info small" role="status">{% trans "This booking is on request — awaiting confirmation from our travel designers. No payment is due until it is confirmed." %}</div>
+          {% endif %}
+          {% if can_pay %}<a class="btn btn-atlas-primary w-100 mb-2" href="{% url 'bookings:pay' booking.reference %}">{% trans "Pay now" %}</a>{% endif %}
+          {% if can_cancel %}
+            <form method="post" action="{% url 'bookings:cancel' booking.reference %}">
               {% csrf_token %}
-              <button class="btn btn-outline-secondary w-100">{{ item.label }}</button>
+              <label class="form-label small" for="reason">{% trans "Cancellation reason" %}</label>
+              <textarea id="reason" name="reason" rows="2" class="form-control mb-2"></textarea>
+              <button class="btn btn-outline-danger w-100">{% trans "Request cancellation" %}</button>
             </form>
-          {% endfor %}
-        {% endif %}
-        {% if not can_pay and not can_cancel and not stay_actions %}<p class="small atlas-muted mb-0">{% trans "No actions available for this booking." %}</p>{% endif %}
-      </div></div>
-      <div class="atlas-card mt-3"><div class="atlas-card-body small">
-        <h2 class="h6">{% trans "Summary" %}</h2>
-        <dl class="row mb-0">
-          <dt class="col-7">{% trans "Total" %}</dt><dd class="col-5 text-end">{{ booking.total_amount }}</dd>
-          <dt class="col-7">{% trans "Paid" %}</dt><dd class="col-5 text-end">{{ booking.amount_paid }}</dd>
-          <dt class="col-7">{% trans "Outstanding" %}</dt><dd class="col-5 text-end">{{ booking.outstanding_amount }}</dd>
-          <dt class="col-7">{% trans "Payment" %}</dt><dd class="col-5 text-end">{{ booking.get_payment_status_display }}</dd>
-        </dl>
-      </div></div>
+            <p class="small atlas-muted mt-2 mb-0">{% trans "Penalty follows the booked policy; refunds are queued for finance." %}</p>
+          {% endif %}
+          {% if stay_actions %}
+            <h3 class="atlas-kicker mt-4">{% trans "Front desk" %}</h3>
+            {% for item in stay_actions %}
+              <form method="post" action="{% url 'bookings:stay_action' booking.reference item.action %}" class="mb-2">
+                {% csrf_token %}
+                <button class="btn btn-outline-secondary w-100">{{ item.label }}</button>
+              </form>
+            {% endfor %}
+          {% endif %}
+          {% if not can_pay and not can_cancel and not stay_actions %}<p class="small atlas-muted mb-0">{% trans "No actions available for this booking." %}</p>{% endif %}
+        </div>
+      </div>
+
+      <div class="atlas-summary mt-3">
+        <div class="atlas-summary-head">
+          <h2 class="mb-0" style="font-size:1.25rem;">{% trans "Summary" %}</h2>
+        </div>
+        <div class="atlas-summary-body">
+          <div class="atlas-summary-row"><span>{% trans "Total" %}</span><span>{{ booking.total_amount }}</span></div>
+          <div class="atlas-summary-row"><span>{% trans "Paid" %}</span><span>{{ booking.amount_paid }}</span></div>
+          <div class="atlas-summary-row"><span>{% trans "Outstanding" %}</span><span>{{ booking.outstanding_amount }}</span></div>
+          <div class="atlas-summary-row atlas-summary-row--total"><span>{% trans "Payment" %}</span><span>{{ booking.payment_status|payment_status }}</span></div>
+        </div>
+      </div>
     </aside>
   </div>
 </div>

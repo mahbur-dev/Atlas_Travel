@@ -1,0 +1,98 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Account Settings" %}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <p class="atlas-eyebrow mb-1">{% trans "Your account" %}</p>
+      <h1 class="h3 mb-4">{% trans "Account Settings" %}</h1>
+
+      <div class="atlas-card mb-4"><div class="atlas-card-body">
+        <h2 class="h6 mb-3">{% trans "Preferences" %}</h2>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="alert alert-danger py-2 small">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="{{ form.locale.id_for_label }}">{{ form.locale.label }}</label>
+              {{ form.locale }}
+              {% for error in form.locale.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="{{ form.preferred_currency.id_for_label }}">{{ form.preferred_currency.label }}</label>
+              {{ form.preferred_currency }}
+              {% for error in form.preferred_currency.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="{{ form.timezone.id_for_label }}">{{ form.timezone.label }}</label>
+              {{ form.timezone }}
+              {% for error in form.timezone.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+            </div>
+          </div>
+          <p class="small atlas-muted mt-3 mb-0">{% trans "Language changes the site language. Currency and timezone change how information is shown; prices are always charged in the booking currency." %}</p>
+          <button class="btn btn-atlas-primary mt-3" type="submit">{% trans "Save preferences" %}</button>
+        </form>
+      </div></div>
+
+      <div class="atlas-card mb-4"><div class="atlas-card-body">
+        <h2 class="h6 mb-3">{% trans "Personal information" %}</h2>
+        <p class="small atlas-muted">{% trans "Name, phone and preferred currency are managed on your profile page." %}</p>
+        <a class="btn btn-outline-secondary" href="{% url 'accounts:profile' %}">{% trans "Edit profile" %}</a>
+      </div></div>
+
+      <div class="atlas-card mb-4"><div class="atlas-card-body">
+        <h2 class="h6 mb-3">{% trans "WhatsApp" %}</h2>
+        <dl class="row small mb-3">
+          <dt class="col-sm-4 atlas-muted">{% trans "Verified number" %}</dt>
+          <dd class="col-sm-8">
+            {% if whatsapp.verified_phone %}{{ whatsapp.verified_phone }}{% else %}{% trans "Not verified" %}{% endif %}
+          </dd>
+          <dt class="col-sm-4 atlas-muted">{% trans "Message opt-in" %}</dt>
+          <dd class="col-sm-8">
+            {% if whatsapp.consent_active %}
+              <span class="atlas-chip atlas-chip-ok">{% trans "Opted in" %}</span>
+              <span class="atlas-muted">{% blocktrans with version=whatsapp.consent_version %}Wording version {{ version }}{% endblocktrans %}</span>
+            {% else %}
+              <span class="atlas-chip">{% trans "Not opted in" %}</span>
+            {% endif %}
+          </dd>
+        </dl>
+        {% if not whatsapp.available %}
+          <p class="small atlas-muted">{% trans "WhatsApp is not open yet. Booking and payment updates use email for now." %}</p>
+        {% endif %}
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-outline-secondary" href="{% url 'accounts:whatsapp_phone' %}">
+            {% if whatsapp.verified_phone %}{% trans "Change or re-verify number" %}{% else %}{% trans "Verify WhatsApp number" %}{% endif %}
+          </a>
+          {% if whatsapp.consent_active %}
+            <form method="post" action="{% url 'accounts:whatsapp_opt_out' %}">
+              {% csrf_token %}
+              <button class="btn btn-outline-secondary" type="submit">{% trans "Stop WhatsApp messages" %}</button>
+            </form>
+          {% elif whatsapp.verified_phone and whatsapp.available %}
+            <form method="post" action="{% url 'accounts:whatsapp_opt_in' %}">
+              {% csrf_token %}
+              <button class="btn btn-atlas-primary" type="submit">{% trans "Start WhatsApp messages" %}</button>
+            </form>
+          {% endif %}
+        </div>
+      </div></div>
+
+      <div class="atlas-card mb-4"><div class="atlas-card-body">
+        <h2 class="h6 mb-3">{% trans "Security" %}</h2>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-outline-secondary" href="{% url 'accounts:password_change' %}">{% trans "Change password" %}</a>
+          <a class="btn btn-outline-secondary" href="{% url 'accounts:mfa_setup' %}">{% trans "Two-factor authentication" %}</a>
+        </div>
+      </div></div>
+
+      <div class="atlas-card"><div class="atlas-card-body">
+        <h2 class="h6 mb-3">{% trans "Notifications" %}</h2>
+        <p class="small atlas-muted">{% trans "Choose which booking and payment e-mails you receive." %}</p>
+        <a class="btn btn-outline-secondary" href="{% url 'notifications:preferences' %}">{% trans "Notification Preferences" %}</a>
+      </div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block robots %}noindex,nofollow{% endblock %}

@@ -1,85 +1,107 @@
 {% extends "base.html" %}{% load i18n %}
 {% block title %}{% trans "Destinations" %}{% endblock %}
 {% block content %}
-<section class="atlas-hero atlas-hero-sm">
+<section class="atlas-hero atlas-hero--sm">
   <div class="container">
-    <p class="atlas-eyebrow">{% trans "Where to next" %}</p>
-    <h1 class="display-6 fw-bold mb-2">{% trans "Destinations we know by heart" %}</h1>
-    <p class="atlas-muted mb-4">{% trans "Bangladesh and beyond — discover places through the packages that bring them to life." %}</p>
-    <form class="atlas-search row g-2" method="get">
-      <div class="col-12 col-lg-6"><label class="visually-hidden" for="q">{% trans "Search" %}</label>
-        <input id="q" name="q" value="{{ query }}" class="form-control form-control-lg" placeholder="{% trans 'Search destinations' %}"></div>
-      <div class="col-6 col-lg-2"><label class="visually-hidden" for="domestic">{% trans "Scope" %}</label>
-        <select id="domestic" name="domestic" class="form-select form-select-lg">
-          <option value="">{% trans "All" %}</option>
-          <option value="1" {% if domestic == '1' %}selected{% endif %}>{% trans "Bangladesh" %}</option>
-          <option value="0" {% if domestic == '0' %}selected{% endif %}>{% trans "International" %}</option>
-        </select></div>
-      <div class="col-6 col-lg-2"><label class="visually-hidden" for="category">{% trans "Category" %}</label>
-        <select id="category" name="category" class="form-select form-select-lg">
-          <option value="">{% trans "Any style" %}</option>
-          {% for c in categories %}<option value="{{ c.slug }}" {% if category == c.slug %}selected{% endif %}>{{ c.display_name }}</option>{% endfor %}
-        </select></div>
-      <div class="col-12 col-lg-2"><button class="btn btn-atlas-amber btn-lg w-100">{% trans "Search" %}</button></div>
+    <div class="atlas-page-head">
+      <span class="atlas-kicker">{% trans "Where to next" %}</span>
+      <h1>{% trans "Destinations we know by heart" %}</h1>
+      <p class="atlas-lede">{% trans "Bangladesh and beyond — discover places through the packages that bring them to life." %}</p>
+    </div>
+    <form class="atlas-search mb-4" method="get" aria-label="{% trans 'Destination search' %}">
+      <div class="atlas-search-row">
+        <div class="atlas-search-cell">
+          <label for="q">{% trans "Search" %}</label>
+          <input id="q" name="q" value="{{ query }}" class="form-control" placeholder="{% trans 'Search destinations' %}">
+        </div>
+        <div class="atlas-search-cell">
+          <label for="domestic">{% trans "Scope" %}</label>
+          <select id="domestic" name="domestic" class="form-select">
+            <option value="">{% trans "All" %}</option>
+            <option value="1" {% if domestic == '1' %}selected{% endif %}>{% trans "Bangladesh" %}</option>
+            <option value="0" {% if domestic == '0' %}selected{% endif %}>{% trans "International" %}</option>
+          </select>
+        </div>
+        <div class="atlas-search-cell">
+          <label for="category">{% trans "Category" %}</label>
+          <select id="category" name="category" class="form-select">
+            <option value="">{% trans "Any style" %}</option>
+            {% for c in categories %}<option value="{{ c.slug }}" {% if category == c.slug %}selected{% endif %}>{{ c.display_name }}</option>{% endfor %}
+          </select>
+        </div>
+        <button class="btn btn-atlas-primary">{% trans "Search" %}</button>
+      </div>
     </form>
   </div>
 </section>
 
 {% if not has_filters and featured_destinations %}
-<section class="container pt-5">
-  <div class="atlas-section-head">
-    <div>
-      <p class="atlas-eyebrow mb-1">{% trans "Editor's picks" %}</p>
-      <h2 class="h3 mb-0">{% trans "Featured destinations" %}</h2>
-    </div>
-    <span class="atlas-muted small">{% trans "Hand-picked places with published packages" %}</span>
-  </div>
-  <div class="row g-4">
-    {% for destination in featured_destinations %}
-      <div class="col-12 col-md-6 col-lg-4">
-        {% include "destinations/_card.html" %}
+<section class="atlas-section">
+  <div class="container">
+    <div class="atlas-section-head">
+      <div>
+        <span class="atlas-kicker">{% trans "Editor's picks" %}</span>
+        <h2>{% trans "Featured destinations" %}</h2>
       </div>
-    {% endfor %}
+      <span class="atlas-muted small">{% trans "Hand-picked places with published packages" %}</span>
+    </div>
+    <div class="atlas-grid atlas-grid--3">
+      {% for destination in featured_destinations %}
+        {% include "destinations/_card.html" %}
+      {% endfor %}
+    </div>
   </div>
 </section>
 {% endif %}
 
 {% if not has_filters and popular_destinations %}
-<section class="container pt-5">
-  <div class="atlas-section-head">
-    <div>
-      <p class="atlas-eyebrow mb-1">{% trans "Traveller favourites" %}</p>
-      <h2 class="h3 mb-0">{% trans "Popular destinations" %}</h2>
-    </div>
-    <span class="atlas-muted small">{% trans "Ranked by published travel packages" %}</span>
-  </div>
-  <div class="row g-4">
-    {% for destination in popular_destinations %}
-      <div class="col-12 col-sm-6 col-lg-4">
-        {% include "destinations/_card.html" %}
+<section class="atlas-section atlas-section--tight">
+  <div class="container">
+    <div class="atlas-section-head">
+      <div>
+        <span class="atlas-kicker">{% trans "Traveller favourites" %}</span>
+        <h2>{% trans "Popular destinations" %}</h2>
       </div>
-    {% endfor %}
+      <span class="atlas-muted small">{% trans "Ranked by published travel packages" %}</span>
+    </div>
+    <div class="atlas-index">
+      {% for destination in popular_destinations %}
+        <a class="atlas-index-item" href="{{ destination.get_absolute_url }}">
+          <span>
+            <span class="name">{{ destination.display_name }}</span>
+            <span class="where">{{ destination.country.display_name }}</span>
+          </span>
+          <span class="count">
+            {% if destination.package_count %}{% trans "Packages" %}: {{ destination.package_count }}{% else %}{% trans "On request" %}{% endif %} →
+          </span>
+        </a>
+      {% endfor %}
+    </div>
   </div>
 </section>
 {% endif %}
 
-<section class="container py-5">
-  <div class="atlas-section-head">
-    <div>
-      <p class="atlas-eyebrow mb-1">{% if has_filters %}{% trans "Filtered results" %}{% else %}{% trans "Browse all" %}{% endif %}</p>
-      <h2 class="h3 mb-0">{% if has_filters %}{% trans "Destinations matching your filters" %}{% else %}{% trans "All destinations" %}{% endif %}</h2>
-    </div>
-    <span class="atlas-muted small">{{ total }} {% trans "destinations" %}</span>
-  </div>
-  <div class="row g-4">
-    {% for destination in destinations %}
-      <div class="col-12 col-sm-6 col-lg-4">
-        {% include "destinations/_card.html" %}
+<section class="atlas-section">
+  <div class="container">
+    <div class="atlas-section-head">
+      <div>
+        <span class="atlas-kicker">{% if has_filters %}{% trans "Filtered results" %}{% else %}{% trans "Browse all" %}{% endif %}</span>
+        <h2>{% if has_filters %}{% trans "Destinations matching your filters" %}{% else %}{% trans "All destinations" %}{% endif %}</h2>
       </div>
-    {% empty %}
-      <div class="col-12"><div class="alert alert-light border">{% trans "No destinations match those filters yet." %}</div></div>
-    {% endfor %}
+      <span class="atlas-muted small">{{ total }} {% trans "destinations" %}</span>
+    </div>
+    <div class="atlas-grid atlas-grid--3">
+      {% for destination in destinations %}
+        {% include "destinations/_card.html" %}
+      {% empty %}
+        <div class="atlas-empty" style="grid-column: 1 / -1;">
+          <h2>{% trans "No destinations match those filters yet." %}</h2>
+          <p>{% trans "Try a wider scope, or ask a travel designer to build a trip around your dates." %}</p>
+          <a class="btn btn-atlas-primary" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a>
+        </div>
+      {% endfor %}
+    </div>
+    {% include "partials/pagination.html" %}
   </div>
-  {% include "partials/pagination.html" %}
 </section>
 {% endblock %}

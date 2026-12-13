@@ -11,7 +11,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
 from apps.destinations.models import Destination
-from apps.packages.models import Package, PackageStatus
+from apps.packages.models import Package, PackageDeparture, PackageStatus
 
 from .models import Quote, QuoteRequest
 from .services import QuoteAlreadyAccepted, accept_and_convert_quote, create_request
@@ -65,14 +65,25 @@ def quote_request(request):
             )
             messages.success(
                 request,
-                f"Request {quote_request_obj.reference} received. "
-                "Our travel designers reply within one business day.",
+                _("Request %(reference)s received. Our travel designers reply "
+                  "within one business day.") % {"reference": quote_request_obj.reference},
             )
             return redirect("quotes:request")
+    # The package detail page links here with the selected departure so the
+    # customer does not retype dates they already chose.
+    initial_travel_date = initial_return_date = ""
+    departure_id = request.GET.get("departure", "")
+    if departure_id.isdigit():
+        departure = PackageDeparture.objects.filter(pk=departure_id).first()
+        if departure is not None:
+            initial_travel_date = departure.departure_date.isoformat()
+            initial_return_date = departure.return_date.isoformat()
     return render(request, "quotes/request.html", {
         "packages": packages,
         "destinations": destinations,
         "selected_package": request.GET.get("package", ""),
+        "initial_travel_date": initial_travel_date,
+        "initial_return_date": initial_return_date,
         # One token per rendered form: a double submit replays instead of
         # filing a second request.
         "idempotency_key": uuid.uuid4().hex,
@@ -82,10 +93,29 @@ def quote_request(request):
 def my_quotes(request):
     if not request.user.is_authenticated:
         return redirect("accounts:login")
-    requests_qs = QuoteRequest.objects.filter(customer=request.user).prefetch_related("quotes")
+    requests_qs = (
+        QuoteRequest.objects.filter(customer=request.user)
+        .select_related("package")
+        .prefetch_related("quotes")
+        .order_by("-updated_at")
+    )
+    page = Paginator(requests_qs, 10).get_page(request.GET.get("page"))
+    rows = []
+    for quote_request in page.object_list:
+        latest = quote_request.latest_quote
+        latest_update = quote_request.updated_at
+        if latest is not None and latest.updated_at > latest_update:
+            latest_update = latest.updated_at
+        rows.append({
+            "request": quote_request,
+            "latest_quote": latest,
+            "latest_update": latest_update,
+        })
     return render(request, "quotes/my_quotes.html", {
-        "requests": requests_qs,
-        "page_obj": Paginator(requests_qs, 10).get_page(request.GET.get("page")),
+        "rows": rows,
+        "requests": page.object_list,
+        "page_obj": page,
+        "total": page.paginator.count,
     })
 
 

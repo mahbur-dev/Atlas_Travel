@@ -1,0 +1,11 @@
+{% load i18n %}<!-- plate: real photograph, or a typographic field when none exists -->
+<div class="atlas-plate {{ class|default:'' }}">
+  {% if image %}
+    <img src="{{ image.url }}" alt="{{ alt|default:'' }}" loading="lazy">
+  {% else %}
+    <div class="atlas-plate-mark">
+      {% if kicker %}<span class="atlas-plate-country">{{ kicker }}</span>{% endif %}
+      <span class="atlas-plate-name">{{ title }}</span>
+    </div>
+  {% endif %}
+</div>

@@ -200,6 +200,87 @@ class MeAPIView(APIView):
         return Response({"data": UserSerializer(request.user).data, "meta": {}})
 
 
+class PasswordChangeAPIView(APIView):
+    """Change the signed-in user's password through the API.
+
+    Mirrors ``AtlasPasswordChangeView``. Clears ``must_change_password`` and
+    bumps ``token_version`` so tokens issued before the change stop working.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    @extend_schema(request=None, responses={200: OpenApiResponse(description="Changed")},
+                   tags=["auth"], summary="Change the current password")
+    def post(self, request):
+        user = request.user
+        data = request.data or {}
+        old_password = data.get("old_password") or data.get("current_password") or ""
+        new_password = (
+            data.get("new_password") or data.get("new_password1") or ""
+        )
+        confirm = (
+            data.get("new_password2")
+            or data.get("confirm_password")
+            or data.get("new_password_confirm")
+        )
+        if confirm is None:
+            confirm = new_password
+
+        if not old_password or not new_password:
+            raise AtlasError(
+                "VALIDATION_ERROR", "Current and new passwords are required.",
+                status_code=400,
+                details={"old_password": ["This field is required."]
+                        if not old_password else [],
+                        "new_password": ["This field is required."]
+                        if not new_password else []},
+            )
+        if not user.check_password(old_password):
+            raise AtlasError(
+                "VALIDATION_ERROR", "The current password is incorrect.",
+                status_code=400,
+                details={"old_password": ["The current password is incorrect."]},
+            )
+        if confirm != new_password:
+            raise AtlasError(
+                "VALIDATION_ERROR", "The two passwords do not match.",
+                status_code=400,
+                details={"new_password2": ["The two passwords do not match."]},
+            )
+        try:
+            validate_password(new_password, user)
+        except DjangoValidationError as exc:
+            raise AtlasError(
+                "VALIDATION_ERROR", "The new password is not acceptable.",
+                status_code=400,
+                details={"new_password": list(exc.messages)},
+            )
+
+        user.set_password(new_password)
+        user.must_change_password = False
+        user.token_version = (getattr(user, "token_version", 0) or 0) + 1
+        user.save(update_fields=["password", "must_change_password", "token_version"])
+
+        try:
+            from apps.core.services import record_audit
+
+            record_audit(
+                actor=user,
+                action="auth.password_changed",
+                entity=user,
+                summary=f"{user.email} changed their password",
+                request=request,
+            )
+        except Exception:  # noqa: BLE001
+            pass
+
+        pair = issue_token_pair(user)
+        return Response(
+            {"data": {"changed": True, **pair}, "meta": {}},
+            status=status.HTTP_200_OK,
+        )
+
+
 class VerifyEmailAPIView(APIView):
     permission_classes = [AllowAny]
     throttle_scope = "auth"
@@ -266,6 +347,7 @@ class PasswordResetConfirmAPIView(APIView):
             raise AtlasError("VALIDATION_ERROR", "The new password is not acceptable.",
                              status_code=400, details={"new_password": list(exc.messages)})
         user.set_password(new_password)
-        user.token_version += 1
-        user.save(update_fields=["password", "token_version"])
+        user.must_change_password = False
+        user.token_version = (getattr(user, "token_version", 0) or 0) + 1
+        user.save(update_fields=["password", "must_change_password", "token_version"])
         return Response({"data": {"changed": True}, "meta": {}})

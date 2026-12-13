@@ -2,45 +2,59 @@
 {% block title %}{{ seo_title }}{% endblock %}
 {% block content %}
 {% if preview %}<div class="alert alert-warning rounded-0 mb-0" role="status"><div class="container"><strong>{% trans "Staff preview" %}</strong> — {% trans "this page is not public and is excluded from search engines." %}</div></div>{% endif %}
-{% if destination.hero_image %}
-<section class="atlas-hero atlas-hero--media">
-  <div class="atlas-hero-media">
-    <img src="{{ destination.hero_image.url }}" alt="{{ destination.display_hero_alt }}"
-         width="1600" height="900">
-    <div class="atlas-hero-overlay">
-      <div class="container">
-        {% include "destinations/_hero_content.html" %}
+
+<section class="atlas-hero">
+  <div class="container">
+    <div class="atlas-hero-inner">
+      <div class="atlas-hero-copy">
+        <nav aria-label="{% trans 'Breadcrumb' %}">
+          <ol class="atlas-breadcrumb">
+            <li><a href="{% url 'destinations:list' %}">{% trans "Destinations" %}</a></li>
+            <li>{{ destination.display_name }}</li>
+          </ol>
+        </nav>
+        <span class="atlas-kicker">{{ destination.country.display_name }}{% if destination.is_domestic %} · {% trans "Domestic" %}{% endif %}</span>
+        <h1>{{ destination.display_name }}</h1>
+        {% if destination.display_short_description %}
+          <p class="atlas-lede">{{ destination.display_short_description }}</p>
+        {% endif %}
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          {% if destination.best_season %}<span class="atlas-chip" style="color:#cfdcd3;border-color:#4f6b5d;">{{ destination.best_season }}</span>{% endif %}
+          {% if destination.package_count %}<span class="atlas-chip" style="color:#cfdcd3;border-color:#4f6b5d;">{% trans "Packages" %}: {{ destination.package_count }}</span>{% endif %}
+        </div>
       </div>
+      <figure class="atlas-hero-cover{% if not destination.hero_image %} atlas-destination-hero-fallback{% endif %} m-0">
+        {% include "partials/_plate.html" with image=destination.hero_image alt=destination.display_hero_alt kicker=destination.country.display_name title=destination.display_name %}
+        <figcaption>{% trans "Atlas destination" %} · {{ destination.display_name }}</figcaption>
+      </figure>
     </div>
   </div>
 </section>
-{% else %}
-<section class="atlas-hero atlas-destination-hero-fallback">
-  <div class="container">
-    {% include "destinations/_hero_content.html" %}
-  </div>
-</section>
-{% endif %}
 
-<div class="container py-5">
-  <div class="row g-4">
-    <div class="col-lg-8">
+<div class="container atlas-section">
+  <div class="atlas-detail-grid">
+    <div>
       <section aria-labelledby="destination-about">
-        <h2 class="h3" id="destination-about">{% trans "About" %} {{ destination.display_name }}</h2>
+        <span class="atlas-kicker">{% trans "The place" %}</span>
+        <h2 id="destination-about" class="mb-3">{% trans "About" %} {{ destination.display_name }}</h2>
         <div class="atlas-prose">{{ destination.display_description|linebreaks }}</div>
       </section>
 
       {% if destination.best_season or destination.average_temp_c %}
-      <section class="mt-4" aria-labelledby="destination-season">
-        <div class="atlas-card">
-          <div class="atlas-card-body">
-            <p class="atlas-eyebrow mb-1">{% trans "Plan around the seasons" %}</p>
-            <h2 class="h5" id="destination-season">{% trans "Best time to visit" %}</h2>
-            <p class="atlas-muted mb-0">
-              {% if destination.best_season %}{% trans "Best season" %}: {{ destination.best_season }}.{% endif %}
-              {% if destination.average_temp_c %}{% trans "Average temperature" %}: {{ destination.average_temp_c }}°C.{% endif %}
-            </p>
+      <section class="mt-5" aria-labelledby="destination-season">
+        <div class="atlas-colophon" style="grid-template-columns: repeat(2, 1fr);">
+          {% if destination.best_season %}
+          <div>
+            <span class="atlas-kicker mb-1">{% trans "Best season" %}</span>
+            <p class="atlas-price" style="font-size:1.15rem;">{{ destination.best_season }}</p>
           </div>
+          {% endif %}
+          {% if destination.average_temp_c %}
+          <div>
+            <span class="atlas-kicker mb-1">{% trans "Average temperature" %}</span>
+            <p class="atlas-price" style="font-size:1.15rem;">{{ destination.average_temp_c }}°C</p>
+          </div>
+          {% endif %}
         </div>
       </section>
       {% endif %}
@@ -48,62 +62,35 @@
       <section class="mt-5" id="destination-packages" aria-labelledby="destination-packages-heading">
         <div class="atlas-section-head">
           <div>
-            <p class="atlas-eyebrow mb-1">{% trans "Curated travel packages" %}</p>
-            <h2 class="h3 mb-0" id="destination-packages-heading">
-              {% trans "Travel packages for" %} {{ destination.display_name }}
-            </h2>
+            <span class="atlas-kicker">{% trans "Curated travel packages" %}</span>
+            <h2 id="destination-packages-heading">{% trans "Travel packages for" %} {{ destination.display_name }}</h2>
           </div>
-          <a class="btn btn-sm btn-outline-secondary"
-             href="{% url 'packages:list' %}?destination={{ destination.slug }}">
-            {% trans "All packages" %}
-          </a>
+          <a class="atlas-link-more" href="{% url 'packages:list' %}?destination={{ destination.slug }}">{% trans "All packages" %}</a>
         </div>
-        <div class="row g-3">
+        <div class="atlas-grid atlas-grid--2">
           {% for package in related_packages %}
-            <div class="col-12 col-md-6">
-              <article class="atlas-card h-100">
-                <a href="{{ package.get_absolute_url }}" class="text-decoration-none d-flex flex-column h-100">
-                  {% if package.hero_image %}
-                    <img src="{{ package.hero_image.url }}" alt="{{ package.display_hero_alt }}"
-                         class="atlas-card-img" loading="lazy" width="640" height="400">
-                  {% else %}
-                    <div class="atlas-card-img atlas-card-img-placeholder" aria-hidden="true">
-                      {{ package.display_name|slice:":1" }}
-                    </div>
-                  {% endif %}
-                  <div class="atlas-card-body d-flex flex-column">
-                    <p class="atlas-eyebrow mb-1">
-                      {{ package.get_package_type_display }} · {{ package.duration_days }} {% trans "days" %}
-                    </p>
-                    <h3 class="h5 mb-1">{{ package.display_name }}</h3>
-                    <p class="atlas-muted small mb-2">{{ package.display_summary|truncatechars:100 }}</p>
-                    <p class="atlas-price mb-2">
-                      {% if package.from_price %}
-                        {% trans "From" %} {{ package.from_price|floatformat:0|intcomma }} BDT
-                      {% else %}
-                        {% trans "Price on request" %}
-                      {% endif %}
-                    </p>
-                    <span class="btn btn-sm btn-atlas-primary mt-auto align-self-start">
-                      {% trans "View itinerary" %}
-                    </span>
-                  </div>
-                </a>
-              </article>
-            </div>
-          {% empty %}
-            <div class="col-12">
-              <div class="atlas-card">
-                <div class="atlas-card-body">
-                  <p class="mb-2 atlas-muted">
-                    {% trans "No published packages are linked to this destination yet." %}
-                  </p>
-                  <a class="btn btn-atlas-primary"
-                     href="{% url 'quotes:request' %}?destination={{ destination.pk }}">
-                    {% trans "Request a custom itinerary" %}
-                  </a>
+            <article class="atlas-entry">
+              <a class="atlas-entry-media" href="{{ package.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+                {% include "partials/_plate.html" with image=package.hero_image alt=package.display_hero_alt kicker=package.get_package_type_display title=package.display_name class="atlas-card-img" %}
+              </a>
+              <div class="atlas-entry-body">
+                <p class="atlas-entry-meta">{{ package.get_package_type_display }} <span class="sep">/</span> {{ package.duration_days }} {% trans "days" %}</p>
+                <h3 class="atlas-entry-title"><a href="{{ package.get_absolute_url }}">{{ package.display_name }}</a></h3>
+                <p class="atlas-entry-summary">{{ package.display_summary|truncatechars:100 }}</p>
+                <div class="atlas-entry-foot">
+                  <span>
+                    <span class="atlas-price-label">{% trans "From" %}</span>
+                    <span class="atlas-price">{% if package.from_price %}{{ package.from_price|floatformat:0|intcomma }} BDT{% else %}{% trans "On request" %}{% endif %}</span>
+                  </span>
+                  <a class="atlas-text-link" href="{{ package.get_absolute_url }}">{% trans "Itinerary" %}</a>
                 </div>
               </div>
+            </article>
+          {% empty %}
+            <div class="atlas-empty" style="grid-column: 1 / -1;">
+              <h2>{% trans "No published packages are linked to this destination yet." %}</h2>
+              <p>{% trans "Ask a travel designer to build one around your dates." %}</p>
+              <a class="btn btn-atlas-primary" href="{% url 'quotes:request' %}?destination={{ destination.pk }}">{% trans "Request a custom itinerary" %}</a>
             </div>
           {% endfor %}
         </div>
@@ -118,32 +105,25 @@
       <section class="mt-5" aria-labelledby="destination-attractions">
         <div class="atlas-section-head">
           <div>
-            <p class="atlas-eyebrow mb-1">{% trans "Things to see" %}</p>
-            <h2 class="h3 mb-0" id="destination-attractions">{% trans "Attractions" %}</h2>
+            <span class="atlas-kicker">{% trans "Things to see" %}</span>
+            <h2 id="destination-attractions">{% trans "Attractions" %}</h2>
           </div>
         </div>
-        <div class="row g-3">
+        <div class="atlas-grid atlas-grid--2">
           {% for attraction in attractions %}
-            <div class="col-12 col-sm-6">
-              <article class="atlas-card h-100">
-                {% if attraction.image %}
-                  <img src="{{ attraction.image.url }}" alt="{{ attraction.display_image_alt }}"
-                       class="atlas-card-img" loading="lazy" width="640" height="360">
-                {% endif %}
-                <div class="atlas-card-body">
-                  <h3 class="h6 mb-1">{{ attraction.display_name }}</h3>
-                  <p class="small atlas-muted mb-1">{{ attraction.description|truncatechars:120 }}</p>
-                  {% if attraction.entry_fee %}
-                    <p class="small atlas-muted mb-0">
-                      {% trans "Entry" %}: {{ attraction.entry_fee }} {{ attraction.currency }}
-                    </p>
-                  {% endif %}
-                  {% if attraction.opening_hours %}
-                    <p class="small atlas-muted mb-0">{{ attraction.opening_hours }}</p>
-                  {% endif %}
-                </div>
-              </article>
-            </div>
+            <article class="atlas-card atlas-card--paper">
+              {% if attraction.image %}
+                {% include "partials/_plate.html" with image=attraction.image alt=attraction.image_alt title=attraction.display_name class="atlas-card-img" %}
+              {% endif %}
+              <div class="atlas-card-body">
+                <h3 class="atlas-entry-title" style="font-size:1.2rem;">{{ attraction.display_name }}</h3>
+                <p class="atlas-entry-summary">{{ attraction.description|truncatechars:120 }}</p>
+                <p class="atlas-entry-meta mt-2 mb-0">
+                  {% if attraction.entry_fee %}{% trans "Entry" %}: {{ attraction.entry_fee }} {{ attraction.currency }}{% endif %}
+                  {% if attraction.opening_hours %}<span class="sep">/</span>{{ attraction.opening_hours }}{% endif %}
+                </p>
+              </div>
+            </article>
           {% endfor %}
         </div>
       </section>
@@ -153,18 +133,14 @@
       <section class="mt-5" aria-labelledby="nearby-destinations">
         <div class="atlas-section-head">
           <div>
-            <p class="atlas-eyebrow mb-1">{% trans "Keep exploring" %}</p>
-            <h2 class="h3 mb-0" id="nearby-destinations">{% trans "Nearby destinations" %}</h2>
+            <span class="atlas-kicker">{% trans "Keep exploring" %}</span>
+            <h2 id="nearby-destinations">{% trans "Nearby destinations" %}</h2>
           </div>
-          <a class="btn btn-sm btn-outline-secondary" href="{% url 'destinations:list' %}">
-            {% trans "All destinations" %}
-          </a>
+          <a class="atlas-link-more" href="{% url 'destinations:list' %}">{% trans "All destinations" %}</a>
         </div>
-        <div class="row g-3">
+        <div class="atlas-grid atlas-grid--2">
           {% for nearby in sibling_destinations %}
-            <div class="col-12 col-sm-6">
-              {% include "destinations/_card.html" with destination=nearby %}
-            </div>
+            {% include "destinations/_card.html" with destination=nearby %}
           {% endfor %}
         </div>
       </section>
@@ -174,87 +150,45 @@
       <section class="mt-5" aria-labelledby="destination-guides">
         <div class="atlas-section-head">
           <div>
-            <p class="atlas-eyebrow mb-1">{% trans "Go deeper" %}</p>
-            <h2 class="h3 mb-0" id="destination-guides">{% trans "Travel guides for" %} {{ destination.display_name }}</h2>
+            <span class="atlas-kicker">{% trans "Go deeper" %}</span>
+            <h2 id="destination-guides">{% trans "Travel guides for" %} {{ destination.display_name }}</h2>
           </div>
-          <a class="btn btn-sm btn-outline-secondary" href="{% url 'guides:list' %}?destination={{ destination.slug }}">
-            {% trans "All guides" %}
-          </a>
+          <a class="atlas-link-more" href="{% url 'guides:list' %}?destination={{ destination.slug }}">{% trans "All guides" %}</a>
         </div>
-        <div class="row g-3">
+        <div class="atlas-grid atlas-grid--3">
           {% for guide in related_guides %}
-            <div class="col-md-6 col-lg-4">{% include "cms/partials/guide_card.html" with guide=guide %}</div>
+            {% include "cms/partials/guide_card.html" with guide=guide %}
           {% endfor %}
         </div>
       </section>
       {% endif %}
 
-      <section class="mt-5" aria-labelledby="destination-inspiration">
-        <div class="atlas-card">
-          <div class="atlas-card-body">
-            <p class="atlas-eyebrow mb-1">{% trans "Travel inspiration" %}</p>
-            <h2 class="h4" id="destination-inspiration">
-              {% trans "Build the trip around" %} {{ destination.display_name }}
-            </h2>
-            <p class="atlas-muted mb-3">
-              {% trans "Tell us your dates, party and budget and a travel designer will shape an itinerary around this destination." %}
-            </p>
-            <a class="btn btn-atlas-primary"
-               href="{% url 'quotes:request' %}?destination={{ destination.pk }}">
-              {% trans "Request a custom quote" %}
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <p class="mt-4 mb-0">
-        <a href="{% url 'destinations:list' %}" class="small text-decoration-none">
-          ← {% trans "Back to destinations" %}
-        </a>
+      <p class="mt-5 mb-0">
+        <a href="{% url 'destinations:list' %}" class="atlas-text-link">{% trans "Back to destinations" %}</a>
       </p>
     </div>
 
-    <aside class="col-lg-4">
-      <div class="atlas-card atlas-booking-card">
-        <div class="atlas-card-body">
-          <p class="atlas-eyebrow mb-1">{% trans "Plan this trip" %}</p>
-          <h2 class="h5">{% trans "Start with a package" %}</h2>
-          <p class="small atlas-muted">
-            {% trans "Browse ready-made itineraries or ask a travel designer for a custom quote." %}
-          </p>
-          <a class="btn btn-atlas-primary w-100"
-             href="{% url 'packages:list' %}?destination={{ destination.slug }}">
-            {% trans "Find packages here" %}
-          </a>
-          <a class="btn btn-outline-secondary w-100 mt-2"
-             href="{% url 'quotes:request' %}?destination={{ destination.pk }}">
-            {% trans "Request a custom quote" %}
-          </a>
+    <aside class="atlas-rail">
+      <div class="atlas-summary">
+        <div class="atlas-summary-head">
+          <span class="atlas-kicker mb-1">{% trans "Plan this trip" %}</span>
+          <h2 class="mb-0" style="font-size:1.35rem;">{% trans "Start with a package" %}</h2>
         </div>
-      </div>
-
-      <div class="atlas-card mt-3">
-        <div class="atlas-card-body">
-          <h2 class="h6">{% trans "At a glance" %}</h2>
-          <dl class="row small mb-0">
-            <dt class="col-6 atlas-muted">{% trans "Country" %}</dt>
-            <dd class="col-6 text-end mb-1">{{ destination.country.display_name }}</dd>
-            <dt class="col-6 atlas-muted">{% trans "Packages" %}</dt>
-            <dd class="col-6 text-end mb-1">{{ destination.package_count }}</dd>
-            {% if destination.best_season %}
-              <dt class="col-6 atlas-muted">{% trans "Best season" %}</dt>
-              <dd class="col-6 text-end mb-1">{{ destination.best_season }}</dd>
-            {% endif %}
-            {% if destination.average_temp_c %}
-              <dt class="col-6 atlas-muted">{% trans "Average temp" %}</dt>
-              <dd class="col-6 text-end mb-1">{{ destination.average_temp_c }}°C</dd>
-            {% endif %}
+        <div class="atlas-summary-body">
+          <p class="small atlas-muted">{% trans "Browse ready-made itineraries or ask a travel designer for a custom quote." %}</p>
+          <a class="btn btn-atlas-primary w-100" href="{% url 'packages:list' %}?destination={{ destination.slug }}">{% trans "Find packages here" %}</a>
+          <a class="btn btn-atlas-secondary w-100 mt-2" href="{% url 'quotes:request' %}?destination={{ destination.pk }}">{% trans "Request a custom quote" %}</a>
+        </div>
+        <div class="atlas-summary-foot">
+          <dl class="mb-0" style="display:grid;grid-template-columns:1fr auto;gap:.35rem .75rem;font-size:var(--fs-3);">
+            <dt class="atlas-muted fw-normal">{% trans "Country" %}</dt><dd class="mb-0 text-end">{{ destination.country.display_name }}</dd>
+            <dt class="atlas-muted fw-normal">{% trans "Packages" %}</dt><dd class="mb-0 text-end">{{ destination.package_count }}</dd>
+            {% if destination.best_season %}<dt class="atlas-muted fw-normal">{% trans "Best season" %}</dt><dd class="mb-0 text-end">{{ destination.best_season }}</dd>{% endif %}
+            {% if destination.average_temp_c %}<dt class="atlas-muted fw-normal">{% trans "Average temp" %}</dt><dd class="mb-0 text-end">{{ destination.average_temp_c }}°C</dd>{% endif %}
           </dl>
           {% if destination.categories.all %}
             <div class="d-flex flex-wrap gap-2 mt-3">
-              {% for c in destination.categories.all %}
-                <span class="atlas-chip">{{ c.display_name }}</span>
-              {% endfor %}
+              {% for c in destination.categories.all %}<span class="atlas-chip">{{ c.display_name }}</span>{% endfor %}
             </div>
           {% endif %}
         </div>

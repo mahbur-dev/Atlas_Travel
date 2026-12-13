@@ -3,7 +3,7 @@
 Run with MySQL/Redis and the dev server up:
 
     FONTCONFIG_FILE=$HOME/atlas-infra/fontconfig/fonts.conf \
-    LD_LIBRARY_PATH=$HOME/atlas-infra/browserlibs/usr/lib/x86_64-linux-gnu \
+    LD_LIBRARY_PATH=$(cat $HOME/atlas-infra/browserlibs.path) \
     .venv/bin/python scripts/browser_qa.py
 
 Every journey step is recorded with a screenshot and a horizontal-overflow
