@@ -44,6 +44,9 @@ atlas-*.sha256
 # Local release-candidate delivery archives (large binaries; never commit).
 ATLAS_*RELEASE_CANDIDATE*.zip
 ATLAS_*RELEASE_CANDIDATE*.sha256
+ATLAS_TRAVEL_SOURCE_*.zip
+ATLAS_TRAVEL_QA_EVIDENCE_*.zip
+ATLAS_TRAVEL_SHA256SUMS*.txt
 
 # B2C QA artifacts, database dumps and delivery archives (local only).
 qa_artifacts/
