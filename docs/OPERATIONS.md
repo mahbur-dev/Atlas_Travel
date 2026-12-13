@@ -8,10 +8,10 @@ rules live in `BUSINESS_RULES.md` and the data model in `DATABASE_DESIGN.md`.
 
 | Component | Version used and verified |
 | --- | --- |
-| Python | 3.12.3 |
+| Python | 3.12.3 (3.10+ required) |
 | Django | 5.2.19 (pinned) |
-| MySQL | 8.0 |
-| Redis | 7.2.5 |
+| Database | SQLite (deployed) or MySQL 8.0 (future) |
+| Redis | 7.2.5 (optional; file cache without it) |
 | Celery | 5.4.0 (pinned) |
 | Browser (QA only) | Playwright Chromium 1194, Lighthouse 13.6.0 |
 
@@ -29,15 +29,12 @@ cp .env.example .env      # safe placeholders; edit MySQL/Redis values
 
 ## 3. Database
 
-Create the database and give the application user access to it and to the test
-database:
+The deployment uses SQLite, Django's default engine. The file is named by
+`DJANGO_DB_PATH` and must sit outside any publicly served directory:
 
-```sql
-CREATE DATABASE atlas CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'atlas'@'127.0.0.1' IDENTIFIED BY '<local password>';
-GRANT ALL PRIVILEGES ON atlas.* TO 'atlas'@'127.0.0.1';
-GRANT ALL PRIVILEGES ON `test_atlas`.* TO 'atlas'@'127.0.0.1';
-FLUSH PRIVILEGES;
+```bash
+mkdir -p ~/atlas/data
+DJANGO_DB_PATH=~/atlas/data/db.sqlite3
 ```
 
 Then:
@@ -49,10 +46,21 @@ Then:
 ```
 
 `migrate` applies `packages.0005_archived_version_immutability` (on top of
-`packages.0004_database_immutability_triggers`), which installs
-34 MySQL triggers that freeze published package content. The migration drops and
-recreates triggers by name, so it is safe to re-run. The application user must
-therefore be allowed to create triggers in the application database.
+`packages.0004_database_immutability_triggers`). On MySQL those migrations
+install 34 triggers that freeze published package content; on SQLite they are
+no-ops and the Python guards in `apps/packages/immutability.py` apply. That is
+the documented difference between the two engines.
+
+For the future MySQL 8.0 move see `docs/SQLITE_TO_MYSQL_MIGRATION.md`. A local
+MySQL 8.0 server is still used to check the MySQL code path:
+
+```sql
+CREATE DATABASE atlas CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'atlas'@'127.0.0.1' IDENTIFIED BY '<local password>';
+GRANT ALL PRIVILEGES ON atlas.* TO 'atlas'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON `test_atlas`.* TO 'atlas'@'127.0.0.1';
+FLUSH PRIVILEGES;
+```
 
 Demo accounts created by `seed_demo` (password `AtlasDemo!2026`): `admin@atlas.local`,
 `ops@atlas.local`, `customer@atlas.local`, `agency@atlas.local`. These are demo
@@ -61,7 +69,11 @@ credentials for local use only.
 ## 4. Redis and Celery
 
 Redis backs the Celery broker (database 1) and result backend (database 2), and
-the application cache (database 0).
+the application cache (database 0). With `REDIS_URL` empty — a cPanel account
+without Redis — the cache uses `ATLAS_CACHE_DIR` (file cache) and
+`CELERY_TASK_ALWAYS_EAGER` defaults to true, so tasks run inline during a
+request. Set `CELERY_TASK_ALWAYS_EAGER=false` and start a worker when a real
+broker exists.
 
 ```bash
 .venv/bin/celery -A atlas worker -l info --concurrency=2   # worker
@@ -99,24 +111,22 @@ or insecure cookies. That fail-closed behaviour is covered by
 
 ## 6. Backup and restore
 
-**Database** (logical backup, consistent for InnoDB):
+**SQLite** (safe while the site is running, integrity-checked):
+
+```bash
+.venv/bin/python scripts/sqlite_backup.py --keep 14
+.venv/bin/python scripts/sqlite_restore.py backups/atlas-YYYYMMDDTHHMMSSZ.sqlite3 --yes
+.venv/bin/python manage.py migrate --check   # expect no pending migrations
+```
+
+Copy `backups/` off the server daily. A copy on the same disk is not a backup.
+
+**MySQL** (after the future move; logical backup, consistent for InnoDB):
 
 ```bash
 mysqldump --single-transaction --routines --triggers --default-character-set=utf8mb4 \
   -u atlas -p atlas > backup-atlas-$(date +%F).sql
-```
-
-Restore into an empty database of the same name:
-
-```bash
 mysql -u atlas -p atlas < backup-atlas-YYYY-MM-DD.sql
-.venv/bin/python manage.py migrate --check   # expect no pending migrations
-```
-
-The dump includes the 34 immutability triggers (`--triggers`); verify after a
-restore with:
-
-```bash
 MYSQL_DATABASE=atlas .venv/bin/python scripts/trigger_verify.py
 ```
 
@@ -133,7 +143,9 @@ suite. Do not test restores against the live database.
 ```bash
 .venv/bin/python manage.py check
 .venv/bin/python manage.py makemigrations --check --dry-run
-.venv/bin/python -m pytest -q                      # 292 tests
+.venv/bin/python -m pytest -q                      # SQLite (deployment engine)
+DJANGO_DB_ENGINE=mysql MYSQL_DATABASE=atlas_test \
+  .venv/bin/python -m pytest -q                    # MySQL code path
 MYSQL_DATABASE=atlas_audit  .venv/bin/python scripts/live_qa.py    # SEO + Bengali
 MYSQL_DATABASE=atlas_final2 .venv/bin/python scripts/trigger_verify.py
 ```
@@ -149,5 +161,6 @@ on this image.
 | `Access denied for user 'atlas'` after creating a database | the grant was not applied for the new schema | grant on the new schema, `FLUSH PRIVILEGES` |
 | `Can't connect to MySQL server ... (Errno 13)` | stale socket path or socket permissions | remove the stale socket, restart MySQL |
 | `waiting for dynamic debugging port` from Lighthouse | Chrome libraries not on `LD_LIBRARY_PATH` | export the bundled browser library paths |
-| Pytest fails while flushing | DELETE triggers block the flush | the suite handles this in `tests/conftest.py`; do not disable triggers in the test database |
+| Pytest fails while flushing on MySQL | DELETE triggers block the flush | the suite handles this in `tests/conftest.py`; do not disable triggers in the test database |
+| `database is locked` on SQLite | more than one writer | raise `SQLITE_BUSY_TIMEOUT`; plan the MySQL move |
 | `PriceBookNotFound` | no active price book covers the segment, currency and travel date | create or extend a price book; the engine intentionally does not guess |

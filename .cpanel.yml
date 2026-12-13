@@ -1,0 +1,33 @@
+---
+# cPanel Git Version Control deployment tasks.
+#
+# Replace CPANELUSER and the application path before the first deployment.
+# cPanel runs these tasks from the repository clone after a "Deploy HEAD
+# Commit" action. The tasks copy code only:
+#   * the production .env, the SQLite database, media, private media, the
+#     virtual environment, logs and collected static files are excluded;
+#   * no --delete flag is used, so nothing that exists only on the server can
+#     be removed by a deployment.
+# Migrations are deliberately NOT run here. Run scripts/cpanel_post_deploy.sh
+# by hand: it backs up the database first (docs/CPANEL_DEPLOYMENT.md, step 7).
+deployment:
+  tasks:
+    - export APP_PATH=/home/CPANELUSER/atlas
+    - /bin/mkdir -p $APP_PATH
+    - /usr/bin/rsync -a
+        --exclude='.git/'
+        --exclude='.env'
+        --exclude='.venv/'
+        --exclude='db.sqlite3'
+        --exclude='db.sqlite3-*'
+        --exclude='media/'
+        --exclude='private_media/'
+        --exclude='staticfiles/'
+        --exclude='.cache/'
+        --exclude='logs/'
+        --exclude='qa_artifacts/'
+        --exclude='DELIVERY/'
+        --exclude='*.zip'
+        . $APP_PATH/
+    - /bin/mkdir -p $APP_PATH/tmp
+    - /usr/bin/touch $APP_PATH/tmp/restart.txt

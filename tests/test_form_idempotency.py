@@ -306,6 +306,7 @@ def test_one_customers_token_never_returns_anothers_request(customer):
 # Concurrency: one token, two in-flight submits, one business operation
 # ---------------------------------------------------------------------------
 
+@pytest.mark.mysql_only
 @pytest.mark.slow
 @pytest.mark.django_db(transaction=True)
 def test_concurrent_package_submits_create_one_booking(customer, package):

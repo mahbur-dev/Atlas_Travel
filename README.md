@@ -1,6 +1,7 @@
 # Atlas — Travel Package Marketplace
 
-A Django 5 / MySQL marketplace for international travel packages and hotel stays: package
+A Django 5 marketplace for international travel packages and hotel stays, deployed on
+SQLite (MySQL-ready): package
 authoring and versioning, cost sheets with audited manual overrides, a shared per-night room
 inventory ledger, B2C and agency (B2B) pricing, package/hotel/quote booking paths, a sandbox
 payment gateway with signed webhooks, invoices, refunds and credit notes.
@@ -20,7 +21,7 @@ and `docs/PHASE_STATUS.md`.
 |---|---|
 | Language | Python 3.12 |
 | Framework | Django 5.2.19 LTS (single `atlas/settings.py`, env-driven; i18n under `/en/` and `/bn/`) |
-| Database | MySQL 8.0 (`utf8mb4`) |
+| Database | SQLite for the cPanel deployment; MySQL 8.0 when it moves (`docs/SQLITE_TO_MYSQL_MIGRATION.md`) |
 | Cache / queue | Redis 7 + Celery 5.4 (`kombu==5.4.2`, `redis==5.3.1`) |
 | Admin | django-jazzmin |
 | Payments | Sandbox gateway only — no live credentials or real charges |
@@ -60,8 +61,11 @@ artifacts/qa/        browser QA report + screenshots
 
 ## 3. Local setup
 
-Requirements: Python 3.12, MySQL 8.0, Redis 5+, and the browser libraries for Playwright
-Chromium.
+Requirements: Python 3.12, and the browser libraries for Playwright Chromium. SQLite
+needs nothing else. MySQL 8.0 and Redis 5+ are optional: set `DJANGO_DB_ENGINE=mysql`
+and `REDIS_URL` if you have them.
+
+**Production deployment:** see [`docs/CPANEL_DEPLOYMENT.md`](docs/CPANEL_DEPLOYMENT.md).
 
 ```bash
 python3 -m venv .venv
@@ -72,9 +76,8 @@ cp .env.example .env                            # adjust MySQL/Redis if needed
 .venv/bin/python manage.py runserver 0.0.0.0:8000
 ```
 
-`.env` is git-ignored. Default local values expect MySQL at `127.0.0.1:3306` (database
-`atlas`, user `atlas`) and Redis at `127.0.0.1:6379`. The full key list, with comments, is in
-`.env.example`.
+`.env` is git-ignored. The default local database is the SQLite file `db.sqlite3` in the
+project root. The full key list, with comments, is in `.env.example`.
 
 ### Background worker
 

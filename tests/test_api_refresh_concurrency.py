@@ -28,6 +28,7 @@ def _refresh(token: str):
     return APIClient().post(REFRESH, {"refresh_token": token}, format="json")
 
 
+@pytest.mark.mysql_only
 @pytest.mark.slow
 @pytest.mark.django_db(transaction=True)
 def test_one_concurrent_refresh_wins_and_every_replay_is_refused(customer):

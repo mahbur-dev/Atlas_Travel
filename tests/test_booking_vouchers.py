@@ -127,6 +127,7 @@ def test_download_document_access(client, customer, inventory, stay_dates, djang
     assert resp2.status_code == 404
 
 
+@pytest.mark.mysql_only
 @pytest.mark.django_db(transaction=True)
 def test_concurrent_voucher_issuance(customer, inventory, stay_dates):
     import threading

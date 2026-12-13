@@ -74,6 +74,9 @@ def _apply(name: str, owner: User):
 
 
 def _generated_column(table: str, column: str):
+    """MySQL metadata for a generated column (``None`` on other engines)."""
+    if connection.vendor != "mysql":
+        return None
     with connection.cursor() as cursor:
         cursor.execute(
             "SELECT EXTRA, GENERATION_EXPRESSION FROM information_schema.COLUMNS "
@@ -82,6 +85,15 @@ def _generated_column(table: str, column: str):
             [table, column],
         )
         return cursor.fetchone()
+
+
+def _assert_generated_column(table: str, column: str) -> None:
+    """The unique index is checked on every engine; the metadata is MySQL-only."""
+    if connection.vendor != "mysql":
+        return
+    extra = _generated_column(table, column)
+    assert extra is not None and "STORED GENERATED" in extra[0]
+    assert extra[1]
 
 
 # ---------------------------------------------------------------------------
@@ -164,9 +176,7 @@ def test_one_open_submission_is_enforced_at_the_database_level(applicant):
             KycSubmission.objects.bulk_create([extra])
     assert KycSubmission.objects.filter(agency=agency).count() == 1
 
-    extra = _generated_column("agencies_kycsubmission", "open_key")
-    assert extra is not None and "STORED GENERATED" in extra[0]
-    assert extra[1]
+    _assert_generated_column("agencies_kycsubmission", "open_key")
 
 
 # ---------------------------------------------------------------------------
@@ -396,9 +406,7 @@ def test_one_pending_invitation_per_email_is_enforced_by_the_database(applicant)
             AgencyInvitation.objects.bulk_create([duplicate])
     assert AgencyInvitation.objects.filter(email="dup@test.local").count() == 1
 
-    extra = _generated_column("agencies_agencyinvitation", "open_key")
-    assert extra is not None and "STORED GENERATED" in extra[0]
-    assert extra[1]
+    _assert_generated_column("agencies_agencyinvitation", "open_key")
 
 
 # ---------------------------------------------------------------------------

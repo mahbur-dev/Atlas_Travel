@@ -21,6 +21,12 @@ private_media/
 *.log
 logs/
 db.sqlite3
+db.sqlite3-wal
+db.sqlite3-shm
+backups/
+.cache/
+tmp/
+staticfiles/
 atlas_test/
 
 # Test / QA artefacts (large; regenerate with `make qa`)

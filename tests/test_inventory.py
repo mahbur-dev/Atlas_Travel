@@ -169,6 +169,7 @@ def test_allotment_series_generates_nights_idempotently(inventory, stay_dates, a
     assert RoomAllotmentNight.objects.filter(room_type=inventory).count() == 7
 
 
+@pytest.mark.mysql_only
 @pytest.mark.slow
 @pytest.mark.django_db(transaction=True)
 def test_concurrent_reservations_cannot_oversell(room_type, stay_dates):
@@ -245,6 +246,7 @@ def test_consuming_a_consumed_hold_does_not_double_consume(inventory, stay_dates
     assert sellable_rooms(inventory.pk, check_in) == 8
 
 
+@pytest.mark.mysql_only
 @pytest.mark.slow
 @pytest.mark.django_db(transaction=True)
 def test_concurrent_confirmation_cannot_double_consume(customer, inventory, stay_dates):

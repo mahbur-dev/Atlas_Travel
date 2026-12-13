@@ -18,7 +18,7 @@ from datetime import timedelta
 from decimal import Decimal
 
 from django.core.exceptions import ValidationError
-from django.db import connection, transaction
+from django.db import transaction
 from django.db.models import Case, F, Sum, Value, When
 from django.db.models import DecimalField
 from django.db.models.functions import Coalesce
@@ -49,12 +49,17 @@ MONEY_PLACES = "0.01"
 
 def _lock_agency(agency_id) -> None:
     """Take the agency row lock. Every credit writer takes this first, so
-    concurrent writers for one agency serialize here."""
-    with connection.cursor() as cursor:
-        cursor.execute(
-            "SELECT id FROM %s WHERE id = %%s FOR UPDATE" % Agency._meta.db_table,
-            [agency_id],
-        )
+    concurrent writers for one agency serialize here.
+
+    ``select_for_update()`` is the portable form: MySQL issues
+    ``SELECT ... FOR UPDATE``; SQLite ignores the clause, where the enclosing
+    ``transaction.atomic()`` already serialises writers.
+    """
+    list(
+        Agency.objects.select_for_update()
+        .filter(pk=agency_id)
+        .values_list("pk", flat=True)
+    )
 
 OPEN_KYC_STATUSES = (
     KycSubmissionStatus.SUBMITTED,
@@ -753,11 +758,13 @@ def apply_agency(name: str, *, contact_email: str, contact_name: str,
     if Agency.objects.filter(slug=slug).exists():
         raise ValidationError(_("An agency with that name already exists."))
     with transaction.atomic():
-        with connection.cursor() as cursor:
-            cursor.execute(
-                "SELECT id FROM %s WHERE slug = %%s FOR UPDATE" % Agency._meta.db_table,
-                [slug],
-            )
+        # Portable row lock: real on MySQL, a no-op inside the transaction on
+        # SQLite. The uniqueness check and the insert must see one writer.
+        list(
+            Agency.objects.select_for_update()
+            .filter(slug=slug)
+            .values_list("pk", flat=True)
+        )
         agency = Agency.objects.create(
             name=name, slug=slug, code=_new_agency_code(),
             legal_name=legal_name, status="PENDING", billing_mode=billing_mode,

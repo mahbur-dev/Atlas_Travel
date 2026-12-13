@@ -121,6 +121,7 @@ def test_a_pending_refund_reserves_the_refundable_amount(customer, package,
     _assert_ledger_is_consistent(booking)
 
 
+@pytest.mark.mysql_only
 @pytest.mark.slow
 @pytest.mark.django_db(transaction=True)
 def test_concurrent_full_refunds_never_exceed_the_balance(customer, package,
@@ -162,6 +163,7 @@ def test_concurrent_full_refunds_never_exceed_the_balance(customer, package,
     _assert_ledger_is_consistent(booking)
 
 
+@pytest.mark.mysql_only
 @pytest.mark.slow
 @pytest.mark.django_db(transaction=True)
 def test_payment_and_refund_concurrency_do_not_deadlock(customer, package,

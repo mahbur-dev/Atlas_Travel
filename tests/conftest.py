@@ -260,3 +260,23 @@ def _replace_trigger_teardown() -> None:
 
 
 _replace_trigger_teardown()
+
+
+# ---------------------------------------------------------------------------
+# MySQL-only concurrency tests
+# ---------------------------------------------------------------------------
+# The real-thread tests prove row-level locking: two writers race and one is
+# refused. SQLite locks the whole database for a writer, so the second thread
+# gets "database table is locked" instead of the domain refusal. That is an
+# engine property, not a product defect, so those tests run on MySQL only.
+def pytest_collection_modifyitems(config, items):
+    from django.db import connection
+
+    if connection.vendor == "mysql":
+        return
+    skip = pytest.mark.skip(
+        reason="MySQL-only: SQLite locks the database, not the row"
+    )
+    for item in items:
+        if "mysql_only" in item.keywords:
+            item.add_marker(skip)

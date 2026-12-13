@@ -115,6 +115,7 @@ def test_failed_conversion_rolls_back_everything(customer, destination, monkeypa
     assert not PriceSnapshot.objects.filter(booking__quote=quote).exists()
 
 
+@pytest.mark.mysql_only
 @pytest.mark.slow
 @pytest.mark.django_db(transaction=True)
 def test_two_threads_accepting_the_same_quote_create_one_booking(customer, destination):

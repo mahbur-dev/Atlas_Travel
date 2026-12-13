@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -22,7 +23,9 @@ def _base_env() -> dict[str, str]:
         "ATLAS_SKIP_DOTENV": "1",
         "DJANGO_SECRET_KEY": "prod-secret-" + "x" * 60,
         "DJANGO_ALLOWED_HOSTS": "atlas.example.com",
-        "MYSQL_PASSWORD": "ProductionDbPass!2026",
+        # cPanel deployment: SQLite file outside the document root.
+        "DJANGO_DB_ENGINE": "sqlite",
+        "DJANGO_DB_PATH": str(Path(tempfile.gettempdir()) / "atlas-prod-check.sqlite3"),
         "DJANGO_CSRF_TRUSTED_ORIGINS": "https://atlas.example.com",
         "DJANGO_SECURE_SSL_REDIRECT": "true",
         "DJANGO_SECURE_HSTS_SECONDS": "31536000",
@@ -63,7 +66,7 @@ def test_complete_production_configuration_imports():
     ({"DJANGO_DEBUG": "true"}, "DJANGO_DEBUG must be false"),
     ({"DJANGO_ALLOWED_HOSTS": ""}, "DJANGO_ALLOWED_HOSTS must be set"),
     ({"DJANGO_ALLOWED_HOSTS": "*"}, "Wildcard"),
-    ({"MYSQL_PASSWORD": "atlas_local_dev"}, "MYSQL_PASSWORD"),
+    ({"DJANGO_DB_ENGINE": "mysql", "MYSQL_PASSWORD": "atlas_local_dev"}, "MYSQL_PASSWORD"),
     ({"DJANGO_CSRF_TRUSTED_ORIGINS": ""}, "CSRF_TRUSTED_ORIGINS"),
     ({"DJANGO_CSRF_TRUSTED_ORIGINS": "http://atlas.example.com"}, "https://"),
     ({"TOTP_ENCRYPTION_KEY": ""}, "TOTP_ENCRYPTION_KEY"),
@@ -93,3 +96,59 @@ def test_unknown_environment_is_rejected():
     result = _import_settings(env)
     assert result.returncode != 0
     assert "DJANGO_ENV must be one of" in result.stderr
+
+
+# ---------------------------------------------------------------------------
+# Database engine selection (cPanel: SQLite, future: MySQL)
+# ---------------------------------------------------------------------------
+def test_sqlite_is_the_default_engine():
+    env = _base_env()
+    env.pop("DJANGO_DB_ENGINE", None)
+    env["DJANGO_ENV"] = "dev"
+    result = subprocess.run(
+        [sys.executable, "-c",
+         "import atlas.settings as s; print(s.DATABASES['default']['ENGINE'])"],
+        cwd=ROOT, env=env, capture_output=True, text=True, timeout=60,
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "django.db.backends.sqlite3"
+
+
+@pytest.mark.parametrize("overrides,fragment", [
+    ({"DJANGO_DB_PATH": ""}, "DJANGO_DB_PATH must be set"),
+    ({"DJANGO_DB_PATH": "/home/atlas/public_html/db.sqlite3"},
+     "publicly served directory"),
+    ({"DJANGO_DB_PATH": "/home/atlas/public/db.sqlite3"},
+     "publicly served directory"),
+    ({"DJANGO_DB_PATH": str(Path(ROOT) / "static" / "db.sqlite3")},
+     "publicly served directory"),
+    ({"DJANGO_DB_PATH": "/nonexistent-directory-atlas/db.sqlite3"},
+     "existing directory"),
+])
+def test_unsafe_sqlite_configuration_fails(overrides, fragment):
+    env = _base_env()
+    env.update(overrides)
+    result = _import_settings(env)
+    assert result.returncode != 0
+    assert fragment in result.stderr
+
+
+def test_unknown_database_engine_is_rejected():
+    env = _base_env()
+    env["DJANGO_DB_ENGINE"] = "postgres"
+    result = _import_settings(env)
+    assert result.returncode != 0
+    assert "DJANGO_DB_ENGINE must be one of" in result.stderr
+
+
+def test_mysql_production_configuration_imports():
+    env = _base_env()
+    env.update({
+        "DJANGO_DB_ENGINE": "mysql",
+        "MYSQL_PASSWORD": "ProductionDbPass!2026",
+        "MYSQL_HOST": "127.0.0.1",
+        "MYSQL_DATABASE": "atlas",
+        "MYSQL_USER": "atlas",
+    })
+    result = _import_settings(env)
+    assert result.returncode == 0, result.stderr

@@ -157,6 +157,7 @@ def test_the_same_key_with_a_changed_payload_is_a_conflict(customer, package, fx
     assert Payment.objects.filter(booking__reference=reference).count() == 1
 
 
+@pytest.mark.mysql_only
 @pytest.mark.slow
 @pytest.mark.django_db(transaction=True)
 def test_concurrent_same_resource_requests_create_one_payment(customer, package,
@@ -190,6 +191,7 @@ def test_concurrent_same_resource_requests_create_one_payment(customer, package,
     assert Payment.objects.filter(booking__reference=reference).count() == 1
 
 
+@pytest.mark.mysql_only
 @pytest.mark.slow
 @pytest.mark.django_db(transaction=True)
 def test_concurrent_requests_for_different_bookings_do_not_cross_replay(

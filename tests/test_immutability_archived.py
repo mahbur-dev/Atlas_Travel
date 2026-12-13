@@ -13,6 +13,7 @@ import pytest
 from django.contrib.admin.sites import AdminSite
 from django.core.exceptions import ValidationError
 from django.test import RequestFactory
+from django.utils import timezone
 
 from apps.accounts.models import User
 from apps.agencies.models import Supplier
@@ -222,8 +223,8 @@ def archived_with_children(destination, hotel, room_type):
     with connection.cursor() as cursor:
         cursor.execute(
             "UPDATE packages_packageversion SET status = 'PUBLISHED', "
-            "published_at = NOW(6) WHERE id = %s",
-            [version.pk],
+            "published_at = %s WHERE id = %s",
+            [timezone.now(), version.pk],
         )
     version.refresh_from_db()
     assert version.status == VersionStatus.PUBLISHED

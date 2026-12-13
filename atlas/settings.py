@@ -135,29 +135,66 @@ TEMPLATES = [
 ]
 
 # ---------------------------------------------------------------------------
-# Database — MySQL 8.0 / InnoDB
+# Database — SQLite now, MySQL 8.0 when the deployment moves
 # ---------------------------------------------------------------------------
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.mysql",
-        "NAME": os.environ.get("MYSQL_DATABASE", "atlas"),
-        "USER": os.environ.get("MYSQL_USER", "atlas"),
-        "PASSWORD": os.environ.get("MYSQL_PASSWORD", "atlas_local_dev"),
-        "HOST": os.environ.get("MYSQL_HOST", "127.0.0.1"),
-        "PORT": os.environ.get("MYSQL_PORT", "3306"),
-        "OPTIONS": {
-            "charset": "utf8mb4",
-            "init_command": "SET sql_mode='STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'",
-            "isolation_level": "read committed",
-        },
-        "CONN_MAX_AGE": 60,
-        "TEST": {
-            "NAME": os.environ.get("MYSQL_TEST_DATABASE", "atlas_test"),
-            "CHARSET": "utf8mb4",
-            "COLLATION": "utf8mb4_0900_ai_ci",
-        },
+#: ``sqlite`` is the engine of the cPanel deployment. ``mysql`` is kept for the
+#: future move; every application query goes through the ORM, so the engine is a
+#: deployment choice and not an application one. Never add a second settings
+#: module for this: the switch below is the whole difference.
+DB_ENGINE = os.environ.get("DJANGO_DB_ENGINE", "sqlite").strip().lower()
+
+if DB_ENGINE == "sqlite":
+    # The database file lives outside the document root. On cPanel the
+    # application root is already outside ``public_html``; DJANGO_DB_PATH makes
+    # that explicit and lets the operator put the file on persistent storage.
+    DB_PATH = Path(
+        os.environ.get("DJANGO_DB_PATH", str(BASE_DIR / "db.sqlite3"))
+    ).expanduser()
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": DB_PATH,
+            "OPTIONS": {
+                # Wait for a competing writer instead of failing at once.
+                "timeout": int(os.environ.get("SQLITE_BUSY_TIMEOUT", "30")),
+                # Take the write lock at BEGIN: fewer "database is locked"
+                # upgrades under Passenger's threads.
+                "transaction_mode": "IMMEDIATE",
+                # WAL survives on the file, so the pragma is cheap to repeat.
+                "init_command": (
+                    "PRAGMA journal_mode=WAL;"
+                    "PRAGMA synchronous=FULL;"
+                    "PRAGMA foreign_keys=ON;"
+                    "PRAGMA busy_timeout=30000;"
+                ),
+            },
+            "CONN_MAX_AGE": 60,
+        }
     }
-}
+elif DB_ENGINE == "mysql":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": os.environ.get("MYSQL_DATABASE", "atlas"),
+            "USER": os.environ.get("MYSQL_USER", "atlas"),
+            "PASSWORD": os.environ.get("MYSQL_PASSWORD", "atlas_local_dev"),
+            "HOST": os.environ.get("MYSQL_HOST", "127.0.0.1"),
+            "PORT": os.environ.get("MYSQL_PORT", "3306"),
+            "OPTIONS": {
+                "charset": "utf8mb4",
+                "init_command": "SET sql_mode='STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'",
+                "isolation_level": "read committed",
+            },
+            "CONN_MAX_AGE": 60,
+            "TEST": {
+                "NAME": os.environ.get("MYSQL_TEST_DATABASE", "atlas_test"),
+                "CHARSET": "utf8mb4",
+                "COLLATION": "utf8mb4_0900_ai_ci",
+            },
+        }
+    }
+else:
+    raise ImproperlyConfigured("DJANGO_DB_ENGINE must be one of: sqlite, mysql.")
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # ---------------------------------------------------------------------------
@@ -261,9 +298,13 @@ ATLAS_MAX_DOCUMENT_BYTES = int(os.environ.get("ATLAS_MAX_DOCUMENT_BYTES", 8 * 10
 # Cache, Redis and Celery
 # ---------------------------------------------------------------------------
 REDIS_URL = os.environ.get("REDIS_URL", "redis://127.0.0.1:6379/0")
+#: A shared cPanel account usually has no Redis service. With no REDIS_URL the
+#: cache falls back to a file cache in the application directory (never the
+#: document root) and Celery runs its tasks inline instead of queueing them.
+#: Both choices are explicit and documented in docs/CPANEL_DEPLOYMENT.md.
 if IS_TEST:
     CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
-else:
+elif REDIS_URL:
     CACHES = {
         "default": {
             "BACKEND": "django.core.cache.backends.redis.RedisCache",
@@ -272,10 +313,25 @@ else:
             "TIMEOUT": 300,
         }
     }
+else:
+    CACHE_DIR = Path(
+        os.environ.get("ATLAS_CACHE_DIR", str(BASE_DIR / ".cache"))
+    ).expanduser()
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+            "LOCATION": str(CACHE_DIR),
+            "KEY_PREFIX": "atlas",
+            "TIMEOUT": 300,
+        }
+    }
 
 CELERY_BROKER_URL = os.environ.get("CELERY_BROKER_URL", "redis://127.0.0.1:6379/1")
 CELERY_RESULT_BACKEND = os.environ.get("CELERY_RESULT_BACKEND", "redis://127.0.0.1:6379/2")
-CELERY_TASK_ALWAYS_EAGER = env_bool("CELERY_TASK_ALWAYS_EAGER", IS_TEST)
+CELERY_TASK_ALWAYS_EAGER = env_bool(
+    "CELERY_TASK_ALWAYS_EAGER", IS_TEST or not REDIS_URL
+)
 CELERY_TASK_EAGER_PROPAGATES = True
 CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"
@@ -557,11 +613,35 @@ def _validate_production() -> None:
     if "*" in ALLOWED_HOSTS:
         raise ImproperlyConfigured("Wildcard DJANGO_ALLOWED_HOSTS is not allowed in production.")
 
-    db_password = os.environ.get("MYSQL_PASSWORD", "").strip()
-    if not db_password or db_password in KNOWN_DEV_DB_PASSWORDS:
-        raise ImproperlyConfigured(
-            "MYSQL_PASSWORD must be a non-development value in production."
-        )
+    if DB_ENGINE == "mysql":
+        db_password = os.environ.get("MYSQL_PASSWORD", "").strip()
+        if not db_password or db_password in KNOWN_DEV_DB_PASSWORDS:
+            raise ImproperlyConfigured(
+                "MYSQL_PASSWORD must be a non-development value in production."
+            )
+    else:
+        # The SQLite file must be named explicitly and must not sit under a
+        # public directory, where the web server would serve it as a download.
+        raw_path = os.environ.get("DJANGO_DB_PATH", "").strip()
+        if not raw_path:
+            raise ImproperlyConfigured(
+                "DJANGO_DB_PATH must be set explicitly in production (SQLite engine)."
+            )
+        resolved = Path(raw_path).expanduser().resolve()
+        public_parts = {"public_html", "public", "www", "htdocs", "static", "media"}
+        public_roots = [Path(p).resolve() for p in (STATIC_ROOT, MEDIA_ROOT, PRIVATE_MEDIA_ROOT)]
+        if any(part in public_parts for part in resolved.parts):
+            raise ImproperlyConfigured(
+                "DJANGO_DB_PATH must not be under a publicly served directory."
+            )
+        if any(resolved == root or root in resolved.parents for root in public_roots):
+            raise ImproperlyConfigured(
+                "DJANGO_DB_PATH must not be inside static or media storage."
+            )
+        if not resolved.parent.is_dir():
+            raise ImproperlyConfigured(
+                "DJANGO_DB_PATH must point into an existing directory."
+            )
 
     if not CSRF_TRUSTED_ORIGINS:
         raise ImproperlyConfigured(

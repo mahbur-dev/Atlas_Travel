@@ -215,6 +215,7 @@ def test_a_prepaid_agency_never_draws_credit(credit_agency, customer, inventory,
 # ---------------------------------------------------------------------------
 # Concurrency
 # ---------------------------------------------------------------------------
+@pytest.mark.mysql_only
 @pytest.mark.slow
 @pytest.mark.django_db(transaction=True)
 def test_two_concurrent_bookings_cannot_both_pass_the_limit(
@@ -774,6 +775,7 @@ def test_a_stale_agency_cannot_bypass_a_new_lower_limit(
     assert Booking.objects.filter(agency=credit_agency).count() == 0
 
 
+@pytest.mark.mysql_only
 @pytest.mark.slow
 @pytest.mark.django_db(transaction=True)
 def test_a_limit_change_cannot_race_a_booking_into_an_over_limit_state(
@@ -826,6 +828,7 @@ def test_a_limit_change_cannot_race_a_booking_into_an_over_limit_state(
     assert Booking.objects.filter(agency=credit_agency).count() == 1
 
 
+@pytest.mark.mysql_only
 @pytest.mark.slow
 @pytest.mark.django_db(transaction=True)
 def test_concurrent_limit_changes_serialise_and_chain_the_audit(credit_agency):
@@ -918,6 +921,7 @@ def test_manual_entries_hold_and_reversal_require_a_platform_administrator(
     assert CreditLedgerEntry.objects.filter(reverses=charge).count() == 0
 
 
+@pytest.mark.mysql_only
 @pytest.mark.slow
 @pytest.mark.django_db(transaction=True)
 def test_only_one_concurrent_reversal_posts(credit_agency, finance):
