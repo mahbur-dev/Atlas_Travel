@@ -1,0 +1,1045 @@
+{
+  "hero": [
+    {
+      "width": 360,
+      "height": 800,
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "",
+      "boxes": {
+        "airport": {
+          "x": 0,
+          "y": 249,
+          "w": 180,
+          "h": 190
+        },
+        "map": {
+          "x": 180,
+          "y": 249,
+          "w": 180,
+          "h": 190
+        },
+        "overlay": {
+          "x": 16,
+          "y": 359,
+          "w": 328,
+          "h": 346
+        }
+      },
+      "controls": [
+        {
+          "tag": "INPUT",
+          "name": "q",
+          "type": "",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "check_in",
+          "type": "date",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "check_out",
+          "type": "date",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "adults",
+          "type": "number",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "children",
+          "type": "number",
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "",
+          "type": "submit",
+          "text": "Search hotels"
+        }
+      ],
+      "side_by_side": true,
+      "reduced_animation": "none",
+      "console": [],
+      "failed": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "",
+      "boxes": {
+        "airport": {
+          "x": 0,
+          "y": 249,
+          "w": 195,
+          "h": 190
+        },
+        "map": {
+          "x": 195,
+          "y": 249,
+          "w": 195,
+          "h": 190
+        },
+        "overlay": {
+          "x": 16,
+          "y": 359,
+          "w": 358,
+          "h": 346
+        }
+      },
+      "controls": [
+        {
+          "tag": "INPUT",
+          "name": "q",
+          "type": "",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "check_in",
+          "type": "date",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "check_out",
+          "type": "date",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "adults",
+          "type": "number",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "children",
+          "type": "number",
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "",
+          "type": "submit",
+          "text": "Search hotels"
+        }
+      ],
+      "side_by_side": true,
+      "reduced_animation": "none",
+      "console": [],
+      "failed": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "",
+      "boxes": {
+        "airport": {
+          "x": 0,
+          "y": 249,
+          "w": 215,
+          "h": 190
+        },
+        "map": {
+          "x": 215,
+          "y": 249,
+          "w": 215,
+          "h": 190
+        },
+        "overlay": {
+          "x": 16,
+          "y": 359,
+          "w": 398,
+          "h": 346
+        }
+      },
+      "controls": [
+        {
+          "tag": "INPUT",
+          "name": "q",
+          "type": "",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "check_in",
+          "type": "date",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "check_out",
+          "type": "date",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "adults",
+          "type": "number",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "children",
+          "type": "number",
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "",
+          "type": "submit",
+          "text": "Search hotels"
+        }
+      ],
+      "side_by_side": true,
+      "reduced_animation": "none",
+      "console": [],
+      "failed": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "",
+      "boxes": {
+        "airport": {
+          "x": 0,
+          "y": 196,
+          "w": 384,
+          "h": 560
+        },
+        "map": {
+          "x": 384,
+          "y": 196,
+          "w": 384,
+          "h": 560
+        },
+        "overlay": {
+          "x": 124,
+          "y": 298,
+          "w": 520,
+          "h": 357
+        }
+      },
+      "controls": [
+        {
+          "tag": "INPUT",
+          "name": "q",
+          "type": "",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "check_in",
+          "type": "date",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "check_out",
+          "type": "date",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "adults",
+          "type": "number",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "children",
+          "type": "number",
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "",
+          "type": "submit",
+          "text": "Search hotels"
+        }
+      ],
+      "side_by_side": true,
+      "reduced_animation": "none",
+      "console": [],
+      "failed": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "",
+      "boxes": {
+        "airport": {
+          "x": 0,
+          "y": 178,
+          "w": 532,
+          "h": 720
+        },
+        "map": {
+          "x": 492,
+          "y": 178,
+          "w": 532,
+          "h": 720
+        },
+        "overlay": {
+          "x": 252,
+          "y": 355,
+          "w": 520,
+          "h": 366
+        }
+      },
+      "controls": [
+        {
+          "tag": "INPUT",
+          "name": "q",
+          "type": "",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "check_in",
+          "type": "date",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "check_out",
+          "type": "date",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "adults",
+          "type": "number",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "children",
+          "type": "number",
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "",
+          "type": "submit",
+          "text": "Search hotels"
+        }
+      ],
+      "side_by_side": true,
+      "reduced_animation": "none",
+      "console": [],
+      "failed": []
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "",
+      "boxes": {
+        "airport": {
+          "x": 0,
+          "y": 193,
+          "w": 666,
+          "h": 720
+        },
+        "map": {
+          "x": 614,
+          "y": 193,
+          "w": 666,
+          "h": 720
+        },
+        "overlay": {
+          "x": 380,
+          "y": 363,
+          "w": 520,
+          "h": 379
+        }
+      },
+      "controls": [
+        {
+          "tag": "INPUT",
+          "name": "q",
+          "type": "",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "check_in",
+          "type": "date",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "check_out",
+          "type": "date",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "adults",
+          "type": "number",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "children",
+          "type": "number",
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "",
+          "type": "submit",
+          "text": "Search hotels"
+        }
+      ],
+      "side_by_side": true,
+      "reduced_animation": "none",
+      "console": [],
+      "failed": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "",
+      "boxes": {
+        "airport": {
+          "x": 0,
+          "y": 193,
+          "w": 749,
+          "h": 720
+        },
+        "map": {
+          "x": 691,
+          "y": 193,
+          "w": 749,
+          "h": 720
+        },
+        "overlay": {
+          "x": 460,
+          "y": 362,
+          "w": 520,
+          "h": 381
+        }
+      },
+      "controls": [
+        {
+          "tag": "INPUT",
+          "name": "q",
+          "type": "",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "check_in",
+          "type": "date",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "check_out",
+          "type": "date",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "adults",
+          "type": "number",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "children",
+          "type": "number",
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "",
+          "type": "submit",
+          "text": "Search hotels"
+        }
+      ],
+      "side_by_side": true,
+      "reduced_animation": "none",
+      "console": [],
+      "failed": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "",
+      "boxes": {
+        "airport": {
+          "x": 0,
+          "y": 193,
+          "w": 998,
+          "h": 720
+        },
+        "map": {
+          "x": 922,
+          "y": 193,
+          "w": 998,
+          "h": 720
+        },
+        "overlay": {
+          "x": 700,
+          "y": 362,
+          "w": 520,
+          "h": 381
+        }
+      },
+      "controls": [
+        {
+          "tag": "INPUT",
+          "name": "q",
+          "type": "",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "check_in",
+          "type": "date",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "check_out",
+          "type": "date",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "adults",
+          "type": "number",
+          "text": ""
+        },
+        {
+          "tag": "INPUT",
+          "name": "children",
+          "type": "number",
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "name": "",
+          "type": "submit",
+          "text": "Search hotels"
+        }
+      ],
+      "side_by_side": true,
+      "reduced_animation": "none",
+      "console": [],
+      "failed": []
+    }
+  ],
+  "pages": [
+    {
+      "path": "/en/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "",
+      "title": "Travel packages, destinations and custom itineraries \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/destinations/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/destinations/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Destinations we know by heart",
+      "title": "Destinations \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/destinations/bangkok/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/destinations/bangkok/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Bangkok",
+      "title": "Bangkok travel guide \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/hotels/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/hotels/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Hotels, verified by people who slept there",
+      "title": "Hotels \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/hotels/ocean-crest-resort/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/hotels/ocean-crest-resort/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Ocean Crest Resort",
+      "title": "Ocean Crest Resort \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/packages/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/packages/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Packages with the details already worked out",
+      "title": "Travel packages \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/packages/bangkok-ayutthaya-five-days/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/packages/bangkok-ayutthaya-five-days/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Bangkok & Ayutthaya in Five Days",
+      "title": "Bangkok & Ayutthaya in Five Days \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/search/?q=bangkok",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/search/?q=bangkok",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Search destinations, packages and hotels",
+      "title": "Search \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/guides/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/guides/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Travel guides for real trips",
+      "title": "Travel guides \u2014 destination guides, tips and experiences \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/accounts/login/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/accounts/login/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Welcome back",
+      "title": "Sign in \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/accounts/signup/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/accounts/signup/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Create your account",
+      "title": "Create account \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/quotes/request/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/quotes/request/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Tell us the trip. We'll price it properly.",
+      "title": "Request a quote \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "",
+      "title": "Travel packages, destinations and custom itineraries \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/destinations/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/destinations/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Destinations we know by heart",
+      "title": "Destinations \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/destinations/bangkok/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/destinations/bangkok/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Bangkok",
+      "title": "Bangkok travel guide \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/hotels/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/hotels/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Hotels, verified by people who slept there",
+      "title": "Hotels \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/hotels/ocean-crest-resort/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/hotels/ocean-crest-resort/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Ocean Crest Resort",
+      "title": "Ocean Crest Resort \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/packages/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/packages/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Packages with the details already worked out",
+      "title": "Travel packages \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/packages/bangkok-ayutthaya-five-days/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/packages/bangkok-ayutthaya-five-days/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Bangkok & Ayutthaya in Five Days",
+      "title": "Bangkok & Ayutthaya in Five Days \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/search/?q=bangkok",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/search/?q=bangkok",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Search destinations, packages and hotels",
+      "title": "Search \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/guides/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/guides/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Travel guides for real trips",
+      "title": "Travel guides \u2014 destination guides, tips and experiences \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/accounts/login/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/accounts/login/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Welcome back",
+      "title": "Sign in \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/accounts/signup/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/accounts/signup/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Create your account",
+      "title": "Create account \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/quotes/request/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/quotes/request/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Tell us the trip. We'll price it properly.",
+      "title": "Request a quote \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/dashboard/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/dashboard/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Welcome back, Rafi",
+      "title": "Your account \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/booking/my/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/booking/my/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "My Trips",
+      "title": "My Trips \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/quotes/mine/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/quotes/mine/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "My Enquiries",
+      "title": "My Enquiries \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/accounts/settings/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/accounts/settings/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Account Settings",
+      "title": "Account Settings \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/accounts/profile/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/accounts/profile/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Your profile",
+      "title": "Your profile \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/notifications/inbox/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/notifications/inbox/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Notifications",
+      "title": "Notifications \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/notifications/preferences/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/notifications/preferences/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Notification preferences",
+      "title": "Notification preferences \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/dashboard/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/dashboard/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Welcome back, Rafi",
+      "title": "Your account \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/booking/my/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/booking/my/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "My Trips",
+      "title": "My Trips \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/quotes/mine/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/quotes/mine/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "My Enquiries",
+      "title": "My Enquiries \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/accounts/settings/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/accounts/settings/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Account Settings",
+      "title": "Account Settings \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/accounts/profile/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/accounts/profile/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Your profile",
+      "title": "Your profile \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/notifications/inbox/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/notifications/inbox/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Notifications",
+      "title": "Notifications \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/notifications/preferences/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/notifications/preferences/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Notification preferences",
+      "title": "Notification preferences \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/agency/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/accounts/mfa/setup/?next=/en/agency/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Set up two-factor authentication",
+      "title": "Set up two-factor authentication \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/dashboard/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/accounts/mfa/setup/?next=/en/dashboard/",
+      "overflow": 0,
+      "imgs": [],
+      "h1": "Set up two-factor authentication",
+      "title": "Set up two-factor authentication \u00b7 Travel, planned properly",
+      "console": [],
+      "failed": []
+    }
+  ],
+  "flows": [
+    {
+      "name": "hero_search",
+      "url": "http://127.0.0.1:8011/en/hotels/?q=Bangkok&check_in=2026-12-20&check_out=2026-12-22&adults=2&children=0",
+      "has_hotels": true,
+      "has_q": true,
+      "has_dates": true,
+      "console": [],
+      "failed": []
+    },
+    {
+      "name": "customer_login_1440",
+      "ok": true,
+      "url": "http://127.0.0.1:8011/en/dashboard/"
+    },
+    {
+      "name": "customer_login_390",
+      "ok": true,
+      "url": "http://127.0.0.1:8011/en/dashboard/"
+    },
+    {
+      "name": "agency_login",
+      "ok": true,
+      "url": "http://127.0.0.1:8011/en/accounts/mfa/setup/?next=/en/dashboard/"
+    },
+    {
+      "name": "admin_login",
+      "error": "Page.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"input[name=username]\")\n",
+      "url": "http://127.0.0.1:8011/en/admin/login/"
+    }
+  ]
+}

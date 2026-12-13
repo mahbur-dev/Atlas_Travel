@@ -4,65 +4,60 @@
 {% block title %}{% trans "Travel packages, destinations and custom itineraries" %}{% endblock %}
 
 {% block content %}
-<section class="atlas-hero" aria-label="{% trans 'Atlas travel search' %}">
-  <div class="container">
-    <div class="atlas-hero-inner">
-      <div class="atlas-hero-copy">
-        <span class="atlas-kicker">{% trans "Atlas Travel Marketplace" %}</span>
-        <h1>{% trans "Travel, planned properly" %}</h1>
-        <p class="atlas-lede">{% trans "Curated packages across Bangladesh and beyond, with day-by-day itineraries, real departure dates and prices you can read before you commit." %}</p>
+<section class="atlas-hero atlas-hero-premium" aria-label="{% trans 'Atlas travel search' %}">
+  {% include "core/_hero_bg.html" %}
 
-        <form class="atlas-search mt-4" method="get" action="{% url 'packages:list' %}" aria-label="{% trans 'Package search' %}">
-          <div class="atlas-search-row">
-            <div class="atlas-search-cell">
-              <label for="home-destination">{% trans "Where to?" %}</label>
-              <input class="form-control" id="home-destination" name="q" placeholder="{% trans 'Cox’s Bazar, Bangkok, 5 days…' %}">
-            </div>
-            <div class="atlas-search-cell">
-              <label for="home-dest">{% trans "Destination" %}</label>
-              <select class="form-select" id="home-dest" name="destination">
-                <option value="">{% trans "Anywhere" %}</option>
-                {% for d in form_destinations %}
-                  <option value="{{ d.slug }}">{{ d.display_name }}</option>
-                {% endfor %}
-              </select>
-            </div>
-            <div class="atlas-search-cell">
-              <label for="home-duration">{% trans "Length" %}</label>
-              <select class="form-select" id="home-duration" name="duration">
-                <option value="">{% trans "Any" %}</option>
-                <option value="short">1–4 {% trans "days" %}</option>
-                <option value="medium">5–8 {% trans "days" %}</option>
-                <option value="long">9+ {% trans "days" %}</option>
-              </select>
-            </div>
-            <button class="btn btn-atlas-primary" type="submit">{% trans "Find packages" %}</button>
-          </div>
-        </form>
-
-        {% if form_destinations %}
-        <div class="atlas-quickroutes">
-          <span class="label">{% trans "Popular" %}</span>
-          {% for d in form_destinations|slice:":5" %}
-            <a href="{{ d.get_absolute_url }}">{{ d.display_name }}</a>
-          {% endfor %}
+  <!-- Foreground: centered search panel -->
+  <div class="atlas-hero-overlay">
+    <form class="atlas-search atlas-hero-search" method="get" action="{% url 'hotels:list' %}" aria-label="{% trans 'Hotel search' %}">
+      <div class="row g-2">
+        <div class="col-12">
+          <label class="form-label" for="home-destination">{% trans "Destination" %}</label>
+          <input class="form-control" id="home-destination" name="q" placeholder="{% trans 'Cox’s Bazar, Bangkok, Dubai…' %}">
         </div>
-        {% endif %}
+        <div class="col-6">
+          <label class="form-label" for="home-checkin">{% trans "Check-in" %}</label>
+          <input class="form-control" type="date" id="home-checkin" name="check_in" data-check-in>
+        </div>
+        <div class="col-6">
+          <label class="form-label" for="home-checkout">{% trans "Check-out" %}</label>
+          <input class="form-control" type="date" id="home-checkout" name="check_out" data-check-out>
+        </div>
+        <div class="col-6">
+          <label class="form-label" for="home-adults">{% trans "Adults" %}</label>
+          <input class="form-control" type="number" id="home-adults" name="adults" value="2" min="1" max="12">
+        </div>
+        <div class="col-6">
+          <label class="form-label" for="home-children">{% trans "Children" %}</label>
+          <input class="form-control" type="number" id="home-children" name="children" value="0" min="0" max="8">
+        </div>
+        <div class="col-12 d-grid mt-2">
+          <button class="btn btn-atlas-primary" type="submit">{% trans "Search hotels" %}</button>
+        </div>
       </div>
-
-      {% if featured_destinations %}
-        {% with cover=featured_destinations.0 %}
-        <figure class="atlas-hero-cover m-0">
-          {% include "partials/_plate.html" with image=cover.hero_image alt=cover.display_hero_alt kicker=cover.country.display_name title=cover.display_name %}
-          <figcaption>
-            <a class="text-reset text-decoration-none" href="{{ cover.get_absolute_url }}">{{ cover.display_name }}</a>
-            {% if cover.best_season %} · {{ cover.best_season }}{% endif %}
-          </figcaption>
-        </figure>
-        {% endwith %}
-      {% endif %}
-    </div>
+    </form>
   </div>
+
+  <!-- Mobile country legend (compact, ensures all 12 names readable) -->
+  <div class="atlas-hero-country-legend" aria-label="{% trans 'Country destinations' %}">
+    <span class="legend-title">{% trans "Routes from Bangladesh to" %}</span>
+    <ul>
+      <li>Bangladesh</li>
+      <li>India</li>
+      <li>Nepal</li>
+      <li>Bhutan</li>
+      <li>Pakistan</li>
+      <li>China</li>
+      <li>Malaysia</li>
+      <li>Singapore</li>
+      <li>Thailand</li>
+      <li>UAE</li>
+      <li>Saudi Arabia</li>
+      <li>United Kingdom</li>
+    </ul>
+  </div>
+
+  <p class="atlas-hero-illustrative">{% trans "Illustrative routes only — not live flight schedules" %}</p>
 </section>
 
 {% if featured_destinations %}

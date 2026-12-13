@@ -1,0 +1,152 @@
+{
+  "pages": [
+    {
+      "path": "/en/agency/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/agency/",
+      "overflow": 0,
+      "imgs": 0,
+      "h1": "Dhaka Travel Partners",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/agency/bookings/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/agency/bookings/",
+      "overflow": 0,
+      "imgs": 0,
+      "h1": "Agency bookings",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/agency/statement/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/agency/statement/",
+      "overflow": 0,
+      "imgs": 0,
+      "h1": "Statement",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/agency/kyc/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/agency/kyc/",
+      "overflow": 0,
+      "imgs": 0,
+      "h1": "Identity and company verification",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/dashboard/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/agency/",
+      "overflow": 0,
+      "imgs": 0,
+      "h1": "Dhaka Travel Partners",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/admin/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/admin/",
+      "overflow": 0,
+      "imgs": 0,
+      "h1": "",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/admin/packages/package/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/admin/packages/package/",
+      "overflow": 0,
+      "imgs": 0,
+      "h1": "",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/admin/bookings/booking/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/admin/bookings/booking/",
+      "overflow": 0,
+      "imgs": 0,
+      "h1": "",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/admin/hotels/hotel/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/admin/hotels/hotel/",
+      "overflow": 0,
+      "imgs": 0,
+      "h1": "",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/admin/destinations/destination/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/admin/destinations/destination/",
+      "overflow": 0,
+      "imgs": 0,
+      "h1": "",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/admin/accounts/user/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/admin/accounts/user/",
+      "overflow": 0,
+      "imgs": 0,
+      "h1": "",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/admin/pricing/pricebook/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/admin/pricing/pricebook/",
+      "overflow": 0,
+      "imgs": 0,
+      "h1": "",
+      "console": [],
+      "failed": []
+    },
+    {
+      "path": "/en/dashboard/staff/",
+      "status": 200,
+      "url": "http://127.0.0.1:8011/en/dashboard/staff/",
+      "overflow": 0,
+      "imgs": 0,
+      "h1": "Today at a glance",
+      "console": [],
+      "failed": []
+    }
+  ],
+  "flows": [
+    {
+      "name": "agency_login_after_password",
+      "url": "http://127.0.0.1:8011/en/accounts/mfa/verify/?next=/en/dashboard/"
+    },
+    {
+      "name": "agency_after_mfa",
+      "url": "http://127.0.0.1:8011/en/agency/"
+    },
+    {
+      "name": "admin_login_after_password",
+      "url": "http://127.0.0.1:8011/en/accounts/mfa/verify/?next=/en/dashboard/"
+    },
+    {
+      "name": "admin_after_mfa",
+      "url": "http://127.0.0.1:8011/en/dashboard/staff/"
+    }
+  ]
+}
