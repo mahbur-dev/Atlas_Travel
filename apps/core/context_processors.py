@@ -21,7 +21,7 @@ def atlas_context(request):
             "version": settings.ATLAS.get("VERSION", "1.0.0"),
             "currency": SiteSetting.get("DEFAULT_CURRENCY", "BDT"),
             "gateway": SiteSetting.get("PAYMENT_GATEWAY", "sandbox"),
-            "support_email": "support@atlas.local",
+            "support_email": settings.ATLAS.get("SUPPORT_EMAIL", "support@atlas.local"),
             # Empty until the owner supplies approved legal documents.
             "terms_url": settings.ATLAS.get("TERMS_URL", ""),
             "privacy_url": settings.ATLAS.get("PRIVACY_URL", ""),

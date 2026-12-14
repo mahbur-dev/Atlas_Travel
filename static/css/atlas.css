@@ -539,7 +539,7 @@ html[lang="bn"] .atlas-nav .nav-link { letter-spacing: 0; text-transform: none; 
 @media (max-width: 767.98px) {
   .atlas-header-inner { flex-wrap: wrap; row-gap: .5rem; }
   .atlas-brand { font-size: 1.2rem; }
-  .atlas-header-inner > div:last-child { width: 100%; justify-content: space-between; }
+  .atlas-header-inner > div:last-child { width: auto; justify-content: space-between; }
   .atlas-hero-cover { min-height: 250px; }
 }
 

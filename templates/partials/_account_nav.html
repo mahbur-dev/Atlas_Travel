@@ -1,0 +1,10 @@
+{% load i18n %}{% with ns=request.resolver_match.namespace name=request.resolver_match.url_name %}
+<nav class="atlas-account-nav mb-4" aria-label="{% trans 'Account navigation' %}">
+  <a href="{% url 'core:dashboard' %}"{% if name == 'dashboard' %} class="active" aria-current="page"{% endif %}>{% trans "Dashboard" %}</a>
+  <a href="{% url 'bookings:my_bookings' %}"{% if name == 'my_bookings' %} class="active" aria-current="page"{% endif %}>{% trans "My Trips" %}</a>
+  <a href="{% url 'quotes:my_quotes' %}"{% if name == 'my_quotes' %} class="active" aria-current="page"{% endif %}>{% trans "My Enquiries" %}</a>
+  <a href="{% url 'notifications:inbox' %}"{% if ns == 'notifications' and name == 'inbox' %} class="active" aria-current="page"{% endif %}>{% trans "Notifications" %}</a>
+  <a href="{% url 'accounts:profile' %}"{% if name == 'profile' %} class="active" aria-current="page"{% endif %}>{% trans "Profile" %}</a>
+  <a href="{% url 'accounts:settings' %}"{% if name == 'settings' %} class="active" aria-current="page"{% endif %}>{% trans "Settings" %}</a>
+</nav>
+{% endwith %}

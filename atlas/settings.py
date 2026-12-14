@@ -10,6 +10,7 @@ settings packages. That keeps the deployment surface auditable in one place.
 from __future__ import annotations
 
 import os
+import sys
 from decimal import Decimal
 from pathlib import Path
 
@@ -31,7 +32,11 @@ def env_list(name: str, default: str = "") -> list[str]:
 
 
 DJANGO_ENV = os.environ.get("DJANGO_ENV", "dev").strip().lower()
-IS_TEST = DJANGO_ENV == "test"
+#: The suite always runs with the test configuration, even when the operator
+#: forgets ``DJANGO_ENV=test``. Without this, a development run uses the file
+#: cache, and throttle counters survive in ``.cache/`` from one test process to
+#: the next: API tests then fail with 429 depending on what ran before them.
+IS_TEST = DJANGO_ENV == "test" or "pytest" in sys.modules
 IS_DEV = DJANGO_ENV == "dev"
 IS_PROD = DJANGO_ENV == "prod"
 if DJANGO_ENV not in {"dev", "test", "prod"}:
@@ -522,6 +527,7 @@ LOGGING = {
 # ---------------------------------------------------------------------------
 ATLAS = {
     "BRAND": os.environ.get("ATLAS_BRAND", "Atlas Travel Marketplace"),
+    "SUPPORT_EMAIL": os.environ.get("ATLAS_SUPPORT_EMAIL", "support@atlas.local"),
     "DEFAULT_CURRENCY": os.environ.get("DEFAULT_CURRENCY", "BDT"),
     "FX_SOURCE_DEFAULT": "MANUAL",
     "CHECKOUT_HOLD_MINUTES": int(os.environ.get("CHECKOUT_HOLD_MINUTES", "20")),

@@ -397,3 +397,76 @@ def content_audit(request):
         "seo_jsonld": "",
     }
     return render(request, "core/content_audit.html", context)
+
+
+# -- Public marketing pages -------------------------------------------------
+def about(request):
+    """About Atlas. Only verified, repository-backed facts are shown."""
+    from django.utils.translation import gettext as __
+
+    context = {
+        "seo_title": __("About Atlas"),
+        "seo_description": __(
+            "Atlas is a Bangladesh-based travel marketplace for packages, hotel "
+            "stays and custom itineraries, with instant booking and written quotes."
+        ),
+        "seo_jsonld": jsonld(organisation()),
+        "owner_input_required": [
+            __("Registered company name, registration number and address"),
+            __("Founding year, team size and office locations"),
+            __("Trade licences, IATA/ATAB membership numbers and insurance details"),
+            __("Approved brand story, photography and press assets"),
+        ],
+    }
+    return render(request, "core/about.html", context)
+
+
+def contact(request):
+    """Contact page. The form really sends mail through Django's email backend."""
+    from django.contrib import messages
+    from django.core.mail import send_mail
+    from django.utils.translation import gettext as __
+
+    from apps.core.forms import ContactForm
+
+    form = ContactForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        subject = __("Website enquiry: %(subject)s") % {"subject": form.cleaned_data["subject"]}
+        body = "\n".join([
+            __("Name") + f": {form.cleaned_data['name']}",
+            __("Email") + f": {form.cleaned_data['email']}",
+            __("Phone") + f": {form.cleaned_data.get('phone') or '—'}",
+            "",
+            form.cleaned_data["message"],
+            "",
+            __("Sent from the Atlas contact form."),
+        ])
+        try:
+            send_mail(
+                subject,
+                body,
+                settings.DEFAULT_FROM_EMAIL,
+                [settings.ATLAS.get("SUPPORT_EMAIL", settings.DEFAULT_FROM_EMAIL)],
+                fail_silently=False,
+            )
+        except Exception:  # noqa: BLE001 - report, never pretend success
+            logger.exception("Contact form delivery failed")
+            messages.error(
+                request,
+                __("We could not send your message right now. Please email us directly."),
+            )
+        else:
+            messages.success(
+                request,
+                __("Thank you. Your message has been sent and our team will reply by email."),
+            )
+            return redirect("core:contact")
+
+    context = {
+        "form": form,
+        "seo_title": __("Contact Atlas"),
+        "seo_description": __(
+            "Contact Atlas about packages, hotel stays, custom itineraries or an existing booking."
+        ),
+    }
+    return render(request, "core/contact.html", context)

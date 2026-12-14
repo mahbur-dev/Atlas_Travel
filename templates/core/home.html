@@ -60,6 +60,34 @@
   <p class="atlas-hero-illustrative">{% trans "Illustrative routes only — not live flight schedules" %}</p>
 </section>
 
+<section class="atlas-section atlas-section--tight">
+  <div class="container">
+    <div class="atlas-trust-grid">
+      <div class="atlas-trust">
+        <span class="atlas-trust-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <h3>{% trans "Transparent pricing" %}</h3>
+        <p>{% trans "Prices come from stored package components, with tax, fees and discounts itemised before you pay." %}</p>
+      </div>
+      <div class="atlas-trust">
+        <span class="atlas-trust-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>{% trans "Real availability" %}</h3>
+        <p>{% trans "Each departure lists real dates and capacity from admin-published inventory, so seats are not oversold." %}</p>
+      </div>
+      <div class="atlas-trust">
+        <span class="atlas-trust-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v10H8l-4 4V6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <h3>{% trans "People, not chatbots" %}</h3>
+        <p>{% trans "Custom itineraries get a written quote with a validity date, and a person reviews every cancellation." %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 {% if featured_destinations %}
 <section class="atlas-section">
   <div class="container">
@@ -107,6 +135,10 @@
             </span>
           </a>
         {% endfor %}
+    <a class="atlas-promo" href="{% url 'destinations:list' %}">
+      <img src="{% static 'img/travel/hills.webp' %}" alt="" loading="lazy" width="1200" height="900">
+      <span>{% trans "All destinations" %}<small>{% trans "Browse every country and city we cover" %}</small></span>
+    </a>
       </div>
     </div>
   </div>
@@ -150,56 +182,32 @@
 </section>
 {% endif %}
 
-{% if featured_guides %}
 <section class="atlas-section">
   <div class="container">
     <div class="atlas-section-head">
       <div>
-        <span class="atlas-kicker">{% trans "Travel journal" %}</span>
-        <h2>{% trans "Featured travel guides" %}</h2>
+        <span class="atlas-kicker">{% trans "Travel inspiration" %}</span>
+        <h2>{% trans "Start with a feeling" %}</h2>
       </div>
-      <a class="atlas-link-more" href="{% url 'guides:list' %}">{% trans "All guides" %}</a>
+      <a class="atlas-link-more" href="{% url 'guides:list' %}">{% trans "Travel journal" %}</a>
     </div>
-    <div class="atlas-grid atlas-grid--3">
-      {% for guide in featured_guides %}
-        {% include "cms/partials/guide_card.html" with guide=guide %}
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<section class="atlas-section atlas-section--ink">
-  <div class="container">
-    <div class="atlas-split">
-      <div>
-        <span class="atlas-kicker" style="color:#a8bfb2;">{% trans "Custom itinerary" %}</span>
-        <h2 style="font-size:var(--display-sm);">{% trans "Want a trip built around you?" %}</h2>
-        <p>{% trans "Tell us your dates, party and budget. A travel designer replies with a written, itemised quote — valid for seven days, with no card needed to ask." %}</p>
-      </div>
-      <div class="d-flex flex-wrap gap-3 justify-content-lg-end">
-        <a class="btn btn-outline-light" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a>
-        <a class="btn btn-atlas-primary" href="{% url 'packages:list' %}">{% trans "Browse packages" %}</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="atlas-section atlas-section--tight">
-  <div class="container">
-    <div class="atlas-colophon">
-      <div>
-        <h3>{% trans "Curated departures" %}</h3>
-        <p>{% trans "Every package lists real departure dates, capacity and per-party prices, so you know what is available before you book." %}</p>
-      </div>
-      <div>
-        <h3>{% trans "Transparent pricing" %}</h3>
-        <p>{% trans "Prices are calculated from stored components, with tax, fees and discounts itemised before you pay." %}</p>
-      </div>
-      <div>
-        <h3>{% trans "People, not chatbots" %}</h3>
-        <p>{% trans "Custom itineraries get a written quote with a validity date, and a human reviews every cancellation." %}</p>
-      </div>
+    <div class="atlas-editorial-strip">
+      <a class="atlas-editorial" href="{% url 'destinations:list' %}">
+        <img src="{% static 'img/travel/coast.webp' %}" alt="" loading="lazy" width="1200" height="900">
+        <span><small>{% trans "Coastal escapes" %}</small>{% trans "Slow days by the sea" %}</span>
+      </a>
+      <a class="atlas-editorial" href="{% url 'packages:list' %}">
+        <img src="{% static 'img/travel/city.webp' %}" alt="" loading="lazy" width="1200" height="900">
+        <span><small>{% trans "City breaks" %}</small>{% trans "Short trips, big streets" %}</span>
+      </a>
+      <a class="atlas-editorial" href="{% url 'guides:list' %}">
+        <img src="{% static 'img/travel/hills.webp' %}" alt="" loading="lazy" width="1200" height="900">
+        <span><small>{% trans "Hill and nature" %}</small>{% trans "Cool air, green views" %}</span>
+      </a>
+      <a class="atlas-editorial" href="{% url 'core:search' %}?q=heritage">
+        <img src="{% static 'img/travel/heritage.webp' %}" alt="" loading="lazy" width="1200" height="900">
+        <span><small>{% trans "Heritage trails" %}</small>{% trans "Stories in stone" %}</span>
+      </a>
     </div>
   </div>
 </section>
@@ -221,4 +229,74 @@
   </div>
 </section>
 {% endif %}
+
+{% if featured_guides %}
+<section class="atlas-section atlas-section--paper">
+  <div class="container">
+    <div class="atlas-section-head">
+      <div>
+        <span class="atlas-kicker">{% trans "Travel journal" %}</span>
+        <h2>{% trans "Featured travel guides" %}</h2>
+      </div>
+      <a class="atlas-link-more" href="{% url 'guides:list' %}">{% trans "All guides" %}</a>
+    </div>
+    <div class="atlas-grid atlas-grid--3">
+      {% for guide in featured_guides %}
+        {% include "cms/partials/guide_card.html" with guide=guide %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="atlas-section">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-4">
+        <span class="atlas-kicker">{% trans "Good to know" %}</span>
+        <h2>{% trans "Questions we get every week" %}</h2>
+        <p class="atlas-muted">{% trans "Still unsure? Our travel designers answer by email or phone during office hours." %}</p>
+        <a class="btn btn-atlas-secondary" href="{% url 'core:contact' %}">{% trans "Contact the team" %}</a>
+      </div>
+      <div class="col-lg-8">
+        <div class="atlas-faq">
+          <details open>
+            <summary>{% trans "What is the difference between Instant Booking and Request a Quote?" %}</summary>
+            <p>{% trans "Instant Booking confirms a seat on a published departure and takes you straight to payment. Request a Quote sends your dates and party to a travel designer, who replies with an itemised written quote. Nothing is charged for asking." %}</p>
+          </details>
+          <details>
+            <summary>{% trans "Can a departure marked ON_REQUEST be booked and paid online?" %}</summary>
+            <p>{% trans "No. ON_REQUEST departures are enquiry-only. They never start a payment and are confirmed by our team after they check availability with the supplier." %}</p>
+          </details>
+          <details>
+            <summary>{% trans "How is the price calculated?" %}</summary>
+            <p>{% trans "Each package price is built from stored cost components and published per party size. Tax, fees and any discount are shown as separate lines in your summary before you pay." %}</p>
+          </details>
+          <details>
+            <summary>{% trans "Are the payments on this site real?" %}</summary>
+            <p>{% trans "In this environment payments run in sandbox mode. The gateway simulates the result and no real money moves." %}</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="atlas-section atlas-section--tight">
+  <div class="container">
+    <div class="atlas-cta-band">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="atlas-kicker">{% trans "Custom itinerary" %}</span>
+          <h2>{% trans "Want a trip built around you?" %}</h2>
+          <p class="mb-0">{% trans "Tell us your dates, party and budget. A travel designer replies with a written, itemised quote — valid for seven days, with no card needed to ask." %}</p>
+        </div>
+        <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+          <a class="btn btn-light" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a>
+          <a class="btn btn-outline-light" href="{% url 'packages:list' %}">{% trans "Browse packages" %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 {% endblock %}

@@ -8,60 +8,117 @@
       <h1 class="h3 mb-1">{% trans "Identity and company verification" %}</h1>
       <p class="atlas-muted mb-0">{{ agency.name }} · {{ agency.code }}</p>
     </div>
-    <a class="btn btn-outline-secondary" href="{% url 'agencies:dashboard' %}">{% trans "Back to dashboard" %}</a>
+    <a class="btn btn-atlas-secondary" href="{% url 'agencies:dashboard' %}">{% trans "Back to dashboard" %}</a>
   </div>
 
-  <div class="atlas-card mb-4"><div class="atlas-card-body">
-    <p class="atlas-eyebrow mb-1">{% trans "Current status" %}</p>
-    {% if submission %}
-      <p class="mb-1"><span class="atlas-chip {% if submission.status == 'APPROVED' %}atlas-chip-ok{% elif submission.status == 'REJECTED' %}atlas-chip-danger{% else %}atlas-chip-warn{% endif %}">{{ submission.get_status_display }}</span></p>
-      <p class="small atlas-muted mb-1">{{ submission.request_reference }} · {{ submission.created_at|date:"d M Y H:i" }}</p>
-      {% if submission.decision_reason %}<div class="alert alert-light border small mb-0" role="status">{{ submission.decision_reason }}</div>{% endif %}
-    {% else %}
-      <p class="mb-0 atlas-muted">{% trans "Not submitted yet." %}</p>
-    {% endif %}
-  </div></div>
-
-  {% if documents %}
-  <div class="atlas-card mb-4"><div class="atlas-card-body">
-    <h2 class="h6">{% trans "Documents in this submission" %}</h2>
-    <ul class="list-unstyled small mb-0">
-      {% for document in documents %}
-        <li class="border-bottom py-2 d-flex justify-content-between gap-2 flex-wrap">
-          <span>{{ document.original_filename|default:document.storage_name }}</span>
-          <span class="atlas-muted">{{ document.kind|default:"DOCUMENT" }} · {{ document.created_at|date:"d M Y" }}</span>
-        </li>
-      {% endfor %}
-    </ul>
-    <p class="small atlas-muted mt-2 mb-0">{% trans "Documents are stored privately and reviewed by our compliance team. They are never served from a public link." %}</p>
-  </div></div>
-  {% endif %}
-
-  {% if can_submit %}
-  <div class="atlas-card"><div class="atlas-card-body">
-    <h2 class="h6 mb-3">{% trans "Submit documents" %}</h2>
-    <form method="post" enctype="multipart/form-data" novalidate>
-      {% csrf_token %}
-      {% if form.non_field_errors %}
-        <div class="alert alert-danger small" role="alert">{{ form.non_field_errors }}</div>
-      {% endif %}
-      {% for field in form %}
-        <div class="mb-3">
-          <label class="form-label small" for="{{ field.id_for_label }}">{{ field.label }}</label>
-          <input type="file" class="form-control" name="{{ field.html_name }}" id="{{ field.id_for_label }}"
-                 accept=".pdf,.jpg,.jpeg,.png,.webp">
-          {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|striptags }}</div>{% endif %}
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="atlas-card mb-4"><div class="atlas-card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+          <div>
+            <p class="atlas-eyebrow mb-1">{% trans "Current status" %}</p>
+            {% if submission %}
+              <span class="atlas-chip {% if submission.status == 'APPROVED' %}atlas-chip-ok{% elif submission.status == 'REJECTED' %}atlas-chip-danger{% else %}atlas-chip-warn{% endif %}">{{ submission.get_status_display }}</span>
+            {% else %}
+              <span class="atlas-chip">{% trans "Not submitted yet" %}</span>
+            {% endif %}
+          </div>
+          {% if submission %}
+            <div class="text-lg-end small atlas-muted">
+              <div>{{ submission.request_reference }}</div>
+              <div>{{ submission.created_at|date:"d M Y H:i" }}</div>
+            </div>
+          {% endif %}
         </div>
-      {% endfor %}
-      <p class="small atlas-muted">{% trans "PDF, JPEG, PNG or WebP. At least one document is required." %}</p>
-      <button class="btn btn-atlas-primary" type="submit">{% trans "Submit for review" %}</button>
-    </form>
-  </div></div>
-  {% else %}
-    <div class="alert alert-info mb-0" role="status">
-      {% trans "A submission is already under review. Our compliance team will contact you if more information is needed." %}
+
+        <ol class="atlas-steps d-flex list-unstyled mb-3">
+          <li class="atlas-step atlas-step--done"><span class="num">1</span><span>{% trans "Company details" %}</span></li>
+          <li class="sep" aria-hidden="true">→</li>
+          <li class="atlas-step {% if submission %}atlas-step--done{% else %}atlas-step--active{% endif %}"><span class="num">2</span><span>{% trans "Documents" %}</span></li>
+          <li class="sep" aria-hidden="true">→</li>
+          <li class="atlas-step {% if submission.status == 'APPROVED' %}atlas-step--done{% elif submission %}atlas-step--active{% endif %}"><span class="num">3</span><span>{% trans "Review" %}</span></li>
+        </ol>
+
+        {% if submission.status == 'REJECTED' and submission.decision_reason %}
+          <div class="alert alert-danger mb-0" role="alert">
+            <strong>{% trans "Reason from our compliance team" %}</strong>
+            <p class="mb-0 mt-1">{{ submission.decision_reason }}</p>
+          </div>
+        {% elif submission.decision_reason %}
+          <div class="alert alert-light border mb-0" role="status">{{ submission.decision_reason }}</div>
+        {% elif submission %}
+          <p class="small atlas-muted mb-0">{% trans "Our compliance team is reviewing this submission. We will contact you if more information is needed." %}</p>
+        {% else %}
+          <p class="small atlas-muted mb-0">{% trans "Upload the documents below to start verification." %}</p>
+        {% endif %}
+      </div></div>
+
+      {% if documents %}
+      <div class="atlas-card mb-4"><div class="atlas-card-body">
+        <h2 class="h6 mb-3">{% trans "Documents in this submission" %}</h2>
+        <ul class="list-unstyled small mb-0">
+          {% for document in documents %}
+            <li class="border-bottom py-2 d-flex justify-content-between gap-2 flex-wrap">
+              <span class="text-break">{{ document.original_filename|default:document.storage_name }}</span>
+              <span class="atlas-muted">{{ document.kind|default:"DOCUMENT" }} · {{ document.created_at|date:"d M Y" }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div></div>
+      {% endif %}
+
+      {% if can_submit %}
+      <div class="atlas-card"><div class="atlas-card-body">
+        <h2 class="h5 mb-1">{% if submission %}{% trans "Resubmit documents" %}{% else %}{% trans "Submit documents" %}{% endif %}</h2>
+        <p class="atlas-muted small mb-4">{% trans "PDF, JPEG, PNG or WebP. At least one document is required. Maximum size is set by the platform." %}</p>
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>
+          {% endif %}
+          {% for field in form %}
+            <div class="atlas-field">
+              <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+              <input type="file" class="form-control" name="{{ field.html_name }}" id="{{ field.id_for_label }}"
+                     accept=".pdf,.jpg,.jpeg,.png,.webp">
+              {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+              {% if field.errors %}<div class="invalid-feedback d-block">{{ field.errors|striptags }}</div>{% endif %}
+            </div>
+          {% endfor %}
+          <button class="btn btn-atlas-primary mt-2" type="submit">{% trans "Submit for review" %}</button>
+        </form>
+      </div></div>
+      {% elif submission %}
+        <div class="alert alert-info mb-0" role="status">
+          {% trans "A submission is already under review. Our compliance team will contact you if more information is needed." %}
+        </div>
+      {% else %}
+        <div class="alert alert-warning mb-0" role="status">
+          {% trans "Your agency status does not allow a new KYC submission right now. Contact our team." %}
+        </div>
+      {% endif %}
     </div>
-  {% endif %}
+
+    <div class="col-lg-4">
+      <div class="atlas-summary mb-4">
+        <div class="atlas-summary-head"><span class="atlas-kicker">{% trans "Privacy and security" %}</span></div>
+        <div class="atlas-summary-body">
+          <p class="small mb-2">{% trans "Identity documents are stored privately and reviewed by our compliance team. They are never served from a public link." %}</p>
+          <p class="small mb-0">{% trans "Only authorised staff can open a document, and every decision is recorded with a reason." %}</p>
+        </div>
+      </div>
+      <div class="atlas-summary">
+        <div class="atlas-summary-head"><span class="atlas-kicker">{% trans "What happens next" %}</span></div>
+        <div class="atlas-summary-body">
+          <ol class="small ps-3 mb-0 d-grid gap-2">
+            <li>{% trans "We check that the documents match the company details." %}</li>
+            <li>{% trans "We approve, or reject with a written reason you can act on." %}</li>
+            <li>{% trans "You can resubmit corrected documents from this page." %}</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 {% endblock %}
 {% block robots %}noindex,nofollow{% endblock %}

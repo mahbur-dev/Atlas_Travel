@@ -1,18 +1,20 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static %}
 
 {% block title %}{% trans "Create account" %}{% endblock %}
-
 {% block content %}
+<div class="atlas-auth-page">
 <div class="container">
-  <div class="atlas-auth" style="max-width:560px">
-    <div class="atlas-card"><div class="atlas-card-body">
-      <h1 class="mb-1">{% trans "Create your account" %}</h1>
-      <p class="atlas-muted small mb-4">{% trans "Book faster, keep your documents and travellers in one place." %}</p>
+  <div class="atlas-auth-shell">
+    <div class="atlas-auth-main">
+      <span class="atlas-kicker">{% trans "Get started" %}</span>
+      <h1 class="mt-1 mb-2">{% trans "Create your Atlas account" %}</h1>
+      <p class="atlas-muted small mb-4">{% trans "Book faster, keep your travellers and documents in one place." %}</p>
+
       <form method="post" novalidate>
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ next }}">
-        {% if form.non_field_errors %}<div class="alert alert-danger py-2 small">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+        {% if form.non_field_errors %}<div class="alert alert-danger" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
         <div class="row g-3">
           <div class="col-sm-6">
             <label class="form-label" for="{{ form.first_name.id_for_label }}">{% trans "First name" %}</label>
@@ -32,10 +34,12 @@
           <div class="col-sm-7">
             <label class="form-label" for="{{ form.phone.id_for_label }}">{% trans "Phone" %}</label>
             {{ form.phone }}
+            {% for error in form.phone.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
           </div>
           <div class="col-sm-5">
             <label class="form-label" for="{{ form.locale.id_for_label }}">{% trans "Language" %}</label>
             {{ form.locale }}
+            {% for error in form.locale.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
           </div>
           <div class="col-sm-6">
             <label class="form-label" for="{{ form.password1.id_for_label }}">{% trans "Password" %}</label>
@@ -54,7 +58,7 @@
               <label class="form-check-label small" for="{{ form.agree_terms.id_for_label }}">{{ form.agree_terms.label }}</label>
             </div>
             {% if ATLAS.terms_url or ATLAS.privacy_url %}
-              <p class="form-text mb-0">
+              <p class="form-text mb-0 mt-1">
                 {% if ATLAS.terms_url %}<a href="{{ ATLAS.terms_url }}" rel="noopener">{% trans "Read the terms of service" %}</a>{% endif %}
                 {% if ATLAS.terms_url and ATLAS.privacy_url %} · {% endif %}
                 {% if ATLAS.privacy_url %}<a href="{{ ATLAS.privacy_url }}" rel="noopener">{% trans "Read the privacy policy" %}</a>{% endif %}
@@ -68,8 +72,22 @@
       <p class="small mb-0 text-center atlas-muted mt-3">
         {% trans "Already registered?" %} <a href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a>
       </p>
-    </div></div>
+    </div>
+
+    <aside class="atlas-auth-aside" aria-label="{% trans 'What you get' %}">
+      <div>
+        <span class="atlas-kicker" style="color:#9ed2b8;">{{ ATLAS.brand }}</span>
+        <h2>{% trans "One account, every trip." %}</h2>
+        <ul class="atlas-auth-points mt-3">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{% trans "See every booking, payment and enquiry in one dashboard" %}</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{% trans "Keep traveller details ready for the next trip" %}</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{% trans "Get email updates when a booking changes" %}</span></li>
+        </ul>
+      </div>
+      <p class="small mb-0">{% trans "We never sell your data. Identity documents stay private." %}</p>
+    </aside>
   </div>
+</div>
 </div>
 {% endblock %}
 {% block robots %}noindex,nofollow{% endblock %}

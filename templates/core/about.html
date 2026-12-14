@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "About Atlas" %}{% endblock %}
+
+{% block content %}
+<section class="atlas-section atlas-section--tight">
+  <div class="container">
+    <nav aria-label="{% trans 'Breadcrumb' %}">
+      <ol class="breadcrumb atlas-breadcrumb mb-4">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{% trans "About" %}</li>
+      </ol>
+    </nav>
+
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <span class="atlas-kicker">{% trans "About Atlas" %}</span>
+        <h1 class="mb-3">{% trans "Travel, planned properly." %}</h1>
+        <p class="atlas-lede">{% trans "Atlas is a travel marketplace built in Bangladesh. We publish real packages with real departure dates, and we put a person behind every custom trip." %}</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-atlas-primary" href="{% url 'packages:list' %}">{% trans "Browse packages" %}</a>
+          <a class="btn btn-atlas-secondary" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <img class="atlas-media-cover" src="{% static 'img/travel/coast.webp' %}" alt="" width="1200" height="900" style="aspect-ratio: 4 / 3;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="atlas-section atlas-section--paper">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6">
+        <span class="atlas-kicker">{% trans "How we work" %}</span>
+        <h2>{% trans "Packages first, people always" %}</h2>
+        <div class="atlas-prose">
+          <p>{% trans "A trip on Atlas is a package: transport, stays, meals and activities sold together at a published price. Each package lists its departures, capacity and per-party price. What you see is what our operations team can actually confirm." %}</p>
+          <p>{% trans "If a published departure suits you, Instant Booking holds a seat and takes you to payment. If your dates or party do not fit, Request a Quote sends the details to a travel designer, who answers with a written, itemised quote and a validity date." %}</p>
+          <p>{% trans "Some departures are marked ON_REQUEST. They are enquiry-only: they never start a payment, and our team confirms availability with the supplier before you commit." %}</p>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="atlas-ink-panel h-100">
+          <span class="atlas-kicker">{% trans "What you can count on" %}</span>
+          <ul class="list-unstyled mt-3 mb-0 d-grid gap-3">
+            <li class="d-flex gap-3">
+              <span class="atlas-trust-icon mb-0" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span><strong>{% trans "Published prices" %}</strong><br><span class="small atlas-muted">{% trans "Built from stored components with tax and fees itemised." %}</span></span>
+            </li>
+            <li class="d-flex gap-3">
+              <span class="atlas-trust-icon mb-0" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <span><strong>{% trans "No overselling" %}</strong><br><span class="small atlas-muted">{% trans "Seats are held against real inventory while you pay." %}</span></span>
+            </li>
+            <li class="d-flex gap-3">
+              <span class="atlas-trust-icon mb-0" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 20c.8-3.4 3.4-5.2 6.5-5.2s5.7 1.8 6.5 5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span><strong>{% trans "A person reviews changes" %}</strong><br><span class="small atlas-muted">{% trans "Every cancellation and refund is checked by our team." %}</span></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="atlas-section">
+  <div class="container">
+    <div class="atlas-section-head">
+      <div>
+        <span class="atlas-kicker">{% trans "Mission and values" %}</span>
+        <h2>{% trans "Why we built Atlas" %}</h2>
+      </div>
+    </div>
+    <div class="atlas-trust-grid">
+      <div class="atlas-trust">
+        <h3>{% trans "Our mission" %}</h3>
+        <p>{% trans "Make a well-planned trip easy to find, easy to understand and easy to trust — from Dhaka or anywhere else." %}</p>
+      </div>
+      <div class="atlas-trust">
+        <h3>{% trans "Our vision" %}</h3>
+        <p>{% trans "A marketplace where every published seat can be confirmed, and every custom trip gets a written answer from a real person." %}</p>
+      </div>
+      <div class="atlas-trust">
+        <h3>{% trans "Our values" %}</h3>
+        <p>{% trans "Say what is included. Show the full price. Answer the phone. Fix a mistake quickly and in writing." %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="atlas-section atlas-section--tight">
+  <div class="container">
+    <div class="atlas-card"><div class="atlas-card-body">
+      <span class="atlas-kicker">{% trans "Awaiting owner input" %}</span>
+      <h2 class="h4 mt-1">{% trans "Company details we do not publish yet" %}</h2>
+      <p class="atlas-muted mb-3">{% trans "Atlas does not invent company facts. The owner must supply and approve these items before they appear on this page." %}</p>
+      <ul class="atlas-prose mb-0">
+        {% for item in owner_input_required %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </div></div>
+  </div>
+</section>
+
+<section class="atlas-section atlas-section--tight">
+  <div class="container">
+    <div class="atlas-cta-band">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h2 class="mb-2">{% trans "Planning something specific?" %}</h2>
+          <p class="mb-0">{% trans "Tell us the dates and the people. We will send a written itinerary and price." %}</p>
+        </div>
+        <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+          <a class="btn btn-light" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a>
+          <a class="btn btn-outline-light" href="{% url 'core:contact' %}">{% trans "Contact us" %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

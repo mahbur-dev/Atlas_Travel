@@ -1,60 +1,91 @@
-{% extends "base.html" %}
-{% load i18n %}{% load atlas_labels %}
+{% extends "base.html" %}{% load i18n %}{% load atlas_labels %}
 
 {% block title %}{% trans "Your profile" %}{% endblock %}
 
 {% block content %}
-<div class="container">
-  <div class="atlas-auth" style="max-width:620px">
-    <div class="atlas-card"><div class="atlas-card-body">
-      <h1 class="mb-3">{% trans "Your profile" %}</h1>
-      <form method="post" novalidate>
-        {% csrf_token %}
-        <div class="row g-3">
-          {% for field in form %}
-            <div class="col-sm-6">
-              <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
-              {{ field }}
-              {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
-            </div>
-          {% endfor %}
+<div class="container atlas-section">
+  {% include "partials/_account_nav.html" %}
+
+  <div class="atlas-page-head d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4" style="padding-top:0;">
+    <div>
+      <span class="atlas-kicker">{% trans "Your account" %}</span>
+      <h1 class="mb-1">{% trans "Your profile" %}</h1>
+      <p class="atlas-muted mb-0">{% trans "The details we use for bookings, tickets and travel documents." %}</p>
+    </div>
+    <div class="d-flex gap-2">
+      {% if user.email_verified %}
+        <span class="badge atlas-badge"><span class="atlas-badge-dot" aria-hidden="true"></span>{% trans "Email verified" %}</span>
+      {% else %}
+        <span class="badge atlas-badge"><span class="atlas-badge-dot atlas-badge-dot--warn" aria-hidden="true"></span>{% trans "Email not verified" %}</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="atlas-card mb-4"><div class="atlas-card-body">
+        <h2 class="h5 mb-1">{% trans "Personal details" %}</h2>
+        <p class="atlas-muted small mb-4">{% trans "Keep your name as it appears on your passport or national ID." %}</p>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="alert alert-danger" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+          <div class="row g-3">
+            {% for field in form %}
+              <div class="col-sm-6">
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+              </div>
+            {% endfor %}
+          </div>
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <button class="btn btn-atlas-primary" type="submit">{% trans "Save changes" %}</button>
+            <a class="btn btn-atlas-secondary" href="{% url 'core:dashboard' %}">{% trans "Cancel" %}</a>
+          </div>
+        </form>
+      </div></div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="atlas-summary mb-4">
+        <div class="atlas-summary-head"><span class="atlas-kicker">{% trans "Account security" %}</span></div>
+        <div class="atlas-summary-body">
+          <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+            <span class="small">{% trans "Email verification" %}</span>
+            {% if user.email_verified %}
+              <span class="atlas-chip atlas-chip-ok">{% trans "Verified" %}</span>
+            {% else %}
+              <form method="post" action="{% url 'accounts:resend_verification' %}">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-atlas-secondary" type="submit">{% trans "Resend" %}</button>
+              </form>
+            {% endif %}
+          </div>
+          <div class="d-flex justify-content-between align-items-center py-2">
+            <span class="small">{% trans "Two-factor authentication" %}</span>
+            {% if user.mfa_enabled %}
+              <span class="atlas-chip atlas-chip-ok">{% trans "Enabled" %}</span>
+            {% else %}
+              <a class="btn btn-sm btn-atlas-secondary" href="{% url 'accounts:mfa_setup' %}">{% trans "Set up" %}</a>
+            {% endif %}
+          </div>
+          <a class="btn btn-atlas-secondary w-100 mt-2" href="{% url 'accounts:password_change' %}">{% trans "Change password" %}</a>
         </div>
-        <button class="btn btn-atlas-primary mt-4" type="submit">{% trans "Save changes" %}</button>
-      </form>
-      <hr class="my-4">
-      <h2 class="h6 mb-2">{% trans "Account security" %}</h2>
-      <ul class="list-unstyled small mb-0">
-        <li class="mb-2 d-flex justify-content-between align-items-center">
-          <span>{% trans "Email verification" %}</span>
-          {% if user.email_verified %}
-            <span class="badge bg-success">{% trans "Verified" %}</span>
-          {% else %}
-            <form method="post" action="{% url 'accounts:resend_verification' %}">
-              {% csrf_token %}
-              <button class="btn btn-sm btn-outline-secondary" type="submit">
-                {% trans "Resend verification" %}
-              </button>
-            </form>
-          {% endif %}
-        </li>
-        <li class="d-flex justify-content-between align-items-center">
-          <span>{% trans "Two-factor authentication" %}</span>
-          {% if user.mfa_enabled %}
-            <span class="badge bg-success">{% trans "Enabled" %}</span>
-          {% else %}
-            <a class="btn btn-sm btn-outline-secondary" href="{% url 'accounts:mfa_setup' %}">
-              {% trans "Set up" %}
-            </a>
-          {% endif %}
-        </li>
-      </ul>
-      <hr class="my-4">
-      <dl class="row small mb-0">
-        <dt class="col-5 atlas-muted">{% trans "Email" %}</dt><dd class="col-7">{{ user.email }}</dd>
-        <dt class="col-5 atlas-muted">{% trans "Role" %}</dt><dd class="col-7">{{ user.role|role_label }}</dd>
-        <dt class="col-5 atlas-muted">{% trans "Member since" %}</dt><dd class="col-7">{{ user.date_joined|date:"j M Y" }}</dd>
-      </dl>
-    </div></div>
+      </div>
+
+      <div class="atlas-summary">
+        <div class="atlas-summary-head"><span class="atlas-kicker">{% trans "Account" %}</span></div>
+        <div class="atlas-summary-body">
+          <dl class="row small mb-0 g-2">
+            <dt class="col-5 atlas-muted fw-normal">{% trans "Email" %}</dt><dd class="col-7 mb-0 text-break">{{ user.email }}</dd>
+            <dt class="col-5 atlas-muted fw-normal">{% trans "Role" %}</dt><dd class="col-7 mb-0">{{ user.role|role_label }}</dd>
+            <dt class="col-5 atlas-muted fw-normal">{% trans "Member since" %}</dt><dd class="col-7 mb-0">{{ user.date_joined|date:"j M Y" }}</dd>
+          </dl>
+          <p class="form-text mt-3 mb-0">{% trans "Identity documents are handled separately and are never shown on this page." %}</p>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 {% endblock %}

@@ -6,6 +6,7 @@ from decimal import Decimal
 
 import pytest
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.utils import timezone
 
 from apps.destinations.models import Country, Destination
@@ -31,6 +32,21 @@ from apps.agencies.models import Agency, AgencyStatus
 from apps.pricing.models import Coupon, FxRate, PriceBook, PriceSegment
 
 User = get_user_model()
+
+
+@pytest.fixture(autouse=True)
+def isolated_cache():
+    """Every test starts and ends with an empty cache.
+
+    Rate-limit counters, login-failure counters and catalogue caches all live in
+    the cache. Sharing them between tests made results depend on test order and
+    on what an earlier pytest process had written. Clearing per test changes no
+    production behaviour: within one test the counters still accumulate, so the
+    throttle tests keep proving that the limit is enforced.
+    """
+    cache.clear()
+    yield
+    cache.clear()
 
 
 @pytest.fixture

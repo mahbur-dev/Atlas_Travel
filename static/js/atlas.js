@@ -197,6 +197,49 @@
     });
   });
 
+  // ---------------------------------------------------------------------
+  // UI v2 — password visibility, submit busy state, focus handling.
+  // ---------------------------------------------------------------------
+  document.querySelectorAll('input[type="password"]').forEach(function (input) {
+    if (input.closest(".atlas-password")) return;
+    var t = document.body.dataset;
+    var wrap = document.createElement("div");
+    wrap.className = "atlas-password";
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "atlas-password-toggle";
+    toggle.setAttribute("aria-label", t.pwShowLabel || "Show password");
+    toggle.textContent = t.pwShow || "Show";
+    toggle.addEventListener("click", function () {
+      var revealed = input.type === "text";
+      input.type = revealed ? "password" : "text";
+      toggle.textContent = revealed ? (t.pwShow || "Show") : (t.pwHide || "Hide");
+      toggle.setAttribute("aria-label", revealed ? (t.pwShowLabel || "Show password") : (t.pwHideLabel || "Hide password"));
+    });
+    wrap.appendChild(toggle);
+  });
+
+  document.querySelectorAll("form").forEach(function (form) {
+    form.addEventListener("submit", function () {
+      var button = form.querySelector('button[type="submit"][data-loading-label]');
+      if (!button || button.dataset.busy === "1") return;
+      button.dataset.busy = "1";
+      button.dataset.originalLabel = button.textContent;
+      button.textContent = button.getAttribute("data-loading-label");
+      button.setAttribute("aria-busy", "true");
+      // Re-enable after a while in case validation stops the request.
+      window.setTimeout(function () {
+        if (button.dataset.originalLabel) {
+          button.textContent = button.dataset.originalLabel;
+        }
+        button.removeAttribute("data-busy");
+        button.removeAttribute("aria-busy");
+      }, 8000);
+    });
+  });
+
   // Night counter for hotel date inputs.
   document.querySelectorAll("[data-night-counter]").forEach(function (node) {
     var checkIn = document.querySelector(node.dataset.checkIn);

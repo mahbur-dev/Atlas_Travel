@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Contact Atlas" %}{% endblock %}
+
+{% block content %}
+<section class="atlas-section atlas-section--tight">
+  <div class="container">
+    <nav aria-label="{% trans 'Breadcrumb' %}">
+      <ol class="breadcrumb atlas-breadcrumb mb-4">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{% trans "Contact" %}</li>
+      </ol>
+    </nav>
+
+    <div class="atlas-section-head">
+      <div>
+        <span class="atlas-kicker">{% trans "Contact" %}</span>
+        <h1 class="mb-2">{% trans "How can we help?" %}</h1>
+        <p class="atlas-muted mb-0" style="max-width: 56ch;">{% trans "Ask about a package, a hotel stay, an existing booking or a custom itinerary. A travel designer reads every message." %}</p>
+      </div>
+    </div>
+
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-5">
+        <div class="atlas-card mb-4"><div class="atlas-card-body">
+          <h2 class="h6 mb-3">{% trans "Direct contact" %}</h2>
+          <dl class="row small mb-0 g-3">
+            <dt class="col-4 atlas-muted fw-normal">{% trans "Email" %}</dt>
+            <dd class="col-8 mb-0"><a href="mailto:{{ ATLAS.support_email }}">{{ ATLAS.support_email }}</a></dd>
+            <dt class="col-4 atlas-muted fw-normal">{% trans "Hours" %}</dt>
+            <dd class="col-8 mb-0">{% trans "Saturday–Thursday, 9am–8pm (GMT+6)" %}</dd>
+            <dt class="col-4 atlas-muted fw-normal">{% trans "Response" %}</dt>
+            <dd class="col-8 mb-0">{% trans "Within one working day" %}</dd>
+          </dl>
+          <p class="form-text mt-3 mb-0">{% trans "A phone number and office address appear here only after the owner verifies them." %}</p>
+        </div></div>
+
+        <div class="atlas-card mb-4"><div class="atlas-card-body">
+          <h2 class="h6 mb-3">{% trans "Faster for these" %}</h2>
+          <ul class="list-unstyled small d-grid gap-2 mb-0">
+            <li><a class="atlas-text-link" href="{% url 'quotes:request' %}">{% trans "Request a written quote" %}</a></li>
+            <li><a class="atlas-text-link" href="{% url 'bookings:my_bookings' %}">{% trans "Manage an existing booking" %}</a></li>
+            <li><a class="atlas-text-link" href="{% url 'guides:list' %}">{% trans "Read the travel guides" %}</a></li>
+          </ul>
+        </div></div>
+
+        <div class="alert alert-info mb-0" role="note">
+          {% trans "Never send card numbers, passwords or identity documents through this form." %}
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="atlas-card"><div class="atlas-card-body">
+          <h2 class="h5 mb-1">{% trans "Send a message" %}</h2>
+          <p class="atlas-muted small mb-4">{% trans "Fields marked required must be filled in." %}</p>
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger" role="alert">{{ form.non_field_errors|join:" " }}</div>
+          {% endif %}
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.company }}
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label" for="{{ form.name.id_for_label }}">{{ form.name.label }} <span class="text-danger" aria-hidden="true">*</span></label>
+                {{ form.name }}
+                {% for error in form.name.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="{{ form.email.id_for_label }}">{{ form.email.label }} <span class="text-danger" aria-hidden="true">*</span></label>
+                {{ form.email }}
+                {% for error in form.email.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+                {{ form.phone }}
+                {% for error in form.phone.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="{{ form.subject.id_for_label }}">{{ form.subject.label }} <span class="text-danger" aria-hidden="true">*</span></label>
+                {{ form.subject }}
+                {% for error in form.subject.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="{{ form.message.id_for_label }}">{{ form.message.label }} <span class="text-danger" aria-hidden="true">*</span></label>
+                {{ form.message }}
+                {% for error in form.message.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+              </div>
+              <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+                <button class="btn btn-atlas-primary" type="submit" data-loading-label="{% trans 'Sending…' %}">{% trans "Send message" %}</button>
+                <span class="form-text mb-0">{% trans "We reply by email." %}</span>
+              </div>
+            </div>
+          </form>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
