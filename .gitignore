@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!.env.cpanel.example
 .venv/
 .venv-fresh/
 venv/

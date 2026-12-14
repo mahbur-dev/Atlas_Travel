@@ -477,6 +477,14 @@ else:
         "EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
     )
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Atlas <no-reply@atlas.local>")
+# SMTP connection details. Required for the SMTP backend in production; the
+# console backend used in development ignores them.
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "localhost")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "25"))
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", False)
+EMAIL_USE_SSL = env_bool("EMAIL_USE_SSL", False)
 
 # ---------------------------------------------------------------------------
 # Logging
@@ -719,6 +727,19 @@ def _validate_production() -> None:
             "PII_ENCRYPTION_KEY is a known development value."
         )
     for _name in ("PII_ENCRYPTION_KEY", "PII_ENCRYPTION_KEY_OLD"):
+        _value = os.environ.get(_name, "").strip()
+        if not _value:
+            continue
+        try:
+            _Fernet(_value.encode())
+        except (ValueError, TypeError) as exc:
+            raise ImproperlyConfigured(
+                f"{_name} must be a url-safe base64-encoded 32-byte Fernet key."
+            ) from exc
+
+    # TOTP keys use the same Fernet format; validate them here so a malformed
+    # key fails at startup instead of at the first MFA login.
+    for _name in ("TOTP_ENCRYPTION_KEY", "TOTP_ENCRYPTION_KEY_OLD"):
         _value = os.environ.get(_name, "").strip()
         if not _value:
             continue
