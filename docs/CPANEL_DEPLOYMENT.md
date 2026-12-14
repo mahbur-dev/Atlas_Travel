@@ -4,9 +4,47 @@ This guide deploys the existing Django project to a cPanel account with
 **Git Version Control** and **Setup Python App** (Phusion Passenger).
 It uses the SQLite database that the project now runs on.
 
+**Production domain:** `atlastravel.mahburrahman.online` (HTTPS only, no
+redirect to any other domain).
+
 Nothing in this guide has been run on the owner's cPanel account. Every step
 that needs the real account is marked **[hosting]**. Everything else was
 checked in this workspace (see `reports/CPANEL_DEPLOYMENT/FINAL_REPORT.md`).
+
+---
+
+## 0a. The production domain
+
+The owner approved one hostname:
+
+| Item | Value |
+|---|---|
+| Public domain | `atlastravel.mahburrahman.online` |
+| Origin (scheme + host) | `https://atlastravel.mahburrahman.online` |
+| Host Django answers for | `atlastravel.mahburrahman.online` |
+| CSRF trusted origin | `https://atlastravel.mahburrahman.online` |
+| Canonical site URL | `https://atlastravel.mahburrahman.online` |
+
+Do **not** add `atlastravel.mahburman.online` (one `r` fewer). It is a different
+hostname: DNS and the TLS certificate would not cover it, and Django would
+refuse the request with `DisallowedHost`. Django derives the three values above
+from `ATLAS_PUBLIC_DOMAIN` (default `atlastravel.mahburrahman.online`) when they
+are not set, and production refuses to start if they do not match the approved
+domain.
+
+Needed on the account **[hosting]**:
+
+1. The domain points at the account: an `A` record for
+   `atlastravel.mahburrahman.online` to the server IP, or the cPanel DNS zone
+   that the host manages.
+2. AutoSSL issued a certificate for that exact name (SSL/TLS Status shows it
+   as valid, not as a warning).
+3. The Python application's URL in **Setup Python App** is that domain, and no
+   other domain or subdomain is mapped to the same document root.
+
+The application never redirects to another domain. `SECURE_SSL_REDIRECT` sends
+`http://` requests to the same host over `https://`, and that is the only
+redirect it makes.
 
 ---
 
@@ -29,7 +67,7 @@ checked in this workspace (see `reports/CPANEL_DEPLOYMENT/FINAL_REPORT.md`).
 ## 1. Decide the paths
 
 Use one layout for every later step. The example account user is `CPANELUSER`
-and the domain is `atlas.example.com`.
+and the domain is `atlastravel.mahburrahman.online`.
 
 ```
 /home/CPANELUSER/atlas/            application root (NOT public_html)
@@ -67,7 +105,7 @@ Rules that the rest of this guide depends on:
    |---|---|
    | Python version | 3.10 or newer, the newest offered |
    | Application root | `atlas` (this becomes `/home/CPANELUSER/atlas`) |
-   | Application URL | the domain, for example `atlas.example.com` |
+   | Application URL | `atlastravel.mahburrahman.online` |
    | Application startup file | `passenger_wsgi.py` |
    | Application Entry point | `application` |
 
@@ -160,9 +198,10 @@ production refuses to start if any of it is missing or unsafe.
 DJANGO_ENV=prod
 DJANGO_DEBUG=false
 DJANGO_SECRET_KEY=<64+ random characters>
-DJANGO_ALLOWED_HOSTS=atlas.example.com,www.atlas.example.com
-DJANGO_CSRF_TRUSTED_ORIGINS=https://atlas.example.com,https://www.atlas.example.com
-ATLAS_SITE_URL=https://atlas.example.com
+ATLAS_PUBLIC_DOMAIN=atlastravel.mahburrahman.online
+DJANGO_ALLOWED_HOSTS=atlastravel.mahburrahman.online
+DJANGO_CSRF_TRUSTED_ORIGINS=https://atlastravel.mahburrahman.online
+ATLAS_SITE_URL=https://atlastravel.mahburrahman.online
 
 # Database: SQLite, file outside the document root
 DJANGO_DB_ENGINE=sqlite
@@ -184,12 +223,12 @@ PII_ENCRYPTION_KEY=<Fernet key>
 
 # Email: a real SMTP mailbox on the account
 EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
-EMAIL_HOST=mail.atlas.example.com
+EMAIL_HOST=mail.atlastravel.mahburrahman.online
 EMAIL_PORT=587
 EMAIL_USE_TLS=true
-EMAIL_HOST_USER=no-reply@atlas.example.com
+EMAIL_HOST_USER=no-reply@atlastravel.mahburrahman.online
 EMAIL_HOST_PASSWORD=<mailbox password>
-DEFAULT_FROM_EMAIL=Atlas <no-reply@atlas.example.com>
+DEFAULT_FROM_EMAIL=Atlas <no-reply@atlastravel.mahburrahman.online>
 
 # No Redis on the account: file cache, inline Celery
 REDIS_URL=
@@ -202,6 +241,16 @@ WHATSAPP_ENABLED=False
 
 Notes:
 
+- **The domain.** The four values above must name
+  `atlastravel.mahburrahman.online` exactly. `ALLOWED_HOSTS`, the CSRF origin and
+  `ATLAS_SITE_URL` are checked at startup: a typo, a `www.` host or a different
+  domain stops the application with `ImproperlyConfigured` instead of serving the
+  wrong name. You may leave `ATLAS_PUBLIC_DOMAIN`, `DJANGO_ALLOWED_HOSTS`,
+  `DJANGO_CSRF_TRUSTED_ORIGINS` and `ATLAS_SITE_URL` out of `.env` completely:
+  production then uses the approved domain for all of them.
+- **Static and media URLs.** Django serves them from `/static/` and `/media/`.
+  Both are absolute paths, so they work from every page depth. The symlinks in
+  step 6 make LiteSpeed serve the files directly; Python does not stream them.
 - **HTTPS detection.** cPanel usually terminates TLS in LiteSpeed and passes
   `X-Forwarded-Proto`. If the site loops between http and https, set
   `DJANGO_SECURE_SSL_REDIRECT=false` and `DJANGO_SECURE_HSTS_SECONDS=0` for the
@@ -304,9 +353,12 @@ Setup Python App.
 ## 9. Verify the live site  **[hosting]**
 
 ```bash
-curl -sS https://atlas.example.com/healthz/     # {"status": "ok", ...}
-curl -sS https://atlas.example.com/readyz/      # database, cache, broker
-curl -sSI https://atlas.example.com/            # 200, Strict-Transport-Security
+curl -sS https://atlastravel.mahburrahman.online/healthz/   # {"status": "ok", ...}
+curl -sS https://atlastravel.mahburrahman.online/readyz/    # database, cache, broker
+curl -sSI https://atlastravel.mahburrahman.online/          # 200, Strict-Transport-Security
+curl -sSI http://atlastravel.mahburrahman.online/           # 301 to the same host, https
+curl -sS https://atlastravel.mahburrahman.online/robots.txt # Sitemap uses this host
+curl -sS https://atlastravel.mahburrahman.online/sitemap.xml | head
 ```
 
 Then in a browser:
@@ -386,6 +438,9 @@ encrypt those copies and restrict access.
 | `CSRF verification failed` | `DJANGO_CSRF_TRUSTED_ORIGINS` lacks the exact https origin | Add the origin, restart |
 | Login works, then the session is lost | Secure cookies over plain http | Use https only, or set the cookie flags false temporarily |
 | Passenger logs `ModuleNotFoundError: atlas` | Wrong application root or startup file | App root must contain `manage.py` |
+| `DisallowedHost` for the real domain | `DJANGO_ALLOWED_HOSTS` names another host | Set it to `atlastravel.mahburrahman.online` |
+| `CSRF verification failed` on login | Origin is not in `DJANGO_CSRF_TRUSTED_ORIGINS` | Add `https://atlastravel.mahburrahman.online` |
+| Certificate name mismatch | AutoSSL issued for another name | Reissue for `atlastravel.mahburrahman.online` |
 
 Logs: `~/atlas/logs/atlas.log` and cPanel → Metrics → **Errors**.
 

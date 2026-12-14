@@ -46,14 +46,33 @@ KNOWN_DEV_DB_PASSWORDS = {"atlas_local_dev", "atlas", "password", "changeme", "s
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "insecure-dev-key")
 DEBUG = env_bool("DJANGO_DEBUG", IS_DEV)
-ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,0.0.0.0,[::1]")
+
+#: The owner-approved public hostname. It is not a secret: it is the address the
+#: site is served from, and cPanel/AutoSSL use the same name. Do not add variant
+#: spellings here: a host that is not the real domain fails DNS and TLS.
+ATLAS_PUBLIC_DOMAIN = os.environ.get(
+    "ATLAS_PUBLIC_DOMAIN", "atlastravel.mahburrahman.online"
+).strip().lower()
+ATLAS_PUBLIC_ORIGIN = f"https://{ATLAS_PUBLIC_DOMAIN}"
+
+#: Production answers for the approved domain only, so a missing variable can
+#: never make Django serve a foreign Host header. Development keeps local names.
+ALLOWED_HOSTS = env_list(
+    "DJANGO_ALLOWED_HOSTS",
+    "localhost,127.0.0.1,0.0.0.0,[::1]" if not IS_PROD else ATLAS_PUBLIC_DOMAIN,
+)
 if IS_DEV and env_bool("DJANGO_ALLOW_ALL_HOSTS", False):
     ALLOWED_HOSTS = ["*"]
-CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
+CSRF_TRUSTED_ORIGINS = env_list(
+    "DJANGO_CSRF_TRUSTED_ORIGINS", "" if not IS_PROD else ATLAS_PUBLIC_ORIGIN
+)
 
 #: Canonical public origin used by canonical tags, hreflang, the sitemap,
-#: robots.txt and Open Graph metadata. Never derived from the request host.
-ATLAS_SITE_URL = os.environ.get("ATLAS_SITE_URL", "http://localhost:8000").rstrip("/")
+#: robots.txt, Open Graph metadata and outbound e-mail links. Never derived from
+#: the request host, so a proxy or a local test run cannot change it.
+ATLAS_SITE_URL = os.environ.get(
+    "ATLAS_SITE_URL", "http://localhost:8000" if not IS_PROD else ATLAS_PUBLIC_ORIGIN
+).rstrip("/")
 
 # ---------------------------------------------------------------------------
 # Applications
@@ -251,9 +270,13 @@ X_FRAME_OPTIONS = "DENY" if IS_PROD else "SAMEORIGIN"
 
 # TLS is normally terminated by the proxy. Only trust its forwarding header when
 # the deployment explicitly says the proxy is trusted (SECURITY.md §3).
+# cPanel terminates TLS in LiteSpeed/Passenger and forwards the original host
+# and scheme. Trust them only when the deployment opts in.
 if env_bool("DJANGO_TRUST_PROXY_SSL_HEADER", False):
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", False)
+    USE_X_FORWARDED_HOST = True
+# Production is HTTPS only by default: one domain, one scheme, no open redirect.
+SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", IS_PROD)
 # HSTS is never switched on implicitly: production must opt in explicitly after
 # HTTPS is known to work (see _validate_production).
 SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_SECURE_HSTS_SECONDS", 0))
@@ -277,10 +300,14 @@ USE_TZ = True
 # ---------------------------------------------------------------------------
 # Static and media
 # ---------------------------------------------------------------------------
-STATIC_URL = "static/"
+# Both prefixes start with a slash: a relative "static/" resolves against the
+# current path, so /en/packages/x/ would look for /en/packages/x/static/...
+# cPanel serves these two paths from symlinks in public_html (step 6 of
+# docs/CPANEL_DEPLOYMENT.md). Private media is never served by URL.
+STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
-MEDIA_URL = "media/"
+MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 # Private KYC/proof documents live outside the web root and are never served
 # by the web server; access goes through signed, short-lived links only.
@@ -608,10 +635,16 @@ def _validate_production() -> None:
     if env_bool("DJANGO_DEBUG", False):
         raise ImproperlyConfigured("DJANGO_DEBUG must be false when DJANGO_ENV=prod.")
 
-    if not os.environ.get("DJANGO_ALLOWED_HOSTS", "").strip():
-        raise ImproperlyConfigured("DJANGO_ALLOWED_HOSTS must be set explicitly in production.")
+    if not ALLOWED_HOSTS:
+        raise ImproperlyConfigured(
+            f"DJANGO_ALLOWED_HOSTS must list the approved domain {ATLAS_PUBLIC_DOMAIN}."
+        )
     if "*" in ALLOWED_HOSTS:
         raise ImproperlyConfigured("Wildcard DJANGO_ALLOWED_HOSTS is not allowed in production.")
+    if ATLAS_PUBLIC_DOMAIN not in ALLOWED_HOSTS:
+        raise ImproperlyConfigured(
+            f"DJANGO_ALLOWED_HOSTS must include the approved domain {ATLAS_PUBLIC_DOMAIN}."
+        )
 
     if DB_ENGINE == "mysql":
         db_password = os.environ.get("MYSQL_PASSWORD", "").strip()
@@ -649,9 +682,12 @@ def _validate_production() -> None:
         )
     if any(not origin.startswith("https://") for origin in CSRF_TRUSTED_ORIGINS):
         raise ImproperlyConfigured("Every CSRF trusted origin must use https:// in production.")
+    if ATLAS_PUBLIC_ORIGIN not in CSRF_TRUSTED_ORIGINS:
+        raise ImproperlyConfigured(
+            f"DJANGO_CSRF_TRUSTED_ORIGINS must include {ATLAS_PUBLIC_ORIGIN}."
+        )
 
     for name in (
-        "DJANGO_SECURE_SSL_REDIRECT",
         "DJANGO_SECURE_HSTS_SECONDS",
         "DJANGO_TRUST_PROXY_SSL_HEADER",
         "EMAIL_BACKEND",
@@ -700,9 +736,17 @@ def _validate_production() -> None:
         raise ImproperlyConfigured(
             "ATLAS_SITE_URL must not point at localhost in production."
         )
+    # One canonical origin and no redirect to another domain: canonical tags,
+    # the sitemap, robot rules and e-mail links all use this value.
+    if ATLAS_SITE_URL != ATLAS_PUBLIC_ORIGIN:
+        raise ImproperlyConfigured(
+            f"ATLAS_SITE_URL must equal the canonical origin {ATLAS_PUBLIC_ORIGIN}."
+        )
 
-    ssl_redirect = env_bool("DJANGO_SECURE_SSL_REDIRECT", False)
-    hsts = int(os.environ.get("DJANGO_SECURE_HSTS_SECONDS", "0"))
+    # Read the effective values, not the environment: HTTPS redirect is on by
+    # default in production, and the two settings must agree.
+    ssl_redirect = SECURE_SSL_REDIRECT
+    hsts = SECURE_HSTS_SECONDS
     if ssl_redirect and hsts < 3600:
         raise ImproperlyConfigured(
             "DJANGO_SECURE_HSTS_SECONDS must be at least 3600 when HTTPS redirect is enabled."

@@ -266,17 +266,25 @@ source and tests:
 ### Production environment (required when `DJANGO_ENV=prod`)
 
 ```dotenv
+# The live domain. Production derives the host list, CSRF origin and canonical
+# site URL from this value when they are not set.
+ATLAS_PUBLIC_DOMAIN=atlastravel.mahburrahman.online
 DJANGO_ENV=prod
 DJANGO_SECRET_KEY=<at least 50 random characters>
-DJANGO_ALLOWED_HOSTS=atlas.example.com
-MYSQL_PASSWORD=<strong, not the dev password>
-DJANGO_CSRF_TRUSTED_ORIGINS=https://atlas.example.com
-DJANGO_SECURE_SSL_REDIRECT=true          # or false, but explicitly set
+DJANGO_ALLOWED_HOSTS=atlastravel.mahburrahman.online
+DJANGO_CSRF_TRUSTED_ORIGINS=https://atlastravel.mahburrahman.online
+ATLAS_SITE_URL=https://atlastravel.mahburrahman.online
+# SQLite (current) or MySQL (later)
+DJANGO_DB_ENGINE=sqlite
+DJANGO_DB_PATH=/home/CPANELUSER/atlas/db.sqlite3
+MYSQL_PASSWORD=<strong, not the dev password>   # MySQL engine only
+DJANGO_SECURE_SSL_REDIRECT=true          # default true in production
 DJANGO_SECURE_HSTS_SECONDS=31536000      # must be >=3600 when redirect is true
 DJANGO_TRUST_PROXY_SSL_HEADER=true       # or false, but explicitly set
 DJANGO_TRUSTED_PROXIES=10.0.0.10         # required when trusting the proxy header
 EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
 TOTP_ENCRYPTION_KEY=<Fernet key>
+PII_ENCRYPTION_KEY=<Fernet key>
 ```
 
 Startup validation cannot prove that TLS is actually terminated correctly; it

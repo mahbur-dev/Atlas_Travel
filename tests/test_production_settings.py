@@ -22,6 +22,8 @@ def _base_env() -> dict[str, str]:
         "DJANGO_ENV": "prod",
         "ATLAS_SKIP_DOTENV": "1",
         "DJANGO_SECRET_KEY": "prod-secret-" + "x" * 60,
+        # The public domain and every derived value use the same test host.
+        "ATLAS_PUBLIC_DOMAIN": "atlas.example.com",
         "DJANGO_ALLOWED_HOSTS": "atlas.example.com",
         # cPanel deployment: SQLite file outside the document root.
         "DJANGO_DB_ENGINE": "sqlite",
@@ -64,8 +66,13 @@ def test_complete_production_configuration_imports():
     ({"DJANGO_SECRET_KEY": "insecure-dev-key"}, "known development value"),
     ({"DJANGO_SECRET_KEY": "short"}, "at least 50 characters"),
     ({"DJANGO_DEBUG": "true"}, "DJANGO_DEBUG must be false"),
-    ({"DJANGO_ALLOWED_HOSTS": ""}, "DJANGO_ALLOWED_HOSTS must be set"),
+    ({"DJANGO_ALLOWED_HOSTS": ""}, "DJANGO_ALLOWED_HOSTS must list the approved domain"),
     ({"DJANGO_ALLOWED_HOSTS": "*"}, "Wildcard"),
+    ({"DJANGO_ALLOWED_HOSTS": "other.example.com"}, "must include the approved domain"),
+    ({"DJANGO_CSRF_TRUSTED_ORIGINS": "https://other.example.com"},
+     "DJANGO_CSRF_TRUSTED_ORIGINS must include"),
+    ({"ATLAS_SITE_URL": "https://other.example.com"},
+     "must equal the canonical origin"),
     ({"DJANGO_DB_ENGINE": "mysql", "MYSQL_PASSWORD": "atlas_local_dev"}, "MYSQL_PASSWORD"),
     ({"DJANGO_CSRF_TRUSTED_ORIGINS": ""}, "CSRF_TRUSTED_ORIGINS"),
     ({"DJANGO_CSRF_TRUSTED_ORIGINS": "http://atlas.example.com"}, "https://"),
@@ -88,6 +95,51 @@ def test_unsafe_production_configuration_fails(overrides, fragment):
     result = _import_settings(env)
     assert result.returncode != 0
     assert fragment in result.stderr
+
+
+def _print_settings(env: dict[str, str], expression: str) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [sys.executable, "-c", f"import atlas.settings as s; print({expression})"],
+        cwd=ROOT, env=env, capture_output=True, text=True, timeout=60,
+    )
+
+
+def test_production_defaults_use_the_approved_domain():
+    """With no host variables set, production uses the approved domain only."""
+    env = _base_env()
+    for name in (
+        "ATLAS_PUBLIC_DOMAIN", "DJANGO_ALLOWED_HOSTS",
+        "DJANGO_CSRF_TRUSTED_ORIGINS", "ATLAS_SITE_URL",
+    ):
+        env.pop(name, None)
+    result = _print_settings(
+        env,
+        "s.ALLOWED_HOSTS, s.CSRF_TRUSTED_ORIGINS, s.ATLAS_SITE_URL, s.ATLAS_PUBLIC_ORIGIN",
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == (
+        "['atlastravel.mahburrahman.online'] "
+        "['https://atlastravel.mahburrahman.online'] "
+        "https://atlastravel.mahburrahman.online "
+        "https://atlastravel.mahburrahman.online"
+    )
+
+
+def test_production_static_and_media_urls_are_root_absolute():
+    env = _base_env()
+    result = _print_settings(
+        env, "s.STATIC_URL, s.MEDIA_URL, s.SESSION_COOKIE_SECURE, s.CSRF_COOKIE_SECURE"
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.split() == ["/static/", "/media/", "True", "True"]
+
+
+def test_production_enables_https_redirect_by_default():
+    env = _base_env()
+    env.pop("DJANGO_SECURE_SSL_REDIRECT", None)
+    result = _print_settings(env, "s.SECURE_SSL_REDIRECT, s.SECURE_HSTS_SECONDS")
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.split() == ["True", "31536000"]
 
 
 def test_unknown_environment_is_rejected():
