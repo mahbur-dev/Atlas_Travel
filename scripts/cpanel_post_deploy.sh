@@ -4,7 +4,7 @@
 # Run this by hand from the application root AFTER cPanel Git Version Control
 # has copied the new code (docs/CPANEL_DEPLOYMENT.md, steps 6 to 9):
 #
-#   cd ~/atlas
+#   cd ~/repositories/Atlas_Travel
 #   ./scripts/cpanel_post_deploy.sh --yes
 #
 # It never deletes the database, media or uploads. It backs up the SQLite

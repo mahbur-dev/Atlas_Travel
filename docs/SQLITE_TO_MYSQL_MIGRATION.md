@@ -48,7 +48,7 @@ What is **not** identical, and needs a check after the move:
 4. Back up everything that must survive:
 
    ```bash
-   cd ~/atlas
+   cd ~/repositories/Atlas_Travel
    python scripts/sqlite_backup.py --keep 30
    tar czf backups/media-$(date +%F).tar.gz media private_media
    cp .env backups/env-$(date +%F).bak        # keep the keys, mode 600
@@ -80,7 +80,7 @@ the privileges above include them.
 
 ## 4. Point the application at MySQL
 
-Change only these lines in `~/atlas/.env`:
+Change only these lines in `~/repositories/Atlas_Travel/.env`:
 
 ```dotenv
 DJANGO_DB_ENGINE=mysql
@@ -102,8 +102,8 @@ second settings module.
 Never copy the SQLite file into MySQL and never edit table structure by hand.
 
 ```bash
-source ~/virtualenv/atlas/3.11/bin/activate
-cd ~/atlas
+source ~/virtualenv/repositories/Atlas_Travel/3.11/bin/activate
+cd ~/repositories/Atlas_Travel
 python manage.py migrate --plan
 python manage.py migrate --noinput
 python manage.py migrate --check
@@ -124,7 +124,7 @@ Keep the site in maintenance mode (stop writes) while you do this.
 Dump from SQLite with the **old** configuration:
 
 ```bash
-DJANGO_DB_ENGINE=sqlite DJANGO_DB_PATH=~/atlas/db.sqlite3 \
+DJANGO_DB_ENGINE=sqlite DJANGO_DB_PATH=~/repositories/Atlas_Travel/db.sqlite3 \
   python manage.py dumpdata \
     --natural-foreign --natural-primary \
     --exclude contenttypes --exclude auth.permission \
@@ -186,7 +186,7 @@ Roll back (any time before the old SQLite file is deleted):
 
 ```dotenv
 DJANGO_DB_ENGINE=sqlite
-DJANGO_DB_PATH=/home/CPANELUSER/atlas/db.sqlite3
+DJANGO_DB_PATH=/home/mahburra/repositories/Atlas_Travel/db.sqlite3
 ```
 
 restart Passenger, and re-enter any data created on MySQL after the cutover.

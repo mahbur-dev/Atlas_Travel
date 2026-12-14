@@ -66,11 +66,11 @@ redirect it makes.
 
 ## 1. Decide the paths
 
-Use one layout for every later step. The example account user is `CPANELUSER`
+Use one layout for every later step. The confirmed account user is `mahburra`
 and the domain is `atlastravel.mahburrahman.online`.
 
 ```
-/home/CPANELUSER/atlas/            application root (NOT public_html)
+/home/mahburra/repositories/Atlas_Travel/            application root (NOT public_html)
   .env                             production secrets, mode 600
   db.sqlite3                       production database, mode 640
   backups/                         database backups
@@ -79,9 +79,9 @@ and the domain is `atlastravel.mahburrahman.online`.
   staticfiles/                     collectstatic output
   tmp/restart.txt                  restarts Passenger
   passenger_wsgi.py                Passenger entry point
-/home/CPANELUSER/public_html/      document root
-  static -> /home/CPANELUSER/atlas/staticfiles
-  media  -> /home/CPANELUSER/atlas/media
+/home/mahburra/public_html/      document root
+  static -> /home/mahburra/repositories/Atlas_Travel/staticfiles
+  media  -> /home/mahburra/repositories/Atlas_Travel/media
 ```
 
 Rules that the rest of this guide depends on:
@@ -104,14 +104,14 @@ Rules that the rest of this guide depends on:
    | Field | Value |
    |---|---|
    | Python version | 3.10 or newer, the newest offered |
-   | Application root | `atlas` (this becomes `/home/CPANELUSER/atlas`) |
+   | Application root | `repositories/Atlas_Travel` (this becomes `/home/mahburra/repositories/Atlas_Travel`) |
    | Application URL | `atlastravel.mahburrahman.online` |
    | Application startup file | `passenger_wsgi.py` |
    | Application Entry point | `application` |
 
 3. Create it. cPanel writes a `passenger_wsgi.py` into the application root.
    The repository ships the correct one; after the first deploy (step 3) make
-   sure the file in `/home/CPANELUSER/atlas` matches the repository version:
+   sure the file in `/home/mahburra/repositories/Atlas_Travel` matches the repository version:
 
    ```python
    import os, sys
@@ -125,7 +125,7 @@ Rules that the rest of this guide depends on:
 4. cPanel shows a **"Enter to the virtual environment"** command. It looks like:
 
    ```
-   source /home/CPANELUSER/virtualenv/atlas/3.11/bin/activate && cd /home/CPANELUSER/atlas
+   source /home/mahburra/virtualenv/repositories/Atlas_Travel/3.11/bin/activate && cd /home/mahburra/repositories/Atlas_Travel
    ```
 
    Keep that path. It is `ATLAS_VENV` in later steps. The virtual environment
@@ -143,24 +143,28 @@ Rules that the rest of this guide depends on:
    | Field | Value |
    |---|---|
    | Clone URL | the repository URL (`https://github.com/…/atlas-travel-marketplace.git`) |
-   | Repository Path | `/home/CPANELUSER/atlas-repo` (a clone, separate from the app root) |
-   | Repository Name | `atlas` |
+   | Repository Path | `/home/mahburra/repositories/Atlas_Travel` |
+   | Repository Name | `Atlas_Travel` |
    | Branch | `main` |
 
-   Use a **separate clone path**. The deployment copies code into the
-   application root; the clone must not be the application root, or a future
-   cPanel operation could touch the database.
+   This is the confirmed production repository and application path. `.cpanel.yml`
+   excludes `.env`, `db.sqlite3`, `media/`, `private_media/`, `staticfiles/`,
+   `.venv/`, `.cache/`, `logs/` and other server-only data, and uses no
+   `--delete`, so a deployment cannot remove the database or uploads.
 
 4. If the repository is private, create a deploy key in cPanel and add the
    public key to the repository's **Settings → Deploy keys** (read-only).
    Never put a personal access token in a file.
 
-5. Before the first deployment, edit `.cpanel.yml` in the clone and replace
-   `CPANELUSER` with the real account user:
+5. Confirm `.cpanel.yml` uses the confirmed path (already set in the
+   repository):
 
    ```yaml
-   - export APP_PATH=/home/CPANELUSER/atlas
+   - export APP_PATH=/home/mahburra/repositories/Atlas_Travel
    ```
+
+   Do not change it to another path, and do not add `--delete` to the rsync
+   command.
 
 6. cPanel → Git Version Control → the repository → **Pull or Deploy** →
    **Deploy HEAD Commit** (the first time, run **Update from Remote** first).
@@ -174,11 +178,11 @@ cannot remove the production database or user uploads.
 
 ## 4. Create the environment file  **[hosting]**
 
-The file is `/home/CPANELUSER/atlas/.env`. It is read by `atlas/settings.py`
+The file is `/home/mahburra/repositories/Atlas_Travel/.env`. It is read by `atlas/settings.py`
 and it is never committed.
 
 ```bash
-cd /home/CPANELUSER/atlas
+cd /home/mahburra/repositories/Atlas_Travel
 cp .env.example .env
 chmod 600 .env
 ```
@@ -205,7 +209,7 @@ ATLAS_SITE_URL=https://atlastravel.mahburrahman.online
 
 # Database: SQLite, file outside the document root
 DJANGO_DB_ENGINE=sqlite
-DJANGO_DB_PATH=/home/CPANELUSER/atlas/db.sqlite3
+DJANGO_DB_PATH=/home/mahburra/repositories/Atlas_Travel/db.sqlite3
 SQLITE_BUSY_TIMEOUT=30
 
 # HTTPS / cookies
@@ -233,7 +237,7 @@ DEFAULT_FROM_EMAIL=Atlas <no-reply@atlastravel.mahburrahman.online>
 # No Redis on the account: file cache, inline Celery
 REDIS_URL=
 CELERY_TASK_ALWAYS_EAGER=true
-ATLAS_CACHE_DIR=/home/CPANELUSER/atlas/.cache
+ATLAS_CACHE_DIR=/home/mahburra/repositories/Atlas_Travel/.cache
 
 # Leave off until the WhatsApp Business account exists
 WHATSAPP_ENABLED=False
@@ -268,8 +272,8 @@ Notes:
 ## 5. Install dependencies  **[hosting]**
 
 ```bash
-source /home/CPANELUSER/virtualenv/atlas/3.11/bin/activate
-cd /home/CPANELUSER/atlas
+source /home/mahburra/virtualenv/repositories/Atlas_Travel/3.11/bin/activate
+cd /home/mahburra/repositories/Atlas_Travel
 pip install --upgrade pip
 pip install -r requirements.txt
 python -c "import django; print(django.get_version())"     # expect 5.2.19
@@ -284,7 +288,7 @@ run the suite on the server.
 ## 6. Static files and media links  **[hosting]**
 
 ```bash
-cd /home/CPANELUSER/atlas
+cd /home/mahburra/repositories/Atlas_Travel
 python manage.py collectstatic --noinput
 mkdir -p media private_media
 chmod 755 media private_media staticfiles
@@ -293,9 +297,9 @@ chmod 755 media private_media staticfiles
 Link the two public directories into the document root:
 
 ```bash
-cd /home/CPANELUSER/public_html
-ln -sfn /home/CPANELUSER/atlas/staticfiles static
-ln -sfn /home/CPANELUSER/atlas/media media
+cd /home/mahburra/public_html
+ln -sfn /home/mahburra/repositories/Atlas_Travel/staticfiles static
+ln -sfn /home/mahburra/repositories/Atlas_Travel/media media
 ```
 
 Do **not** create a link for `private_media`. It must not be reachable by URL.
@@ -309,8 +313,8 @@ collected static files are both regenerable; the database and `.env` are not.
 ## 7. Apply migrations safely  **[hosting]**
 
 ```bash
-source /home/CPANELUSER/virtualenv/atlas/3.11/bin/activate
-cd /home/CPANELUSER/atlas
+source /home/mahburra/virtualenv/repositories/Atlas_Travel/3.11/bin/activate
+cd /home/mahburra/repositories/Atlas_Travel
 python scripts/sqlite_backup.py --keep 10      # backup first, always
 python manage.py migrate --plan                # read what will run
 python manage.py migrate --noinput
@@ -340,7 +344,7 @@ Do not run `seed_demo` on a live site that already holds real data.
 ## 8. Restart the application  **[hosting]**
 
 ```bash
-cd /home/CPANELUSER/atlas
+cd /home/mahburra/repositories/Atlas_Travel
 mkdir -p tmp
 touch tmp/restart.txt
 ```
@@ -388,7 +392,7 @@ For every later change:
 2. cPanel → Git Version Control → **Update from Remote**.
 3. **Deploy HEAD Commit**. Code is copied; the database, `.env` and uploads are
    untouched.
-4. SSH → `cd ~/atlas && ./scripts/cpanel_post_deploy.sh --yes`.
+4. SSH → `cd ~/repositories/Atlas_Travel && ./scripts/cpanel_post_deploy.sh --yes`.
 5. Run the checks in step 9.
 
 If a release is bad, redeploy the previous commit from Git Version Control
@@ -402,7 +406,7 @@ changed the schema: `python scripts/sqlite_restore.py backups/<file> --yes`.
 Backup (safe while the site is running):
 
 ```bash
-cd /home/CPANELUSER/atlas
+cd /home/mahburra/repositories/Atlas_Travel
 python scripts/sqlite_backup.py --keep 14
 ```
 
@@ -442,7 +446,7 @@ encrypt those copies and restrict access.
 | `CSRF verification failed` on login | Origin is not in `DJANGO_CSRF_TRUSTED_ORIGINS` | Add `https://atlastravel.mahburrahman.online` |
 | Certificate name mismatch | AutoSSL issued for another name | Reissue for `atlastravel.mahburrahman.online` |
 
-Logs: `~/atlas/logs/atlas.log` and cPanel → Metrics → **Errors**.
+Logs: `~/repositories/Atlas_Travel/logs/atlas.log` and cPanel → Metrics → **Errors**.
 
 ---
 

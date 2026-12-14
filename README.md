@@ -276,7 +276,7 @@ DJANGO_CSRF_TRUSTED_ORIGINS=https://atlastravel.mahburrahman.online
 ATLAS_SITE_URL=https://atlastravel.mahburrahman.online
 # SQLite (current) or MySQL (later)
 DJANGO_DB_ENGINE=sqlite
-DJANGO_DB_PATH=/home/CPANELUSER/atlas/db.sqlite3
+DJANGO_DB_PATH=/home/mahburra/repositories/Atlas_Travel/db.sqlite3
 MYSQL_PASSWORD=<strong, not the dev password>   # MySQL engine only
 DJANGO_SECURE_SSL_REDIRECT=true          # default true in production
 DJANGO_SECURE_HSTS_SECONDS=31536000      # must be >=3600 when redirect is true
