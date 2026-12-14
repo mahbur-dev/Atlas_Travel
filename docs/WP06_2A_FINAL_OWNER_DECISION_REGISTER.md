@@ -90,12 +90,12 @@ and an implementation boundary.
 |---|---|---|---|---|---|
 | OD-01 | `ON_REQUEST` implementation boundary | **APPROVED 2026-12-07** | Separate prerequisite PRE-2A-01 with one central service-level guard; `409` plus a stable code and quote/enquiry URL; `is_bookable` = instantly bookable — approved as recommended, **plus** correction of the incorrect "Book now" CTA inside PRE-2A-01 | A-06-10 (APPROVED); PRE-2A-01; OD-02; OD-06 | No new booking state, field or migration; no instant booking for `ON_REQUEST`; the full enquiry-only presentation remains WP06.2a's obligation |
 | OD-02 | Existing pending `ON_REQUEST` bookings | **APPROVED 2026-12-07** | Preserve all existing pending records for customer **and** agency bookings and review manually; no auto-cancel, no auto-confirm, no reprice, no quote conversion — approved as recommended | OD-01; PRE-2A-01 | Read-only preservation and staff review; no mutation of existing rows; any record change needs a separate explicit owner decision |
-| OD-03 | Requested-room handling policy (consolidated) | PENDING | Rooms as a discovery eligibility constraint; unmatched party excluded with quote CTA; `QuoteRequest.rooms` nullable; rooms input retained; no free-form override | A-06-9 (APPROVED); PRE-2A-03; OD-14 | No booking/price/reservation schema change in WP06.2a; no arbitrary room override |
+| OD-03 | Requested-room handling policy (consolidated) | **APPROVED 2026-12-14** (Option 2) | Rooms as a discovery eligibility constraint; unmatched party excluded with quote CTA; `QuoteRequest.rooms` nullable; rooms input retained; no free-form override | A-06-9 (APPROVED); PRE-2A-03; OD-14 | No booking/price/reservation schema change in WP06.2a; no arbitrary room override. Approved wording recorded in `docs/PHASE_2_OWNER_DECISION_APPROVAL_RECORD.md` §2 |
 | OD-04 | Reference timezone | **APPROVED 2026-12-06** | `Asia/Dhaka` business helper with UTC storage — approved as recommended; fixed in project configuration with no Admin-editable setting | PRE-2A-04 | No global `TIME_ZONE` change; no destination time zones |
 | OD-05 | Date-boundary rule | **APPROVED 2026-12-06** | Business date for "today"; calendar dates for departures — approved as recommended | OD-04; PRE-2A-04 | Exact date = departure starts on that date; month = calendar month; no flexible window |
 | OD-06 | Payment guard for `ON_REQUEST` | **APPROVED 2026-12-07** | Block `start_payment` for pending `ON_REQUEST` bookings at the payment-start boundary — approved as recommended | OD-01; OD-02; PRE-2A-01 | Status guard in `start_payment` only; no payment-flow redesign, no automatic refund, confirmation or cancellation |
-| OD-07 | Package-owned allotment in discovery capacity | PENDING | Include the owning package version's remaining allotment | PRE-2A-02 | Only the owning version; agency allotment not included in B2C |
-| OD-08 | Agency-owned allotment in B2C discovery | PENDING | No | OD-07; PRE-2A-02 | B2C never sees agency allotment |
+| OD-07 | Package-owned allotment in discovery capacity | **APPROVED 2026-12-14** (Option 1) | Include the owning package version's remaining allotment | PRE-2A-02; OD-08 | Only the owning version; agency allotment not included in B2C. Approved wording recorded in `docs/PHASE_2_OWNER_DECISION_APPROVAL_RECORD.md` §3 |
+| OD-08 | Agency-owned allotment in B2C discovery | **APPROVED 2026-12-14** (Option 2) | No | OD-07 (APPROVED 2026-12-14); PRE-2A-02 | B2C never sees agency allotment. Approved wording recorded in `docs/PHASE_2_OWNER_DECISION_APPROVAL_RECORD.md` §4 |
 | OD-11 | A-06-11 implementation timing and gate | PENDING (timing/gate) | Do not re-approve A-06-11 (already approved). Implement as separate future work package FUTURE-2A-01 with its own gate, not before WP06.2a | A-06-11 (APPROVED); separate gate | No A-06-11 model/admin/schema change in WP06.2a |
 | OD-14 | Package variants for arbitrary room counts | PENDING | No for WP06.2a; separate approved work package if ever needed | OD-03; separate gate | No variant/override product in WP06.2a |
 | OD-15 | Component-less package display in accommodation discovery (Q-2A-05) | PENDING | Exclude component-less packages by default; seat-only or "accommodation to be confirmed" labelling only if the owner explicitly approves | Q-2A-05; WP06.2A-DISC | No misrepresented accommodation state; no silent inclusion |
@@ -469,8 +469,8 @@ historical cross-references.
 | OD-01, OD-02, OD-06 and Q8 scope confirmation approved by | Project owner (owner authorization message) |
 | OD-01 / OD-02 / OD-06 / Q8 approval date | 2026-12-07 |
 | OD-01 / OD-02 / OD-06 recording | Documentation only — see `docs/PRE_2A_01_OWNER_DECISION_RECORDING_REPORT.md` |
-| Remaining decision set (OD-03, OD-07, OD-08, OD-11, OD-14, OD-15, OD-16, OD-17) approved by | Pending |
-| Date | Pending |
+| Remaining decision set (OD-03, OD-07, OD-08, OD-11, OD-14, OD-15, OD-16, OD-17) approved by | OD-03, OD-07 and OD-08 approved by the project owner on 2026-12-14 (`docs/PHASE_2_OWNER_DECISION_APPROVAL_RECORD.md`); OD-11, OD-14, OD-15, OD-16, OD-17 still PENDING |
+| Date | 2026-12-14 (partial — OD-03, OD-07, OD-08) |
 | PRE-2A-01 implementation authorized | **No — separate subsequent authorization required** |
 | G2 submitted | No |
 | WP06.2a authorized | No |
@@ -506,5 +506,7 @@ nothing — PRE-2A-01 is not implemented and needs its own implementation
 authorization, and the unaffected decisions (OD-03, OD-07, OD-08, OD-11, OD-14,
 OD-15, OD-16, OD-17), G2 and every work-package gate are unchanged. WP06.2a
 remains **NOT READY** and G2 remains **NOT AUTHORIZED**.
+
+**Update 2026-12-14:** The project owner approved OD-03 (Option 2), OD-07 (Option 1) and OD-08 (Option 2). The approved wording is recorded in `docs/PHASE_2_OWNER_DECISION_APPROVAL_RECORD.md`. OD-11, OD-14, OD-15, OD-16 and OD-17 remain PENDING. PRE-2A-02 and PRE-2A-03 remain separately gated; no implementation is authorized by this record.
 
 **END OF FINAL OWNER DECISION REGISTER — STOP; WAIT FOR OWNER GATE APPROVAL.**
