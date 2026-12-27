@@ -286,6 +286,7 @@
   var statusNode = root.querySelector("[data-search-status]");
 
   var apiUrl = root.getAttribute("data-autocomplete-url") || "";
+  var pageLanguage = root.getAttribute("data-search-language") || "";
   var messages = {
     loading: root.getAttribute("data-msg-loading") || "",
     trendingLoading: root.getAttribute("data-msg-trending-loading") || "",
@@ -328,6 +329,7 @@
   var trendingPending = false;
   var requestSeq = 0;
   var activeIndex = -1;
+  var activeNode = null;
   var optionNodes = [];
   var optionCounter = 0;
 
@@ -346,6 +348,7 @@
 
   function resetActive() {
     activeIndex = -1;
+    activeNode = null;
     input.removeAttribute("aria-activedescendant");
     optionNodes.forEach(function (node) { node.classList.remove("is-active"); });
   }
@@ -423,20 +426,49 @@
     return row;
   }
 
+  function isVisibleOption(node) {
+    if (!node || node.hidden) return false;
+    if (node.getAttribute("aria-disabled") === "true") return false;
+    if (node.disabled) return false;
+    if (!node.matches("a[href], button")) return false;
+    if (node.closest("[hidden]")) return false;
+    if (typeof node.getClientRects === "function" && node.getClientRects().length === 0) {
+      return false;
+    }
+    return true;
+  }
+
   function refreshOptions() {
-    optionNodes = Array.prototype.slice.call(panel.querySelectorAll("[data-search-option]"));
+    optionNodes = Array.prototype.slice.call(panel.querySelectorAll("[data-search-option]")).filter(isVisibleOption);
     optionNodes.forEach(function (node) {
       if (!node.id) {
         optionCounter += 1;
         node.id = "atlas-search-option-" + optionCounter;
       }
     });
+    if (activeIndex >= 0 && (!optionNodes[activeIndex] || optionNodes[activeIndex] !== activeNode)) {
+      activeIndex = -1;
+      activeNode = null;
+      input.removeAttribute("aria-activedescendant");
+    }
+    if (activeIndex >= optionNodes.length) {
+      activeIndex = -1;
+      activeNode = null;
+      input.removeAttribute("aria-activedescendant");
+    }
+    optionNodes.forEach(function (node) { node.classList.remove("is-active"); });
+    if (activeIndex >= 0 && optionNodes[activeIndex]) {
+      optionNodes[activeIndex].classList.add("is-active");
+      input.setAttribute("aria-activedescendant", optionNodes[activeIndex].id);
+      activeNode = optionNodes[activeIndex];
+    }
     return optionNodes;
   }
 
   function setActive(index) {
     optionNodes.forEach(function (node) { node.classList.remove("is-active"); });
     activeIndex = index;
+    activeNode = optionNodes[index] || null;
     var node = optionNodes[index];
     if (!node) {
       input.removeAttribute("aria-activedescendant");
@@ -482,6 +514,9 @@
     trendingPending = true;
     renderTrendingState();
     var url = apiUrl + (apiUrl.indexOf("?") === -1 ? "?" : "&") + "mode=trending";
+    if (pageLanguage) {
+      url += "&lang=" + encodeURIComponent(pageLanguage);
+    }
     trendingController = new AbortController();
     fetch(url, { signal: trendingController.signal, headers: { "Accept": "application/json" } })
       .then(function (response) {
@@ -556,6 +591,9 @@
     var seq = ++requestSeq;
     showSearchLoading();
     var url = apiUrl + (apiUrl.indexOf("?") === -1 ? "?" : "&") + "q=" + encodeURIComponent(query);
+    if (pageLanguage) {
+      url += "&lang=" + encodeURIComponent(pageLanguage);
+    }
     fetch(url, { signal: searchController.signal, headers: { "Accept": "application/json" } })
       .then(function (response) {
         if (!response.ok) throw new Error("HTTP " + response.status);

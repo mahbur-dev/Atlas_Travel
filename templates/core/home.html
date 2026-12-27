@@ -11,6 +11,7 @@
   <div class="atlas-hero-overlay">
     <div class="atlas-hero-search" data-atlas-search
          data-autocomplete-url="{% url 'api:search-autocomplete' %}"
+         data-search-language="{{ LANGUAGE_CODE }}"
          data-msg-loading="{% trans 'Searching…' %}"
          data-msg-trending-loading="{% trans 'Loading trending destinations…' %}"
          data-msg-no-results="{% trans 'No results found' %}"

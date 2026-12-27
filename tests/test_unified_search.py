@@ -12,6 +12,8 @@ from django.db import connection
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.utils import timezone
+from django.utils import translation
+from pathlib import Path
 
 from apps.cms.models import BlogCategory, BlogPost
 from apps.core.throttling import WindowedScopedRateThrottle
@@ -468,3 +470,106 @@ def test_api_throttling_remains_functional(client):
     assert second.status_code == 200
     assert third.status_code == 429
     cache.clear()
+
+
+# ---------------------------------------------------------------------------
+# Regression tests for the two confirmed hero search QA defects
+# ---------------------------------------------------------------------------
+
+def test_homepage_search_advertises_active_page_language(client):
+    """The browser must send the server-side page language to the autocomplete API."""
+    english = client.get("/en/").content.decode()
+    bengali = client.get("/bn/").content.decode()
+    assert 'data-search-language="en"' in english
+    assert 'data-search-language="bn"' in bengali
+    translation.deactivate_all()
+
+
+def test_autocomplete_lang_param_overrides_browser_locale(client, destination, guide):
+    destination.name_bn = "কক্সবাজার"
+    destination.save()
+    guide.title_bn = "কক্সবাজার ভ্রমণ গাইড"
+    guide.bengali_reviewed = True
+    guide.save()
+
+    # Direct /bn/ page opened with an English browser locale must still get
+    # Bengali labels and /bn/ URLs when the page language is forwarded.
+    response = client.get(
+        reverse("api:search-autocomplete") + "?q=Cox&lang=bn",
+        HTTP_ACCEPT_LANGUAGE="en-US,en;q=0.9",
+    )
+    payload = response.json()["data"]
+    assert payload
+    assert all(item["url"].startswith("/bn/") for item in payload)
+    destination_item = next(item for item in payload if item["kind"] == "destination")
+    guide_item = next(item for item in payload if item["kind"] == "guide")
+    assert destination_item["name"] == "কক্সবাজার"
+    assert guide_item["name"] == "কক্সবাজার ভ্রমণ গাইড"
+
+    # The opposite direction must stay English and use /en/ URLs.
+    response = client.get(
+        reverse("api:search-autocomplete") + "?q=Cox&lang=en",
+        HTTP_ACCEPT_LANGUAGE="bn-BD,bn;q=0.9",
+    )
+    payload = response.json()["data"]
+    assert payload
+    assert all(item["url"].startswith("/en/") for item in payload)
+    destination_item = next(item for item in payload if item["kind"] == "destination")
+    assert destination_item["name"] == "Cox's Bazar"
+    translation.deactivate_all()
+
+
+def test_autocomplete_invalid_lang_falls_back_to_request_locale(client, destination):
+    destination.name_bn = "কক্সবাজার"
+    destination.save()
+
+    response = client.get(
+        reverse("api:search-autocomplete") + "?q=Cox&lang=fr",
+        HTTP_ACCEPT_LANGUAGE="bn-BD,bn;q=0.9",
+    )
+    payload = response.json()["data"]
+    destination_item = next(item for item in payload if item["kind"] == "destination")
+    assert destination_item["name"] == "কক্সবাজার"
+    assert destination_item["url"].startswith("/bn/")
+    translation.deactivate_all()
+
+
+def test_autocomplete_trending_respects_lang_param(client, destination):
+    destination.name_bn = "কক্সবাজার"
+    destination.save()
+
+    response = client.get(
+        reverse("api:search-autocomplete") + "?mode=trending&lang=bn",
+        HTTP_ACCEPT_LANGUAGE="en-US,en;q=0.9",
+    )
+    payload = response.json()["data"]
+    assert payload
+    assert all(item["url"].startswith("/bn/") for item in payload)
+    assert payload[0]["name"] == "কক্সবাজার"
+    translation.deactivate_all()
+
+
+def test_autocomplete_cookie_language_still_works_without_lang_param(client, destination):
+    destination.name_bn = "কক্সবাজার"
+    destination.save()
+    client.cookies["django_language"] = "bn"
+
+    response = client.get(
+        reverse("api:search-autocomplete") + "?q=Cox",
+        HTTP_ACCEPT_LANGUAGE="en-US,en;q=0.9",
+    )
+    payload = response.json()["data"]
+    destination_item = next(item for item in payload if item["kind"] == "destination")
+    assert destination_item["url"].startswith("/bn/")
+    translation.deactivate_all()
+
+
+def test_hero_search_js_restricts_keyboard_navigation_to_visible_options():
+    source = (Path(__file__).resolve().parent.parent / "static" / "js" / "atlas.js").read_text(
+        encoding="utf-8"
+    )
+    assert "function isVisibleOption" in source
+    assert 'node.closest("[hidden]")' in source
+    assert 'node.getClientRects' in source
+    assert "function isVisibleOption" in source
+    assert "optionNodes = Array.prototype.slice.call(panel.querySelectorAll(\"[data-search-option]\")).filter(isVisibleOption);" in source

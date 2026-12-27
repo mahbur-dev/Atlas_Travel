@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from django.conf import settings
+from django.utils import translation
+
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers
@@ -52,12 +55,22 @@ class AutocompleteAPIView(APIView):
         summary="Autocomplete destinations, packages, hotels, activities and guides",
     )
     def get(self, request):
+        language = (request.query_params.get("lang") or "").strip().lower()
+        allowed = {code for code, _ in getattr(settings, "LANGUAGES", ())}
+        if language and language not in allowed:
+            language = ""
+        if language:
+            with translation.override(language):
+                suggestions = self._build_suggestions(request)
+        else:
+            suggestions = self._build_suggestions(request)
+        return Response({"data": suggestions, "meta": {"count": len(suggestions)}})
+
+    def _build_suggestions(self, request):
         mode = (request.query_params.get("mode") or "").strip().lower()
         if mode == "trending":
-            suggestions = trending_destinations()
-        else:
-            raw = request.query_params.get("q") or ""
-            if not isinstance(raw, str):
-                raw = ""
-            suggestions = autocomplete_suggestions(raw.strip()[:MAX_QUERY_LENGTH])
-        return Response({"data": suggestions, "meta": {"count": len(suggestions)}})
+            return trending_destinations()
+        raw = request.query_params.get("q") or ""
+        if not isinstance(raw, str):
+            raw = ""
+        return autocomplete_suggestions(raw.strip()[:MAX_QUERY_LENGTH])
