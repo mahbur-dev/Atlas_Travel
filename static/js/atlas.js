@@ -57,7 +57,9 @@
     var kindLabels = {
       destination: root.getAttribute("data-kind-destination"),
       package: root.getAttribute("data-kind-package"),
-      hotel: root.getAttribute("data-kind-hotel")
+      hotel: root.getAttribute("data-kind-hotel"),
+      activity: root.getAttribute("data-kind-activity"),
+      guide: root.getAttribute("data-kind-guide")
     };
     var timer = null;
     var controller = null;
@@ -119,6 +121,12 @@
         name.className = "atlas-autocomplete-name";
         name.textContent = item.name || "";
         option.appendChild(name);
+        if (item.subtitle) {
+          var subtitle = document.createElement("span");
+          subtitle.className = "atlas-autocomplete-subtitle";
+          subtitle.textContent = item.subtitle;
+          option.appendChild(subtitle);
+        }
         option.appendChild(kind);
         option.addEventListener("mousedown", function (event) {
           // Keep focus in the input so blur does not close before navigation.
@@ -254,5 +262,373 @@
     if (checkIn) checkIn.addEventListener("change", update);
     if (checkOut) checkOut.addEventListener("change", update);
     update();
+  });
+})();
+
+/* Unified hero search: quick shortcuts, trending destinations and live
+ * autocomplete against the existing /api/v1/search/autocomplete/ endpoint. */
+(function () {
+  "use strict";
+
+  var root = document.querySelector("[data-atlas-search]");
+  if (!root) return;
+
+  var form = root.querySelector("form");
+  var input = root.querySelector("[data-search-input]");
+  var panel = root.querySelector("[data-search-panel]");
+  if (!form || !input || !panel) return;
+
+  var shortcuts = root.querySelector("[data-search-shortcuts]");
+  var trendingSection = root.querySelector("[data-search-trending]");
+  var trendingList = root.querySelector("[data-trending-list]");
+  var resultsSection = root.querySelector("[data-search-results]");
+  var resultsList = root.querySelector("[data-results-list]");
+  var statusNode = root.querySelector("[data-search-status]");
+
+  var apiUrl = root.getAttribute("data-autocomplete-url") || "";
+  var messages = {
+    loading: root.getAttribute("data-msg-loading") || "",
+    trendingLoading: root.getAttribute("data-msg-trending-loading") || "",
+    noResults: root.getAttribute("data-msg-no-results") || "",
+    error: root.getAttribute("data-msg-error") || "",
+    empty: root.getAttribute("data-msg-empty") || ""
+  };
+
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var DEBOUNCE_MS = 250;
+  var MIN_CHARS = 2;
+  var ICONS = {
+    destination: [
+      "M10 2.2c-3 0-5.3 2.3-5.3 5.2 0 3.9 5.3 10.4 5.3 10.4s5.3-6.5 5.3-10.4c0-2.9-2.3-5.2-5.3-5.2z",
+      "M10 7.4a1.8 1.8 0 100 3.6 1.8 1.8 0 000-3.6z"
+    ],
+    package: [
+      "M4 6.5h12a1 1 0 011 1V16a1 1 0 01-1 1H4a1 1 0 01-1-1V7.5a1 1 0 011-1z",
+      "M7.2 6.5V4.9A1.4 1.4 0 018.6 3.5h2.8a1.4 1.4 0 011.4 1.4v1.6"
+    ],
+    hotel: [
+      "M3 16.5v-5a2 2 0 012-2h10a2 2 0 012 2v5",
+      "M3 13h14",
+      "M6.5 9.5V7.8A1.3 1.3 0 017.8 6.5h2.4a1.3 1.3 0 011.3 1.3v1.7"
+    ],
+    activity: [
+      "M10 3.2a6.8 6.8 0 100 13.6 6.8 6.8 0 000-13.6z",
+      "M13 7l-1.8 4.2L7 13l1.8-4.2z"
+    ],
+    guide: [
+      "M4 5a2 2 0 012-2h9v14H6a2 2 0 00-2 2V5z",
+      "M4 16.5A2 2 0 016 14.5h9"
+    ]
+  };
+
+  var debounceTimer = null;
+  var searchController = null;
+  var trendingController = null;
+  var trendingCache = null;
+  var trendingPending = false;
+  var requestSeq = 0;
+  var activeIndex = -1;
+  var optionNodes = [];
+  var optionCounter = 0;
+
+  function setStatus(text) {
+    if (statusNode) statusNode.textContent = text || "";
+  }
+
+  function isOpen() {
+    return !panel.hidden;
+  }
+
+  function openPanel() {
+    if (panel.hidden) panel.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  }
+
+  function resetActive() {
+    activeIndex = -1;
+    input.removeAttribute("aria-activedescendant");
+    optionNodes.forEach(function (node) { node.classList.remove("is-active"); });
+  }
+
+  function closePanel() {
+    if (panel.hidden) return;
+    panel.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    resetActive();
+  }
+
+  function clearNode(node) {
+    while (node && node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function svgFor(kind) {
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 20 20");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.6");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    var paths = ICONS[kind] || ICONS.destination;
+    paths.forEach(function (d) {
+      var path = document.createElementNS(SVG_NS, "path");
+      path.setAttribute("d", d);
+      svg.appendChild(path);
+    });
+    return svg;
+  }
+
+  function makeRow(item) {
+    var link = document.createElement("a");
+    link.className = "atlas-search-row";
+    link.href = item.url || "#";
+    link.setAttribute("role", "option");
+    link.setAttribute("data-search-option", "1");
+    link.tabIndex = -1;
+
+    var iconWrap = document.createElement("span");
+    iconWrap.className = "atlas-search-row-icon atlas-search-row-icon--" + (item.kind || "destination");
+    iconWrap.setAttribute("aria-hidden", "true");
+    iconWrap.appendChild(svgFor(item.kind));
+
+    var body = document.createElement("span");
+    body.className = "atlas-search-row-body";
+
+    var title = document.createElement("span");
+    title.className = "atlas-search-row-title";
+    title.textContent = item.name || "";
+    body.appendChild(title);
+
+    if (item.subtitle) {
+      var subtitle = document.createElement("span");
+      subtitle.className = "atlas-search-row-subtitle";
+      subtitle.textContent = item.subtitle;
+      body.appendChild(subtitle);
+    }
+
+    link.appendChild(iconWrap);
+    link.appendChild(body);
+    return link;
+  }
+
+  function makeMessageRow(text, extraClass) {
+    var row = document.createElement("div");
+    row.className = "atlas-search-row atlas-search-row--static" + (extraClass ? " " + extraClass : "");
+    row.setAttribute("role", "presentation");
+    var body = document.createElement("span");
+    body.className = "atlas-search-row-body atlas-search-row-message";
+    body.textContent = text || "";
+    row.appendChild(body);
+    return row;
+  }
+
+  function refreshOptions() {
+    optionNodes = Array.prototype.slice.call(panel.querySelectorAll("[data-search-option]"));
+    optionNodes.forEach(function (node) {
+      if (!node.id) {
+        optionCounter += 1;
+        node.id = "atlas-search-option-" + optionCounter;
+      }
+    });
+    return optionNodes;
+  }
+
+  function setActive(index) {
+    optionNodes.forEach(function (node) { node.classList.remove("is-active"); });
+    activeIndex = index;
+    var node = optionNodes[index];
+    if (!node) {
+      input.removeAttribute("aria-activedescendant");
+      return;
+    }
+    node.classList.add("is-active");
+    input.setAttribute("aria-activedescendant", node.id);
+    if (typeof node.scrollIntoView === "function") {
+      node.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  function moveActive(delta) {
+    refreshOptions();
+    if (!optionNodes.length) return;
+    var index = activeIndex + delta;
+    if (index < 0) index = optionNodes.length - 1;
+    if (index >= optionNodes.length) index = 0;
+    setActive(index);
+  }
+
+  // -- trending destinations ------------------------------------------------
+
+  function renderTrendingState() {
+    if (!trendingList) return;
+    clearNode(trendingList);
+    if (trendingCache === null) {
+      trendingList.appendChild(makeMessageRow(messages.trendingLoading, "atlas-search-row--loading"));
+    } else if (!trendingCache.length) {
+      trendingList.appendChild(makeMessageRow(messages.empty));
+    } else {
+      trendingCache.forEach(function (item) {
+        trendingList.appendChild(makeRow(item));
+      });
+    }
+    resetActive();
+    refreshOptions();
+  }
+
+  function loadTrending() {
+    renderTrendingState();
+    if (trendingCache !== null || trendingPending || !apiUrl) return;
+    trendingPending = true;
+    renderTrendingState();
+    var url = apiUrl + (apiUrl.indexOf("?") === -1 ? "?" : "&") + "mode=trending";
+    trendingController = new AbortController();
+    fetch(url, { signal: trendingController.signal, headers: { "Accept": "application/json" } })
+      .then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then(function (payload) {
+        trendingPending = false;
+        trendingCache = payload && Array.isArray(payload.data) ? payload.data : [];
+        if (isOpen() && resultsSection && resultsSection.hidden) renderTrendingState();
+      })
+      .catch(function (error) {
+        trendingPending = false;
+        if (error && error.name === "AbortError") return;
+        if (!trendingList) return;
+        clearNode(trendingList);
+        trendingList.appendChild(makeMessageRow(messages.error));
+        setStatus(messages.error);
+      });
+  }
+
+  // -- live search ----------------------------------------------------------
+
+  function showIdle() {
+    if (shortcuts) shortcuts.hidden = false;
+    if (trendingSection) trendingSection.hidden = false;
+    if (resultsSection) resultsSection.hidden = true;
+    if (resultsList) clearNode(resultsList);
+    setStatus("");
+    loadTrending();
+  }
+
+  function showResultsShell() {
+    if (shortcuts) shortcuts.hidden = true;
+    if (trendingSection) trendingSection.hidden = true;
+    if (resultsSection) resultsSection.hidden = false;
+  }
+
+  function showSearchLoading() {
+    showResultsShell();
+    clearNode(resultsList);
+    resultsList.appendChild(makeMessageRow(messages.loading, "atlas-search-row--loading"));
+    resetActive();
+    setStatus(messages.loading);
+  }
+
+  function renderResults(items) {
+    showResultsShell();
+    clearNode(resultsList);
+    if (!items.length) {
+      resultsList.appendChild(makeMessageRow(messages.noResults));
+      setStatus(messages.noResults);
+    } else {
+      items.forEach(function (item) { resultsList.appendChild(makeRow(item)); });
+      setStatus("");
+    }
+    resetActive();
+    refreshOptions();
+  }
+
+  function showSearchError() {
+    showResultsShell();
+    clearNode(resultsList);
+    resultsList.appendChild(makeMessageRow(messages.error));
+    setStatus(messages.error);
+    resetActive();
+  }
+
+  function runSearch(query) {
+    if (searchController) searchController.abort();
+    searchController = new AbortController();
+    var seq = ++requestSeq;
+    showSearchLoading();
+    var url = apiUrl + (apiUrl.indexOf("?") === -1 ? "?" : "&") + "q=" + encodeURIComponent(query);
+    fetch(url, { signal: searchController.signal, headers: { "Accept": "application/json" } })
+      .then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then(function (payload) {
+        if (seq !== requestSeq) return;
+        var data = payload && Array.isArray(payload.data) ? payload.data : [];
+        renderResults(data);
+      })
+      .catch(function (error) {
+        if (error && error.name === "AbortError") return;
+        if (seq !== requestSeq) return;
+        showSearchError();
+      });
+  }
+
+  function startSearch() {
+    var value = input.value.trim();
+    window.clearTimeout(debounceTimer);
+    if (value.length < MIN_CHARS) {
+      if (searchController) { searchController.abort(); searchController = null; }
+      requestSeq += 1;
+      openPanel();
+      showIdle();
+      return;
+    }
+    openPanel();
+    showSearchLoading();
+    debounceTimer = window.setTimeout(function () { runSearch(value); }, DEBOUNCE_MS);
+  }
+
+  input.addEventListener("focus", function () {
+    openPanel();
+    if (input.value.trim().length < MIN_CHARS) showIdle();
+    else startSearch();
+  });
+
+  input.addEventListener("click", function () {
+    if (!isOpen()) {
+      openPanel();
+      if (input.value.trim().length < MIN_CHARS) showIdle();
+      else startSearch();
+    }
+  });
+
+  input.addEventListener("input", startSearch);
+
+  input.addEventListener("keydown", function (event) {
+    var key = event.key;
+    if (key === "ArrowDown") {
+      event.preventDefault();
+      if (!isOpen()) {
+        openPanel();
+        if (input.value.trim().length < MIN_CHARS) showIdle();
+        else startSearch();
+      }
+      moveActive(1);
+    } else if (key === "ArrowUp") {
+      if (!isOpen()) return;
+      event.preventDefault();
+      moveActive(-1);
+    } else if (key === "Escape") {
+      if (isOpen()) {
+        event.preventDefault();
+        closePanel();
+        setStatus("");
+      }
+    }
+    // Enter is deliberately not intercepted: the form submits the full search.
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!root.contains(event.target)) closePanel();
   });
 })();

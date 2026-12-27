@@ -7,35 +7,78 @@
 <section class="atlas-hero atlas-hero-premium" aria-label="{% trans 'Atlas travel search' %}">
   {% include "core/_hero_bg.html" %}
 
-  <!-- Foreground: centered search panel -->
+  <!-- Foreground: centered unified search -->
   <div class="atlas-hero-overlay">
-    <form class="atlas-search atlas-hero-search" method="get" action="{% url 'hotels:list' %}" aria-label="{% trans 'Hotel search' %}">
-      <div class="row g-2">
-        <div class="col-12">
-          <label class="form-label" for="home-destination">{% trans "Destination" %}</label>
-          <input class="form-control" id="home-destination" name="q" placeholder="{% trans 'Cox’s Bazar, Bangkok, Dubai…' %}">
+    <div class="atlas-hero-search" data-atlas-search
+         data-autocomplete-url="{% url 'api:search-autocomplete' %}"
+         data-msg-loading="{% trans 'Searching…' %}"
+         data-msg-trending-loading="{% trans 'Loading trending destinations…' %}"
+         data-msg-no-results="{% trans 'No results found' %}"
+         data-msg-error="{% trans 'Search is unavailable right now. Please try again.' %}"
+         data-msg-empty="{% trans 'No trending destinations yet.' %}">
+      <form class="atlas-search-form" method="get" action="{% url 'core:search' %}" role="search"
+            aria-label="{% trans 'Unified search' %}">
+        <label class="visually-hidden" for="home-search-q">{% trans "Search Atlas" %}</label>
+        <input class="atlas-search-input" id="home-search-q" name="q" type="search"
+               autocomplete="off" data-search-input
+               placeholder="{% trans 'Search for itineraries, destinations, hotels or activities' %}"
+               role="combobox" aria-expanded="false" aria-controls="home-search-suggestions"
+               aria-autocomplete="list"
+               aria-label="{% trans 'Search for itineraries, destinations, hotels or activities' %}">
+        <button class="atlas-search-submit" type="submit" aria-label="{% trans 'Search' %}">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/>
+            <path d="M14 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="atlas-search-dropdown" id="home-search-suggestions" role="listbox"
+           aria-label="{% trans 'Search suggestions' %}" data-search-panel hidden>
+        <div class="atlas-search-section" data-search-shortcuts>
+          <p class="atlas-search-heading">{% trans "Quick shortcuts" %}</p>
+          <a class="atlas-search-row" href="{% url 'packages:list' %}" role="option" data-search-option>
+            <span class="atlas-search-row-icon atlas-search-row-icon--shortcut" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="6" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 6V4.8A1.8 1.8 0 018.8 3h2.4A1.8 1.8 0 0113 4.8V6" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
+            <span class="atlas-search-row-body">
+              <span class="atlas-search-row-title">{% trans "Packages & Stays" %}</span>
+              <span class="atlas-search-row-subtitle">{% trans "Explore curated trips and accommodation" %}</span>
+            </span>
+          </a>
+          <a class="atlas-search-row" href="{% url 'quotes:request' %}" role="option" data-search-option>
+            <span class="atlas-search-row-icon atlas-search-row-icon--shortcut" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M4 4h12a1 1 0 011 1v8a1 1 0 01-1 1H9l-4 3v-3H4a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.6"/><path d="M7 8h6M7 11h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="atlas-search-row-body">
+              <span class="atlas-search-row-title">{% trans "Custom Trip Quote" %}</span>
+              <span class="atlas-search-row-subtitle">{% trans "Get a personalised itinerary from our travel team" %}</span>
+            </span>
+          </a>
+          <a class="atlas-search-row" href="{% url 'guides:list' %}" role="option" data-search-option>
+            <span class="atlas-search-row-icon atlas-search-row-icon--shortcut" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M4 4a2 2 0 012-2h9v14H6a2 2 0 00-2 2V4z" stroke="currentColor" stroke-width="1.6"/><path d="M4 16a2 2 0 012-2h9" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
+            <span class="atlas-search-row-body">
+              <span class="atlas-search-row-title">{% trans "Travel Guides" %}</span>
+              <span class="atlas-search-row-subtitle">{% trans "Discover travel tips, destinations and inspiration" %}</span>
+            </span>
+          </a>
         </div>
-        <div class="col-6">
-          <label class="form-label" for="home-checkin">{% trans "Check-in" %}</label>
-          <input class="form-control" type="date" id="home-checkin" name="check_in" data-check-in>
+
+        <div class="atlas-search-section" data-search-trending>
+          <p class="atlas-search-heading">{% trans "Trending Destinations" %}</p>
+          <div data-trending-list></div>
         </div>
-        <div class="col-6">
-          <label class="form-label" for="home-checkout">{% trans "Check-out" %}</label>
-          <input class="form-control" type="date" id="home-checkout" name="check_out" data-check-out>
-        </div>
-        <div class="col-6">
-          <label class="form-label" for="home-adults">{% trans "Adults" %}</label>
-          <input class="form-control" type="number" id="home-adults" name="adults" value="2" min="1" max="12">
-        </div>
-        <div class="col-6">
-          <label class="form-label" for="home-children">{% trans "Children" %}</label>
-          <input class="form-control" type="number" id="home-children" name="children" value="0" min="0" max="8">
-        </div>
-        <div class="col-12 d-grid mt-2">
-          <button class="btn btn-atlas-primary" type="submit">{% trans "Search hotels" %}</button>
+
+        <div class="atlas-search-section" data-search-results hidden>
+          <p class="atlas-search-heading">{% trans "Suggestions" %}</p>
+          <div data-results-list></div>
         </div>
       </div>
-    </form>
+
+      <div class="visually-hidden" role="status" aria-live="polite" data-search-status></div>
+    </div>
   </div>
 
   <!-- Mobile country legend (compact, ensures all 12 names readable) -->

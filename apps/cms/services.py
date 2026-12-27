@@ -19,6 +19,19 @@ def featured_guides(limit: int = 3) -> QuerySet[BlogPost]:
     return published_guides().filter(is_featured=True).order_by("-published_at")[:limit]
 
 
+def search_guides(query: str) -> QuerySet[BlogPost]:
+    """Published guides matching ``query`` in the public bilingual fields."""
+    qs = published_guides().prefetch_related(None).select_related(None)
+    if query:
+        qs = qs.filter(
+            Q(title__icontains=query)
+            | Q(title_bn__icontains=query)
+            | Q(excerpt__icontains=query)
+            | Q(excerpt_bn__icontains=query)
+        )
+    return qs.order_by("-is_featured", "-published_at", "title")
+
+
 def popular_guides(limit: int = 6) -> QuerySet[BlogPost]:
     return published_guides().order_by("-view_count", "-published_at")[:limit]
 

@@ -7,7 +7,7 @@
 <div class="container atlas-section">
   <div class="atlas-page-head" style="padding-top:0;">
     <span class="atlas-kicker">{% trans "Search" %}</span>
-    <h1 class="mb-1">{% trans "Search destinations, packages and hotels" %}</h1>
+    <h1 class="mb-1">{% trans "Search destinations, packages, hotels, activities and guides" %}</h1>
     <p class="atlas-muted mb-0">{% trans "Type two or more characters, then press Search." %}</p>
   </div>
 
@@ -20,10 +20,12 @@
          data-error="{% trans 'Suggestions are unavailable right now. Press Search to continue.' %}"
          data-kind-destination="{% trans 'Destination' %}"
          data-kind-package="{% trans 'Package' %}"
-         data-kind-hotel="{% trans 'Hotel' %}">
+         data-kind-hotel="{% trans 'Hotel' %}"
+         data-kind-activity="{% trans 'Activity' %}"
+         data-kind-guide="{% trans 'Travel guide' %}">
       <div class="input-group">
         <input type="search" name="q" id="site-search-q" value="{{ query }}" class="form-control"
-               placeholder="{% trans 'Cox’s Bazar, Bangkok, beach package, resort…' %}"
+               placeholder="{% trans 'Search for itineraries, destinations, hotels or activities' %}"
                aria-label="{% trans 'Search query' %}" minlength="2"
                role="combobox" aria-autocomplete="list" aria-expanded="false"
                aria-controls="site-search-suggestions" aria-describedby="site-search-status"
@@ -46,6 +48,7 @@
           <a class="btn btn-sm btn-outline-secondary" href="{% url 'destinations:list' %}">{% trans "Destinations" %}</a>
           <a class="btn btn-sm btn-outline-secondary" href="{% url 'packages:list' %}">{% trans "Packages" %}</a>
           <a class="btn btn-sm btn-outline-secondary" href="{% url 'hotels:list' %}">{% trans "Hotels" %}</a>
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'guides:list' %}">{% trans "Travel Guides" %}</a>
         </div>
       </div>
     </div>
@@ -125,10 +128,57 @@
     </section>
     {% endif %}
 
-    {% if not destinations and not packages and not hotels %}
+    {% if activities %}
+    <section class="mb-4">
+      <div class="d-flex justify-content-between align-items-end mb-2">
+        <h2 class="h5 mb-0">{% trans "Activities" %}</h2>
+        {% if query %}<a class="btn btn-sm btn-outline-secondary"
+           href="{% url 'core:search' %}?type=activities&amp;q={{ query|urlencode }}">{% trans "View all" %}</a>{% endif %}
+      </div>
+      <div class="row g-3">
+        {% for a in activities %}
+          <div class="col-6 col-md-4 col-lg-3">
+            <a class="text-decoration-none" href="{{ a.get_absolute_url }}">
+              <article class="atlas-card h-100">
+                <div class="atlas-card-body">
+                  <h3 class="h6 mb-0">{{ a.name }}</h3>
+                  <p class="atlas-muted small mb-0">{{ a.destination.display_name }}</p>
+                </div>
+              </article>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if guides %}
+    <section class="mb-4">
+      <div class="d-flex justify-content-between align-items-end mb-2">
+        <h2 class="h5 mb-0">{% trans "Travel Guides" %}</h2>
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'guides:list' %}">{% trans "View all" %}</a>
+      </div>
+      <div class="row g-3">
+        {% for g in guides %}
+          <div class="col-md-6 col-lg-4">
+            <a class="text-decoration-none" href="{{ g.get_absolute_url }}">
+              <article class="atlas-card h-100">
+                <div class="atlas-card-body">
+                  <h3 class="h6 mb-1">{{ g.display_title }}</h3>
+                  <p class="atlas-muted small mb-0">{{ g.display_excerpt|truncatechars:90 }}</p>
+                </div>
+              </article>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if not destinations and not packages and not hotels and not activities and not guides %}
       <div class="atlas-card">
         <div class="atlas-card-body text-center">
-          <p class="atlas-muted mb-0">{% trans "Enter at least 2 characters to search destinations, packages and hotels." %}</p>
+          <p class="atlas-muted mb-0">{% trans "Enter at least 2 characters to search destinations, packages, hotels, activities and guides." %}</p>
         </div>
       </div>
     {% endif %}

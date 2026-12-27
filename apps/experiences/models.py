@@ -5,10 +5,12 @@ from decimal import Decimal
 
 from django.db import models
 from django.db.models import Q
+from django.urls import reverse
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 
 from apps.agencies.models import Supplier
+from apps.core.i18n import localized
 from apps.core.models import TimeStampedModel, UUIDModel
 from apps.destinations.models import Destination
 
@@ -122,6 +124,13 @@ class Activity(UUIDModel, TimeStampedModel):
         if not self.slug:
             self.slug = slugify(self.name)[:160]
         super().save(*args, **kwargs)
+
+    def get_absolute_url(self) -> str:
+        return reverse("experiences:activity_detail", kwargs={"slug": self.slug})
+
+    @property
+    def display_description(self) -> str:
+        return localized(self.description, self.description_bn)
 
     def total_for(self, pax: int) -> Decimal:
         return self.price_per_person * max(pax, self.min_pax)

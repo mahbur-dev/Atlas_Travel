@@ -201,6 +201,9 @@ msgstr "সক্রিয় ইনভেন্টরি হোল্ড"
 msgid "Activities"
 msgstr "কার্যক্রম"
 
+msgid "Activity"
+msgstr "কার্যক্রম"
+
 msgid "Add your number"
 msgstr "আপনার নম্বর যোগ করুন"
 
@@ -236,6 +239,9 @@ msgstr "বিমানবন্দর বোর্ডিং দৃশ্য"
 
 msgid "All"
 msgstr "সব"
+
+msgid "All activities"
+msgstr "সব কার্যক্রম"
 
 msgid "All bookings"
 msgstr "সব বুকিং"
@@ -723,12 +729,6 @@ msgstr "কুপন"
 msgid "Cox’s Bazar, Bangkok, 5 days…"
 msgstr "কক্সবাজার, ব্যাংকক, ৫ দিন…"
 
-msgid "Cox’s Bazar, Bangkok, Dubai…"
-msgstr "কক্সবাজার, ব্যাংকক, দুবাই…"
-
-msgid "Cox’s Bazar, Bangkok, beach package, resort…"
-msgstr "কক্সবাজার, ব্যাংকক, বিচ প্যাকেজ, রিসোর্ট…"
-
 msgid "Create account"
 msgstr "অ্যাকাউন্ট খুলুন"
 
@@ -779,6 +779,9 @@ msgstr "বর্তমান পাসওয়ার্ড"
 
 msgid "Current status"
 msgstr "বর্তমান অবস্থা"
+
+msgid "Custom Trip Quote"
+msgstr "কাস্টম ভ্রমণ কোটেশন"
 
 msgid "Custom itineraries and dates we are pricing for you."
 msgstr "আপনার জন্য তৈরি করা কাস্টম ভ্রমণসূচি ও মূল্য নির্ধারণ চলছে এমন তারিখ।"
@@ -854,6 +857,9 @@ msgstr "সরাসরি যোগাযোগ"
 
 msgid "Discount"
 msgstr "ছাড়"
+
+msgid "Discover travel tips, destinations and inspiration"
+msgstr "ভ্রমণ টিপস, গন্তব্য ও অনুপ্রেরণা আবিষ্কার করুন"
 
 msgid "Document not found."
 msgstr "নথি পাওয়া যায়নি।"
@@ -933,8 +939,8 @@ msgstr "আপনি আগে যাচাই করেছেন এমন এ�
 msgid "Enter a valid phone number with its country code."
 msgstr "দেশের কোডসহ সঠিক ফোন নম্বর দিন।"
 
-msgid "Enter at least 2 characters to search destinations, packages and hotels."
-msgstr "গন্তব্য, প্যাকেজ ও হোটেল অনুসন্ধানের জন্য অন্তত ২টি অক্ষর দিন।"
+msgid "Enter at least 2 characters to search destinations, packages, hotels, activities and guides."
+msgstr "গন্তব্য, প্যাকেজ, হোটেল, কার্যক্রম ও ভ্রমণ নির্দেশিকা খুঁজতে কমপক্ষে ২টি অক্ষর লিখুন।"
 
 msgid "Enter the 6-digit code from the message."
 msgstr "বার্তার ৬ সংখ্যার কোডটি দিন।"
@@ -963,6 +969,9 @@ msgstr "ইভেন্ট"
 msgid "Every cancellation and refund is checked by our team."
 msgstr "প্রতিটি বাতিল ও রিফান্ড আমাদের দল যাচাই করে।"
 
+msgid "Excludes"
+msgstr "অন্তর্ভুক্ত নয়"
+
 msgid "Expired"
 msgstr "মেয়াদোত্তীর্ণ"
 
@@ -971,6 +980,9 @@ msgstr "ঘুরে দেখুন"
 
 msgid "Explore Atlas destinations across Bangladesh and selected international places, with curated travel packages, seasons and attractions."
 msgstr "বাংলাদেশ ও নির্বাচিত আন্তর্জাতিক জায়গায় Atlas-এর গন্তব্য দেখুন — বাছাই করা ভ্রমণ প্যাকেজ, ঋতু ও দর্শনীয় স্থানসহ।"
+
+msgid "Explore curated trips and accommodation"
+msgstr "বাছাই করা ভ্রমণ ও থাকার ব্যবস্থা দেখুন"
 
 msgid "Extra beds"
 msgstr "অতিরিক্ত বিছানা"
@@ -1053,6 +1065,9 @@ msgstr "পূর্ণ নাম"
 msgid "Gateway"
 msgstr "গেটওয়ে"
 
+msgid "Get a personalised itinerary from our travel team"
+msgstr "আমাদের ভ্রমণ দল থেকে ব্যক্তিগতকৃত ভ্রমণসূচি নিন"
+
 msgid "Get email updates when a booking changes"
 msgstr "বুকিং বদলালে ইমেইলে আপডেট পান"
 
@@ -1127,9 +1142,6 @@ msgstr "হোম"
 
 msgid "Hotel"
 msgstr "হোটেল"
-
-msgid "Hotel search"
-msgstr "হোটেল অনুসন্ধান"
 
 msgid "Hotel stays"
 msgstr "হোটেল অবস্থান"
@@ -1218,6 +1230,9 @@ msgstr "দেশের কোডসহ দিন, যেমন +8801XXXXXXXXX�
 msgid "Included"
 msgstr "অন্তর্ভুক্ত"
 
+msgid "Includes"
+msgstr "অন্তর্ভুক্ত"
+
 msgid "Incomplete"
 msgstr "অসম্পূর্ণ"
 
@@ -1283,6 +1298,9 @@ msgstr "সর্বশেষ গাইড"
 
 msgid "Lead traveller"
 msgstr "প্রধান ভ্রমণকারী"
+
+msgid "Loading trending destinations…"
+msgstr "ট্রেন্ডিং গন্তব্য লোড হচ্ছে…"
 
 msgid "Longest"
 msgstr "দীর্ঘতম"
@@ -1485,6 +1503,9 @@ msgstr "এখনো নির্ধারিত যাত্রা নেই �
 msgid "No show (hotel)"
 msgstr "না-এসেছে (হোটেল)"
 
+msgid "No trending destinations yet."
+msgstr "এখনো কোনো ট্রেন্ডিং গন্তব্য নেই।"
+
 msgid "No trips match this status."
 msgstr "এই অবস্থার সাথে কোনো ভ্রমণ মেলেনি।"
 
@@ -1659,6 +1680,9 @@ msgstr "প্যাকেজ ফিল্টার"
 msgid "Packages"
 msgstr "প্যাকেজ"
 
+msgid "Packages & Stays"
+msgstr "প্যাকেজ ও থাকার ব্যবস্থা"
+
 msgid "Packages first, people always"
 msgstr "প্যাকেজ আগে, মানুষ সবসময়"
 
@@ -1818,6 +1842,9 @@ msgstr "মূল্য"
 msgid "Price breakdown"
 msgstr "মূল্য বিভাজন"
 
+msgid "Price per person"
+msgstr "জনপ্রতি মূল্য"
+
 msgid "Price: high to low"
 msgstr "মূল্য: বেশি থেকে কম"
 
@@ -1910,6 +1937,9 @@ msgstr "সারি"
 
 msgid "Quick links"
 msgstr "দ্রুত লিংক"
+
+msgid "Quick shortcuts"
+msgstr "দ্রুত শর্টকাট"
 
 msgid "Quote"
 msgstr "কোটেশন"
@@ -2175,20 +2205,23 @@ msgstr "অনুসন্ধান"
 msgid "Search Atlas"
 msgstr "অ্যাটলাসে খুঁজুন"
 
-msgid "Search Atlas destinations, travel packages and hotels in one place."
-msgstr "এক জায়গায় Atlas গন্তব্য, ভ্রমণ প্যাকেজ ও হোটেল অনুসন্ধান করুন।"
+msgid "Search Atlas destinations, packages, hotels, activities and travel guides in one place."
+msgstr "Atlas-এর গন্তব্য, প্যাকেজ, হোটেল, কার্যক্রম ও ভ্রমণ নির্দেশিকা এক জায়গায় খুঁজুন।"
 
 msgid "Search destinations"
 msgstr "গন্তব্য অনুসন্ধান"
 
-msgid "Search destinations, packages and hotels"
-msgstr "গন্তব্য, প্যাকেজ ও হোটেল অনুসন্ধান"
+msgid "Search destinations, packages, hotels, activities and guides"
+msgstr "গন্তব্য, প্যাকেজ, হোটেল, কার্যক্রম ও নির্দেশিকা খুঁজুন"
+
+msgid "Search for itineraries, destinations, hotels or activities"
+msgstr "ভ্রমণসূচি, গন্তব্য, হোটেল বা কার্যক্রম খুঁজুন"
 
 msgid "Search guides"
 msgstr "গাইড খুঁজুন"
 
-msgid "Search hotels"
-msgstr "হোটেল অনুসন্ধান"
+msgid "Search is unavailable right now. Please try again."
+msgstr "এখন অনুসন্ধান পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।"
 
 msgid "Search query"
 msgstr "অনুসন্ধান কোয়েরি"
@@ -2199,8 +2232,8 @@ msgstr "অনুসন্ধানের ফলাফল"
 msgid "Search suggestions"
 msgstr "সার্চ সাজেশন"
 
-msgid "Search travel destinations, packages and hotels"
-msgstr "ভ্রমণ গন্তব্য, প্যাকেজ ও হোটেল অনুসন্ধান"
+msgid "Search travel destinations, packages, hotels, activities and guides"
+msgstr "ভ্রমণ গন্তব্য, প্যাকেজ, হোটেল, কার্যক্রম ও নির্দেশিকা খুঁজুন"
 
 msgid "Search travel guides"
 msgstr "ভ্রমণ গাইড খুঁজুন"
@@ -2396,6 +2429,9 @@ msgstr "উপমোট"
 
 msgid "Succeeded"
 msgstr "সফল"
+
+msgid "Suggestions"
+msgstr "পরামর্শ"
 
 msgid "Suggestions are unavailable right now. Press Search to continue."
 msgstr "সাজেশন এখন পাওয়া যাচ্ছে না। চালিয়ে যেতে অনুসন্ধান চাপুন।"
@@ -2649,6 +2685,9 @@ msgstr "স্বচ্ছ মূল্য"
 msgid "Transport"
 msgstr "পরিবহন"
 
+msgid "Travel Guides"
+msgstr "ভ্রমণ নির্দেশিকা"
+
 msgid "Travel date"
 msgstr "ভ্রমণের তারিখ"
 
@@ -2702,6 +2741,12 @@ msgstr "ভ্রমণ, ঠিকভাবে পরিকল্পিত।"
 
 msgid "Traveller favourites"
 msgstr "ভ্রমণার্থীদের পছন্দ"
+
+msgid "Trending Destinations"
+msgstr "ট্রেন্ডিং গন্তব্য"
+
+msgid "Trending now"
+msgstr "এখন ট্রেন্ডিং"
 
 msgid "Trip"
 msgstr "ভ্রমণ"
@@ -3161,6 +3206,9 @@ msgstr "হোম"
 
 msgid "hotels"
 msgstr "হোটেল"
+
+msgid "hours"
+msgstr "ঘণ্টা"
 
 msgid "image alt text"
 msgstr "ছবির বিকল্প টেক্সট"

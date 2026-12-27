@@ -17,7 +17,9 @@ from django.views.decorators.cache import never_cache
 from apps.core.seo import jsonld, organisation
 from apps.core.search import (
     PREVIEW_LIMIT,
+    unified_activities,
     unified_destinations,
+    unified_guides,
     unified_hotels,
     unified_packages,
 )
@@ -56,7 +58,7 @@ def home(request):
 
 
 def unified_search(request):
-    """WP06.1 — unified discovery across destinations, packages and hotels."""
+    """WP06.1 — unified discovery across the public catalogue."""
     from django.urls import reverse
     from django.utils.translation import gettext as _
 
@@ -66,14 +68,20 @@ def unified_search(request):
     destinations = []
     packages = []
     hotels = []
+    activities = []
+    guides = []
     if type_filter in ("", "all", "destination", "destinations"):
         destinations = unified_destinations(query)
     if type_filter in ("", "all", "package", "packages"):
         packages = unified_packages(query)
     if type_filter in ("", "all", "hotel", "hotels"):
         hotels = unified_hotels(query)
+    if type_filter in ("", "all", "activity", "activities"):
+        activities = unified_activities(query)
+    if type_filter in ("", "all", "guide", "guides"):
+        guides = unified_guides(query)
 
-    empty = not (destinations or packages or hotels)
+    empty = not (destinations or packages or hotels or activities or guides)
 
     context = {
         "query": query,
@@ -81,11 +89,13 @@ def unified_search(request):
         "destinations": destinations,
         "packages": packages,
         "hotels": hotels,
+        "activities": activities,
+        "guides": guides,
         "preview_limit": PREVIEW_LIMIT,
         "empty": empty,
-        "seo_title": str(_("Search travel destinations, packages and hotels")),
+        "seo_title": str(_("Search travel destinations, packages, hotels, activities and guides")),
         "seo_description": str(_(
-            "Search Atlas destinations, travel packages and hotels in one place."
+            "Search Atlas destinations, packages, hotels, activities and travel guides in one place."
         )),
     }
     return render(request, "core/search.html", context)
