@@ -1,4 +1,4 @@
-{% load i18n static %}<!DOCTYPE html>
+{% load i18n static atlas_static %}<!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}" data-bs-theme="light">
 <head>
   <meta charset="utf-8">
@@ -31,10 +31,10 @@
   <meta name="twitter:image" content="{{ seo_image|default:default_og_image }}">
 
   <link rel="preload" href="{% static 'fonts/newsreader-400.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
-  <link rel="stylesheet" href="{% static 'css/atlas-fonts.css' %}">
-  <link rel="stylesheet" href="{% static 'css/atlas.css' %}">
-  <link rel="stylesheet" href="{% static 'css/atlas-ui.css' %}">
+  <link rel="stylesheet" href="{% versioned_static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% versioned_static 'css/atlas-fonts.css' %}">
+  <link rel="stylesheet" href="{% versioned_static 'css/atlas.css' %}">
+  <link rel="stylesheet" href="{% versioned_static 'css/atlas-ui.css' %}">
   {% block extra_head %}{% endblock %}
 </head>
 <body class="atlas-body {% block body_class %}{% endblock %}" data-pw-show="{% trans 'Show' %}" data-pw-hide="{% trans 'Hide' %}" data-pw-show-label="{% trans 'Show password' %}" data-pw-hide-label="{% trans 'Hide password' %}">
@@ -284,10 +284,10 @@
     </div>
   </footer>
 
-  <script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
-  <script src="{% static 'vendor/htmx.min.js' %}"></script>
-  <script src="{% static 'vendor/alpine.min.js' %}" defer></script>
-  <script src="{% static 'js/atlas.js' %}"></script>
+  <script src="{% versioned_static 'vendor/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% versioned_static 'vendor/htmx.min.js' %}"></script>
+  <script src="{% versioned_static 'vendor/alpine.min.js' %}" defer></script>
+  <script src="{% versioned_static 'js/atlas.js' %}"></script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>
