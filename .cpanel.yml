@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - /bin/mkdir -p /home/mahburra/repositories/Atlas_Travel/tmp
+    - /usr/bin/touch /home/mahburra/repositories/Atlas_Travel/tmp/restart.txt
