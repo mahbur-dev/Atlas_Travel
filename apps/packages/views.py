@@ -50,7 +50,9 @@ def package_list(request):
     max_price = request.GET.get("max_price", "").strip()
     ordering = request.GET.get("sort", "featured")
 
-    qs = published_packages()
+    published_qs = published_packages()
+    published_count = published_qs.count()
+    qs = published_qs
     if query:
         qs = qs.filter(
             Q(name__icontains=query) | Q(summary__icontains=query)
@@ -91,10 +93,11 @@ def package_list(request):
     return render(request, "packages/list.html", {
         "page_obj": page,
         "packages": page.object_list,
-        "seo_title": str(_("Travel packages — day-by-day itineraries and real prices")),
+        "seo_title": str(_("Travel packages — curated itineraries being prepared")),
         "seo_description": str(_(
-            "Browse Atlas travel packages with day-by-day itineraries, hotel "
-            "details and transparent per-party pricing in BDT."
+            "Atlas is preparing curated travel packages. Itineraries, departure "
+            "dates, and prices are confirmed before publication. Request a "
+            "custom itinerary in the meantime."
         )),
         "seo_jsonld": jsonld(breadcrumbs([
             (str(_("Home")), "/"),
@@ -109,6 +112,10 @@ def package_list(request):
         "destinations": Destination.objects.filter(is_active=True).order_by("name"),
         "package_types": PackageType.choices,
         "total": paginator.count,
+        "published_count": published_count,
+        "has_published_packages": published_count > 0,
+        "has_published": published_count > 0,
+        "total_published": published_count,
     })
 
 

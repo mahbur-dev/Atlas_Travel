@@ -381,6 +381,9 @@ msgstr "Atlas সম্পাদকীয় দল"
 msgid "Atlas is a travel marketplace built in Bangladesh. We publish real packages with real departure dates, and we put a person behind every custom trip."
 msgstr "অ্যাটলাস বাংলাদেশে তৈরি একটি ট্রাভেল মার্কেটপ্লেস। আমরা সত্যিকারের যাত্রার তারিখসহ সত্যিকারের প্যাকেজ প্রকাশ করি এবং প্রতিটি কাস্টম ভ্রমণের পেছনে থাকেন একজন মানুষ।"
 
+msgid "Atlas is preparing curated travel packages. Itineraries, departure dates, and prices are confirmed before publication. Request a custom itinerary in the meantime."
+msgstr "Atlas বাছাই করা ভ্রমণ প্যাকেজ প্রস্তুত করছে। প্রকাশের আগে ভ্রমণসূচি, যাত্রার তারিখ ও মূল্য নিশ্চিত করা হয়। এর মধ্যে কাস্টম ভ্রমণসূচির অনুরোধ করুন।"
+
 msgid "Atlas plans and sells curated travel packages across Bangladesh and selected international destinations, with day-by-day itineraries, transparent per-party pricing and human travel designers for custom trips."
 msgstr "Atlas বাংলাদেশ ও নির্বাচিত আন্তর্জাতিক গন্তব্যে বাছাই করা ভ্রমণ প্যাকেজ বিক্রি করে — দিনভিত্তিক ভ্রমণসূচি, স্বচ্ছ দলভিত্তিক মূল্য এবং কাস্টম ভ্রমণের জন্য মানব ট্রাভেল ডিজাইনারসহ।"
 
@@ -503,9 +506,6 @@ msgstr "ব্রেডক্রাম্ব"
 
 msgid "Browse"
 msgstr "ব্রাউজ করুন"
-
-msgid "Browse Atlas travel packages with day-by-day itineraries, hotel details and transparent per-party pricing in BDT."
-msgstr "দিনভিত্তিক ভ্রমণসূচি, হোটেলের বিবরণ এবং BDT-তে স্বচ্ছ দলভিত্তিক মূল্যসহ Atlas-এর ভ্রমণ প্যাকেজ দেখুন।"
 
 msgid "Browse all"
 msgstr "সব দেখুন"
@@ -765,6 +765,12 @@ msgstr "বাছাই করা ভ্রমণ"
 msgid "Curated travel packages"
 msgstr "বাছাই করা ভ্রমণ প্যাকেজ"
 
+msgid "Curated travel packages are being prepared"
+msgstr "বাছাই করা ভ্রমণ প্যাকেজ প্রস্তুত করা হচ্ছে"
+
+msgid "Curated travel packages are being prepared. Itineraries, departure dates, and prices are confirmed before publication. Request a custom itinerary in the meantime."
+msgstr "বাছাই করা ভ্রমণ প্যাকেজ প্রস্তুত করা হচ্ছে। প্রকাশের আগে ভ্রমণসূচি, যাত্রার তারিখ ও মূল্য নিশ্চিত করা হয়। এর মধ্যে কাস্টম ভ্রমণসূচির অনুরোধ করুন।"
+
 msgid "Currency"
 msgstr "মুদ্রা"
 
@@ -809,9 +815,6 @@ msgstr "দিন"
 
 msgid "Day by day"
 msgstr "দিনভিত্তিক"
-
-msgid "Day-by-day itineraries, real departure dates and per-party prices. Book online when a departure is scheduled, or ask for a quote when it is on request."
-msgstr "দিনভিত্তিক ভ্রমণসূচি, সত্যিকারের যাত্রার তারিখ ও দলপ্রতি মূল্য। নির্ধারিত যাত্রায় অনলাইনে বুক করুন, অনুরোধভিত্তিক হলে কোটেশন চান।"
 
 msgid "Decline payment"
 msgstr "পেমেন্ট প্রত্যাখ্যান করুন"
@@ -1482,6 +1485,9 @@ msgstr "এখনো কোনো পেমেন্ট নেই।"
 msgid "No published guides match these filters yet."
 msgstr "এই ফিল্টারে এখনো কোনো প্রকাশিত গাইড মেলেনি।"
 
+msgid "No published packages are available yet."
+msgstr "এখনও কোনো প্রকাশিত প্যাকেজ পাওয়া যাচ্ছে না।"
+
 msgid "No published packages are linked to this destination yet."
 msgstr "এই গন্তব্যের সাথে এখনো কোনো প্রকাশিত প্যাকেজ যুক্ত নেই।"
 
@@ -1641,6 +1647,9 @@ msgstr "আমাদের প্রধান মাধ্যম"
 msgid "Our mission"
 msgstr "আমাদের লক্ষ্য"
 
+msgid "Our travel designers can build a custom itinerary for your dates."
+msgstr "আমাদের ট্রাভেল ডিজাইনাররা আপনার তারিখের জন্য কাস্টম ভ্রমণসূচি তৈরি করতে পারেন।"
+
 msgid "Our values"
 msgstr "আমাদের মূল্যবোধ"
 
@@ -1688,9 +1697,6 @@ msgstr "প্যাকেজ আগে, মানুষ সবসময়"
 
 msgid "Packages on request"
 msgstr "অনুরোধভিত্তিক প্যাকেজ"
-
-msgid "Packages with the details already worked out"
-msgstr "যে প্যাকেজের সব বিবরণ আগেই ঠিক করা"
 
 msgid "Page not found"
 msgstr "পৃষ্ঠা পাওয়া যায়নি"
@@ -2730,8 +2736,8 @@ msgstr "ভ্রমণ প্যাকেজ"
 msgid "Travel packages for"
 msgstr "ভ্রমণ প্যাকেজ"
 
-msgid "Travel packages — day-by-day itineraries and real prices"
-msgstr "ভ্রমণ প্যাকেজ — দিনভিত্তিক ভ্রমণসূচি ও প্রকৃত মূল্য"
+msgid "Travel packages — curated itineraries being prepared"
+msgstr "ভ্রমণ প্যাকেজ — প্রস্তুত করা হচ্ছে বাছাই করা ভ্রমণসূচি"
 
 msgid "Travel packages, destinations and custom itineraries"
 msgstr "ভ্রমণ প্যাকেজ, গন্তব্য ও কাস্টম ভ্রমণসূচি"

@@ -5,8 +5,8 @@
   <div class="container">
     <div class="atlas-page-head">
       <span class="atlas-kicker">{% trans "Curated journeys" %}</span>
-      <h1>{% trans "Packages with the details already worked out" %}</h1>
-      <p class="atlas-lede">{% trans "Day-by-day itineraries, real departure dates and per-party prices. Book online when a departure is scheduled, or ask for a quote when it is on request." %}</p>
+      <h1>{% trans "Curated travel packages are being prepared" %}</h1>
+      <p class="atlas-lede">{% trans "Curated travel packages are being prepared. Itineraries, departure dates, and prices are confirmed before publication. Request a custom itinerary in the meantime." %}</p>
     </div>
     <form class="atlas-search mb-4" method="get" aria-label="{% trans 'Package filters' %}">
       <div class="atlas-search-row">
@@ -66,7 +66,7 @@
         <span class="atlas-kicker">{% trans "The collection" %}</span>
         <h2>{{ total }} {% trans "packages" %}</h2>
       </div>
-      <span class="atlas-muted small">{% trans "Prices are per party unless stated on the itinerary." %}</span>
+      {% if published_count %}<span class="atlas-muted small">{% trans "Prices are per party unless stated on the itinerary." %}</span>{% endif %}
     </div>
 
     <div class="atlas-grid atlas-grid--3">
@@ -93,11 +93,19 @@
           </div>
         </article>
       {% empty %}
+        {% if published_count %}
         <div class="atlas-empty" style="grid-column: 1 / -1;">
           <h2>{% trans "No packages match those filters yet." %}</h2>
           <p>{% trans "Try a different destination or clear the price filter. A travel designer can also build a custom itinerary." %}</p>
           <a class="btn btn-atlas-primary" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a>
         </div>
+        {% else %}
+        <div class="atlas-empty" style="grid-column: 1 / -1;">
+          <h2>{% trans "No published packages are available yet." %}</h2>
+          <p>{% trans "Our travel designers can build a custom itinerary for your dates." %}</p>
+          <a class="btn btn-atlas-primary" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a>
+        </div>
+        {% endif %}
       {% endfor %}
     </div>
     {% include "partials/pagination.html" %}
