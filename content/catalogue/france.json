@@ -1,0 +1,528 @@
+{
+  "country": {
+    "iso2": "FR",
+    "iso3": "FRA",
+    "name": "France",
+    "name_bn": "ফ্রান্স",
+    "slug": "france",
+    "dial_code": "+33",
+    "currency_code": "EUR",
+    "sort_order": 119
+  },
+  "destinations": [
+    {
+      "slug": "paris",
+      "name": "Paris",
+      "name_bn": "প্যারিস",
+      "short_description": "The French capital, with world-class museums, boulevards and the Seine.",
+      "description": "Paris is built along the Seine, with the Eiffel Tower, the Louvre, Notre-Dame area and Montmartre as its best-known landmarks. Cafes, markets and museums fill the compact centre, which is easy to explore by metro.",
+      "best_season": "April-June and September-October",
+      "average_temp_c": 16,
+      "hero_image_alt": "Eiffel Tower above the rooftops of Paris at sunset",
+      "image_query": "Paris Eiffel Tower skyline"
+    },
+    {
+      "slug": "avignon",
+      "name": "Avignon",
+      "name_bn": "আভিনিয়ন",
+      "short_description": "A Provençal city on the Rhône, famous for the medieval Papal Palace.",
+      "description": "Avignon was the seat of the papacy in the 14th century, and its Palais des Papes and bridge are UNESCO World Heritage sites. It is a convenient base for Provence's villages, lavender fields and Roman monuments.",
+      "best_season": "May-July and September-October",
+      "average_temp_c": 18,
+      "hero_image_alt": "Palais des Papes in Avignon beside the Rhône river",
+      "image_query": "Avignon Palais des Papes"
+    },
+    {
+      "slug": "aix-en-provence",
+      "name": "Aix-en-Provence",
+      "name_bn": "এক্স-অঁ-প্রোভঁস",
+      "short_description": "An elegant Provençal town of fountains, markets and painterly light.",
+      "description": "Aix-en-Provence is a university town with handsome 17th-century facades, a daily morning market and connections to the painter Paul Cézanne. It makes a good base for exploring the Luberon and the Provence countryside.",
+      "best_season": "May-July and September-October",
+      "average_temp_c": 19,
+      "hero_image_alt": "Fountain and plane trees on Cours Mirabeau in Aix-en-Provence",
+      "image_query": "Aix-en-Provence Cours Mirabeau"
+    },
+    {
+      "slug": "nice",
+      "name": "Nice",
+      "name_bn": "নিস",
+      "short_description": "The French Riviera capital, with a pebble beach, old town and Promenade des Anglais.",
+      "description": "Nice sits on the Baie des Anges in the Côte d'Azur. The old town's markets, the long Promenade des Anglais and the Colline du Château viewpoint make it a base for the Riviera's towns and beaches.",
+      "best_season": "May-September",
+      "average_temp_c": 20,
+      "hero_image_alt": "Promenade des Anglais and blue sea in Nice, French Riviera",
+      "image_query": "Nice Promenade des Anglais French Riviera"
+    },
+    {
+      "slug": "cannes",
+      "name": "Cannes",
+      "name_bn": "কান",
+      "short_description": "A glamorous Riviera resort town known for its film festival and Croisette beachfront.",
+      "description": "Cannes lies between the Mediterranean and the hills of the Esterel. The Palais des Festivals, La Croisette promenade and nearby Lérins Islands define the town.",
+      "best_season": "May-September",
+      "average_temp_c": 20,
+      "hero_image_alt": "Cannes waterfront and palm-lined La Croisette beside the Mediterranean",
+      "image_query": "Cannes Croisette waterfront"
+    },
+    {
+      "slug": "antibes",
+      "name": "Antibes",
+      "name_bn": "আন্তিব",
+      "short_description": "A walled port town with a Picasso museum and sandy beaches across from Nice.",
+      "description": "Antibes is a historic port between Nice and Cannes, with ramparts, a Provençal market and the Picasso Museum in the Château Grimaldi. Its beaches and nearby Cap d'Antibes are popular in summer.",
+      "best_season": "May-September",
+      "average_temp_c": 20,
+      "hero_image_alt": "Antibes old port and ramparts beside the sea on the French Riviera",
+      "image_query": "Antibes old town harbour France"
+    },
+    {
+      "slug": "tours",
+      "name": "Tours",
+      "name_bn": "তুর",
+      "short_description": "A Loire Valley city and gateway to the region's Renaissance châteaux.",
+      "description": "Tours sits on the Loire river in the heart of the châteaux country. The old town's timber-framed houses and cathedral are a base for day trips to Chenonceau, Chambord and Amboise.",
+      "best_season": "April-June and September-October",
+      "average_temp_c": 15,
+      "hero_image_alt": "Loire river and historic buildings in Tours, France",
+      "image_query": "Tours Loire Valley France"
+    },
+    {
+      "slug": "amboise",
+      "name": "Amboise",
+      "name_bn": "আম্বোয়াজ",
+      "short_description": "A small Loire town with a royal château and Leonardo da Vinci's last home.",
+      "description": "Amboise is a town on the Loire where the royal Château d'Amboise overlooks the river. Leonardo da Vinci spent his final years at Clos Lucé nearby, making the town a key stop in the Loire Valley.",
+      "best_season": "April-June and September-October",
+      "average_temp_c": 15,
+      "hero_image_alt": "Royal château and bridge over the Loire at Amboise, France",
+      "image_query": "Amboise chateau Loire"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "france-paris-classics",
+      "code": "FR-01",
+      "name": "Paris Classics & Museum Pass",
+      "name_bn": "প্যারিস ক্লাসিক ও জাদুঘর ভ্রমণ",
+      "category": "City Break",
+      "summary": "Four days in Paris for the Eiffel Tower, the Louvre, Montmartre and the Seine.",
+      "description": "A first-time Paris break with the big sights and enough free time to enjoy the city. Go up the Eiffel Tower, see the Louvre's highlights with a guide, climb Montmartre's lanes to the basilica and take an evening Seine river cruise past the illuminated monuments.",
+      "highlights": [
+        "Eiffel Tower summit or second-floor ticket",
+        "Louvre Museum guided highlights visit",
+        "Montmartre and Sacré-Cœur walk",
+        "Seine river evening cruise",
+        "Free time for cafes and shopping"
+      ],
+      "inclusions": [
+        "3 nights in a central Paris boutique hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Paris airport or Gare du Nord arrival and departure transfers",
+        "Eiffel Tower second-floor ticket",
+        "Louvre entry ticket with a guide",
+        "Seine river cruise ticket"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "France entry permits and visa fees",
+        "Meals other than breakfast",
+        "Optional museum add-ons and shopping",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "April to June and September to October for mild weather and longer days",
+      "traveller_types": [
+        "First-time visitors",
+        "Couples",
+        "Families with older children",
+        "Solo travellers"
+      ],
+      "accommodation": "Three nights in a central Paris boutique hotel near a metro station, double or twin room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Eiffel Tower and Louvre tickets are timed and may sell out; tickets are booked in advance where possible.",
+        "Paris museums are often closed one day a week; the visit days are adjusted for opening hours.",
+        "Pickpockets work in crowded areas and on the metro; keep bags closed and valuables secure."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "paris"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Paris",
+          "description": "Airport or station transfer to the hotel. Evening walk along the Seine and dinner at leisure.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Paris"
+        },
+        {
+          "title": "Eiffel Tower and the Left Bank",
+          "description": "Morning visit to the Eiffel Tower's second floor with pre-booked tickets. Afternoon walk through Saint-Germain and the Luxembourg Gardens area.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Paris"
+        },
+        {
+          "title": "Louvre and Montmartre",
+          "description": "Morning guided highlights of the Louvre. Afternoon climb Montmartre to the Sacré-Cœur area; evening Seine river cruise.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Paris"
+        },
+        {
+          "title": "Free morning and departure",
+          "description": "Free morning for a cafe breakfast, shopping or an optional museum. Afternoon transfer to the airport or station.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Paris Classics & Museum Pass - 4-Day France Tour",
+      "meta_description": "Four days in Paris: Eiffel Tower, Louvre, Montmartre and Seine river cruise. Draft itinerary with tickets booked in advance.",
+      "hero_image_alt": "Eiffel Tower with Paris rooftops at golden hour",
+      "image_query": "Paris Eiffel Tower sunset",
+      "sources": [
+        {
+          "title": "France.fr: Paris",
+          "url": "https://www.france.fr/en/paris"
+        },
+        {
+          "title": "Wikipedia: Paris",
+          "url": "https://en.wikipedia.org/wiki/Paris"
+        },
+        {
+          "title": "Wikipedia: Louvre",
+          "url": "https://en.wikipedia.org/wiki/Louvre"
+        }
+      ]
+    },
+    {
+      "slug": "france-provence-lavender-villages",
+      "code": "FR-02",
+      "name": "Provence Lavender Fields & Hill Villages",
+      "name_bn": "প্রোভঁস ল্যাভেন্ডার ও পাহাড়ি গ্রাম",
+      "category": "Slow Travel",
+      "summary": "Five slow days in Provence for lavender season, hill villages, Roman ruins and markets.",
+      "description": "Base in Avignon and drive into the Luberon and the Alpilles with a local guide. Visit hill villages such as Gordes and Roussillon, see lavender fields in season, explore Aix-en-Provence's markets and discover the Roman monuments of Arles and the Pont du Gard area.",
+      "highlights": [
+        "Avignon's Palais des Papes and Pont d'Avignon",
+        "Lavender fields and hill villages in the Luberon",
+        "Roussillon ochre cliffs and Gordes",
+        "Aix-en-Provence market and old town",
+        "Roman sites around Arles"
+      ],
+      "inclusions": [
+        "4 nights in an Avignon or Aix boutique hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Marseille or Avignon airport/station arrival and departure transfers",
+        "Private air-conditioned car with driver-guide for village days",
+        "Entrance fees for the Palais des Papes",
+        "Lavender farm or distillery visit in season"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "France entry permits and visa fees",
+        "Meals other than breakfast",
+        "Wine tasting fees and personal shopping",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "June to July for lavender fields; May and September for fewer crowds",
+      "traveller_types": [
+        "Slow travellers",
+        "Couples",
+        "Photographers",
+        "Culture lovers"
+      ],
+      "accommodation": "Four nights in a boutique hotel in Avignon or Aix-en-Provence, twin or double room with breakfast; property confirmed at booking.",
+      "important_information": [
+        "Lavender blooms depend on the weather and altitude, usually from mid-June to mid-July; fields are private farms and photos are taken from permitted edges.",
+        "Provence roads are narrow and winding in the hills; the itinerary uses a local driver-guide.",
+        "Markets operate on set days and are adjusted in the itinerary when needed."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "avignon",
+        "aix-en-provence"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Avignon",
+          "description": "Transfer from the station or airport to the hotel. Evening walk along the Rhône and a first view of the Papal Palace.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Avignon"
+        },
+        {
+          "title": "Avignon and the Luberon",
+          "description": "Morning guided visit to the Palais des Papes and Pont d'Avignon area. Afternoon drive into the Luberon for Gordes and Roussillon's ochre cliffs.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Avignon"
+        },
+        {
+          "title": "Lavender and the Alpilles",
+          "description": "Full-day drive with a local guide to lavender fields in season and the villages of the Alpilles area. Return to Avignon in the evening.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Avignon"
+        },
+        {
+          "title": "Aix-en-Provence",
+          "description": "Drive to Aix-en-Provence for a morning market visit and guided walk through the old town. Return to Avignon in the late afternoon.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Avignon"
+        },
+        {
+          "title": "Arles and departure",
+          "description": "Morning visit to Roman Arles and its amphitheatre area, then transfer to the airport or station for departure.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Provence Lavender Fields & Hill Villages - 5-Day France Tour",
+      "meta_description": "Five days in Provence: Avignon, Luberon hill villages, lavender fields in season and Aix-en-Provence. Draft itinerary for owner review.",
+      "hero_image_alt": "Sénanque Abbey surrounded by lavender fields in Provence, France",
+      "image_query": "Provence lavender fields France",
+      "sources": [
+        {
+          "title": "UNESCO: Historic Centre of Avignon",
+          "url": "https://whc.unesco.org/en/list/228/"
+        },
+        {
+          "title": "France.fr: Provence",
+          "url": "https://www.france.fr/en/provence"
+        },
+        {
+          "title": "Wikipedia: Luberon",
+          "url": "https://en.wikipedia.org/wiki/Luberon"
+        }
+      ]
+    },
+    {
+      "slug": "france-french-riviera-nice-cannes",
+      "code": "FR-03",
+      "name": "French Riviera: Nice, Cannes & Antibes",
+      "name_bn": "ফ্রেঞ্চ রিভিয়েরা: নিস, কান ও আন্তিব",
+      "category": "Coastal Escape",
+      "summary": "Four days along the Côte d'Azur for promenades, old towns and beach time.",
+      "description": "A short Riviera break based in Nice. Explore the old town and the Promenade des Anglais, take the local train to Cannes for La Croisette and spend an afternoon in Antibes' walled old port and Picasso Museum, with one free beach afternoon.",
+      "highlights": [
+        "Nice old town and Promenade des Anglais",
+        "Cannes Croisette and Palais des Festivals area",
+        "Antibes old port and Picasso Museum",
+        "Colline du Château viewpoint over Nice",
+        "Free beach and cafe time"
+      ],
+      "inclusions": [
+        "3 nights in a Nice city or seafront hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Nice airport arrival and departure transfers",
+        "Regional train tickets Nice-Cannes-Antibes",
+        "Picasso Museum Antibes entry",
+        "Guided walking tour of Nice old town"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "France entry permits and visa fees",
+        "Meals other than breakfast",
+        "Beach club charges and optional boat trips",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "May to September for beach weather; June and September are less crowded",
+      "traveller_types": [
+        "Couples",
+        "Friends",
+        "Solo travellers",
+        "Luxury travellers"
+      ],
+      "accommodation": "Three nights in a Nice hotel near the Promenade or old town, twin or double room with breakfast; property and room category confirmed at booking.",
+      "important_information": [
+        "Riviera beaches are mostly pebble beaches; swimming shoes are useful.",
+        "Regional trains can be crowded in summer; travel outside peak hours where possible.",
+        "Beach clubs charge for sunbeds and umbrellas; public beaches are free but have fewer facilities."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "nice",
+        "cannes",
+        "antibes"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Nice",
+          "description": "Airport transfer to the hotel. Evening walk along the Promenade des Anglais at sunset.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Nice"
+        },
+        {
+          "title": "Nice old town and viewpoints",
+          "description": "Morning guided walk through Nice's old town and market. Afternoon climb the Colline du Château for views over the bay; evening free.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Nice"
+        },
+        {
+          "title": "Cannes and Antibes",
+          "description": "Morning train to Cannes and walk along La Croisette. Afternoon train to Antibes for the old port and Picasso Museum, then return to Nice.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Nice"
+        },
+        {
+          "title": "Beach morning and departure",
+          "description": "Free morning for the beach or a last cafe, then afternoon transfer to Nice airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "French Riviera: Nice, Cannes & Antibes - 4-Day France Tour",
+      "meta_description": "Four days on the French Riviera: Nice old town, Cannes Croisette, Antibes old port and Picasso Museum. Draft itinerary for owner review.",
+      "hero_image_alt": "Coastal cliffs and Mediterranean views along the French Riviera near Nice",
+      "image_query": "French Riviera Nice beach",
+      "sources": [
+        {
+          "title": "France.fr: French Riviera",
+          "url": "https://www.france.fr/en/cote-d-azur"
+        },
+        {
+          "title": "Wikipedia: Nice",
+          "url": "https://en.wikipedia.org/wiki/Nice"
+        },
+        {
+          "title": "Wikipedia: Antibes",
+          "url": "https://en.wikipedia.org/wiki/Antibes"
+        }
+      ]
+    },
+    {
+      "slug": "france-loire-valley-chateaux",
+      "code": "FR-04",
+      "name": "Loire Valley Châteaux & Gardens",
+      "name_bn": "লোয়ার উপত্যকার দুর্গ ও বাগান",
+      "category": "Cultural Heritage",
+      "summary": "Four days among the Renaissance châteaux of the Loire, from Tours to Chambord.",
+      "description": "Explore the châteaux of the Loire Valley at a relaxed pace. Stay in Tours and visit the riverside Château de Chenonceau over the water, the vast Château de Chambord with its gardens and the royal town of Amboise including Clos Lucé, Leonardo da Vinci's final home.",
+      "highlights": [
+        "Chenonceau château and its gallery over the Cher",
+        "Chambord château and park",
+        "Amboise château and Clos Lucé",
+        "Tours old town and Loire riverfront",
+        "Optional wine tasting in a local cave"
+      ],
+      "inclusions": [
+        "3 nights in a Tours or Amboise hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Tours or Nantes airport/station arrival and departure transfers",
+        "Private air-conditioned car with driver-guide",
+        "Entrance tickets for Chenonceau, Chambord and Amboise",
+        "Clos Lucé entrance"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "France entry permits and visa fees",
+        "Meals other than breakfast",
+        "Bike rental and optional wine tastings",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "April to June and September to October for gardens and fewer crowds",
+      "traveller_types": [
+        "Culture lovers",
+        "Couples",
+        "Slow travellers",
+        "Families with older children"
+      ],
+      "accommodation": "Three nights in a 3-star hotel in Tours or Amboise, twin or double room with breakfast; property confirmed at booking.",
+      "important_information": [
+        "Château grounds involve long walks on gravel and stone; comfortable shoes are recommended.",
+        "Chambord's park is large and can be windy; allow extra time and bring a layer.",
+        "Opening hours change by season and some rooms close for events; the guide adjusts the visit order."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "tours",
+        "amboise"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Tours",
+          "description": "Transfer to the hotel in Tours. Afternoon walk through the old town's timber-framed streets and dinner at leisure.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Tours"
+        },
+        {
+          "title": "Chenonceau",
+          "description": "Morning drive to Château de Chenonceau for a guided visit and garden walk. Afternoon return to Tours or a short river walk.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Tours"
+        },
+        {
+          "title": "Chambord",
+          "description": "Full-day drive to Château de Chambord for a guided visit and time in the park. Return to Tours in the late afternoon.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Tours"
+        },
+        {
+          "title": "Amboise and departure",
+          "description": "Morning visit to Amboise's royal château and Clos Lucé, then transfer to the airport or station for departure.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Loire Valley Châteaux & Gardens - 4-Day France Tour",
+      "meta_description": "Four days in the Loire Valley: Chenonceau, Chambord, Amboise and Clos Lucé with a driver-guide. Draft itinerary for owner review.",
+      "hero_image_alt": "Château de Chenonceau spanning the river Cher in the Loire Valley",
+      "image_query": "Chateau de Chenonceau Loire",
+      "sources": [
+        {
+          "title": "UNESCO: The Loire Valley between Sully-sur-Loire and Chalonnes",
+          "url": "https://whc.unesco.org/en/list/933/"
+        },
+        {
+          "title": "France.fr: Loire Valley",
+          "url": "https://www.france.fr/en/loire-valley"
+        },
+        {
+          "title": "Wikipedia: Château de Chenonceau",
+          "url": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Chenonceau"
+        }
+      ]
+    }
+  ]
+}

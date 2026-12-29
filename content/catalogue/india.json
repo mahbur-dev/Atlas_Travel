@@ -1,0 +1,604 @@
+{
+  "country": {
+    "iso2": "IN",
+    "iso3": "IND",
+    "name": "India",
+    "name_bn": "ভারত",
+    "slug": "india",
+    "dial_code": "+91",
+    "currency_code": "INR",
+    "sort_order": 109
+  },
+  "destinations": [
+    {
+      "slug": "delhi",
+      "name": "Delhi",
+      "name_bn": "দিল্লি",
+      "short_description": "India's capital, where Mughal monuments, markets and modern districts sit side by side.",
+      "description": "Delhi combines Old Delhi's lanes and mosques with New Delhi's broad avenues. The Red Fort, Jama Masjid, India Gate and Humayun's Tomb are the main sights, and the city is the usual gateway for north Indian tours.",
+      "best_season": "October-March",
+      "average_temp_c": 25,
+      "hero_image_alt": "India Gate and traffic in New Delhi, India",
+      "image_query": "Delhi India Gate"
+    },
+    {
+      "slug": "agra",
+      "name": "Agra",
+      "name_bn": "আগ্রা",
+      "short_description": "Home of the Taj Mahal and a great Mughal fort on the Yamuna River.",
+      "description": "Agra was the capital of the Mughal Empire at its height. The Taj Mahal and Agra Fort are UNESCO World Heritage sites, and the abandoned city of Fatehpur Sikri lies an hour west.",
+      "best_season": "October-March",
+      "average_temp_c": 24,
+      "hero_image_alt": "White marble Taj Mahal reflected in its pool at Agra, India",
+      "image_query": "Taj Mahal Agra reflection",
+      "meta_title": "Agra and the Taj Mahal travel guide"
+    },
+    {
+      "slug": "jaipur",
+      "name": "Jaipur",
+      "name_bn": "জয়পুর",
+      "short_description": "Rajasthan's pink capital, with hill forts, palaces and bazaars.",
+      "description": "Jaipur is the capital of Rajasthan and the third corner of India's Golden Triangle. Amber Fort, the City Palace and Hawa Mahal are the main sights, with busy markets selling textiles, jewellery and spices.",
+      "best_season": "October-March",
+      "average_temp_c": 25,
+      "hero_image_alt": "Hawa Mahal pink facade in Jaipur, Rajasthan, India",
+      "image_query": "Jaipur Hawa Mahal"
+    },
+    {
+      "slug": "kochi",
+      "name": "Kochi",
+      "name_bn": "কোচি",
+      "short_description": "A historic Malabar coast port with colonial churches, spice traders and Chinese fishing nets.",
+      "description": "Kochi, also called Cochin, has a layered history of Portuguese, Dutch and British trading. Fort Kochi's streets, Chinese fishing nets and spice warehouses sit alongside Kerala's backwater gateway.",
+      "best_season": "October-March",
+      "average_temp_c": 28,
+      "hero_image_alt": "Chinese fishing nets on the waterfront at Fort Kochi, Kerala, India",
+      "image_query": "Kochi Chinese fishing nets"
+    },
+    {
+      "slug": "munnar",
+      "name": "Munnar",
+      "name_bn": "মুনার",
+      "short_description": "Tea-covered hills in the Western Ghats, with cool air and winding scenic roads.",
+      "description": "Munnar sits around 1,600 metres in the Western Ghats of Kerala. Tea plantations cover the surrounding hills, with viewpoints, waterfalls and tea museums along the roads.",
+      "best_season": "September-March",
+      "average_temp_c": 20,
+      "hero_image_alt": "Terraced tea plantations on green hills around Munnar, Kerala",
+      "image_query": "Munnar tea plantations Kerala"
+    },
+    {
+      "slug": "alleppey",
+      "name": "Alleppey (Alappuzha)",
+      "name_bn": "আলেপ্পি",
+      "short_description": "The Venice of the East, with canals and houseboats through Kerala's backwaters.",
+      "description": "Alleppey is the main starting point for Kerala backwater cruises. Houseboats glide past palm-lined canals, rice paddies and small villages between Alleppey and Kumarakom.",
+      "best_season": "October-March",
+      "average_temp_c": 28,
+      "hero_image_alt": "Houseboat on the backwaters near Alleppey in Kerala, India",
+      "image_query": "Alleppey backwaters houseboat Kerala"
+    },
+    {
+      "slug": "jodhpur",
+      "name": "Jodhpur",
+      "name_bn": "যোধপুর",
+      "short_description": "The Blue City, dominated by the massive Mehrangarh Fort above markets and lanes.",
+      "description": "Jodhpur is the second-largest city in Rajasthan and is known for the blue-painted houses below Mehrangarh Fort. The old town has busy bazaars and hill-top views of the Thar Desert edge.",
+      "best_season": "October-March",
+      "average_temp_c": 26,
+      "hero_image_alt": "Sandstone domes and grounds of Umaid Bhawan Palace in Jodhpur, Rajasthan",
+      "image_query": "Jodhpur Mehrangarh Fort blue city"
+    },
+    {
+      "slug": "jaisalmer",
+      "name": "Jaisalmer",
+      "name_bn": "জয়সলমের",
+      "short_description": "A golden sandstone desert fort city with camel safaris on the Sam dunes.",
+      "description": "Jaisalmer's fort rises from the edge of the Thar Desert. The old town is built from yellow sandstone, and the nearby Sam sand dunes are a common base for camel rides and desert camps.",
+      "best_season": "October-March",
+      "average_temp_c": 26,
+      "hero_image_alt": "Sandstone fort walls and desert town in Jaisalmer, Rajasthan",
+      "image_query": "Jaisalmer fort Rajasthan desert"
+    },
+    {
+      "slug": "udaipur",
+      "name": "Udaipur",
+      "name_bn": "উদয়পুর",
+      "short_description": "A lake city of white palaces and the Aravalli hills of southern Rajasthan.",
+      "description": "Udaipur is built around a series of lakes in the Aravalli hills. The City Palace, lakeside ghats and boat rides on Lake Pichola make it a popular end point for Rajasthan itineraries.",
+      "best_season": "October-March",
+      "average_temp_c": 25,
+      "hero_image_alt": "Lakeside palaces of Udaipur reflected in Lake Pichola, Rajasthan",
+      "image_query": "Udaipur Lake Pichola city palace"
+    },
+    {
+      "slug": "varanasi",
+      "name": "Varanasi",
+      "name_bn": "বারাণসী",
+      "short_description": "One of the world's oldest living cities, with riverside ghats on the Ganges.",
+      "description": "Varanasi is a major pilgrimage city for Hindus and one of India's oldest continuously inhabited cities. Its ghats line the Ganges, and the Sarnath Buddhist site lies a short drive away.",
+      "best_season": "October-March",
+      "average_temp_c": 25,
+      "hero_image_alt": "Boats and people on the ghats of the Ganges at Varanasi, India",
+      "image_query": "Varanasi Ganges ghats",
+      "meta_title": "Varanasi travel guide"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "india-golden-triangle-delhi-agra-jaipur",
+      "code": "IN-01",
+      "name": "Golden Triangle: Delhi, Agra & Jaipur",
+      "name_bn": "গোল্ডেন ট্রায়াঙ্গল: দিল্লি, আগ্রা ও জয়পুর",
+      "category": "Cultural Heritage",
+      "summary": "Six days through India's classic northern circuit, with sunrise at the Taj Mahal and Jaipur's forts.",
+      "description": "The classic first India route. Explore Old and New Delhi, drive to Agra for the Taj Mahal at sunrise and the fort, then continue to Jaipur for Amber Fort, the City Palace and the bazaars. Private transport and local guides connect the three cities.",
+      "highlights": [
+        "Sunrise visit to the Taj Mahal",
+        "Agra Fort and Mughal heritage",
+        "Amber Fort and Jaipur City Palace",
+        "Old Delhi rickshaw or walking tour",
+        "Humayun's Tomb, Delhi"
+      ],
+      "inclusions": [
+        "5 nights in 4-star hotels in Delhi, Agra and Jaipur (confirmed at booking)",
+        "Daily breakfast",
+        "Delhi airport arrival and Jaipur airport departure transfers",
+        "Private air-conditioned car with driver between cities",
+        "Local English-speaking guides in each city",
+        "Entrance fees for the Taj Mahal, Agra Fort, Amber Fort and Humayun's Tomb"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "India entry permits and visa fees",
+        "Meals other than breakfast",
+        "Taj Mahal night viewing or optional events",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "October to March, the cooler and drier months in northern India",
+      "traveller_types": [
+        "First-time visitors",
+        "Culture lovers",
+        "Couples",
+        "Families with older children"
+      ],
+      "accommodation": "Five nights in 4-star hotels in Delhi (two), Agra (one) and Jaipur (two), twin or double rooms with breakfast; exact hotels are confirmed at booking.",
+      "important_information": [
+        "The Taj Mahal is closed to tourists on Fridays; the itinerary is adjusted if your trip includes a Friday in Agra.",
+        "Agra and Jaipur monuments involve long walks on stone surfaces; carry water and sun protection.",
+        "Guides in Delhi may suggest shops; purchases are entirely optional and not part of the package."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "delhi",
+        "agra",
+        "jaipur"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Delhi",
+          "description": "Airport transfer to the hotel. Evening free; short orientation walk near Connaught Place or a hotel dinner.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Delhi"
+        },
+        {
+          "title": "Old and New Delhi",
+          "description": "Morning walk or rickshaw ride through Old Delhi's lanes, with a visit to the Jama Masjid area. Afternoon visits Humayun's Tomb and India Gate.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Delhi"
+        },
+        {
+          "title": "Delhi to Agra",
+          "description": "Drive to Agra on the expressway. Afternoon guided visit to Agra Fort; evening free or sunset view of the Taj from the riverbank.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Agra"
+        },
+        {
+          "title": "Taj Mahal sunrise and Jaipur",
+          "description": "Sunrise visit to the Taj Mahal with a guide. Drive to Jaipur in the afternoon, with a stop at Fatehpur Sikri if time allows; evening free.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Jaipur"
+        },
+        {
+          "title": "Jaipur forts and bazaars",
+          "description": "Morning at Amber Fort, then the City Palace and Hawa Mahal area. Afternoon free in Jaipur's bazaars or on a rooftop for sunset.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Jaipur"
+        },
+        {
+          "title": "Departure from Jaipur",
+          "description": "Breakfast and transfer to Jaipur airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Golden Triangle: Delhi, Agra & Jaipur - 6-Day India Tour",
+      "meta_description": "Six days on India's Golden Triangle: Delhi, Agra and the Taj Mahal, then Jaipur's Amber Fort and bazaars. Draft itinerary with private driver and guides.",
+      "hero_image_alt": "Taj Mahal with visitors and gardens in Agra, India",
+      "image_query": "Taj Mahal Agra India",
+      "sources": [
+        {
+          "title": "UNESCO: Taj Mahal",
+          "url": "https://whc.unesco.org/en/list/252/"
+        },
+        {
+          "title": "Incredible India",
+          "url": "https://www.incredibleindia.gov.in/"
+        },
+        {
+          "title": "Wikipedia: Golden Triangle (India)",
+          "url": "https://en.wikipedia.org/wiki/Golden_Triangle_(India)"
+        }
+      ]
+    },
+    {
+      "slug": "india-kerala-backwaters-tea-hills",
+      "code": "IN-02",
+      "name": "Kerala Backwaters & Tea Hills Journey",
+      "name_bn": "কেরালা ব্যাকওয়াটার ও চা পাহাড় ভ্রমণ",
+      "category": "Nature & Adventure",
+      "summary": "Six days from Fort Kochi to Munnar's tea hills and an overnight Alleppey houseboat.",
+      "description": "A slow route through green Kerala. Explore Fort Kochi's colonial streets and fishing nets, drive up to Munnar for tea plantations and viewpoints, then descend to Alleppey for an overnight houseboat through the backwaters before returning to Kochi.",
+      "highlights": [
+        "Fort Kochi streets and Chinese fishing nets",
+        "Munnar tea plantations and viewpoint",
+        "Overnight houseboat on the Alleppey backwaters",
+        "Kerala home-style cooking stop",
+        "Ayurvedic massage option in Kochi"
+      ],
+      "inclusions": [
+        "4 nights in Kochi and Munnar hotels plus 1 night on an Alleppey houseboat",
+        "Daily breakfast and houseboat meals as listed",
+        "Kochi airport arrival and departure transfers",
+        "Private air-conditioned car with driver",
+        "Local English-speaking guide in Kochi and Munnar",
+        "Houseboat crew and cruising fees"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "India entry permits and visa fees",
+        "Meals other than those listed",
+        "Ayurvedic treatments and optional boat rides",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "September to March, after the south-west monsoon",
+      "traveller_types": [
+        "Couples",
+        "Honeymooners",
+        "Slow travellers",
+        "Nature lovers"
+      ],
+      "accommodation": "Two nights in a Fort Kochi heritage hotel, two nights in a Munnar tea-country hotel and one night on a private Alleppey houseboat, twin or double room with meals as listed; confirmed at booking.",
+      "important_information": [
+        "Houseboats in Alleppey are air-conditioned only in the bedroom in some boats and are not suitable for guests with limited mobility.",
+        "The hill road to Munnar is winding; travel time from Kochi is about four hours.",
+        "Tea gardens are private property; stay on marked paths and ask before taking photos of workers."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "kochi",
+        "munnar",
+        "alleppey"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Kochi",
+          "description": "Airport transfer and check in at Fort Kochi. Evening walk to the Chinese fishing nets and harbour mouth.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Kochi"
+        },
+        {
+          "title": "Fort Kochi heritage",
+          "description": "Morning guided walk through Fort Kochi's churches, warehouses and spice streets. Afternoon visit to Mattancherry Palace and the Jew Town area.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Kochi"
+        },
+        {
+          "title": "Kochi to Munnar",
+          "description": "Drive to the tea hills of Munnar with a stop at a waterfall if open. Check in and visit a tea plantation viewpoint in the late afternoon.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Munnar"
+        },
+        {
+          "title": "Munnar hills",
+          "description": "Morning at a tea museum or plantation walk. Afternoon scenic drive to viewpoints around Munnar; evening free.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Munnar"
+        },
+        {
+          "title": "Munnar to Aleppey houseboat",
+          "description": "Drive down to Alleppey and board the private houseboat. Lunch and dinner on board while cruising canals and backwaters; overnight on the boat.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Alleppey houseboat"
+        },
+        {
+          "title": "Houseboat to Kochi and departure",
+          "description": "Breakfast on board and disembark. Drive to Kochi airport for the onward flight.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Kerala Backwaters & Tea Hills Journey - 6-Day India Tour",
+      "meta_description": "Six days in Kerala: Fort Kochi, Munnar tea plantations and an overnight Alleppey backwater houseboat. Draft itinerary for owner review.",
+      "hero_image_alt": "Houseboat moored among palms on the Kerala backwaters near Alleppey",
+      "image_query": "Kerala backwaters houseboat palm",
+      "sources": [
+        {
+          "title": "Kerala Tourism",
+          "url": "https://www.keralatourism.org/"
+        },
+        {
+          "title": "Wikipedia: Kerala backwaters",
+          "url": "https://en.wikipedia.org/wiki/Kerala_backwaters"
+        },
+        {
+          "title": "Wikipedia: Munnar",
+          "url": "https://en.wikipedia.org/wiki/Munnar"
+        }
+      ]
+    },
+    {
+      "slug": "india-rajasthan-forts-deserts",
+      "code": "IN-03",
+      "name": "Rajasthan Forts & Desert Cities",
+      "name_bn": "রাজস্থান দুর্গ ও মরুভূমির শহর",
+      "category": "Royal Heritage",
+      "summary": "Seven days linking Jodhpur, Jaisalmer and Udaipur through forts, dunes and lake palaces.",
+      "description": "A deeper Rajasthan journey through three very different cities. Explore the blue lanes below Mehrangarh Fort in Jodhpur, ride camels on the Sam dunes near Jaisalmer's golden fort, then drive to Udaipur for its lake palaces and Aravalli views.",
+      "highlights": [
+        "Mehrangarh Fort and Jodhpur's blue city",
+        "Jaisalmer Fort and Patwon Ki Haveli",
+        "Camel ride or jeep safari on Sam sand dunes",
+        "Udaipur City Palace and Lake Pichola boat ride",
+        "Rajasthani food and rooftop sunsets"
+      ],
+      "inclusions": [
+        "6 nights in heritage hotels in Jodhpur, Jaisalmer and Udaipur (confirmed at booking)",
+        "Daily breakfast",
+        "Jodhpur airport arrival and Udaipur airport departure transfers",
+        "Private air-conditioned car with driver between cities",
+        "Local English-speaking guides at forts and palaces",
+        "Entrance fees for Mehrangarh, Jaisalmer Fort, Patwon Ki Haveli and Udaipur City Palace"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "India entry permits and visa fees",
+        "Meals other than breakfast",
+        "Camel ride or desert camp extras beyond those listed",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "October to March, when desert days are cooler",
+      "traveller_types": [
+        "Culture lovers",
+        "Couples",
+        "Photographers",
+        "Honeymooners"
+      ],
+      "accommodation": "Two nights in Jodhpur, two nights in Jaisalmer and two nights in Udaipur heritage hotels, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "The drive from Jaisalmer to Udaipur is about eight hours; the day is planned with rest stops.",
+        "Desert nights are cold in winter; bring a jacket for the evening dunes.",
+        "Fort interiors have narrow stairs and uneven stone surfaces; comfortable shoes are needed."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "jodhpur",
+        "jaisalmer",
+        "udaipur"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Jodhpur",
+          "description": "Arrive at Jodhpur airport and transfer to a heritage hotel. Evening walk in the old market below the fort.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Jodhpur"
+        },
+        {
+          "title": "Mehrangarh Fort and blue city",
+          "description": "Guided morning at Mehrangarh Fort and Jaswant Thada. Afternoon walking tour through the blue-painted lanes of the old town.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Jodhpur"
+        },
+        {
+          "title": "Jodhpur to Jaisalmer",
+          "description": "Drive west to Jaisalmer. Afternoon visit to Gadisar Lake and an evening walk along the sandstone havelis.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Jaisalmer"
+        },
+        {
+          "title": "Jaisalmer fort and dunes",
+          "description": "Morning guided visit to Jaisalmer Fort and Patwon Ki Haveli. Afternoon drive to the Sam dunes for a camel ride or jeep safari and sunset.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Jaisalmer"
+        },
+        {
+          "title": "Jaisalmer to Udaipur",
+          "description": "A long scenic drive south-east to Udaipur with stops for lunch and photos. Check in at the lakeside heritage hotel.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Udaipur"
+        },
+        {
+          "title": "Udaipur lakes and palaces",
+          "description": "Morning guided visit to the City Palace and Jagdish Temple. Late afternoon boat ride on Lake Pichola, weather and water levels permitting.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Udaipur"
+        },
+        {
+          "title": "Departure from Udaipur",
+          "description": "Breakfast and transfer to Udaipur airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Rajasthan Forts & Desert Cities - 7-Day India Tour",
+      "meta_description": "Seven days in Rajasthan: Jodhpur's blue city, Jaisalmer fort and Sam dunes, and Udaipur lake palaces. Draft itinerary with private driver and guides.",
+      "hero_image_alt": "Golden sandstone haveli and fort walls in Jaisalmer, Rajasthan, India",
+      "image_query": "Jaisalmer fort haveli Rajasthan",
+      "sources": [
+        {
+          "title": "Rajasthan Tourism",
+          "url": "https://www.tourism.rajasthan.gov.in/"
+        },
+        {
+          "title": "Wikipedia: Mehrangarh Fort",
+          "url": "https://en.wikipedia.org/wiki/Mehrangarh"
+        },
+        {
+          "title": "Wikipedia: Jaisalmer Fort",
+          "url": "https://en.wikipedia.org/wiki/Jaisalmer_Fort"
+        }
+      ]
+    },
+    {
+      "slug": "india-varanasi-ganges-spiritual",
+      "code": "IN-04",
+      "name": "Varanasi & the Ganges Spiritual Journey",
+      "name_bn": "বারাণসী ও গঙ্গা আধ্যাত্মিক ভ্রমণ",
+      "category": "Spiritual Journey",
+      "summary": "Four days on the ghats of Varanasi, with sunrise boat rides and a Sarnath pilgrimage.",
+      "description": "A reflective stay in one of the world's oldest cities. Watch the evening aarti ceremony from the ghats, take a sunrise boat along the Ganges, walk the old lanes with a guide and visit Sarnath where the Buddha gave his first sermon.",
+      "highlights": [
+        "Evening Ganga aarti at Dashashwamedh Ghat",
+        "Sunrise boat ride along the Varanasi ghats",
+        "Old city lane walk and Kashi Vishwanath area",
+        "Sarnath stupa and museum",
+        "Free time for a silk-weaving workshop"
+      ],
+      "inclusions": [
+        "3 nights in a Varanasi guesthouse or hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Varanasi airport or railway station transfers",
+        "Local English-speaking guide",
+        "Sunrise and sunset boat rides on the Ganges",
+        "Sarnath and museum entrance fees"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "India entry permits and visa fees",
+        "Meals other than breakfast",
+        "Temple donations and personal offerings",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "October to March, the cooler and drier season",
+      "traveller_types": [
+        "Culture lovers",
+        "Spiritual travellers",
+        "Solo travellers",
+        "Photographers"
+      ],
+      "accommodation": "Three nights in a Varanasi guesthouse or hotel near the ghats or in the cantonment area, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "The ghats are active religious and cremation sites; do not photograph cremations or people without permission.",
+        "Old city lanes are narrow and busy; walking with a guide is recommended after dark.",
+        "Boats are wooden and basic; life jackets are available on request and water conditions can affect departures."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "varanasi"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Varanasi",
+          "description": "Transfer from the airport or station to the guesthouse. Evening visit to the ghats for the Ganga aarti ceremony.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Varanasi"
+        },
+        {
+          "title": "Sunrise boat and old city",
+          "description": "Early boat ride along the ghats at sunrise, then a guided walk through the old city lanes. Afternoon free; optional silk-weaving visit.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Varanasi"
+        },
+        {
+          "title": "Sarnath",
+          "description": "Morning drive to Sarnath to visit the stupa, monastery ruins and museum. Return to Varanasi for a free afternoon.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Varanasi"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and transfer to Varanasi airport or railway station.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Varanasi & the Ganges Spiritual Journey - 4-Day India Tour",
+      "meta_description": "Four days in Varanasi: Ganges aarti, sunrise boat ride, old city walk and Sarnath pilgrimage. Draft itinerary for owner review.",
+      "hero_image_alt": "Evening lamps and boats on the ghats of Varanasi, India",
+      "image_query": "Varanasi ghats Ganges evening",
+      "sources": [
+        {
+          "title": "Incredible India: Varanasi",
+          "url": "https://www.incredibleindia.gov.in/en/uttar-pradesh/varanasi"
+        },
+        {
+          "title": "Wikipedia: Varanasi",
+          "url": "https://en.wikipedia.org/wiki/Varanasi"
+        },
+        {
+          "title": "Wikipedia: Sarnath",
+          "url": "https://en.wikipedia.org/wiki/Sarnath"
+        }
+      ]
+    }
+  ]
+}

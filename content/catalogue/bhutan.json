@@ -1,0 +1,532 @@
+{
+  "country": {
+    "iso2": "BT",
+    "iso3": "BTN",
+    "name": "Bhutan",
+    "name_bn": "ভুটান",
+    "slug": "bhutan",
+    "dial_code": "+975",
+    "currency_code": "BTN",
+    "sort_order": 108
+  },
+  "destinations": [
+    {
+      "slug": "paro",
+      "name": "Paro",
+      "name_bn": "পারো",
+      "short_description": "Bhutan's valley of temples and rice fields, home to the cliffside Tiger's Nest monastery.",
+      "description": "Paro is a broad valley west of Thimphu with Bhutan's main international airport. Its dzongs, museums and the cliff-clinging Paro Taktsang (Tiger's Nest) make it one of the country's key cultural stops.",
+      "best_season": "March-May and September-November",
+      "average_temp_c": 15,
+      "hero_image_alt": "Rinpung Dzong fortress and traditional bridge in the Paro valley, Bhutan",
+      "image_query": "Paro Taktsang Tiger's Nest Bhutan"
+    },
+    {
+      "slug": "thimphu",
+      "name": "Thimphu",
+      "name_bn": "থিম্পু",
+      "short_description": "Bhutan's capital, with a giant Buddha, the Tashichho Dzong and a lively weekend market.",
+      "description": "Thimphu is a small Himalayan capital on the Wang Chhu river. It has no traffic lights, a large seated Buddha overlooking the valley and the whitewashed Tashichho Dzong, the seat of government and the monastic body.",
+      "best_season": "March-May and September-November",
+      "average_temp_c": 14,
+      "hero_image_alt": "Tashichho Dzong in Thimphu, Bhutan, beside the river",
+      "image_query": "Thimphu Tashichho Dzong"
+    },
+    {
+      "slug": "punakha",
+      "name": "Punakha",
+      "name_bn": "পুনাখা",
+      "short_description": "A warm valley of rivers and rice fields, home to Bhutan's most photographed dzong.",
+      "description": "Punakha was Bhutan's old capital and sits at a lower, warmer altitude than Paro or Thimphu. The Punakha Dzong stands at the meeting of two rivers, and the valley offers walks through rice fields and villages.",
+      "best_season": "October-April",
+      "average_temp_c": 19,
+      "hero_image_alt": "Punakha Dzong at the confluence of two rivers in Bhutan",
+      "image_query": "Punakha Dzong Bhutan"
+    },
+    {
+      "slug": "gangtey",
+      "name": "Phobjikha Valley (Gangtey)",
+      "name_bn": "গাঙ্গতেই ও ফোবজিখা উপত্যকা",
+      "short_description": "A glacial valley of pine forest and open meadow, winter home of black-necked cranes.",
+      "description": "Phobjikha is a wide glacial valley near Gangtey, known for the Gangtey monastery and its winter population of black-necked cranes. Wooden farmhouses and walking trails make it a peaceful two-night stop in western Bhutan.",
+      "best_season": "October-February for crane season",
+      "average_temp_c": 10,
+      "hero_image_alt": "Open wetland valley and pine forest in Phobjikha near Gangtey, Bhutan",
+      "image_query": "Phobjikha Valley Gangtey Bhutan"
+    },
+    {
+      "slug": "bumthang",
+      "name": "Bumthang",
+      "name_bn": "বুমথাং",
+      "short_description": "Central Bhutan's sacred valleys, home to some of the country's oldest temples.",
+      "description": "Bumthang province lies in central Bhutan and holds many of the country's earliest temples and monasteries. The valleys of Chokhor, Tang and Ura are linked by mountain roads and are a centre for Bhutanese spiritual and cultural travel.",
+      "best_season": "March-May and September-November",
+      "average_temp_c": 12,
+      "hero_image_alt": "Temple and valley landscape in Bumthang, central Bhutan",
+      "image_query": "Bumthang Bhutan temple valley"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "bhutan-paro-thimphu-culture",
+      "code": "BT-01",
+      "name": "Paro & Thimphu Cultural Discovery",
+      "name_bn": "পারো ও থিম্পু সাংস্কৃতিক ভ্রমণ",
+      "category": "Cultural Heritage",
+      "summary": "Five days in western Bhutan for Paro's dzong, Thimphu's monuments and the peaceful Punakha valley.",
+      "description": "A first Bhutan trip covering the classic western circuit. Walk Paro's old town and dzong, explore the National Museum and Tashichho Dzong in Thimphu, and cross the pass to Punakha for a day at the riverside fortress and nearby villages.",
+      "highlights": [
+        "Paro Rinpung Dzong and National Museum",
+        "Tashichho Dzong and the Thimphu Buddha",
+        "Dochula Pass with Himalayan panoramas",
+        "Punakha Dzong at the river confluence",
+        "Bhutanese farmhouse lunch"
+      ],
+      "inclusions": [
+        "4 nights in Paro, Thimphu and Punakha hotels (confirmed at booking)",
+        "Daily breakfast",
+        "Paro airport arrival and departure transfers",
+        "Private car with driver throughout",
+        "Licensed English-speaking Bhutanese guide",
+        "Entrance fees for listed monuments"
+      ],
+      "exclusions": [
+        "International flights to Paro",
+        "Bhutan visa and Sustainable Development Fee (paid through a licensed operator; not included here)",
+        "Meals other than breakfast unless listed",
+        "Tiger's Nest trek and optional activities",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "March to May and September to November for clear skies and festivals",
+      "traveller_types": [
+        "Culture lovers",
+        "First-time visitors",
+        "Couples",
+        "Slow travellers"
+      ],
+      "accommodation": "Four nights in 3-star Bhutanese hotels in Paro, Thimphu and Punakha, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "All foreign visitors need a visa and pay the Bhutan Sustainable Development Fee; arrangements must be made through a licensed tour operator before travel.",
+        "Dzongs and temples require covered shoulders, long trousers or skirts, and shoes removed at entrance halls.",
+        "Roads between valleys cross high passes and can be slow; travel times are planned with stops."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "paro",
+        "thimphu",
+        "punakha"
+      ],
+      "days": [
+        {
+          "title": "Arrive in Paro",
+          "description": "Transfer from Paro airport to the hotel. Afternoon visit to Paro's old town and Rinpung Dzong if time allows.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Paro"
+        },
+        {
+          "title": "Paro valley",
+          "description": "Morning at the National Museum and Drukgyel Dzong area. Afternoon free or a short valley walk with the guide.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Paro"
+        },
+        {
+          "title": "Paro to Thimphu",
+          "description": "Drive to Thimphu and visit the National Memorial Chorten, the giant Buddha viewpoint and Tashichho Dzong in the evening.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Thimphu"
+        },
+        {
+          "title": "Dochula Pass to Punakha",
+          "description": "Cross Dochula Pass with mountain views, visit Chimi Lhakhang on foot and explore Punakha Dzong beside the river.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Punakha"
+        },
+        {
+          "title": "Punakha to Paro and departure",
+          "description": "Morning village walk or farmhouse visit, then drive back to Paro and transfer to the airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Paro & Thimphu Cultural Discovery - 5-Day Bhutan Tour",
+      "meta_description": "Five days in western Bhutan: Paro, Thimphu, Dochula Pass and Punakha Dzong with a licensed guide. Draft itinerary for owner review.",
+      "hero_image_alt": "Whitewashed Paro Rinpung Dzong with mountains behind in Bhutan",
+      "image_query": "Paro Rinpung Dzong Bhutan",
+      "sources": [
+        {
+          "title": "Bhutan Tourism Council",
+          "url": "https://www.bhutan.travel/"
+        },
+        {
+          "title": "Wikipedia: Paro",
+          "url": "https://en.wikipedia.org/wiki/Paro,_Bhutan"
+        },
+        {
+          "title": "Wikipedia: Tashichho Dzong",
+          "url": "https://en.wikipedia.org/wiki/Tashichho_Dzong"
+        }
+      ]
+    },
+    {
+      "slug": "bhutan-tigers-nest-trek-paro-valley",
+      "code": "BT-02",
+      "name": "Tiger's Nest Monastery Trek & Paro Valley",
+      "name_bn": "টাইগার্স নেস্ট ট্রেক ও পারো উপত্যকা",
+      "category": "Trekking",
+      "summary": "Four days centred on Paro for the climb to Paro Taktsang and quieter valley walks.",
+      "description": "A short walking holiday based in Paro. Take a full day to hike up to the cliffside Tiger's Nest monastery with a guide, spend a day on the Bumdra trail or a shorter valley walk, and visit a Bhutanese farmhouse for a home-cooked lunch.",
+      "highlights": [
+        "Guided hike to Paro Taktsang (Tiger's Nest)",
+        "Paro valley and farmhouse lunch",
+        "Rinpung Dzong and National Museum",
+        "Optional Bumdra camp trail extension",
+        "Hot-stone bath at a local farmhouse"
+      ],
+      "inclusions": [
+        "3 nights in a Paro hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Paro airport arrival and departure transfers",
+        "Private car with driver and licensed guide",
+        "Tiger's Nest trail permit and entrance fees",
+        "One farmhouse lunch and hot-stone bath"
+      ],
+      "exclusions": [
+        "International flights to Paro",
+        "Bhutan visa and Sustainable Development Fee",
+        "Meals other than breakfast and one farmhouse lunch",
+        "Camping extension and personal gear",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "March to May and September to November; the trail is clearest in spring and autumn",
+      "traveller_types": [
+        "Hikers",
+        "Culture lovers",
+        "Couples",
+        "Photographers"
+      ],
+      "accommodation": "Three nights in a Paro 3-star hotel, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "The Tiger's Nest hike takes about four to five hours return at altitude, with steep steps and uneven ground; walking poles are helpful.",
+        "Entry to the inner shrine of Taktsang may be restricted at certain times; the guide will advise on the day.",
+        "All visitors need a Bhutan visa and must pay the Sustainable Development Fee through a licensed operator before travel."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "paro"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Paro",
+          "description": "Airport transfer and check in. Afternoon visit to Rinpung Dzong and a short walk through Paro town.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Paro"
+        },
+        {
+          "title": "Tiger's Nest hike",
+          "description": "Full-day guided hike to Paro Taktsang. Walk through pine forest to the viewpoint, then climb the steps to the monastery when open; packed lunch on the trail.",
+          "meals": [
+            "breakfast",
+            "lunch"
+          ],
+          "overnight_at": "Paro"
+        },
+        {
+          "title": "Paro valley and farmhouse",
+          "description": "Morning at the National Museum or a short valley walk. Afternoon farmhouse visit with a Bhutanese lunch and a traditional hot-stone bath.",
+          "meals": [
+            "breakfast",
+            "lunch"
+          ],
+          "overnight_at": "Paro"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and transfer to Paro airport for the flight onward.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Tiger's Nest Monastery Trek & Paro Valley - 4-Day Bhutan Tour",
+      "meta_description": "Four days in Paro, Bhutan: guided Tiger's Nest hike, farmhouse lunch and valley sightseeing. Draft itinerary for owner review; visa and SDF arranged separately.",
+      "hero_image_alt": "Hikers on the trail looking up at Tiger's Nest monastery in Bhutan",
+      "image_query": "Tiger's Nest Paro Taktsang hike",
+      "sources": [
+        {
+          "title": "Bhutan Tourism Council",
+          "url": "https://www.bhutan.travel/"
+        },
+        {
+          "title": "Wikipedia: Paro Taktsang",
+          "url": "https://en.wikipedia.org/wiki/Paro_Taktsang"
+        },
+        {
+          "title": "UNESCO: Paro Taktsang properties",
+          "url": "https://whc.unesco.org/en/tentativelists/5701/"
+        }
+      ]
+    },
+    {
+      "slug": "bhutan-punakha-gangtey-valley",
+      "code": "BT-03",
+      "name": "Punakha & Gangtey Valley Nature Escape",
+      "name_bn": "পুনাখা ও গাঙ্গতেই উপত্যকা প্রকৃতি ভ্রমণ",
+      "category": "Nature & Adventure",
+      "summary": "Five days across western Bhutan's warm valleys and the open wetlands of Phobjikha.",
+      "description": "Travel from Paro over Dochula Pass to Punakha and on to the peaceful Phobjikha valley. Walk through rice fields and pine forest, visit Gangtey monastery and look for black-necked cranes in season, with time for Bhutan's quiet villages.",
+      "highlights": [
+        "Dochula Pass and its 108 chortens",
+        "Punakha Dzong and river walks",
+        "Phobjikha valley nature trail",
+        "Gangtey monastery and crane centre",
+        "Bhutanese farmhouse overnight"
+      ],
+      "inclusions": [
+        "4 nights in Paro, Punakha and Gangtey hotels or farmhouse (confirmed at booking)",
+        "Daily breakfast and listed farmhouse dinner",
+        "Paro airport arrival and departure transfers",
+        "Private car with driver on the mountain roads",
+        "Licensed English-speaking guide",
+        "Entrance fees and village trail permits"
+      ],
+      "exclusions": [
+        "International flights to Paro",
+        "Bhutan visa and Sustainable Development Fee",
+        "Meals other than breakfast and one farmhouse dinner",
+        "Horse riding or optional cultural shows",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "October to February for crane season and clear mountain views",
+      "traveller_types": [
+        "Nature lovers",
+        "Photographers",
+        "Couples",
+        "Birdwatchers"
+      ],
+      "accommodation": "One night in a Paro hotel, one night in Punakha and two nights in Gangtey or a Phobjikha farmhouse, twin or double rooms with breakfast; confirmed at booking.",
+      "important_information": [
+        "Phobjikha is cold in winter and cranes are wild; sightings are not guaranteed.",
+        "The road from Punakha to Gangtey is winding and takes several hours; a light warm layer is useful even in spring.",
+        "Bhutan visa and Sustainable Development Fee must be arranged through a licensed operator before travel."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "paro",
+        "punakha",
+        "gangtey"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Paro and Thimphu",
+          "description": "Land at Paro and drive to Thimphu, stopping at the Tashichho Dzong area and local craft market if time allows. Overnight in Thimphu or Paro.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Paro"
+        },
+        {
+          "title": "Dochula Pass to Punakha",
+          "description": "Drive over Dochula Pass and down into the warm Punakha valley. Visit Punakha Dzong and walk along the river.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Punakha"
+        },
+        {
+          "title": "Punakha to Gangtey",
+          "description": "Drive to the Phobjikha valley via Wangdue. Afternoon walk on the nature trail and visit the crane information centre.",
+          "meals": [
+            "breakfast",
+            "dinner"
+          ],
+          "overnight_at": "Gangtey"
+        },
+        {
+          "title": "Gangtey valley day",
+          "description": "Morning visit to Gangtey monastery with the guide. Afternoon free for a longer valley walk or rest in the farmhouse.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Gangtey"
+        },
+        {
+          "title": "Return to Paro and departure",
+          "description": "Drive back over the passes to Paro for the evening flight, with stops for photos and lunch.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Punakha & Gangtey Valley Nature Escape - 5-Day Bhutan Tour",
+      "meta_description": "Five days in Bhutan: Dochula Pass, Punakha Dzong and Gangtey's Phobjikha valley for cranes, walks and monastery visits. Draft itinerary for owner review.",
+      "hero_image_alt": "Black-necked cranes and open wetland in Phobjikha valley near Gangtey, Bhutan",
+      "image_query": "Phobjikha valley Bhutan cranes",
+      "sources": [
+        {
+          "title": "Bhutan Tourism Council: Gangtey",
+          "url": "https://www.bhutan.travel/destinations/gangtey"
+        },
+        {
+          "title": "Wikipedia: Phobjikha Valley",
+          "url": "https://en.wikipedia.org/wiki/Phobjikha_Valley"
+        },
+        {
+          "title": "Wikipedia: Punakha Dzong",
+          "url": "https://en.wikipedia.org/wiki/Punakha_Dzong"
+        }
+      ]
+    },
+    {
+      "slug": "bhutan-bumthang-sacred-valleys",
+      "code": "BT-04",
+      "name": "Bumthang Sacred Valleys Journey",
+      "name_bn": "বুমথাং পবিত্র উপত্যকা ভ্রমণ",
+      "category": "Spiritual Journey",
+      "summary": "Seven days crossing central Bhutan to Bumthang's ancient temples and peaceful mountain valleys.",
+      "description": "A deeper journey into central Bhutan. Drive east over high passes from Paro and Thimphu through Trongsa to Bumthang, where some of the country's oldest temples stand. Spend three full days exploring the valleys, meet local families and return through Gangtey for a quieter last night.",
+      "highlights": [
+        "Trongsa Dzong and the cross-country mountain drive",
+        "Jambay Lhakhang and Kurjey Lhakhang",
+        "Tamzhing and Jakar valley walks",
+        "Gangtey monastery on the return route",
+        "Local family farmhouse stay and hot-stone bath"
+      ],
+      "inclusions": [
+        "6 nights in Paro, Trongsa, Bumthang and Gangtey hotels or farmhouses (confirmed at booking)",
+        "Daily breakfast",
+        "Paro airport arrival and departure transfers",
+        "Private 4x4 or van with driver for the mountain roads",
+        "Licensed English-speaking guide throughout",
+        "Entrance fees for listed temples and monuments"
+      ],
+      "exclusions": [
+        "International flights to Paro",
+        "Bhutan visa and Sustainable Development Fee",
+        "Meals other than breakfast",
+        "Domestic flights if used instead of driving",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "March to May and September to November; high passes may close in heavy winter snow",
+      "traveller_types": [
+        "Culture lovers",
+        "Spiritual travellers",
+        "Photographers",
+        "Slow travellers"
+      ],
+      "accommodation": "Six nights in 3-star Bhutanese hotels or farmhouses in Paro, Trongsa, Bumthang and Gangtey, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "The drive from Thimphu to Bumthang takes two long days on mountain roads; motion-sickness medicine is useful.",
+        "Temples may close to visitors during religious ceremonies and have dress rules; the guide will advise daily.",
+        "Bhutan visa and Sustainable Development Fee must be arranged through a licensed operator before travel."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 8,
+      "destinations": [
+        "paro",
+        "bumthang",
+        "gangtey"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Paro",
+          "description": "Arrive at Paro airport and transfer to a hotel. Afternoon rest and a short walk in the valley.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Paro"
+        },
+        {
+          "title": "Paro to Thimphu and Trongsa",
+          "description": "Drive via Thimphu and Dochula Pass to Wangdue. Overnight stay to break the journey east.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Wangdue"
+        },
+        {
+          "title": "Wangdue to Bumthang via Trongsa",
+          "description": "Cross Pele La pass and visit Trongsa Dzong before continuing to Bumthang. Check in at the farmhouse or hotel.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Bumthang"
+        },
+        {
+          "title": "Bumthang temples",
+          "description": "Morning at Jambay Lhakhang and Kurjey Lhakhang with a guide. Afternoon visit to Tamshing monastery and a local weaving workshop.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Bumthang"
+        },
+        {
+          "title": "Bumthang valleys",
+          "description": "Full-day walk and drive through Tang and Ura valleys, with a farmhouse lunch and a hot-stone bath in the evening.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Bumthang"
+        },
+        {
+          "title": "Bumthang to Gangtey",
+          "description": "Drive west over the passes to the Phobjikha valley. Afternoon visit to Gangtey monastery and the nature trail.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Gangtey"
+        },
+        {
+          "title": "Gangtey to Paro and departure",
+          "description": "Morning drive back over Dochula Pass to Paro for the afternoon or evening flight.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Bumthang Sacred Valleys Journey - 7-Day Bhutan Tour",
+      "meta_description": "Seven days across central Bhutan: Trongsa, Bumthang temples and valleys, Gangtey on the return to Paro. Draft itinerary for owner review.",
+      "hero_image_alt": "White temple buildings in a green valley in Bumthang, Bhutan",
+      "image_query": "Bumthang Kurjey Lhakhang Bhutan",
+      "sources": [
+        {
+          "title": "Bhutan Tourism Council: Bumthang",
+          "url": "https://www.bhutan.travel/destinations/bumthang"
+        },
+        {
+          "title": "Wikipedia: Bumthang District",
+          "url": "https://en.wikipedia.org/wiki/Bumthang_District"
+        },
+        {
+          "title": "Wikipedia: Trongsa Dzong",
+          "url": "https://en.wikipedia.org/wiki/Trongsa_Dzong"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "country": {
+    "iso2": "TH", "iso3": "THA", "name": "Thailand", "name_bn": "থাইল্যান্ড",
+    "slug": "thailand", "dial_code": "+66", "currency_code": "THB", "sort_order": 101
+  },
+  "destinations": [
+    {
+      "slug": "bangkok", "name": "Bangkok", "name_bn": "ব্যাংকক",
+      "short_description": "Temples, markets and the best street food in Southeast Asia.",
+      "description": "Bangkok rewards both planning and wandering: the Grand Palace in the morning, Chatuchak on a weekend, and a long-tail boat through the canals when the heat peaks.",
+      "best_season": "November-March", "average_temp_c": 31,
+      "hero_image_alt": "Grand Palace and Wat Arun skyline beside the Chao Phraya River in Bangkok",
+      "image_query": "Bangkok Grand Palace Wat Arun", "meta_title": "Bangkok travel packages"
+    },
+    {
+      "slug": "ayutthaya", "name": "Ayutthaya", "name_bn": "আয়ুত্থায়া",
+      "short_description": "The ruined royal capital of Siam, a UNESCO World Heritage site north of Bangkok.",
+      "description": "Ayutthaya was the capital of the Siamese kingdom for more than four centuries. Its brick prangs and Buddha images sit inside a green historical park that is easy to explore by bicycle or guided van.",
+      "best_season": "November-February", "average_temp_c": 30,
+      "hero_image_alt": "Brick prangs of Wat Phra Si Sanphet in the Ayutthaya historical park",
+      "image_query": "Ayutthaya Wat Phra Si Sanphet ruins"
+    },
+    {
+      "slug": "chiang-mai", "name": "Chiang Mai", "name_bn": "চিয়াং মাই",
+      "short_description": "Walled old city temples, mountain views and a relaxed northern food scene.",
+      "description": "Chiang Mai is the cultural heart of northern Thailand. The old city is ringed by a moat and packed with temples, while Doi Suthep rises just west of town above forests and waterfalls.",
+      "best_season": "November-February", "average_temp_c": 26,
+      "hero_image_alt": "Golden chedi at Wat Phra That Doi Suthep above Chiang Mai",
+      "image_query": "Chiang Mai Wat Phra That Doi Suthep"
+    },
+    {
+      "slug": "chiang-rai", "name": "Chiang Rai", "name_bn": "চিয়াং রাই",
+      "short_description": "Contemporary temples, hill-tribe villages and the Mekong border at the Golden Triangle.",
+      "description": "Chiang Rai is Thailand's northernmost provincial capital. Travellers come for the White Temple, the Blue Temple, mountain scenery and the meeting point of the Mekong and Ruak rivers.",
+      "best_season": "November-February", "average_temp_c": 25,
+      "hero_image_alt": "White Temple Wat Rong Khun in Chiang Rai",
+      "image_query": "Wat Rong Khun White Temple Chiang Rai"
+    },
+    {
+      "slug": "phuket", "name": "Phuket", "name_bn": "ফুকেট",
+      "short_description": "Thailand's largest island, with west-coast beaches and a busy old town.",
+      "description": "Phuket combines long sandy beaches on the Andaman Sea with a Sino-Portuguese old town and a busy harbour. It is a practical base for boat trips to the Phi Phi Islands and Phang Nga Bay.",
+      "best_season": "November-April", "average_temp_c": 29,
+      "hero_image_alt": "Andaman Sea beach and limestone headland in Phuket",
+      "image_query": "Phuket beach Andaman Sea"
+    },
+    {
+      "slug": "koh-phi-phi", "name": "Phi Phi Islands", "name_bn": "ফি ফি দ্বীপপুঞ্জ",
+      "short_description": "Limestone cliffs, turquoise bays and snorkelling in the Andaman Sea.",
+      "description": "The Phi Phi archipelago is known for steep limestone walls, clear water and the beaches of Maya Bay and Loh Samah. Day trips from Phuket or Krabi are the usual way to visit.",
+      "best_season": "November-April", "average_temp_c": 29,
+      "hero_image_alt": "Turquoise bay and limestone cliffs of the Phi Phi Islands",
+      "image_query": "Phi Phi Islands Maya Bay"
+    },
+    {
+      "slug": "krabi", "name": "Krabi", "name_bn": "ক্রাবি",
+      "short_description": "Andaman beaches, karst scenery and family-friendly resorts in southern Thailand.",
+      "description": "Krabi province includes Ao Nang, Railay and dozens of offshore islands. It is a good base for beach holidays, kayaking, snorkelling and island hopping at an easier pace than Phuket.",
+      "best_season": "November-April", "average_temp_c": 29,
+      "hero_image_alt": "Limestone cliff and long-tail boat at Railay near Krabi",
+      "image_query": "Krabi Railay beach long tail boat"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "thailand-bangkok-ayutthaya-heritage",
+      "code": "TH-01",
+      "name": "Bangkok & Ayutthaya Heritage Discovery",
+      "name_bn": "ব্যাংকক ও আয়ুত্থায়া ঐতিহ্য ভ্রমণ",
+      "category": "Cultural Heritage",
+      "summary": "Five days linking Bangkok's royal temples with a full guided day in the UNESCO ruins of Ayutthaya.",
+      "description": "A compact first visit to central Thailand. Stay in Bangkok, see the Grand Palace, Wat Pho and the Chao Phraya River, then travel north for a guided day among the brick temples and Buddha images of Ayutthaya. The pace leaves one morning for markets and canals.",
+      "highlights": [
+        "Guided visit to the Grand Palace and Wat Pho",
+        "Full-day trip to the UNESCO Ayutthaya historical park",
+        "Chao Phraya River and canal boat ride",
+        "Chinese quarter street-food evening",
+        "Free time for Chatuchak or Or Tor Kor market"
+      ],
+      "inclusions": [
+        "4 nights in central Bangkok hotels (standard category, confirmed at booking)",
+        "Daily breakfast",
+        "Airport arrival and departure transfers",
+        "English-speaking guide for listed sightseeing",
+        "Entrance tickets for the Grand Palace and Ayutthaya park",
+        "Air-conditioned transport on the Ayutthaya day trip"
+      ],
+      "exclusions": [
+        "International flights",
+        "Thailand entry permits and visa fees",
+        "Lunch and dinner unless listed",
+        "Personal expenses and tips",
+        "Travel insurance"
+      ],
+      "best_season": "November to March, when humidity and rainfall are lowest",
+      "traveller_types": ["First-time visitors", "Culture lovers", "Couples", "Solo travellers"],
+      "accommodation": "Four nights in a mid-range city hotel in central Bangkok with breakfast; hotels are selected after booking and star category is confirmed in writing.",
+      "important_information": [
+        "The Grand Palace and Wat Pho require covered shoulders and knees.",
+        "Ayutthaya is visited on foot and by van; bring sun protection and water.",
+        "Entry fees and opening hours can change without notice and are confirmed locally."
+      ],
+      "party_adults": 2, "party_children": 0, "party_rooms": 1, "seat_capacity": 12,
+      "destinations": ["bangkok", "ayutthaya"],
+      "days": [
+        {"title": "Arrival in Bangkok", "description": "Meet on arrival at Suvarnabhumi or Don Mueang airport and transfer to the hotel. Check in and take a short evening walk near the river; dinner is free.", "meals": ["breakfast"], "overnight_at": "Bangkok"},
+        {"title": "Royal temples of Bangkok", "description": "Morning guided visit to the Grand Palace and the Reclining Buddha at Wat Pho. Afternoon is free; in the evening explore the street-food stalls of Chinatown.", "meals": ["breakfast"], "overnight_at": "Bangkok"},
+        {"title": "Ayutthaya day trip", "description": "Drive north to Ayutthaya with a guide. Visit Wat Mahathat, Wat Phra Si Sanphet and the ancient city walls, then return to Bangkok in the evening.", "meals": ["breakfast"], "overnight_at": "Bangkok"},
+        {"title": "Canals and markets", "description": "Morning long-tail boat through the Thonburi canals, then a choice of Chatuchak weekend market or Or Tor Kor food market. The afternoon is free for a Thai massage or shopping.", "meals": ["breakfast"], "overnight_at": "Bangkok"},
+        {"title": "Departure", "description": "Breakfast at the hotel and transfer to the airport for the flight home.", "meals": ["breakfast"], "overnight_at": ""}
+      ],
+      "meta_title": "Bangkok & Ayutthaya Heritage Discovery - 5-Day Tour",
+      "meta_description": "Five days in Bangkok and Ayutthaya: Grand Palace, Wat Pho, river canals and a guided day in the UNESCO historical park. Draft itinerary with confirmed-before-booking services.",
+      "hero_image_alt": "Wat Arun temple spire beside the Chao Phraya River in Bangkok",
+      "image_query": "Bangkok Wat Arun Chao Phraya",
+      "sources": [
+        {"title": "Tourism Authority of Thailand", "url": "https://www.tourismthailand.org/Destinations"},
+        {"title": "UNESCO: Historic City of Ayutthaya", "url": "https://whc.unesco.org/en/list/576/"},
+        {"title": "Wikipedia: Grand Palace", "url": "https://en.wikipedia.org/wiki/Grand_Palace"}
+      ]
+    },
+    {
+      "slug": "thailand-chiang-mai-chiang-rai-northern-hills",
+      "code": "TH-02",
+      "name": "Chiang Mai & Chiang Rai Northern Hills",
+      "name_bn": "চিয়াং মাই ও চিয়াং রাই পাহাড়ি ভ্রমণ",
+      "category": "Nature & Adventure",
+      "summary": "Five days through northern Thailand's mountain temples, hot springs and Mekong border country.",
+      "description": "Travel north from Chiang Mai's walled old city to Chiang Rai through mountain roads and hot springs. The route combines Doi Suthep, the White Temple, the Golden Triangle and a relaxed return through rural countryside, with time for markets and northern Thai food.",
+      "highlights": [
+        "Doi Suthep temple and viewpoint over Chiang Mai",
+        "Chiang Mai old city temple walk",
+        "White Temple and Blue Temple in Chiang Rai",
+        "Golden Triangle viewpoint at the Mekong",
+        "Rural hot-spring stop on the mountain drive"
+      ],
+      "inclusions": [
+        "4 nights in boutique hotels in Chiang Mai and Chiang Rai (confirmed at booking)",
+        "Daily breakfast",
+        "Chiang Mai airport arrival and departure transfers",
+        "Private air-conditioned vehicle with driver for the northern loop",
+        "Local English-speaking guide on sightseeing days",
+        "Entrance tickets for listed temples"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Thailand entry permits and visa fees",
+        "Meals unless listed",
+        "Optional long-tail boat fees at the Golden Triangle",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to February; the coolest and clearest months in the north",
+      "traveller_types": ["Couples", "Photographers", "Slow travellers", "Friends"],
+      "accommodation": "Four nights across two boutique city hotels in Chiang Mai and Chiang Rai, twin or double rooms with breakfast; exact properties are confirmed at booking.",
+      "important_information": [
+        "Temples require modest clothing; shoes are removed at entrance halls.",
+        "The Chiang Mai to Chiang Rai drive takes about three to four hours with stops.",
+        "Mountain roads can be slow in the rainy season; the route is not recommended for young children on this itinerary."
+      ],
+      "party_adults": 2, "party_children": 0, "party_rooms": 1, "seat_capacity": 10,
+      "destinations": ["chiang-mai", "chiang-rai"],
+      "days": [
+        {"title": "Arrival in Chiang Mai", "description": "Airport transfer to the old city hotel. Afternoon free; evening orientation walk around Tha Phae Gate and the Sunday or night market if it is open.", "meals": ["breakfast"], "overnight_at": "Chiang Mai"},
+        {"title": "Doi Suthep and old city temples", "description": "Morning drive up Doi Suthep for the golden chedi and city views. Afternoon guided walk through Wat Chedi Luang and Wat Phra Singh in the old city.", "meals": ["breakfast"], "overnight_at": "Chiang Mai"},
+        {"title": "Mountain road to Chiang Rai", "description": "Drive north through Chiang Mai province with a hot-spring stop. Arrive in Chiang Rai and visit the White Temple (Wat Rong Khun) in the late afternoon.", "meals": ["breakfast"], "overnight_at": "Chiang Rai"},
+        {"title": "Golden Triangle and Blue Temple", "description": "Morning at the Golden Triangle viewpoint where the Mekong meets the Ruak. Visit Wat Rong Suea Ten (Blue Temple) and return through the evening market.", "meals": ["breakfast"], "overnight_at": "Chiang Rai"},
+        {"title": "Return to Chiang Mai and departure", "description": "Scenic drive back to Chiang Mai with a countryside stop. Transfer to Chiang Mai airport for the onward flight.", "meals": ["breakfast"], "overnight_at": ""}
+      ],
+      "meta_title": "Chiang Mai & Chiang Rai Northern Hills - 5-Day Tour",
+      "meta_description": "Five-day northern Thailand route from Chiang Mai to Chiang Rai: Doi Suthep, old city temples, White Temple and the Golden Triangle. Draft itinerary for owner review.",
+      "hero_image_alt": "White Temple Wat Rong Khun reflected in water in Chiang Rai",
+      "image_query": "Chiang Rai White Temple",
+      "sources": [
+        {"title": "Tourism Authority of Thailand: Chiang Mai", "url": "https://www.tourismthailand.org/Destinations/Provinces/Chiang-Mai/209"},
+        {"title": "Wikipedia: Wat Phra That Doi Suthep", "url": "https://en.wikipedia.org/wiki/Wat_Phra_That_Doi_Suthep"},
+        {"title": "Wikipedia: Wat Rong Khun", "url": "https://en.wikipedia.org/wiki/Wat_Rong_Khun"}
+      ]
+    },
+    {
+      "slug": "thailand-phuket-phi-phi-island-escape",
+      "code": "TH-03",
+      "name": "Phuket & Phi Phi Island Escape",
+      "name_bn": "ফুকেট ও ফি ফি দ্বীপ ভ্রমণ",
+      "category": "Beach & Islands",
+      "summary": "Five days based in Phuket with boat days to the Phi Phi Islands and Phang Nga Bay.",
+      "description": "A short Andaman Sea break that mixes Phuket's west-coast beaches with two full boat excursions. See the limestone cliffs of Phi Phi, snorkel in sheltered bays and canoe through the sea caves of Phang Nga Bay, with a full free day left for the beach.",
+      "highlights": [
+        "Speedboat day trip to the Phi Phi Islands",
+        "Canoeing and sea caves in Phang Nga Bay",
+        "Sunset on a Phuket west-coast beach",
+        "Free day for swimming or a Thai spa",
+        "Old town Sino-Portuguese street walk"
+      ],
+      "inclusions": [
+        "4 nights in a west-coast Phuket hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Phuket airport arrival and departure transfers",
+        "Shared speedboat tour to Phi Phi with national-park fees",
+        "Phang Nga Bay canoe tour with shared boat and lunch",
+        "Local English-speaking tour guide on boat days"
+      ],
+      "exclusions": [
+        "International flights",
+        "Thailand entry permits and visa fees",
+        "Meals other than those listed",
+        "Diving and other optional water sports",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to April, the drier Andaman Sea season",
+      "traveller_types": ["Couples", "Honeymooners", "Friends", "Families with older children"],
+      "accommodation": "Four nights in a mid-range Phuket hotel near a west-coast beach, twin or double room with breakfast; property and room type are confirmed at booking.",
+      "important_information": [
+        "Boat tours are weather-dependent and may be reordered or replaced for safety.",
+        "National-park fees and marine-park rules are collected locally and can change.",
+        "Bring reef-safe sun protection, a hat and a dry bag; sea swimming requires basic confidence."
+      ],
+      "party_adults": 2, "party_children": 0, "party_rooms": 1, "seat_capacity": 14,
+      "destinations": ["phuket", "koh-phi-phi"],
+      "days": [
+        {"title": "Arrival in Phuket", "description": "Airport transfer to the west-coast hotel. Afternoon free at the beach; evening at leisure near Kata or Karon.", "meals": ["breakfast"], "overnight_at": "Phuket"},
+        {"title": "Phi Phi Islands by speedboat", "description": "Full-day shared speedboat trip to the Phi Phi archipelago with stops for swimming and snorkelling at Phi Phi Don and Maya Bay when open. Lunch on board or at a local restaurant.", "meals": ["breakfast"], "overnight_at": "Phuket"},
+        {"title": "Phang Nga Bay canoe tour", "description": "Drive to the pier and board a shared boat into Phang Nga Bay. Canoe through limestone caves and mangrove channels, visit James Bond Island and return in the late afternoon.", "meals": ["breakfast"], "overnight_at": "Phuket"},
+        {"title": "Free beach day", "description": "A full free day to relax on the beach, try a Thai cooking class or visit the Sino-Portuguese old town and local market.", "meals": ["breakfast"], "overnight_at": "Phuket"},
+        {"title": "Departure", "description": "Breakfast and transfer to Phuket airport for the onward flight.", "meals": ["breakfast"], "overnight_at": ""}
+      ],
+      "meta_title": "Phuket & Phi Phi Island Escape - 5-Day Beach Tour",
+      "meta_description": "Five days in Phuket with Phi Phi speedboat snorkelling, Phang Nga Bay canoeing and a free beach day. Draft itinerary with services confirmed at booking.",
+      "hero_image_alt": "Speedboat near limestone cliffs in Phang Nga Bay, Thailand",
+      "image_query": "Phang Nga Bay limestone cliffs",
+      "sources": [
+        {"title": "Tourism Authority of Thailand: Phuket", "url": "https://www.tourismthailand.org/Destinations/Provinces/Phuket/231"},
+        {"title": "Wikipedia: Phi Phi Islands", "url": "https://en.wikipedia.org/wiki/Phi_Phi_Islands"},
+        {"title": "Wikipedia: Phang Nga Bay", "url": "https://en.wikipedia.org/wiki/Phang_Nga_Bay"}
+      ]
+    },
+    {
+      "slug": "thailand-krabi-railay-family-adventure",
+      "code": "TH-04",
+      "name": "Krabi & Railay Family Adventure",
+      "name_bn": "ক্রাবি ও রেইলে পারিবারিক অভিযান",
+      "category": "Family",
+      "summary": "Five easy beach days in Krabi with a Railay long-tail boat trip and a sheltered island snorkel day.",
+      "description": "Designed for families who want warm sea, short transfers and plenty of free time. Base in Ao Nang, take a long-tail boat to car-free Railay, spend a day on the sheltered Hong Islands and keep one full day unplanned for the pool or beach.",
+      "highlights": [
+        "Long-tail boat day to Railay and Phra Nang beach",
+        "Hong Islands snorkelling in shallow, calm water",
+        "Easy family walks to Railay viewpoint",
+        "Free day for pool time or a cooking class",
+        "Sunset and seafood by Ao Nang beach"
+      ],
+      "inclusions": [
+        "4 nights in an Ao Nang family-friendly hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Krabi airport arrival and departure transfers",
+        "Shared long-tail boat day to Railay",
+        "Hong Islands long-tail boat tour with lunch",
+        "Life jackets on boat trips"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Thailand entry permits and visa fees",
+        "Meals other than breakfast and the listed boat-day lunch",
+        "Optional kayaking, climbing or spa services",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to April; calmer seas for family boat trips",
+      "traveller_types": ["Families with children", "Multigenerational groups", "Couples"],
+      "accommodation": "Four nights in an Ao Nang hotel with a pool, walking distance to the beach; family rooms or two adjoining rooms are confirmed at booking.",
+      "important_information": [
+        "Boat trips can be reordered or cancelled for rough weather; life jackets are provided.",
+        "Ao Nang to Railay takes about 15 minutes by long-tail boat and involves a wet landing at low tide.",
+        "This itinerary is a planning draft; child ages, room configuration and any accessibility needs are confirmed before booking."
+      ],
+      "party_adults": 2, "party_children": 2, "party_rooms": 2, "seat_capacity": 12,
+      "destinations": ["krabi"],
+      "days": [
+        {"title": "Arrival in Krabi", "description": "Airport transfer to the Ao Nang hotel. Settle in and take a short walk to the beach for sunset; dinner at leisure.", "meals": ["breakfast"], "overnight_at": "Krabi"},
+        {"title": "Railay and Phra Nang beach", "description": "Morning long-tail boat to Railay. Walk to Phra Nang beach for swimming and paddling, with an optional short trail to the viewpoint for older children.", "meals": ["breakfast"], "overnight_at": "Krabi"},
+        {"title": "Hong Islands family boat day", "description": "Long-tail boat trip to the Hong Islands lagoon and beaches. Shallow snorkelling, beach time and a simple lunch on the islands.", "meals": ["breakfast"], "overnight_at": "Krabi"},
+        {"title": "Free day in Ao Nang", "description": "A full free day for the pool, beach, a Thai cooking class or a short visit to the shell fossils at Susan Hoi if open.", "meals": ["breakfast"], "overnight_at": "Krabi"},
+        {"title": "Departure", "description": "Breakfast and transfer to Krabi airport for the journey home.", "meals": ["breakfast"], "overnight_at": ""}
+      ],
+      "meta_title": "Krabi & Railay Family Adventure - 5-Day Beach Holiday",
+      "meta_description": "Family beach holiday in Krabi: Railay long-tail boat day, Hong Islands snorkelling and free time in Ao Nang. Draft itinerary; child pricing and rooms confirmed at booking.",
+      "hero_image_alt": "Long-tail boats and families on Phra Nang beach near Railay, Krabi",
+      "image_query": "Railay Phra Nang Beach Krabi",
+      "sources": [
+        {"title": "Tourism Authority of Thailand: Krabi", "url": "https://www.tourismthailand.org/Destinations/Provinces/Krabi/245"},
+        {"title": "Wikipedia: Railay Beach", "url": "https://en.wikipedia.org/wiki/Railay_Beach"},
+        {"title": "Wikipedia: Ao Nang", "url": "https://en.wikipedia.org/wiki/Ao_Nang"}
+      ]
+    }
+  ]
+}

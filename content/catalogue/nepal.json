@@ -1,0 +1,721 @@
+{
+  "country": {
+    "iso2": "NP",
+    "iso3": "NPL",
+    "name": "Nepal",
+    "name_bn": "নেপাল",
+    "slug": "nepal",
+    "dial_code": "+977",
+    "currency_code": "NPR",
+    "sort_order": 107
+  },
+  "destinations": [
+    {
+      "slug": "kathmandu",
+      "name": "Kathmandu",
+      "name_bn": "কাঠমান্ডু",
+      "short_description": "Nepal's capital, with UNESCO squares, Buddhist stupas and Himalayan views on clear days.",
+      "description": "Kathmandu's old centre is a maze of courtyards, temples and bazaars. Durbar Square, Swayambhunath and Boudhanath are the main sights, and the city is the starting point for most Nepal journeys.",
+      "best_season": "October-November and March-April",
+      "average_temp_c": 20,
+      "hero_image_alt": "Boudhanath stupa with its painted eyes in Kathmandu, Nepal",
+      "image_query": "Boudhanath stupa Kathmandu",
+      "meta_title": "Kathmandu travel guide"
+    },
+    {
+      "slug": "patan",
+      "name": "Patan",
+      "name_bn": "পাটান",
+      "short_description": "A historic Newar city across the river from Kathmandu, famous for its arts and temples.",
+      "description": "Patan, also called Lalitpur, is one of the three former royal cities of the Kathmandu Valley. Its Durbar Square and Patan Museum hold some of Nepal's finest Newar woodwork, bronze and stone craft.",
+      "best_season": "October-November and March-April",
+      "average_temp_c": 20,
+      "hero_image_alt": "Stone temple and courtyard in Patan Durbar Square, Nepal",
+      "image_query": "Patan Durbar Square Nepal"
+    },
+    {
+      "slug": "bhaktapur",
+      "name": "Bhaktapur",
+      "name_bn": "ভক্তপুর",
+      "short_description": "A traffic-free medieval city of brick lanes, pottery squares and tall pagoda temples.",
+      "description": "Bhaktapur's old town is a UNESCO World Heritage site with brick-paved lanes, timber-framed houses and pottery workshops. It is quieter than Kathmandu and easy to explore on foot.",
+      "best_season": "October-November and March-April",
+      "average_temp_c": 19,
+      "hero_image_alt": "Brick temple and pottery square in Bhaktapur, Nepal",
+      "image_query": "Bhaktapur Durbar Square Nepal"
+    },
+    {
+      "slug": "lukla",
+      "name": "Lukla",
+      "name_bn": "লুকলা",
+      "short_description": "The mountain airstrip town that serves as the gateway to the Everest region.",
+      "description": "Lukla sits at about 2,860 metres in the Khumbu region. Flights from Kathmandu land on a short mountain runway, and most Everest treks begin with a walk from here to Phakding and Namche Bazaar.",
+      "best_season": "March-May and October-November",
+      "average_temp_c": 8,
+      "hero_image_alt": "Mountain airstrip and houses at Lukla in the Everest region of Nepal",
+      "image_query": "Lukla airport Nepal mountains"
+    },
+    {
+      "slug": "namche-bazaar",
+      "name": "Namche Bazaar",
+      "name_bn": "নামচে বাজার",
+      "short_description": "The Sherpa town and acclimatisation hub of the Everest region.",
+      "description": "Namche Bazaar is built in an amphitheatre above the Dudh Koshi river at about 3,440 metres. Trekkers spend two nights here to acclimatise before heading higher, and the town has bakeries, gear shops and the Sagarmatha National Park museum.",
+      "best_season": "March-May and October-November",
+      "average_temp_c": 4,
+      "hero_image_alt": "Namche Bazaar town in a mountain bowl in the Everest region",
+      "image_query": "Namche Bazaar Nepal"
+    },
+    {
+      "slug": "everest-base-camp",
+      "name": "Everest Base Camp",
+      "name_bn": "এভারেস্ট বেস ক্যাম্প",
+      "short_description": "The foot of the world's highest mountain, reached by a classic high-altitude trek.",
+      "description": "Everest Base Camp sits on the Khumbu Glacier at about 5,364 metres. Reaching it requires a two-week trek with gradual acclimatisation, passing Tengboche, Dingboche, Lobuche and Gorak Shep.",
+      "best_season": "March-May and October-November",
+      "average_temp_c": -5,
+      "hero_image_alt": "Khumbu Glacier and Everest Base Camp in the high Himalaya",
+      "image_query": "Everest Base Camp Khumbu"
+    },
+    {
+      "slug": "pokhara",
+      "name": "Pokhara",
+      "name_bn": "পোখারা",
+      "short_description": "A lakeside city below the Annapurna range, the start point for many Nepal treks.",
+      "description": "Pokhara sits beside Phewa Lake with views of Machhapuchhre and the Annapurnas. It is a relaxed base for trekking, paragliding, boating and day walks, and receives flights and tourist buses from Kathmandu.",
+      "best_season": "October-November and March-April",
+      "average_temp_c": 21,
+      "hero_image_alt": "Phewa Lake with boats and the Annapurna range in Pokhara, Nepal",
+      "image_query": "Pokhara Phewa Lake Annapurna"
+    },
+    {
+      "slug": "annapurna-base-camp",
+      "name": "Annapurna Base Camp",
+      "name_bn": "অন্নপূর্ণা বেস ক্যাম্প",
+      "short_description": "A high mountain amphitheatre below the Annapurna peaks, reached by a classic teahouse trek.",
+      "description": "Annapurna Base Camp lies at about 4,130 metres inside the Annapurna Sanctuary, surrounded by peaks. The trek passes Gurung villages, bamboo forest and rivers, usually starting from Nayapul or Ghandruk.",
+      "best_season": "March-May and October-November",
+      "average_temp_c": 0,
+      "hero_image_alt": "Machapuchare summit ridge rising above the Annapurna region, Nepal",
+      "image_query": "Annapurna Base Camp Nepal"
+    },
+    {
+      "slug": "chitwan",
+      "name": "Chitwan National Park",
+      "name_bn": "চিতওয়ান ন্যাশনাল পার্ক",
+      "short_description": "Nepal's first national park, with rhinos, elephants and riverine forest.",
+      "description": "Chitwan National Park sits in the lowlands of southern Nepal and is a UNESCO World Heritage site. Visitors take jeep safaris and canoe trips to look for greater one-horned rhinos, deer, crocodiles and birds.",
+      "best_season": "October-March",
+      "average_temp_c": 25,
+      "hero_image_alt": "Greater one-horned rhinoceros in the grassland of Chitwan National Park, Nepal",
+      "image_query": "Chitwan National Park rhinoceros"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "nepal-kathmandu-valley-heritage",
+      "code": "NP-01",
+      "name": "Kathmandu Valley Heritage Cities",
+      "name_bn": "কাঠমান্ডু উপত্যকার ঐতিহাসিক শহর",
+      "category": "Cultural Heritage",
+      "summary": "Four days across the valley's three royal cities and its great Buddhist stupas.",
+      "description": "See the Kathmandu Valley's UNESCO sites at a gentle pace. Explore Durbar Square and Swayambhunath in Kathmandu, spend a full day in Patan's museum and courtyards, and walk the brick lanes of Bhaktapur with a local guide.",
+      "highlights": [
+        "Kathmandu Durbar Square and Swayambhunath",
+        "Boudhanath stupa and the Tibetan quarter",
+        "Patan Durbar Square and Patan Museum",
+        "Bhaktapur old town and pottery square",
+        "Newari food stop in Kathmandu"
+      ],
+      "inclusions": [
+        "3 nights in a Kathmandu guesthouse or boutique hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Kathmandu airport arrival and departure transfers",
+        "Private car and driver for valley sightseeing",
+        "Local English-speaking guide",
+        "Entrance fees for listed heritage sites"
+      ],
+      "exclusions": [
+        "International flights",
+        "Nepal entry permits and visa fees",
+        "Meals other than breakfast",
+        "Mountain flights and optional activities",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "October to November and March to April for clear mountain views",
+      "traveller_types": [
+        "Culture lovers",
+        "Families with older children",
+        "Couples",
+        "Slow travellers"
+      ],
+      "accommodation": "Three nights in a Kathmandu guesthouse or boutique hotel in the central or Boudha area, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Temples require shoes to be removed and some areas restrict photography; follow local signs.",
+        "The valley is dusty and traffic-heavy; a mask is useful in dry months.",
+        "Some heritage squares charge separate entry fees for SAARC and other visitors."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "kathmandu",
+        "patan",
+        "bhaktapur"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Kathmandu",
+          "description": "Airport transfer to the guesthouse. Evening walk around Boudhanath stupa and the surrounding shops if time allows.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Kathmandu"
+        },
+        {
+          "title": "Kathmandu and Swayambhunath",
+          "description": "Morning visit to Kathmandu Durbar Square with a guide, then climb the steps to Swayambhunath for valley views. Afternoon free in Thamel.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Kathmandu"
+        },
+        {
+          "title": "Patan heritage day",
+          "description": "Drive across the river to Patan for a guided visit to Durbar Square, the Patan Museum and local metal-working courtyards.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Kathmandu"
+        },
+        {
+          "title": "Bhaktapur and departure",
+          "description": "Morning in Bhaktapur's old town and pottery square, then return to Kathmandu airport for departure.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Kathmandu Valley Heritage Cities - 4-Day Nepal Tour",
+      "meta_description": "Four days in the Kathmandu Valley: Kathmandu, Patan and Bhaktapur heritage squares plus Boudhanath and Swayambhunath. Draft itinerary for owner review.",
+      "hero_image_alt": "Brick temples in Bhaktapur Durbar Square in the Kathmandu Valley",
+      "image_query": "Bhaktapur Durbar Square temple",
+      "sources": [
+        {
+          "title": "UNESCO: Kathmandu Valley",
+          "url": "https://whc.unesco.org/en/list/121/"
+        },
+        {
+          "title": "Nepal Tourism Board",
+          "url": "https://ntb.gov.np/"
+        },
+        {
+          "title": "Wikipedia: Kathmandu",
+          "url": "https://en.wikipedia.org/wiki/Kathmandu"
+        }
+      ]
+    },
+    {
+      "slug": "nepal-everest-base-camp-trek",
+      "code": "NP-02",
+      "name": "Everest Base Camp Classic Trek",
+      "name_bn": "এভারেস্ট বেস ক্যাম্প ক্লাসিক ট্রেক",
+      "category": "Mountain Trekking",
+      "summary": "Fourteen days on the Khumbu trail from Lukla to Everest Base Camp with built-in acclimatisation.",
+      "description": "The classic trek to the foot of Everest, planned with two rest days to help the body adjust to altitude. Walk from Lukla through Phakding and Namche Bazaar, follow the valley to Tengboche and Dingboche, climb to Lobuche and Gorak Shep, and reach Everest Base Camp with a local Sherpa guide and porter support.",
+      "highlights": [
+        "Scenic mountain flight to Lukla",
+        "Acclimatisation days in Namche Bazaar and Dingboche",
+        "Tengboche monastery and Ama Dablam views",
+        "Everest Base Camp and Kala Patthar viewpoint",
+        "Teahouse trekking with a local Sherpa guide and porters"
+      ],
+      "inclusions": [
+        "Mountain flights Kathmandu-Lukla-Kathmandu (subject to weather)",
+        "13 nights in teahouses along the trek",
+        "All trek meals as listed (breakfast, lunch and dinner on the trail)",
+        "Sagarmatha National Park permit and Khumbu local permit",
+        "Certified local trekking guide and porter support",
+        "Kathmandu airport transfers and pre-trek briefing"
+      ],
+      "exclusions": [
+        "International flights",
+        "Nepal entry permits and visa fees",
+        "Kathmandu hotel nights before or after the trek",
+        "Travel insurance with high-altitude helicopter evacuation cover",
+        "Personal trekking gear, drinks and tips"
+      ],
+      "best_season": "March to May and October to November, when the high trails are clearest",
+      "traveller_types": [
+        "Experienced hikers",
+        "Adventure travellers",
+        "Photographers"
+      ],
+      "accommodation": "Thirteen nights in mountain teahouses along the Everest trail, mostly twin rooms with shared bathrooms; rooms are simple and basic heating is limited at high altitude.",
+      "important_information": [
+        "This is a high-altitude trek reaching 5,364 m. A doctor should be consulted before booking, and adequate travel insurance must cover helicopter evacuation above 5,000 m.",
+        "Lukla flights are weather-dependent. If flights are cancelled, the itinerary may be adjusted or a helicopter transfer can be arranged at extra cost if available.",
+        "Trekking days cover five to eight hours on uneven trails. A good level of fitness and prior hill-walking experience are required.",
+        "This is a planning draft. Teahouses, flights and permits are confirmed before booking, and the guide may change the schedule for acclimatisation or safety."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 8,
+      "destinations": [
+        "lukla",
+        "namche-bazaar",
+        "everest-base-camp"
+      ],
+      "days": [
+        {
+          "title": "Kathmandu to Lukla and Phakding",
+          "description": "Early mountain flight to Lukla if weather allows, then an easy walk down to Phakding beside the Dudh Koshi river.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Phakding"
+        },
+        {
+          "title": "Phakding to Namche Bazaar",
+          "description": "Trek across suspension bridges and check in at the Sagarmatha National Park entrance, then climb to Namche Bazaar.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Namche Bazaar"
+        },
+        {
+          "title": "Acclimatisation in Namche",
+          "description": "Rest day with a short walk to the Everest viewpoint or the Sherpa Culture Museum. Sleep at the same altitude.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Namche Bazaar"
+        },
+        {
+          "title": "Namche to Tengboche",
+          "description": "Trek past Sanasa and through the rhododendron forest to Tengboche, with views of Ama Dablam and the monastery.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Tengboche"
+        },
+        {
+          "title": "Tengboche to Dingboche",
+          "description": "Descend to the river, cross at Pangboche and climb into the Imja valley to Dingboche.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Dingboche"
+        },
+        {
+          "title": "Acclimatisation in Dingboche",
+          "description": "A short acclimatisation hike to Nakartsang viewpoint above the village, then rest in the afternoon.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Dingboche"
+        },
+        {
+          "title": "Dingboche to Lobuche",
+          "description": "Trek along the valley past Dughla and the memorial cairns, then climb to Lobuche.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Lobuche"
+        },
+        {
+          "title": "Lobuche to Gorak Shep",
+          "description": "A shorter but rocky walk along the Khumbu Glacier to Gorak Shep. Afternoon rest for acclimatisation.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Gorak Shep"
+        },
+        {
+          "title": "Kala Patthar and Everest Base Camp",
+          "description": "Early climb to Kala Patthar for sunrise views if conditions allow, then walk to Everest Base Camp. Overnight at Gorak Shep.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Gorak Shep"
+        },
+        {
+          "title": "Gorak Shep to Pheriche",
+          "description": "Descend past Lobuche and Dughla to Pheriche for a lower and warmer night.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Pheriche"
+        },
+        {
+          "title": "Pheriche to Namche Bazaar",
+          "description": "Trek back through Tengboche and Phortse to the familiar trail above Namche Bazaar.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Namche Bazaar"
+        },
+        {
+          "title": "Namche to Lukla",
+          "description": "Final long day on the trail, crossing the suspension bridges back to Lukla.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Lukla"
+        },
+        {
+          "title": "Lukla to Kathmandu",
+          "description": "Mountain flight back to Kathmandu if weather allows. Transfer to the hotel or airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Kathmandu"
+        },
+        {
+          "title": "Departure from Kathmandu",
+          "description": "Free morning and transfer to Tribhuvan International Airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Everest Base Camp Classic Trek - 14-Day Nepal Trek",
+      "meta_description": "Fourteen-day Everest Base Camp trek from Lukla via Namche, Tengboche, Dingboche and Gorak Shep with acclimatisation days. Draft itinerary for owner review.",
+      "hero_image_alt": "Trekkers on the trail below snowy Himalayan peaks near Everest Base Camp",
+      "image_query": "Everest Base Camp trek Nepal",
+      "sources": [
+        {
+          "title": "Nepal Tourism Board: Everest region",
+          "url": "https://ntb.gov.np/everest-region"
+        },
+        {
+          "title": "UNESCO: Sagarmatha National Park",
+          "url": "https://whc.unesco.org/en/list/120/"
+        },
+        {
+          "title": "Wikipedia: Everest base camps",
+          "url": "https://en.wikipedia.org/wiki/Everest_base_camps"
+        }
+      ]
+    },
+    {
+      "slug": "nepal-annapurna-base-camp-trek",
+      "code": "NP-03",
+      "name": "Annapurna Base Camp Sanctuary Trek",
+      "name_bn": "অন্নপূর্ণা বেস ক্যাম্প স্যাংচুয়ারি ট্রেক",
+      "category": "Mountain Trekking",
+      "summary": "Eleven days from Pokhara into the Annapurna Sanctuary, through Gurung villages and bamboo forest.",
+      "description": "A shorter high-mountain trek with strong rewards. Start from Pokhara, walk through Ghandruk and Chomrong into the Annapurna Sanctuary, reach Annapurna Base Camp beneath a ring of peaks, then return to Pokhara for a well-earned rest day.",
+      "highlights": [
+        "Annapurna Base Camp inside the mountain sanctuary",
+        "Ghandruk and Chomrong Gurung villages",
+        "Sunrise from Poon Hill if added",
+        "Teahouse trekking with local guide and porters",
+        "Pokhara lakeside rest day"
+      ],
+      "inclusions": [
+        "7 nights in teahouses along the Annapurna trail",
+        "3 nights in a Pokhara hotel, one before and two after the trek",
+        "Trek meals as listed on the trail",
+        "Annapurna Conservation Area entry permit and TIMS card",
+        "Certified local trekking guide and porter support",
+        "Pokhara airport or bus station transfers"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Nepal entry permits and visa fees",
+        "Kathmandu hotel nights",
+        "Travel insurance and evacuation cover",
+        "Personal trekking gear, drinks and tips"
+      ],
+      "best_season": "March to May and October to November, when trails are clear and rhododendrons bloom in spring",
+      "traveller_types": [
+        "Hikers",
+        "Adventure travellers",
+        "Photographers",
+        "Couples"
+      ],
+      "accommodation": "Seven nights in simple teahouses on the trail with twin rooms and shared bathrooms, plus three hotel nights in Pokhara with breakfast; teahouse names are confirmed during the trek by the guide.",
+      "important_information": [
+        "The trek reaches 4,130 m at Annapurna Base Camp. A doctor should be consulted before booking and travel insurance must cover trekking to this altitude.",
+        "Trail days involve four to six hours of walking on stone steps and uneven paths. Hill-walking fitness is required.",
+        "Wifi and hot showers are available at extra cost in many teahouses and can be unreliable at higher altitude.",
+        "This is a planning draft; trail conditions, teahouse availability and weather can change the schedule."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 8,
+      "destinations": [
+        "pokhara",
+        "annapurna-base-camp"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Pokhara",
+          "description": "Arrive in Pokhara by flight or tourist bus and check in. Afternoon free by Phewa Lake and trek briefing.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Pokhara"
+        },
+        {
+          "title": "Pokhara to Nayapul and Ghandruk",
+          "description": "Drive to the trailhead and trek through Birethanti and Kimrong to the large Gurung village of Ghandruk.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Ghandruk"
+        },
+        {
+          "title": "Ghandruk to Chomrong",
+          "description": "Trek down to the river and climb the long stone steps to Chomrong, the gateway to the sanctuary.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Chomrong"
+        },
+        {
+          "title": "Chomrong to Bamboo",
+          "description": "Descend into the bamboo and rhododendron forest, cross the suspension bridge and climb to Bamboo.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Bamboo"
+        },
+        {
+          "title": "Bamboo to Deurali",
+          "description": "Follow the river valley past Dovan and Himalaya to Deurali as the gorge narrows.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Deurali"
+        },
+        {
+          "title": "Deurali to Machhapuchhre Base Camp",
+          "description": "Climb out of the forest into the upper sanctuary to Machhapuchhre Base Camp, with views of the fishtail peak.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Machhapuchhre Base Camp"
+        },
+        {
+          "title": "Annapurna Base Camp and return",
+          "description": "Early walk to Annapurna Base Camp for sunrise, then return down to Bamboo in the afternoon.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Bamboo"
+        },
+        {
+          "title": "Bamboo to Jhinu Danda",
+          "description": "Trek back to Chomrong and descend to Jhinu Danda, where hot springs are a short walk below the village.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Jhinu Danda"
+        },
+        {
+          "title": "Jhinu Danda to Pokhara",
+          "description": "Short trek to the roadhead and drive back to Pokhara. Check in at the hotel and rest.",
+          "meals": [
+            "breakfast",
+            "lunch"
+          ],
+          "overnight_at": "Pokhara"
+        },
+        {
+          "title": "Free day in Pokhara",
+          "description": "A full free day for boating on Phewa Lake, a visit to the World Peace Pagoda or a massage.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Pokhara"
+        },
+        {
+          "title": "Departure from Pokhara",
+          "description": "Breakfast and transfer to Pokhara airport or bus station for onward travel.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Annapurna Base Camp Sanctuary Trek - 11-Day Nepal Trek",
+      "meta_description": "Eleven-day Annapurna Base Camp trek from Pokhara through Ghandruk, Chomrong and the Sanctuary. Draft itinerary for owner review; permits and guide included.",
+      "hero_image_alt": "Snowy Annapurna peaks above the trail to Annapurna Base Camp in Nepal",
+      "image_query": "Annapurna Sanctuary trek Nepal",
+      "sources": [
+        {
+          "title": "Nepal Tourism Board: Annapurna region",
+          "url": "https://ntb.gov.np/annapurna-region"
+        },
+        {
+          "title": "Wikipedia: Annapurna Base Camp",
+          "url": "https://en.wikipedia.org/wiki/Annapurna_Base_Camp"
+        },
+        {
+          "title": "Wikipedia: Annapurna Conservation Area",
+          "url": "https://en.wikipedia.org/wiki/Annapurna_Conservation_Area"
+        }
+      ]
+    },
+    {
+      "slug": "nepal-chitwan-wildlife-pokhara",
+      "code": "NP-04",
+      "name": "Chitwan Wildlife & Pokhara Lakeside",
+      "name_bn": "চিতওয়ান বন্যপ্রাণী ও পোখারা হ্রদ",
+      "category": "Wildlife & Safari",
+      "summary": "Five days combining jungle safaris in Chitwan with the lakes and mountain views of Pokhara.",
+      "description": "A wildlife and scenery break in southern and central Nepal. Travel to Chitwan National Park for jeep safaris, a canoe trip and birdwatching, then move to Pokhara for a relaxed day beside Phewa Lake with the Annapurnas in view.",
+      "highlights": [
+        "Jeep safari in Chitwan National Park",
+        "Canoe trip on the Rapti River",
+        "Birdwatching and Tharu village cultural evening",
+        "Phewa Lake boating in Pokhara",
+        "Sunrise viewpoint over the Annapurnas"
+      ],
+      "inclusions": [
+        "4 nights in Chitwan and Pokhara hotels or jungle lodges (confirmed at booking)",
+        "Daily breakfast and Chitwan meals as listed",
+        "Kathmandu airport arrival and departure transfers",
+        "Private air-conditioned vehicle between towns",
+        "Chitwan National Park fees and naturalist-guided activities",
+        "Phewa Lake boat ride in Pokhara"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Nepal entry permits and visa fees",
+        "Meals other than those listed",
+        "Optional elephant-back rides or additional safaris",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "October to March, with cooler weather and good wildlife visibility",
+      "traveller_types": [
+        "Families with older children",
+        "Wildlife lovers",
+        "Couples",
+        "Photographers"
+      ],
+      "accommodation": "Two nights in a Chitwan jungle lodge or hotel near the park and two nights in a Pokhara lakeside hotel, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Wildlife sightings are never guaranteed; safaris depend on animal movement and park rules.",
+        "Chitwan activities are led by park-approved naturalists and may be reordered for weather.",
+        "The drive from Kathmandu to Chitwan takes five to six hours on winding roads."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "chitwan",
+        "pokhara"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Kathmandu",
+          "description": "Arrive in Kathmandu and transfer to the hotel. Evening free in Thamel.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Kathmandu"
+        },
+        {
+          "title": "Kathmandu to Chitwan",
+          "description": "Morning drive south to Chitwan National Park. Check in at the lodge and join an afternoon village walk or briefing.",
+          "meals": [
+            "breakfast",
+            "dinner"
+          ],
+          "overnight_at": "Chitwan"
+        },
+        {
+          "title": "Chitwan safari day",
+          "description": "Morning canoe trip on the Rapti River and a jeep safari into the park with a naturalist. Evening Tharu cultural program at the lodge if offered.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Chitwan"
+        },
+        {
+          "title": "Chitwan to Pokhara",
+          "description": "Morning birdwatching walk, then drive to Pokhara. Check in at the lakeside hotel and free evening.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Pokhara"
+        },
+        {
+          "title": "Pokhara and departure",
+          "description": "Sunrise from the hotel or a nearby viewpoint if clear, then a Phewa Lake boat ride. Afternoon transfer to Pokhara airport or bus station.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Chitwan Wildlife & Pokhara Lakeside - 5-Day Nepal Tour",
+      "meta_description": "Five days in Nepal: Chitwan National Park jeep safari, river canoe and Pokhara lakeside with Annapurna views. Draft itinerary for owner review.",
+      "hero_image_alt": "Bengal tiger in the forest of Chitwan National Park, Nepal",
+      "image_query": "Chitwan National Park Nepal safari",
+      "sources": [
+        {
+          "title": "UNESCO: Chitwan National Park",
+          "url": "https://whc.unesco.org/en/list/284/"
+        },
+        {
+          "title": "Nepal Tourism Board: Chitwan",
+          "url": "https://ntb.gov.np/chitwan"
+        },
+        {
+          "title": "Wikipedia: Chitwan National Park",
+          "url": "https://en.wikipedia.org/wiki/Chitwan_National_Park"
+        }
+      ]
+    }
+  ]
+}

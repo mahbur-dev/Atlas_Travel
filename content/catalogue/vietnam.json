@@ -1,0 +1,537 @@
+{
+  "country": {
+    "iso2": "VN",
+    "iso3": "VNM",
+    "name": "Vietnam",
+    "name_bn": "ভিয়েতনাম",
+    "slug": "vietnam",
+    "dial_code": "+84",
+    "currency_code": "VND",
+    "sort_order": 105
+  },
+  "destinations": [
+    {
+      "slug": "hanoi",
+      "name": "Hanoi",
+      "name_bn": "হানোই",
+      "short_description": "Vietnam's capital with a lively old quarter, lakes and centuries-old temples.",
+      "description": "Hanoi blends a busy Old Quarter of tube houses and street food with the wide avenues of the French quarter. Hoan Kiem Lake, the Temple of Literature and the Ho Chi Minh complex are the main sights, and Halong Bay is a few hours away.",
+      "best_season": "October-April",
+      "average_temp_c": 24,
+      "hero_image_alt": "Hoan Kiem Lake and the red bridge in Hanoi's old quarter",
+      "image_query": "Hanoi Hoan Kiem Lake"
+    },
+    {
+      "slug": "halong-bay",
+      "name": "Halong Bay",
+      "name_bn": "হালং বে",
+      "short_description": "Thousands of limestone islands in emerald water, a UNESCO World Heritage site.",
+      "description": "Halong Bay is a seascape of limestone pillars, caves and floating fishing villages in the Gulf of Tonkin. Overnight cruises allow travellers to see the bay at sunset and sunrise, when the light is best.",
+      "best_season": "October-April",
+      "average_temp_c": 23,
+      "hero_image_alt": "Limestone islands and boats in Halong Bay, Vietnam",
+      "image_query": "Halong Bay Vietnam junk boat"
+    },
+    {
+      "slug": "hue",
+      "name": "Hue",
+      "name_bn": "হুয়ে",
+      "short_description": "Vietnam's former imperial capital, known for its Citadel and royal tombs.",
+      "description": "Hue served as the capital of Vietnam under the Nguyen dynasty. The walled Imperial City, royal tombs along the Perfume River and Buddhist pagodas make it a centre for Vietnamese history.",
+      "best_season": "February-April",
+      "average_temp_c": 25,
+      "hero_image_alt": "Gate of the Imperial City in Hue, Vietnam",
+      "image_query": "Hue Imperial City Vietnam"
+    },
+    {
+      "slug": "hoi-an",
+      "name": "Hoi An",
+      "name_bn": "হোই আন",
+      "short_description": "A lantern-lit old port town with tailor shops, riverside markets and nearby beaches.",
+      "description": "Hoi An's UNESCO-listed ancient town grew as an international trading port. Its yellow shophouses, Japanese covered bridge and lantern markets make it one of Vietnam's most photogenic towns, with An Bang beach a short bike ride away.",
+      "best_season": "February-April",
+      "average_temp_c": 26,
+      "hero_image_alt": "Yellow shophouses and lanterns in the old town of Hoi An, Vietnam",
+      "image_query": "Hoi An ancient town lanterns",
+      "meta_title": "Hoi An travel guide"
+    },
+    {
+      "slug": "ho-chi-minh-city",
+      "name": "Ho Chi Minh City",
+      "name_bn": "হো চি মিন সিটি",
+      "short_description": "Vietnam's largest city, with French-era landmarks, markets and a famous food scene.",
+      "description": "Ho Chi Minh City is a fast-moving southern metropolis. Its historic centre includes the Notre-Dame Cathedral area, the Central Post Office and the War Remnants Museum, while Ben Thanh market and District 1's alleys are full of food stalls.",
+      "best_season": "December-April",
+      "average_temp_c": 28,
+      "hero_image_alt": "Street scene with motorbikes in central Ho Chi Minh City",
+      "image_query": "Ho Chi Minh City street market"
+    },
+    {
+      "slug": "can-tho",
+      "name": "Can Tho & Mekong Delta",
+      "name_bn": "কান থো ও মেকং ডেল্টা",
+      "short_description": "The heart of the Mekong Delta, with floating markets and river channels.",
+      "description": "Can Tho is the largest city in the Mekong Delta. Travel is by boat along narrow canals and wide river branches, and the early floating markets are a key reason to stay overnight rather than visit on a rushed day trip.",
+      "best_season": "December-April",
+      "average_temp_c": 28,
+      "hero_image_alt": "Boat at a floating market on the Mekong Delta near Can Tho",
+      "image_query": "Can Tho floating market Mekong"
+    },
+    {
+      "slug": "sapa",
+      "name": "Sapa",
+      "name_bn": "সাপা",
+      "short_description": "Rice-terrace mountains in northern Vietnam and home to several ethnic communities.",
+      "description": "Sapa sits in the Hoang Lien Son mountains near Fansipan, Vietnam's highest peak. Terraced rice fields, village treks and colourful markets make it a base for walking and mountain scenery in the north.",
+      "best_season": "September-November and March-May",
+      "average_temp_c": 16,
+      "hero_image_alt": "Rice terraces on steep hills around Sapa in northern Vietnam",
+      "image_query": "Sapa rice terraces Vietnam"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "vietnam-hanoi-halong-bay",
+      "code": "VN-01",
+      "name": "Hanoi Old Quarter & Halong Bay Overnight Cruise",
+      "name_bn": "হানোই ওল্ড কোয়ার্টার ও হালং বে নৌযাত্রা",
+      "category": "City Break",
+      "summary": "Five days combining Hanoi's street life with one night on a classic Halong Bay cruise.",
+      "description": "Start in Hanoi's Old Quarter, visit the city's historic temples and lakes, then travel east for an overnight cruise among the limestone islands of Halong Bay. Return to Hanoi for a final evening of street food and shopping.",
+      "highlights": [
+        "Guided walk through Hanoi's Old Quarter",
+        "Temple of Literature and Hoan Kiem Lake",
+        "Overnight cruise among Halong Bay's islands",
+        "Cave and kayak stop on the bay",
+        "Free evening in Hanoi's beer street area"
+      ],
+      "inclusions": [
+        "2 nights in a Hanoi Old Quarter hotel and 1 night on a Halong Bay cruise",
+        "Daily breakfast and cruise meals as listed",
+        "Hanoi airport arrival and departure transfers",
+        "Shared return transfer to Halong Bay",
+        "English-speaking guide on listed tours",
+        "Halong Bay cruise fees and kayak use"
+      ],
+      "exclusions": [
+        "International flights",
+        "Vietnam entry permits and visa fees",
+        "Meals other than those listed",
+        "Drinks on the cruise",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "October to April, the cooler and drier months in northern Vietnam",
+      "traveller_types": [
+        "First-time visitors",
+        "Couples",
+        "Friends",
+        "Photographers"
+      ],
+      "accommodation": "Two nights in a mid-range Hanoi Old Quarter hotel and one night on a standard Halong Bay cruise boat; cabin and hotel category are confirmed at booking.",
+      "important_information": [
+        "Halong Bay cruises can change route or be cancelled for storms and fog; an alternative one-day tour is arranged if the overnight is blocked.",
+        "Cruise cabins are compact; luggage is stored in the cabin or luggage room.",
+        "Hanoi traffic is dense; cross roads slowly and keep a steady pace with the flow."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "hanoi",
+        "halong-bay"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Hanoi",
+          "description": "Airport transfer to the Old Quarter hotel. Evening guided orientation walk around Hoan Kiem Lake and a street-food stop.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Hanoi"
+        },
+        {
+          "title": "Hanoi highlights",
+          "description": "Morning visit to the Temple of Literature and the Ho Chi Minh complex from outside. Afternoon at the Museum of Ethnology or a cyclo ride through the French quarter.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Hanoi"
+        },
+        {
+          "title": "Halong Bay cruise",
+          "description": "Drive to Halong Bay and board the overnight cruise. Lunch on board, afternoon cave visit and kayaking, sunset on the sundeck.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Halong Bay cruise"
+        },
+        {
+          "title": "Bay morning and return to Hanoi",
+          "description": "Morning tai chi or early deck time, then transfer back to Hanoi in the afternoon. Evening free in the Old Quarter.",
+          "meals": [
+            "breakfast",
+            "lunch"
+          ],
+          "overnight_at": "Hanoi"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and transfer to Hanoi airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Hanoi Old Quarter & Halong Bay Overnight Cruise - 5-Day Tour",
+      "meta_description": "Five days in northern Vietnam: Hanoi Old Quarter and temples plus an overnight Halong Bay cruise. Draft itinerary for owner review.",
+      "hero_image_alt": "Limestone karsts and cruise boats in Halong Bay, Vietnam",
+      "image_query": "Halong Bay limestone islands boats",
+      "sources": [
+        {
+          "title": "UNESCO: Ha Long Bay",
+          "url": "https://whc.unesco.org/en/list/672/"
+        },
+        {
+          "title": "Vietnam Tourism: Hanoi",
+          "url": "https://vietnam.travel/places-to-go/northern-vietnam/hanoi"
+        },
+        {
+          "title": "Wikipedia: Hanoi",
+          "url": "https://en.wikipedia.org/wiki/Hanoi"
+        }
+      ]
+    },
+    {
+      "slug": "vietnam-hoi-an-hue-heritage",
+      "code": "VN-02",
+      "name": "Vietnam Heritage: Hue Imperial City & Hoi An Lanterns",
+      "name_bn": "ভিয়েতনাম ঐতিহ্য: হুয়ে ও হোই আন",
+      "category": "Cultural Heritage",
+      "summary": "Five days across central Vietnam's royal tombs, old trading port and lantern-lit river.",
+      "description": "Travel through central Vietnam's UNESCO towns. Explore the Imperial City and royal tombs of Hue, cross the Hai Van Pass to Hoi An, walk its old shophouse streets and spend an evening among lanterns on the Thu Bon River. One full free day leaves time for the beach or a cooking class.",
+      "highlights": [
+        "Guided tour of the Hue Imperial City",
+        "Boat trip to Thien Mu Pagoda",
+        "Scenic drive over the Hai Van Pass",
+        "Hoi An ancient town walking tour",
+        "Lantern-lit evening on the Thu Bon River"
+      ],
+      "inclusions": [
+        "4 nights in Hue and Hoi An boutique hotels (confirmed at booking)",
+        "Daily breakfast",
+        "Da Nang airport arrival and departure transfers",
+        "Private air-conditioned car from Hue to Hoi An",
+        "English-speaking guide for listed sightseeing",
+        "Entrance tickets for the Imperial City and Hoi An old town"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Vietnam entry permits and visa fees",
+        "Meals other than breakfast",
+        "Tailor clothing, cooking classes and boat rides not listed",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "February to April, before the hottest and wettest months of central Vietnam",
+      "traveller_types": [
+        "Culture lovers",
+        "Couples",
+        "Photographers",
+        "Families with older children"
+      ],
+      "accommodation": "Two nights in a Hue hotel and two nights in a Hoi An boutique hotel or guesthouse, twin or double room with breakfast; properties confirmed at booking.",
+      "important_information": [
+        "Central Vietnam can be wet from September to December; the itinerary is planned for drier months but rain is always possible.",
+        "Hoi An's old town charges a ticketed entry; tickets cover selected heritage houses and assembly halls.",
+        "Several Hue monuments involve walking in open sun; carry a hat and water."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "hue",
+        "hoi-an"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Hue",
+          "description": "Transfer from Da Nang airport or Hue station to the hotel. Evening free for a riverside walk and local food.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Hue"
+        },
+        {
+          "title": "Hue Imperial City",
+          "description": "Guided morning inside the Imperial City, then a short boat trip on the Perfume River to Thien Mu Pagoda. Afternoon visit to a royal tomb if time allows.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Hue"
+        },
+        {
+          "title": "Hue to Hoi An over Hai Van Pass",
+          "description": "Drive south over the Hai Van Pass with a photo stop at the viewpoint. Arrive in Hoi An and take an evening walking tour of the old town and lantern market.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Hoi An"
+        },
+        {
+          "title": "Free day in Hoi An",
+          "description": "A full free day for An Bang beach, a lantern-making or cooking class, a tailor appointment or a bicycle ride through nearby rice fields.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Hoi An"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and private transfer to Da Nang airport for the onward flight.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Vietnam Heritage: Hue Imperial City & Hoi An - 5-Day Tour",
+      "meta_description": "Five days through Hue and Hoi An: Imperial City, Thien Mu Pagoda, Hai Van Pass, Hoi An old town and free beach time. Draft itinerary for owner review.",
+      "hero_image_alt": "Lanterns glowing beside the river in Hoi An old town, Vietnam",
+      "image_query": "Hoi An lantern old town night",
+      "sources": [
+        {
+          "title": "UNESCO: Complex of Hué Monuments",
+          "url": "https://whc.unesco.org/en/list/678/"
+        },
+        {
+          "title": "UNESCO: Hoi An Ancient Town",
+          "url": "https://whc.unesco.org/en/list/948/"
+        },
+        {
+          "title": "Vietnam Tourism: Hoi An",
+          "url": "https://vietnam.travel/places-to-go/central-vietnam/hoi-an"
+        }
+      ]
+    },
+    {
+      "slug": "vietnam-ho-chi-minh-mekong-delta",
+      "code": "VN-03",
+      "name": "Saigon Street Food & Mekong Delta Waterways",
+      "name_bn": "সাইগন রাস্তার খাবার ও মেকং ডেল্টা",
+      "category": "Food & Local Life",
+      "summary": "Four days of southern Vietnamese food, city history and an overnight in the Mekong Delta.",
+      "description": "Explore Ho Chi Minh City's markets and street-food alleys, learn about the wartime tunnels at Cu Chi and travel to Can Tho for an early floating-market boat trip. The trip balances history with the food and river life of the south.",
+      "highlights": [
+        "Guided street-food tasting in central Ho Chi Minh City",
+        "Cu Chi tunnels half-day visit",
+        "Ben Thanh market and local alleys",
+        "Overnight stay in Can Tho",
+        "Early Cai Rang floating-market boat trip"
+      ],
+      "inclusions": [
+        "3 nights in Ho Chi Minh City and Can Tho hotels (confirmed at booking)",
+        "Daily breakfast",
+        "Tan Son Nhat airport arrival and departure transfers",
+        "Private air-conditioned car from Ho Chi Minh City to Can Tho",
+        "Guided food walk with tastings",
+        "Cu Chi tunnels entrance and Can Tho boat trip"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Vietnam entry permits and visa fees",
+        "Meals other than breakfast and listed tastings",
+        "Optional shooting-range tickets at Cu Chi",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "December to April, the drier season in southern Vietnam",
+      "traveller_types": [
+        "Food lovers",
+        "History lovers",
+        "Couples",
+        "Solo travellers"
+      ],
+      "accommodation": "Two nights in a central Ho Chi Minh City hotel and one night in a Can Tho hotel, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Street-food stops may include pork, shellfish, peanuts or chilli; inform us of allergies before booking.",
+        "Cu Chi tunnels include narrow passages; a shorter route is available for claustrophobic visitors.",
+        "The Cai Rang floating market starts early and is best before 08:00."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "ho-chi-minh-city",
+        "can-tho"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Ho Chi Minh City",
+          "description": "Airport transfer to the hotel. Evening guided street-food walk through District 1 and a local market area.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Ho Chi Minh City"
+        },
+        {
+          "title": "City history and Cu Chi tunnels",
+          "description": "Morning city tour covering the Notre-Dame Cathedral area, Central Post Office and War Remnants Museum. Afternoon drive to the Cu Chi tunnels with a guided visit.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Ho Chi Minh City"
+        },
+        {
+          "title": "Mekong Delta to Can Tho",
+          "description": "Drive south to the Mekong Delta and board small boats through the canals. Visit a local fruit orchard or rice-paper workshop on the way to Can Tho.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Can Tho"
+        },
+        {
+          "title": "Floating market and departure",
+          "description": "Early boat trip to the Cai Rang floating market, then return to Ho Chi Minh City airport or the city centre for departure.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Saigon Street Food & Mekong Delta Waterways - 4-Day Tour",
+      "meta_description": "Four days in southern Vietnam: Ho Chi Minh City street food, Cu Chi tunnels and a Mekong Delta overnight with Cai Rang floating market. Draft itinerary.",
+      "hero_image_alt": "Boats loaded with fruit at a floating market in the Mekong Delta",
+      "image_query": "Mekong Delta floating market Vietnam",
+      "sources": [
+        {
+          "title": "Vietnam Tourism: Ho Chi Minh City",
+          "url": "https://vietnam.travel/places-to-go/southern-vietnam/ho-chi-minh-city"
+        },
+        {
+          "title": "Vietnam Tourism: Mekong Delta",
+          "url": "https://vietnam.travel/places-to-go/southern-vietnam/mekong-delta"
+        },
+        {
+          "title": "Wikipedia: Can Tho",
+          "url": "https://en.wikipedia.org/wiki/Can_Tho"
+        }
+      ]
+    },
+    {
+      "slug": "vietnam-sapa-trekking-northern-highlands",
+      "code": "VN-04",
+      "name": "Sapa Rice Terraces & Highland Village Trek",
+      "name_bn": "সাপা ধানসিঁড়ি ও পাহাড়ি গ্রাম ট্রেক",
+      "category": "Nature & Adventure",
+      "summary": "Five days of mountain scenery and village trekking in northern Vietnam's Hoang Lien Son range.",
+      "description": "Take the expressway from Hanoi to Sapa for a few days of walking through Hmong and Red Dao villages. Trek across terraced valleys, visit a hillside market and choose between the Fansipan cable car and a free day among the rice fields.",
+      "highlights": [
+        "Two guided village treks through rice terraces",
+        "Sapa town market and local food",
+        "Cat Cat and Muong Hoa valley scenery",
+        "Optional Fansipan cable car",
+        "Overnight in Sapa with mountain views"
+      ],
+      "inclusions": [
+        "4 nights in Sapa hotels or a local guesthouse (confirmed at booking)",
+        "Daily breakfast",
+        "Hanoi hotel pickup and return transport to Sapa",
+        "Local English-speaking trekking guide",
+        "Village entrance fees on trekking days",
+        "Luggage transfer and daily hotel breakfast"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Vietnam entry permits and visa fees",
+        "Fansipan cable car tickets",
+        "Lunch and dinner unless listed",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "September to November and March to May for clearer mountain views",
+      "traveller_types": [
+        "Hikers",
+        "Adventure travellers",
+        "Photographers",
+        "Couples"
+      ],
+      "accommodation": "Two nights in a Sapa town hotel and one night in a local guesthouse during the trek, with one further hotel night in Sapa; simple shared or private rooms with breakfast, confirmed at booking.",
+      "important_information": [
+        "Trekking days cover 8-14 km on uneven paths with steep climbs and descents; sturdy shoes are essential.",
+        "Sapa weather changes quickly; bring a warm layer and rain jacket even in the drier season.",
+        "The mountain road from Hanoi takes about five to six hours; motion-sickness medicine is useful."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "sapa"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Hanoi",
+          "description": "Arrive in Hanoi and transfer to a hotel near the Old Quarter. Evening free to walk around Hoan Kiem Lake.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Hanoi"
+        },
+        {
+          "title": "Hanoi to Sapa",
+          "description": "Morning drive to Sapa on the expressway. Afternoon walk through Sapa town and market; evening free with mountain views.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Sapa"
+        },
+        {
+          "title": "Muong Hoa valley trek",
+          "description": "Trek from Sapa down through the Muong Hoa valley to visit three villages along the terraced hillsides. Return to Sapa by transfer in the late afternoon.",
+          "meals": [
+            "breakfast",
+            "lunch"
+          ],
+          "overnight_at": "Sapa"
+        },
+        {
+          "title": "Fansipan or free day",
+          "description": "Optional Fansipan cable car and summit walk, or a free day for the local market, a waterfall hike or relaxation.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Sapa"
+        },
+        {
+          "title": "Return to Hanoi and departure",
+          "description": "Drive back to Hanoi and transfer to the airport for the evening flight.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Sapa Rice Terraces & Highland Village Trek - 5-Day Tour",
+      "meta_description": "Five days in Sapa, northern Vietnam: guided village treks, rice terraces, local markets and an optional Fansipan cable car. Draft itinerary for owner review.",
+      "hero_image_alt": "Hillside rice terraces and a mountain valley near Sapa, Vietnam",
+      "image_query": "Sapa Vietnam rice terraces valley",
+      "sources": [
+        {
+          "title": "Vietnam Tourism: Sapa",
+          "url": "https://vietnam.travel/places-to-go/northern-vietnam/sapa"
+        },
+        {
+          "title": "Wikipedia: Sapa",
+          "url": "https://en.wikipedia.org/wiki/Sa_Pa"
+        },
+        {
+          "title": "Wikipedia: Hoang Lien Son National Park",
+          "url": "https://en.wikipedia.org/wiki/Hoang_Lien_National_Park"
+        }
+      ]
+    }
+  ]
+}

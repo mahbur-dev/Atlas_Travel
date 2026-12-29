@@ -1,0 +1,480 @@
+{
+  "country": {
+    "iso2": "SA",
+    "iso3": "SAU",
+    "name": "Saudi Arabia",
+    "name_bn": "সৌদি আরব",
+    "slug": "saudi-arabia",
+    "dial_code": "+966",
+    "currency_code": "SAR",
+    "sort_order": 114
+  },
+  "destinations": [
+    {
+      "slug": "riyadh",
+      "name": "Riyadh",
+      "name_bn": "রিয়াদ",
+      "short_description": "Saudi Arabia's capital, with modern towers, museums and the historic Diriyah district.",
+      "description": "Riyadh is a sprawling desert capital of glass towers and historic mud-brick quarters. Diriyah, the birthplace of the Saudi state, the National Museum and the Edge of the World escarpment are the main visitor highlights.",
+      "best_season": "November-March",
+      "average_temp_c": 24,
+      "hero_image_alt": "Riyadh skyline with the Kingdom Centre tower at dusk",
+      "image_query": "Riyadh skyline Kingdom Centre"
+    },
+    {
+      "slug": "jeddah",
+      "name": "Jeddah",
+      "name_bn": "জেদ্দা",
+      "short_description": "The Red Sea port city with a UNESCO-listed historic quarter and a modern Corniche.",
+      "description": "Jeddah is Saudi Arabia's gateway to the Red Sea. Al-Balad, its historic core, is a UNESCO World Heritage site of coral-stone houses, while the Corniche and waterfront mosques line the modern coast.",
+      "best_season": "November-March",
+      "average_temp_c": 27,
+      "hero_image_alt": "Historic coral-stone houses of Al-Balad in Jeddah, Saudi Arabia",
+      "image_query": "Jeddah Al-Balad historic houses"
+    },
+    {
+      "slug": "alula",
+      "name": "AlUla",
+      "name_bn": "আলউলা",
+      "short_description": "An ancient oasis city with rock-cut Nabataean tombs and dramatic sandstone formations.",
+      "description": "AlUla sits in north-west Saudi Arabia in a valley of sandstone outcrops. Hegra, the Nabataean city and UNESCO World Heritage site, joins the AlUla Old Town, the Oasis and Elephant Rock as the region's key sights.",
+      "best_season": "October-April",
+      "average_temp_c": 23,
+      "hero_image_alt": "Rock-cut Nabataean tomb at Hegra near AlUla, Saudi Arabia",
+      "image_query": "Hegra AlUla Madain Saleh"
+    },
+    {
+      "slug": "abha",
+      "name": "Abha & Asir Mountains",
+      "name_bn": "আবহা ও আসির পাহাড়",
+      "short_description": "Cool mountain towns in south-west Saudi Arabia, with forests, cable cars and heritage villages.",
+      "description": "Abha sits at about 2,200 metres in the Asir mountains and is cooler than the rest of Saudi Arabia. The Al Soudah area, Habala hanging village and nearby Rijal Almaa heritage village are the main attractions.",
+      "best_season": "Year-round, with mild springs and summers",
+      "average_temp_c": 18,
+      "hero_image_alt": "Rocky peaks and slopes of the Asir Mountains near Abha, Saudi Arabia",
+      "image_query": "Abha Asir mountains Saudi Arabia"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "saudi-arabia-riyadh-diriyah-history",
+      "code": "SA-01",
+      "name": "Riyadh & Diriyah History Discovery",
+      "name_bn": "রিয়াদ ও দিরিয়াহ ইতিহাস ভ্রমণ",
+      "category": "Cultural Heritage",
+      "summary": "Four days in the capital for Diriyah's mud-brick city, national museums and the Edge of the World.",
+      "description": "Explore the birthplace of the Saudi state at Diriyah, walk the National Museum's galleries and take a guided trip to the Edge of the World escarpment outside Riyadh. Evenings are free for the city's modern towers and souks.",
+      "highlights": [
+        "Diriyah At-Turaif UNESCO district",
+        "National Museum of Saudi Arabia",
+        "Edge of the World escarpment trip",
+        "Al Masmak Fortress and Souq Al Zal",
+        "Kingdom Centre tower views"
+      ],
+      "inclusions": [
+        "3 nights in a central Riyadh hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Riyadh airport arrival and departure transfers",
+        "Private air-conditioned car with driver for city and Edge of the World trips",
+        "Local English-speaking guide",
+        "Entrance fees for listed museums and Diriyah sites"
+      ],
+      "exclusions": [
+        "International flights",
+        "Saudi tourist visa fees and insurance",
+        "Meals other than breakfast",
+        "Kingdom Centre Sky Bridge ticket if not listed",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to March, when days are mild enough for the desert escarpment",
+      "traveller_types": [
+        "Culture lovers",
+        "History lovers",
+        "Couples",
+        "Photographers"
+      ],
+      "accommodation": "Three nights in a central Riyadh hotel, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Saudi Arabia's tourist visa rules and entry requirements must be verified on the official government portal before travel; eligibility is not guaranteed by this itinerary.",
+        "The Edge of the World is a rough desert site reached by 4x4 on an unmade track; it is not suitable for people with mobility problems.",
+        "Modest dress is expected in public; restaurants and timings change during Ramadan."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "riyadh"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Riyadh",
+          "description": "Airport transfer to the hotel. Evening visit to Kingdom Centre area for city views and dinner at leisure.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Riyadh"
+        },
+        {
+          "title": "Diriyah and At-Turaif",
+          "description": "Morning guided visit to the UNESCO At-Turaif district in Diriyah, then the Bujairi area and National Museum galleries in the afternoon.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Riyadh"
+        },
+        {
+          "title": "Edge of the World",
+          "description": "Morning 4x4 trip to the Edge of the World escarpment with a guide, followed by a picnic stop. Return to Riyadh in the late afternoon.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Riyadh"
+        },
+        {
+          "title": "City morning and departure",
+          "description": "Morning at Al Masmak Fortress and Souq Al Zal for carpets, spices and antiques. Afternoon transfer to Riyadh airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Riyadh & Diriyah History Discovery - 4-Day Saudi Arabia Tour",
+      "meta_description": "Four days in Riyadh: Diriyah At-Turaif, National Museum, Edge of the World escarpment and Al Masmak Fortress. Draft itinerary for owner review.",
+      "hero_image_alt": "Historic walls and towers of Al Masmak Palace in Riyadh, Saudi Arabia",
+      "image_query": "Diriyah Riyadh mud brick",
+      "sources": [
+        {
+          "title": "UNESCO: At-Turaif District in ad-Dir'iyah",
+          "url": "https://whc.unesco.org/en/list/1329/"
+        },
+        {
+          "title": "Visit Saudi",
+          "url": "https://www.visitsaudi.com/"
+        },
+        {
+          "title": "Wikipedia: Riyadh",
+          "url": "https://en.wikipedia.org/wiki/Riyadh"
+        }
+      ]
+    },
+    {
+      "slug": "saudi-arabia-jeddah-historic-balad",
+      "code": "SA-02",
+      "name": "Jeddah Historic Al-Balad & Red Sea Stay",
+      "name_bn": "জেদ্দা ঐতিহাসিক আল-বালাদ ও লোহিত সাগর",
+      "category": "City Break",
+      "summary": "Four days in Jeddah for coral-stone streets, the Corniche and the Red Sea waterfront.",
+      "description": "Stay in Saudi Arabia's Red Sea port city. Walk the lanes of UNESCO-listed Al-Balad with a local guide, see the coral-stone houses and old mosques, drive along the Corniche and visit the waterfront Al Rahma Mosque. One morning is free for the fish market or a museum.",
+      "highlights": [
+        "Guided walk through UNESCO Al-Balad",
+        "Coral-stone houses and Nassif House area",
+        "Jeddah Corniche and Al Rahma Mosque",
+        "Red Sea fish market visit",
+        "Free time for cafes on the waterfront"
+      ],
+      "inclusions": [
+        "3 nights in a Jeddah hotel near the Corniche or Al-Balad (confirmed at booking)",
+        "Daily breakfast",
+        "Jeddah airport arrival and departure transfers",
+        "Private air-conditioned car with driver for listed visits",
+        "Local English-speaking guide in Al-Balad",
+        "Entrance fees for listed museums"
+      ],
+      "exclusions": [
+        "International flights",
+        "Saudi tourist visa fees and insurance",
+        "Meals other than breakfast",
+        "Optional Red Sea boat trips",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to March, when the Red Sea breeze cools the city",
+      "traveller_types": [
+        "Culture lovers",
+        "First-time visitors",
+        "Couples",
+        "Photographers"
+      ],
+      "accommodation": "Three nights in a Jeddah hotel in the Corniche or Al-Balad area, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Saudi tourist visa rules must be checked on the official government portal before travel; this itinerary does not guarantee entry.",
+        "Al-Balad is a living neighbourhood; ask before photographing people and businesses.",
+        "The Corniche is busiest at sunset; traffic can be slow at peak times."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "jeddah"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Jeddah",
+          "description": "Airport transfer to the hotel. Evening walk along the Corniche and a view of the King Fahd Fountain if running.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Jeddah"
+        },
+        {
+          "title": "Al-Balad heritage walk",
+          "description": "Morning guided walk through Al-Balad's coral-stone lanes, old mosques and restored houses. Afternoon free in the old market area.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Jeddah"
+        },
+        {
+          "title": "Red Sea waterfront and market",
+          "description": "Morning visit to the Al Rahma floating mosque area and the fish market. Afternoon at the waterfront or a local museum.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Jeddah"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and transfer to Jeddah airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Jeddah Historic Al-Balad & Red Sea Stay - 4-Day Saudi Arabia Tour",
+      "meta_description": "Four days in Jeddah: UNESCO Al-Balad walking tour, Corniche, Al Rahma Mosque and Red Sea fish market. Draft itinerary for owner review.",
+      "hero_image_alt": "Coral-stone houses with wooden balconies in Al-Balad, Jeddah",
+      "image_query": "Al-Balad Jeddah historic houses",
+      "sources": [
+        {
+          "title": "UNESCO: Historic Jeddah, the Gate to Makkah",
+          "url": "https://whc.unesco.org/en/list/1361/"
+        },
+        {
+          "title": "Visit Saudi: Jeddah",
+          "url": "https://www.visitsaudi.com/en/see-do/destinations/jeddah"
+        },
+        {
+          "title": "Wikipedia: Jeddah",
+          "url": "https://en.wikipedia.org/wiki/Jeddah"
+        }
+      ]
+    },
+    {
+      "slug": "saudi-arabia-alula-hegra-desert",
+      "code": "SA-03",
+      "name": "AlUla, Hegra & Desert Rock Formations",
+      "name_bn": "আলউলা, হেগরা ও মরুভূমির শিলা",
+      "category": "Nature & Adventure",
+      "summary": "Four days in north-west Saudi Arabia for Nabataean tombs, oasis walks and desert sunsets.",
+      "description": "Travel to AlUla for a landscape of sandstone mountains and ancient history. Take a guided tour of Hegra's rock-cut tombs, walk the AlUla Old Town and Oasis, see Elephant Rock at sunset and visit the ancient inscriptions at Jabal Ikmah.",
+      "highlights": [
+        "Guided Hegra UNESCO tour",
+        "AlUla Old Town and Oasis walk",
+        "Jabal Ikmah inscriptions",
+        "Elephant Rock at sunset",
+        "Stargazing or desert dinner option"
+      ],
+      "inclusions": [
+        "3 nights in an AlUla hotel or resort (confirmed at booking)",
+        "Daily breakfast",
+        "AlUla airport arrival and departure transfers",
+        "Private air-conditioned car with driver for desert sites",
+        "Local English-speaking guide for Hegra and Old Town",
+        "Hegra and Jabal Ikmah entrance fees"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Saudi tourist visa fees and insurance",
+        "Meals other than breakfast",
+        "Optional helicopter, stargazing or desert dinner experiences",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "October to April, when AlUla days are mild and nights are cool",
+      "traveller_types": [
+        "History lovers",
+        "Photographers",
+        "Couples",
+        "Adventure travellers"
+      ],
+      "accommodation": "Three nights in an AlUla hotel or desert resort, twin or double room with breakfast; exact property and room category confirmed at booking.",
+      "important_information": [
+        "Saudi tourist visa rules must be verified on the official government portal before travel.",
+        "Hegra is a protected UNESCO site visited with a licensed guide and designated vehicles; independent access is limited.",
+        "Desert temperatures fall quickly after sunset; bring a jacket in winter months."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 8,
+      "destinations": [
+        "alula"
+      ],
+      "days": [
+        {
+          "title": "Arrival in AlUla",
+          "description": "Airport transfer to the hotel. Evening walk through the AlUla Old Town lanes and dinner at leisure.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "AlUla"
+        },
+        {
+          "title": "Hegra guided tour",
+          "description": "Morning guided tour of Hegra, the Nabataean rock-cut tombs, with a licensed AlUla guide. Afternoon free for the Oasis or hotel pool.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "AlUla"
+        },
+        {
+          "title": "Jabal Ikmah and Elephant Rock",
+          "description": "Morning visit to Jabal Ikmah's ancient inscriptions and Dadan archaeological area. Late afternoon drive to Elephant Rock for sunset photos.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "AlUla"
+        },
+        {
+          "title": "Oasis morning and departure",
+          "description": "Morning walk in the AlUla Oasis and a visit to a local farm or date market. Afternoon transfer to AlUla airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "AlUla, Hegra & Desert Rock Formations - 4-Day Saudi Arabia Tour",
+      "meta_description": "Four days in AlUla: guided Hegra tour, Old Town, Jabal Ikmah inscriptions and Elephant Rock sunset. Draft itinerary for owner review.",
+      "hero_image_alt": "Ancient rock art and inscriptions at Jabal Ikmah near AlUla, Saudi Arabia",
+      "image_query": "AlUla Elephant Rock desert",
+      "sources": [
+        {
+          "title": "UNESCO: Hegra Archaeological Site",
+          "url": "https://whc.unesco.org/en/list/1293/"
+        },
+        {
+          "title": "Visit Saudi: AlUla",
+          "url": "https://www.visitsaudi.com/en/see-do/destinations/alula"
+        },
+        {
+          "title": "Wikipedia: Hegra",
+          "url": "https://en.wikipedia.org/wiki/Hegra_(Mada%27in_Salih)"
+        }
+      ]
+    },
+    {
+      "slug": "saudi-arabia-abha-asir-mountains",
+      "code": "SA-04",
+      "name": "Abha & Asir Mountains Heritage Escape",
+      "name_bn": "আবহা ও আসির পাহাড়ি ঐতিহ্য ভ্রমণ",
+      "category": "Mountain Escape",
+      "summary": "Five days in the cool highlands of south-west Saudi Arabia for mountain views and heritage villages.",
+      "description": "Head to the Asir mountains for cooler air and green slopes. Ride the cable car from Abha, explore the Al Soudah national park area, visit the cliffside Habala village and spend a day at Rijal Almaa's stone-and-wood heritage village, with a local food stop.",
+      "highlights": [
+        "Abha cable car and Al Soudah mountain views",
+        "Habala hanging village",
+        "Rijal Almaa heritage village",
+        "Al Muftaha art village and Abha high city",
+        "Asiri local food and market visit"
+      ],
+      "inclusions": [
+        "4 nights in Abha hotels (confirmed at booking)",
+        "Daily breakfast",
+        "Abha airport arrival and departure transfers",
+        "Private air-conditioned car with driver for mountain days",
+        "Local English-speaking guide",
+        "Cable car and listed heritage village entrance fees"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Saudi tourist visa fees and insurance",
+        "Meals other than breakfast",
+        "Optional mountain activities and lifts beyond those listed",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "Year-round; spring and autumn are mild, and summer is a cooler escape from the lowlands",
+      "traveller_types": [
+        "Families",
+        "Nature lovers",
+        "Culture lovers",
+        "Photographers"
+      ],
+      "accommodation": "Four nights in an Abha hotel, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Saudi tourist visa rules must be verified on the official government portal before travel.",
+        "Mountain roads are steep and winding; travel times between sites can be longer than the distance suggests.",
+        "Abha is high altitude and can be cool and misty; bring a light jacket even in summer."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "abha"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Abha",
+          "description": "Airport transfer to the hotel. Evening walk in the high city for views and cooler air.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Abha"
+        },
+        {
+          "title": "Al Soudah and cable car",
+          "description": "Drive up to Al Soudah for mountain views and a cable car ride if operating. Afternoon short walk or cafe stop at a viewpoint.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Abha"
+        },
+        {
+          "title": "Habala hanging village",
+          "description": "Day trip to Habala village, reached by cable car or mountain road, with a guided visit and village walk. Return to Abha in the late afternoon.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Abha"
+        },
+        {
+          "title": "Rijal Almaa heritage village",
+          "description": "Drive to Rijal Almaa for a guided tour of the stone-and-wood village and its museum houses. Local Asiri lunch stop before returning to Abha.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Abha"
+        },
+        {
+          "title": "Abha morning and departure",
+          "description": "Morning at Al Muftaha art village or the local market, then transfer to Abha airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Abha & Asir Mountains Heritage Escape - 5-Day Saudi Arabia Tour",
+      "meta_description": "Five days in Abha and the Asir mountains: Al Soudah, Habala hanging village and Rijal Almaa heritage village. Draft itinerary for owner review.",
+      "hero_image_alt": "Stone houses of Rijal Almaa village in the Asir mountains of Saudi Arabia",
+      "image_query": "Rijal Almaa Asir Saudi Arabia",
+      "sources": [
+        {
+          "title": "Visit Saudi: Abha",
+          "url": "https://www.visitsaudi.com/en/see-do/destinations/abha"
+        },
+        {
+          "title": "Wikipedia: Abha",
+          "url": "https://en.wikipedia.org/wiki/Abha"
+        },
+        {
+          "title": "Wikipedia: Rijal Almaa",
+          "url": "https://en.wikipedia.org/wiki/Rijal_Alma%27a"
+        }
+      ]
+    }
+  ]
+}

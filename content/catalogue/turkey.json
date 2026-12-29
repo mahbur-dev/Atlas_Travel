@@ -1,0 +1,500 @@
+{
+  "country": {
+    "iso2": "TR",
+    "iso3": "TUR",
+    "name": "Turkey",
+    "name_bn": "তুরস্ক",
+    "slug": "turkey",
+    "dial_code": "+90",
+    "currency_code": "TRY",
+    "sort_order": 113
+  },
+  "destinations": [
+    {
+      "slug": "istanbul",
+      "name": "Istanbul",
+      "name_bn": "ইস্তাম্বুল",
+      "short_description": "A city bridging Europe and Asia, with Ottoman mosques, bazaars and the Bosphorus.",
+      "description": "Istanbul spans the Bosphorus strait, with historic mosques and palaces on the European side and Asian neighbourhoods across the water. Hagia Sophia, the Blue Mosque, Topkapi Palace and the Grand Bazaar are the best-known sights.",
+      "best_season": "April-May and September-October",
+      "average_temp_c": 20,
+      "hero_image_alt": "Istanbul skyline with mosques and the Bosphorus at sunset",
+      "image_query": "Istanbul Hagia Sophia Blue Mosque skyline"
+    },
+    {
+      "slug": "goreme",
+      "name": "Göreme & Cappadocia",
+      "name_bn": "গোরেমে ও ক্যাপাডোকিয়া",
+      "short_description": "Fairy-chimney valleys, cave dwellings and hot-air balloons in central Anatolia.",
+      "description": "Cappadocia's volcanic landscape of fairy chimneys and rock-cut churches surrounds the town of Göreme. Early-morning hot-air balloons, underground cities and valley hikes make it one of Turkey's most distinctive destinations.",
+      "best_season": "April-June and September-November",
+      "average_temp_c": 18,
+      "hero_image_alt": "Hot-air balloons rising over fairy chimneys in Cappadocia near Göreme",
+      "image_query": "Cappadocia Goreme balloons"
+    },
+    {
+      "slug": "ephesus",
+      "name": "Ephesus & Selçuk",
+      "name_bn": "এফেসাস ও সেলচুক",
+      "short_description": "One of the best-preserved ancient cities in the Mediterranean, near the Aegean coast.",
+      "description": "Ephesus was a major Roman port city, and its Library of Celsus and Great Theatre are among Turkey's finest ancient monuments. The nearby town of Selçuk is also home to the Temple of Artemis site and St John's Basilica.",
+      "best_season": "April-June and September-October",
+      "average_temp_c": 22,
+      "hero_image_alt": "Stone house and garden of the House of the Virgin Mary near Ephesus, Turkey",
+      "image_query": "Ephesus Library of Celsus",
+      "meta_title": "Ephesus travel guide"
+    },
+    {
+      "slug": "bodrum",
+      "name": "Bodrum",
+      "name_bn": "বোদরুম",
+      "short_description": "An Aegean harbour town with a medieval castle, white houses and beach clubs.",
+      "description": "Bodrum sits on the Aegean coast under its Castle of St Peter. Whitewashed houses, a lively marina, ancient Mausoleum ruins and nearby bays make it a popular summer base.",
+      "best_season": "May-October",
+      "average_temp_c": 24,
+      "hero_image_alt": "Bodrum harbour with boats and the Castle of St Peter on the Aegean coast",
+      "image_query": "Bodrum harbour castle Turkey"
+    },
+    {
+      "slug": "antalya",
+      "name": "Antalya",
+      "name_bn": "আন্তালিয়া",
+      "short_description": "A Mediterranean resort city with a preserved old town, beaches and Roman ruins nearby.",
+      "description": "Antalya is the main city on Turkey's Turquoise Coast. Its Roman-era old town and harbour sit above the cliffs, while beaches, waterfalls and ancient sites such as Perge and Aspendos lie within easy reach.",
+      "best_season": "April-June and September-October",
+      "average_temp_c": 24,
+      "hero_image_alt": "Antalya old town harbour with boats and cliffs on the Mediterranean",
+      "image_query": "Antalya old town harbour"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "turkey-istanbul-ottoman-bosphorus",
+      "code": "TR-01",
+      "name": "Istanbul Ottoman & Bosphorus Discovery",
+      "name_bn": "ইস্তাম্বুল অটোমান ও বসফরাস ভ্রমণ",
+      "category": "Cultural Heritage",
+      "summary": "Five days in Istanbul for imperial mosques, bazaars, a Bosphorus cruise and a day in Asia.",
+      "description": "A first visit to Istanbul that covers both sides of the city. See Hagia Sophia, the Blue Mosque and Topkapi Palace, wander the Grand Bazaar and Spice Bazaar, cruise the Bosphorus between Europe and Asia and spend a day in the Asian neighbourhoods of Üsküdar and Kadıköy.",
+      "highlights": [
+        "Hagia Sophia and Blue Mosque guided visits",
+        "Topkapi Palace and Ottoman history",
+        "Bosphorus morning cruise",
+        "Grand Bazaar and Spice Bazaar walk",
+        "Asian side day in Üsküdar and Kadıköy"
+      ],
+      "inclusions": [
+        "4 nights in a Sultanahmet or Beyoğlu hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Istanbul airport (IST or SAW) arrival and departure transfers",
+        "Private English-speaking guide for listed sightseeing",
+        "Bosphorus public ferry or cruise ticket",
+        "Entrance fees for Topkapi Palace and listed museums"
+      ],
+      "exclusions": [
+        "International flights",
+        "Turkey entry permits and visa fees",
+        "Meals other than breakfast",
+        "Dolmabahçe Palace or optional museums",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "April to May and September to October for mild weather and fewer crowds",
+      "traveller_types": [
+        "Culture lovers",
+        "First-time visitors",
+        "Couples",
+        "Photographers"
+      ],
+      "accommodation": "Four nights in a 3-4 star Istanbul hotel in Sultanahmet or Beyoğlu, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Mosques require covered shoulders, knees and a headscarf for women; shoes are removed at entrance.",
+        "Hagia Sophia's visitor areas and entry rules have changed in recent years; access is confirmed locally on the day.",
+        "Istanbul is hilly with cobbled streets; comfortable shoes are important."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "istanbul"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Istanbul",
+          "description": "Airport transfer to the hotel. Evening free for a short walk around Sultanahmet square and dinner at leisure.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Istanbul"
+        },
+        {
+          "title": "Historic Sultanahmet",
+          "description": "Guided morning at Hagia Sophia and the Blue Mosque, then Topkapi Palace with its courtyards and museum collections. Afternoon free.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Istanbul"
+        },
+        {
+          "title": "Bazaars and Bosphorus",
+          "description": "Morning walk through the Spice Bazaar and Grand Bazaar with a guide. Afternoon Bosphorus ferry cruise past waterfront palaces and forts.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Istanbul"
+        },
+        {
+          "title": "Asian side day",
+          "description": "Cross to Üsküdar by ferry, visit the Mihrimah Sultan area and continue to Kadıköy's market streets for lunch. Return to the European side in the evening.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Istanbul"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and transfer to the airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Istanbul Ottoman & Bosphorus Discovery - 5-Day Turkey Tour",
+      "meta_description": "Five days in Istanbul: Hagia Sophia, Blue Mosque, Topkapi Palace, bazaars, Bosphorus cruise and the Asian side. Draft itinerary for owner review.",
+      "hero_image_alt": "Hagia Sophia and the Blue Mosque seen across a square in Istanbul",
+      "image_query": "Istanbul Hagia Sophia mosque",
+      "sources": [
+        {
+          "title": "Go Türkiye: Istanbul",
+          "url": "https://goturkiye.com/istanbul"
+        },
+        {
+          "title": "UNESCO: Historic Areas of Istanbul",
+          "url": "https://whc.unesco.org/en/list/356/"
+        },
+        {
+          "title": "Wikipedia: Istanbul",
+          "url": "https://en.wikipedia.org/wiki/Istanbul"
+        }
+      ]
+    },
+    {
+      "slug": "turkey-cappadocia-balloons-valleys",
+      "code": "TR-02",
+      "name": "Cappadocia Hot-Air Balloons & Valleys",
+      "name_bn": "ক্যাপাডোকিয়া বেলুন ও উপত্যকা ভ্রমণ",
+      "category": "Nature & Adventure",
+      "summary": "Four days in Cappadocia for a sunrise balloon flight, cave churches and valley hikes.",
+      "description": "Travel to Göreme in central Anatolia for a landscape of fairy chimneys and rock-cut churches. Take an optional sunrise hot-air balloon flight, explore the Göreme Open Air Museum, walk the Rose and Red valleys, visit an underground city and see the Devrent and Paşabağ formations.",
+      "highlights": [
+        "Optional sunrise hot-air balloon flight",
+        "Göreme Open Air Museum frescoes",
+        "Rose Valley and Red Valley walk",
+        "Kaymaklı or Derinkuyu underground city",
+        "Devrent and Paşabağ fairy chimneys"
+      ],
+      "inclusions": [
+        "3 nights in a Göreme cave or stone hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Kayseri or Nevşehir airport arrival and departure transfers",
+        "Private air-conditioned car with driver for valley tours",
+        "Local English-speaking guide",
+        "Göreme Open Air Museum and underground city entrance fees"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Turkey entry permits and visa fees",
+        "Hot-air balloon flight (quoted separately and weather-dependent)",
+        "Meals other than breakfast",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "April to June and September to November for clear balloon-flying mornings",
+      "traveller_types": [
+        "Couples",
+        "Photographers",
+        "Honeymooners",
+        "Adventure travellers"
+      ],
+      "accommodation": "Three nights in a cave or stone hotel in Göreme, twin or double room with breakfast; property and room type confirmed at booking.",
+      "important_information": [
+        "Hot-air balloon flights are optional, depend on wind and are cancelled by the operator for safety on some mornings; a refund or alternative date applies when booked with us.",
+        "Valley hikes cover uneven paths with loose rock and some steep sections; sturdy shoes are essential.",
+        "Cappadocia is cold at night in spring and autumn; bring layers for early starts."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "goreme"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Göreme",
+          "description": "Transfer from Kayseri or Nevşehir airport to the cave hotel. Evening walk in Göreme village and briefing on the balloon option.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Göreme"
+        },
+        {
+          "title": "Balloon sunrise and Göreme museum",
+          "description": "Optional early hot-air balloon flight at sunrise. Later visit the Göreme Open Air Museum with its rock churches, then the Paşabağ and Devrent valleys.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Göreme"
+        },
+        {
+          "title": "Underground city and villages",
+          "description": "Morning visit to Kaymaklı or Derinkuyu underground city, then a walk in a quiet valley. Afternoon free for a Turkish bath or pottery stop.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Göreme"
+        },
+        {
+          "title": "Valley walk and departure",
+          "description": "Morning guided walk through Rose or Red Valley if weather allows, then transfer to the airport for the onward flight.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Cappadocia Hot-Air Balloons & Valleys - 4-Day Turkey Tour",
+      "meta_description": "Four days in Cappadocia: optional sunrise balloon flight, Göreme Open Air Museum, underground city and valley walks. Draft itinerary for owner review.",
+      "hero_image_alt": "Hot-air balloons floating above rock valleys in Cappadocia, Turkey",
+      "image_query": "Cappadocia balloons sunrise",
+      "sources": [
+        {
+          "title": "UNESCO: Göreme National Park and the Rock Sites of Cappadocia",
+          "url": "https://whc.unesco.org/en/list/357/"
+        },
+        {
+          "title": "Go Türkiye: Cappadocia",
+          "url": "https://goturkiye.com/cappadocia"
+        },
+        {
+          "title": "Wikipedia: Göreme",
+          "url": "https://en.wikipedia.org/wiki/G%C3%B6reme"
+        }
+      ]
+    },
+    {
+      "slug": "turkey-aegean-coast-ephesus-bodrum",
+      "code": "TR-03",
+      "name": "Aegean Coast: Ephesus Ruins & Bodrum",
+      "name_bn": "এজিয়ান উপকূল: এফেসাস ধ্বংসাবশেষ ও বোদরুম",
+      "category": "Ancient & Coastal",
+      "summary": "Five days linking ancient Ephesus with the whitewashed harbour town of Bodrum.",
+      "description": "Start in ancient Ephesus, walking the marble streets and the Library of Celsus with a guide. Drive south to Bodrum for the castle, the old town and Aegean beaches, with a free day for a boat trip or the nearby ancient ruins.",
+      "highlights": [
+        "Guided tour of Ephesus ancient city",
+        "Temple of Artemis site and Selçuk",
+        "Bodrum Castle and marina",
+        "Aegean beach time",
+        "Optional boat trip to Bodrum bays"
+      ],
+      "inclusions": [
+        "4 nights in Selçuk and Bodrum hotels (confirmed at booking)",
+        "Daily breakfast",
+        "Izmir airport arrival and Bodrum airport departure transfers",
+        "Private air-conditioned car with driver from Selçuk to Bodrum",
+        "English-speaking guide at Ephesus",
+        "Entrance fees for Ephesus and Bodrum Castle"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Turkey entry permits and visa fees",
+        "Meals other than breakfast",
+        "Optional boat trip and beach-club charges",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "April to June and September to October, before peak summer heat",
+      "traveller_types": [
+        "Culture lovers",
+        "Couples",
+        "Friends",
+        "Photographers"
+      ],
+      "accommodation": "Two nights in a Selçuk hotel and two nights in a Bodrum hotel, twin or double room with breakfast; properties confirmed at booking.",
+      "important_information": [
+        "Ephesus has little shade; visit early and carry water, a hat and sun protection.",
+        "Bodrum beaches are pebbly in places; reef shoes are useful.",
+        "The drive from Selçuk to Bodrum takes about two and a half to three hours."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "ephesus",
+        "bodrum"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Selçuk",
+          "description": "Transfer from Izmir airport to the Selçuk hotel. Evening walk through the town and a visit to the Temple of Artemis site from outside.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Selçuk"
+        },
+        {
+          "title": "Ephesus ancient city",
+          "description": "Morning guided tour of Ephesus including the Library of Celsus, the Great Theatre and the Arcadian Way. Afternoon at St John's Basilica or the Ephesus Museum.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Selçuk"
+        },
+        {
+          "title": "Selçuk to Bodrum",
+          "description": "Drive south to Bodrum through the Aegean hills. Check in and explore the old town and marina in the evening.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Bodrum"
+        },
+        {
+          "title": "Bodrum castle and beach",
+          "description": "Morning at Bodrum Castle and the Museum of Underwater Archaeology. Afternoon free on a nearby beach or at a cafe in the old town.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Bodrum"
+        },
+        {
+          "title": "Departure",
+          "description": "Free morning for a last swim, then transfer to Bodrum airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Aegean Coast: Ephesus Ruins & Bodrum - 5-Day Turkey Tour",
+      "meta_description": "Five days on Turkey's Aegean coast: guided Ephesus tour, Selçuk and Bodrum's castle, harbour and beaches. Draft itinerary for owner review.",
+      "hero_image_alt": "Marble street and ancient ruins of Ephesus in Turkey",
+      "image_query": "Ephesus ancient city ruins Turkey",
+      "sources": [
+        {
+          "title": "UNESCO: Ephesus",
+          "url": "https://whc.unesco.org/en/list/1018/"
+        },
+        {
+          "title": "Go Türkiye: Aegean region",
+          "url": "https://goturkiye.com/aegean"
+        },
+        {
+          "title": "Wikipedia: Ephesus",
+          "url": "https://en.wikipedia.org/wiki/Ephesus"
+        }
+      ]
+    },
+    {
+      "slug": "turkey-antalya-mediterranean-family",
+      "code": "TR-04",
+      "name": "Antalya Mediterranean Riviera Family Holiday",
+      "name_bn": "আন্তালিয়া ভূমধ্যসাগরীয় পারিবারিক ছুটি",
+      "category": "Family",
+      "summary": "Four easy days in Antalya with beaches, waterfalls and short trips to Roman ruins.",
+      "description": "A family beach-and-history holiday on Turkey's Turquoise Coast. Base in Antalya's old town or beach district, take a boat trip to the Lower Düden waterfall, spend a morning among the Roman ruins at Perge and Aspendos and leave a full day free for the beach and pool.",
+      "highlights": [
+        "Antalya Kaleiçi old town and harbour",
+        "Boat trip to Lower Düden waterfall",
+        "Perge and Aspendos Roman sites",
+        "Kids' beach and pool time",
+        "Tram ride along the coast"
+      ],
+      "inclusions": [
+        "3 nights in a family-friendly Antalya hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Antalya airport arrival and departure transfers",
+        "Private air-conditioned car with driver for ruins trip",
+        "Shared boat trip to Düden waterfall",
+        "Entrance fees for Perge and Aspendos"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Turkey entry permits and visa fees",
+        "Meals other than breakfast",
+        "Optional theme parks and water sports",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "April to June and September to October for warm but comfortable beach weather",
+      "traveller_types": [
+        "Families with children",
+        "Multigenerational families",
+        "Couples"
+      ],
+      "accommodation": "Three nights in a family-friendly Antalya hotel near the beach or old town with a pool, family room or two adjoining rooms with breakfast; confirmed at booking.",
+      "important_information": [
+        "Roman sites have open, sunny walkways; a hat, sunscreen and water are essential.",
+        "Boat trips can be cancelled for rough weather and may be reordered in the itinerary.",
+        "This is a planning draft; child ages, room configuration and tram tickets are confirmed at booking."
+      ],
+      "party_adults": 2,
+      "party_children": 2,
+      "party_rooms": 2,
+      "seat_capacity": 12,
+      "destinations": [
+        "antalya"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Antalya",
+          "description": "Airport transfer to the hotel. Afternoon free at the pool or beach; early evening walk around Kaleiçi harbour.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Antalya"
+        },
+        {
+          "title": "Waterfall boat trip and old town",
+          "description": "Morning shared boat trip along the coast to see the Lower Düden waterfall from the sea. Afternoon free in Kaleiçi's lanes.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Antalya"
+        },
+        {
+          "title": "Perge, Aspendos and beach",
+          "description": "Morning private car trip to the Roman ruins of Perge and the Aspendos theatre. Return in the afternoon for beach time.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Antalya"
+        },
+        {
+          "title": "Free morning and departure",
+          "description": "Free morning on the beach or at the hotel pool. Afternoon transfer to Antalya airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Antalya Mediterranean Riviera Family Holiday - 4-Day Turkey Tour",
+      "meta_description": "Four days in Antalya for families: old town, Düden waterfall boat trip, Perge and Aspendos ruins and beach time. Draft itinerary for owner review.",
+      "hero_image_alt": "Boats in Antalya's old harbour with the cliffs and sea behind",
+      "image_query": "Antalya Kaleici harbour Turkey",
+      "sources": [
+        {
+          "title": "Go Türkiye: Antalya",
+          "url": "https://goturkiye.com/antalya"
+        },
+        {
+          "title": "Wikipedia: Antalya",
+          "url": "https://en.wikipedia.org/wiki/Antalya"
+        },
+        {
+          "title": "Wikipedia: Aspendos",
+          "url": "https://en.wikipedia.org/wiki/Aspendos"
+        }
+      ]
+    }
+  ]
+}

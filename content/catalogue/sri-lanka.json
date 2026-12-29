@@ -1,0 +1,537 @@
+{
+  "country": {
+    "iso2": "LK",
+    "iso3": "LKA",
+    "name": "Sri Lanka",
+    "name_bn": "শ্রীলঙ্কা",
+    "slug": "sri-lanka",
+    "dial_code": "+94",
+    "currency_code": "LKR",
+    "sort_order": 110
+  },
+  "destinations": [
+    {
+      "slug": "sigiriya",
+      "name": "Sigiriya",
+      "name_bn": "সিগিরিয়া",
+      "short_description": "The fifth-century Lion Rock fortress rising above the central plains.",
+      "description": "Sigiriya is a UNESCO World Heritage site built as a royal citadel on a 200-metre rock. The climb passes frescoes and terraced gardens, and the summit gives wide views over the Cultural Triangle.",
+      "best_season": "December-April",
+      "average_temp_c": 27,
+      "hero_image_alt": "Sigiriya Lion Rock fortress above green plains in Sri Lanka",
+      "image_query": "Sigiriya Lion Rock Sri Lanka"
+    },
+    {
+      "slug": "polonnaruwa",
+      "name": "Polonnaruwa",
+      "name_bn": "পোলননারুয়া",
+      "short_description": "A well-preserved ancient capital with stone temples, statues and reservoirs.",
+      "description": "Polonnaruwa was Sri Lanka's medieval capital and is a UNESCO World Heritage site. Its compact archaeological park is easy to explore by bicycle, with the Gal Vihara rock sculptures as the highlight.",
+      "best_season": "December-April",
+      "average_temp_c": 28,
+      "hero_image_alt": "Ancient stone Buddha statues at Gal Vihara in Polonnaruwa, Sri Lanka",
+      "image_query": "Polonnaruwa Gal Vihara statues"
+    },
+    {
+      "slug": "kandy",
+      "name": "Kandy",
+      "name_bn": "ক্যান্ডি",
+      "short_description": "The hill-country capital, home to the Temple of the Tooth and a lakeside centre.",
+      "description": "Kandy was the last royal capital of Sri Lanka and sits among hills around a lake. The Temple of the Tooth Relic is its most important shrine, and the city is a gateway to the tea country and southern cultural sites.",
+      "best_season": "January-April and July-August",
+      "average_temp_c": 24,
+      "hero_image_alt": "Kandy Lake surrounded by wooded hills in Kandy, Sri Lanka",
+      "image_query": "Kandy Temple of the Tooth lake"
+    },
+    {
+      "slug": "nuwara-eliya",
+      "name": "Nuwara Eliya",
+      "name_bn": "নুয়ারা এলিয়া",
+      "short_description": "A cool hill station of tea estates, colonial bungalows and misty valleys.",
+      "description": "Nuwara Eliya sits at about 1,900 metres in the central hills. Tea estates, Gregory Lake and nearby Horton Plains make it a cool break from the coast and a stop on the scenic hill-country railway.",
+      "best_season": "March-May and September-November",
+      "average_temp_c": 16,
+      "hero_image_alt": "Tea pickers on a green hillside near Nuwara Eliya, Sri Lanka",
+      "image_query": "Nuwara Eliya tea plantation"
+    },
+    {
+      "slug": "ella",
+      "name": "Ella",
+      "name_bn": "এলা",
+      "short_description": "A small hill town with tea views, waterfalls and the Nine Arch Bridge.",
+      "description": "Ella sits in the hills between Nuwara Eliya and the south coast. The town is known for the Nine Arch Bridge, Little Adam's Peak and the Ella Rock trail, with cafes overlooking the valley.",
+      "best_season": "January-April",
+      "average_temp_c": 23,
+      "hero_image_alt": "Train crossing the Nine Arch Bridge in the hills near Ella, Sri Lanka",
+      "image_query": "Ella Nine Arch Bridge Sri Lanka"
+    },
+    {
+      "slug": "galle",
+      "name": "Galle",
+      "name_bn": "গাল",
+      "short_description": "A walled Dutch colonial fort town on the south-west coast.",
+      "description": "Galle Fort is a UNESCO World Heritage site built by the Portuguese and expanded by the Dutch. Its ramparts, lighthouse, boutiques and cafes occupy a small grid of colonial streets above the Indian Ocean.",
+      "best_season": "December-April",
+      "average_temp_c": 28,
+      "hero_image_alt": "Galle Fort lighthouse and ramparts beside the sea in Sri Lanka",
+      "image_query": "Galle Fort lighthouse Sri Lanka"
+    },
+    {
+      "slug": "mirissa",
+      "name": "Mirissa",
+      "name_bn": "মিরিস্সা",
+      "short_description": "A curved beach town known for whale watching and relaxed beach cafes.",
+      "description": "Mirissa is a crescent-shaped bay on Sri Lanka's south coast. It is a common base for early-morning whale-watching boats and a relaxed spot for swimming, surfing lessons and sunset dinners.",
+      "best_season": "November-April",
+      "average_temp_c": 29,
+      "hero_image_alt": "Palm-lined beach and bay at Mirissa on Sri Lanka's south coast",
+      "image_query": "Mirissa beach Sri Lanka"
+    },
+    {
+      "slug": "yala",
+      "name": "Yala National Park",
+      "name_bn": "ইয়ালা ন্যাশনাল পার্ক",
+      "short_description": "Sri Lanka's best-known national park for leopards, elephants and coastal scrub.",
+      "description": "Yala National Park has one of the highest leopard densities in the world. Its dry-zone scrub, lagoons and coast are explored by jeep safari from Tissamaharama or the park edge.",
+      "best_season": "February-June for dry-season game viewing",
+      "average_temp_c": 29,
+      "hero_image_alt": "Leopard resting in the scrub of Yala National Park, Sri Lanka",
+      "image_query": "Yala National Park leopard"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "sri-lanka-cultural-triangle",
+      "code": "LK-01",
+      "name": "Sri Lanka Cultural Triangle: Sigiriya, Polonnaruwa & Kandy",
+      "name_bn": "শ্রীলঙ্কা সাংস্কৃতিক ত্রিভুজ: সিগিরিয়া, পোলননারুয়া ও ক্যান্ডি",
+      "category": "Cultural Heritage",
+      "summary": "Five days through Sri Lanka's ancient cities, from Lion Rock to the Temple of the Tooth.",
+      "description": "A guided route through Sri Lanka's UNESCO-listed cultural heart. Climb Sigiriya at sunrise, explore the medieval ruins of Polonnaruwa, visit Dambulla's cave temples and finish in Kandy for the Temple of the Tooth and a cultural dance show.",
+      "highlights": [
+        "Sigiriya Rock Fortress climb",
+        "Polonnaruwa ancient city by bicycle or van",
+        "Dambulla Rock Temple caves",
+        "Temple of the Tooth Relic in Kandy",
+        "Kandyan cultural dance performance"
+      ],
+      "inclusions": [
+        "4 nights in Sigiriya, Dambulla or Kandy hotels (confirmed at booking)",
+        "Daily breakfast",
+        "Colombo airport arrival and Kandy departure transfer",
+        "Private air-conditioned vehicle with driver",
+        "Local English-speaking guide",
+        "Entrance fees for Sigiriya, Polonnaruwa, Dambulla and the Temple of the Tooth"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Sri Lanka ETA and visa fees",
+        "Meals other than breakfast",
+        "Optional cultural dance show seats beyond standard entry",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "December to April, the drier season in the Cultural Triangle",
+      "traveller_types": [
+        "Culture lovers",
+        "Families with older children",
+        "Couples",
+        "Photographers"
+      ],
+      "accommodation": "Two nights near Sigiriya or Dambulla and two nights in Kandy, in 3-4 star hotels or guesthouses with breakfast; confirmed at booking.",
+      "important_information": [
+        "Sigiriya is a steep climb of about 1,200 steps; the climb can take 1.5 to 2 hours and is not suitable for those with vertigo.",
+        "Dambulla and Kandy temples require covered shoulders and knees, and shoes are removed at the temple entrance.",
+        "Sri Lanka requires an ETA before travel; apply only through the official government portal."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "sigiriya",
+        "polonnaruwa",
+        "kandy"
+      ],
+      "days": [
+        {
+          "title": "Arrival and transfer to Dambulla",
+          "description": "Airport pickup and transfer to the Dambulla or Sigiriya hotel. Rest after the flight; evening free.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Dambulla"
+        },
+        {
+          "title": "Sigiriya Rock Fortress",
+          "description": "Early climb of Sigiriya with a guide for cooler weather and views. Afternoon village walk or a short safari at Minneriya if time allows.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Dambulla"
+        },
+        {
+          "title": "Polonnaruwa ancient city",
+          "description": "Day trip to Polonnaruwa to explore the Gal Vihara, the Royal Palace ruins and the reservoir. Return to the hotel in the late afternoon.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Dambulla"
+        },
+        {
+          "title": "Dambulla caves and Kandy",
+          "description": "Morning visit to the Dambulla Rock Temple caves, then drive to Kandy. Evening at the Temple of the Tooth Relic and a cultural dance performance.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Kandy"
+        },
+        {
+          "title": "Kandy and departure",
+          "description": "Morning walk around Kandy Lake and the market. Afternoon transfer to Kandy station or the airport for onward travel.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Sri Lanka Cultural Triangle - 5-Day Tour",
+      "meta_description": "Five days in Sri Lanka's Cultural Triangle: Sigiriya, Polonnaruwa, Dambulla caves and Kandy's Temple of the Tooth. Draft itinerary for owner review.",
+      "hero_image_alt": "Sigiriya Lion Rock rising above the forest in central Sri Lanka",
+      "image_query": "Sigiriya rock fortress Sri Lanka",
+      "sources": [
+        {
+          "title": "UNESCO: Ancient City of Polonnaruwa",
+          "url": "https://whc.unesco.org/en/list/201/"
+        },
+        {
+          "title": "UNESCO: Sacred City of Kandy",
+          "url": "https://whc.unesco.org/en/list/450/"
+        },
+        {
+          "title": "Sri Lanka Tourism",
+          "url": "https://www.srilanka.travel/"
+        }
+      ]
+    },
+    {
+      "slug": "sri-lanka-hill-country-tea-trains",
+      "code": "LK-02",
+      "name": "Hill Country Tea Trains & Mountain Towns",
+      "name_bn": "হিল কান্ট্রি টি ট্রেন ও পাহাড়ি শহর",
+      "category": "Nature & Adventure",
+      "summary": "Four days through Kandy, Nuwara Eliya and Ella by train, tea estate and mountain trail.",
+      "description": "A short hill-country escape. Ride the scenic train from Kandy toward Nuwara Eliya, walk through tea estates, take the early train to Ella and hike Little Adam's Peak. Cooler weather and mountain views make this a contrast to the coast.",
+      "highlights": [
+        "Scenic mountain train ride in the hill country",
+        "Tea factory visit and tasting",
+        "Nuwara Eliya and Gregory Lake",
+        "Little Adam's Peak hike at Ella",
+        "Nine Arch Bridge viewpoint"
+      ],
+      "inclusions": [
+        "3 nights in Kandy, Nuwara Eliya and Ella guesthouses or hotels (confirmed at booking)",
+        "Daily breakfast",
+        "Private vehicle with driver for transfers and luggage",
+        "Reserved train tickets on the scenic hill-country sectors when available",
+        "Tea factory visit and tasting",
+        "Local English-speaking guide for hikes"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Sri Lanka ETA and visa fees",
+        "Meals other than breakfast",
+        "Optional Horton Plains jeep or breakfast",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "January to April and July to September for clearer mountain views",
+      "traveller_types": [
+        "Photographers",
+        "Couples",
+        "Hikers",
+        "Slow travellers"
+      ],
+      "accommodation": "One night in Kandy, one night in Nuwara Eliya and one night in Ella, in guesthouses or small hotels with breakfast; properties confirmed at booking.",
+      "important_information": [
+        "Hill-country trains can be crowded and delays are common; reserved seats are subject to availability and a road transfer is used if trains are full.",
+        "Nuwara Eliya and Ella are cool at night; bring a jacket and rain layer.",
+        "Little Adam's Peak is a moderate hike of about 45 minutes each way with steps and open sections."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "kandy",
+        "nuwara-eliya",
+        "ella"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Kandy",
+          "description": "Transfer from Colombo or Kandy to the guesthouse. Evening lakeside walk and Temple of the Tooth area.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Kandy"
+        },
+        {
+          "title": "Train to Nuwara Eliya",
+          "description": "Board the scenic hill-country train from Kandy toward Nanu Oya or Ambewela, with a road transfer to Nuwara Eliya. Afternoon tea factory visit and tasting.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Nuwara Eliya"
+        },
+        {
+          "title": "Nuwara Eliya to Ella",
+          "description": "Morning at Gregory Lake or a short Horton Plains option if arranged. Later take the train or road transfer to Ella via the highlands.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Ella"
+        },
+        {
+          "title": "Ella hikes and departure",
+          "description": "Early hike to Little Adam's Peak, then a short visit to the Nine Arch Bridge area. Afternoon transfer to the next destination or Colombo.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Sri Lanka Hill Country Tea Trains - 4-Day Tour",
+      "meta_description": "Four days in Sri Lanka's hill country: Kandy, Nuwara Eliya tea estates and Ella's Little Adam's Peak. Draft itinerary for owner review.",
+      "hero_image_alt": "Blue train winding through tea estates in Sri Lanka's hill country",
+      "image_query": "Sri Lanka hill country train tea",
+      "sources": [
+        {
+          "title": "Sri Lanka Tourism: Hill Country",
+          "url": "https://www.srilanka.travel/hill-country"
+        },
+        {
+          "title": "Wikipedia: Nuwara Eliya",
+          "url": "https://en.wikipedia.org/wiki/Nuwara_Eliya"
+        },
+        {
+          "title": "Wikipedia: Nine Arch Bridge",
+          "url": "https://en.wikipedia.org/wiki/Nine_Arch_Bridge"
+        }
+      ]
+    },
+    {
+      "slug": "sri-lanka-southern-coast-galle-mirissa",
+      "code": "LK-03",
+      "name": "Southern Coast: Galle Fort & Mirissa Beaches",
+      "name_bn": "দক্ষিণ উপকূল: গাল দুর্গ ও মিরিস্সা সৈকত",
+      "category": "Beach & Islands",
+      "summary": "Five easy days along Sri Lanka's south coast for fort walks, beach time and whale watching.",
+      "description": "A relaxed coastal holiday. Stay inside or near the ramparts of Galle Fort, walk the colonial streets, then move to Mirissa for beach days and an optional early whale-watching boat. The route is short and unhurried, with time for sunsets and seafood.",
+      "highlights": [
+        "Galle Fort ramparts and lighthouse walk",
+        "Mirissa beach and surf-friendly bay",
+        "Optional early-morning whale-watching boat",
+        "Sea turtle hatchery or local fishing village visit",
+        "Free time for swimming and seafood dinners"
+      ],
+      "inclusions": [
+        "4 nights in Galle Fort and Mirissa hotels or guesthouses (confirmed at booking)",
+        "Daily breakfast",
+        "Colombo airport arrival and departure transfers",
+        "Private car with driver for transfers",
+        "Guided Galle Fort walking tour",
+        "Optional whale-watching boat ticket if chosen at booking"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Sri Lanka ETA and visa fees",
+        "Meals other than breakfast",
+        "Whale-watching ticket unless added at booking",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to April, when the south coast is calm and whale season is on",
+      "traveller_types": [
+        "Couples",
+        "Honeymooners",
+        "Families",
+        "Solo travellers"
+      ],
+      "accommodation": "Two nights in a Galle Fort guesthouse or small hotel and two nights in a Mirissa beach hotel, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Whale-watching boats leave Mirissa early in the morning and the sea can be rough; not recommended for pregnant travellers or those prone to seasickness.",
+        "Some Mirissa beaches have strong currents; swim near other people and follow local advice.",
+        "Beach guesthouses can be basic; air conditioning and hot water are confirmed at booking."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "galle",
+        "mirissa"
+      ],
+      "days": [
+        {
+          "title": "Arrival and transfer to Galle",
+          "description": "Airport pickup and drive south to Galle Fort. Evening walk along the ramparts at sunset.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Galle"
+        },
+        {
+          "title": "Galle Fort day",
+          "description": "Morning guided walk through Galle Fort's streets, lighthouse and museums. Afternoon free for cafes and boutiques; optional cooking or craft class.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Galle"
+        },
+        {
+          "title": "Galle to Mirissa",
+          "description": "Short drive to Mirissa and check in. Afternoon at the beach; evening free for seafood dinner.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Mirissa"
+        },
+        {
+          "title": "Mirissa whale watching and beach",
+          "description": "Optional early whale-watching boat, then return for breakfast and rest. Afternoon free for swimming, surfing or a turtle project visit.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Mirissa"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and transfer to Colombo airport or onward drop-off.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Southern Coast: Galle Fort & Mirissa Beaches - 5-Day Tour",
+      "meta_description": "Five days on Sri Lanka's south coast: Galle Fort heritage, Mirissa beach and optional whale watching. Draft itinerary for owner review.",
+      "hero_image_alt": "Beach and fishing boats on Sri Lanka's south coast near Mirissa",
+      "image_query": "Galle Fort ramparts sunset",
+      "sources": [
+        {
+          "title": "UNESCO: Old Town of Galle",
+          "url": "https://whc.unesco.org/en/list/451/"
+        },
+        {
+          "title": "Sri Lanka Tourism: Southern coast",
+          "url": "https://www.srilanka.travel/southern-coast"
+        },
+        {
+          "title": "Wikipedia: Mirissa",
+          "url": "https://en.wikipedia.org/wiki/Mirissa"
+        }
+      ]
+    },
+    {
+      "slug": "sri-lanka-yala-wildlife-safari",
+      "code": "LK-04",
+      "name": "Yala National Park Wildlife Safari",
+      "name_bn": "ইয়ালা ন্যাশনাল পার্ক বন্যপ্রাণী সাফারি",
+      "category": "Wildlife & Safari",
+      "summary": "Four days in southern Sri Lanka for leopard safaris, park camps and coastal wildlife.",
+      "description": "A focused wildlife break around Yala National Park. Take two half-day jeep safaris with a park-tracker, look for leopards, elephants, sloth bears and birds, and visit a nearby wildlife rehabilitation or wetland area on the final day.",
+      "highlights": [
+        "Two jeep safaris in Yala National Park",
+        "Leopard and elephant search with a tracker",
+        "Tissamaharama lakeside stay",
+        "Optional Bundala wetland birding trip",
+        "Southern coastal sunrise"
+      ],
+      "inclusions": [
+        "3 nights in a Tissamaharama or Yala-area hotel or safari lodge (confirmed at booking)",
+        "Daily breakfast and safari picnic breakfast",
+        "Colombo airport or onward transfer",
+        "Private vehicle for transfers",
+        "Two Yala jeep safaris with park fees and tracker-guide",
+        "Drinking water on safari days"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Sri Lanka ETA and visa fees",
+        "Meals other than listed breakfasts",
+        "Optional Bundala birding safari",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "February to June, when water is scarce and animals gather at lagoons",
+      "traveller_types": [
+        "Wildlife lovers",
+        "Photographers",
+        "Couples",
+        "Families with older children"
+      ],
+      "accommodation": "Three nights in a safari lodge or hotel near Tissamaharama or the Yala park edge, twin or double room with breakfast; property confirmed at booking.",
+      "important_information": [
+        "Safari jeeps are open-sided or canvas-topped and can be dusty; a hat, mask, sunscreen and binoculars are useful.",
+        "Leopard and other wildlife sightings are never guaranteed, and park entry can close temporarily for management reasons.",
+        "Park rules forbid leaving the vehicle, feeding animals, plastic litter and flash photography."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "yala"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Tissamaharama",
+          "description": "Transfer from Colombo or hired car to the hotel near Tissamaharama. Afternoon rest by the lake; evening briefing on the safari plan.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Tissamaharama"
+        },
+        {
+          "title": "Yala morning safari",
+          "description": "Early dawn jeep safari into Yala National Park with a tracker-guide, with a picnic breakfast stop. Return around midday and rest in the afternoon.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Tissamaharama"
+        },
+        {
+          "title": "Yala afternoon safari",
+          "description": "Morning free for the hotel pool or lake. Afternoon jeep safari in a different block of the park, returning at sunset.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Tissamaharama"
+        },
+        {
+          "title": "Wetland morning and departure",
+          "description": "Optional visit to a nearby wetland or wildlife rehabilitation centre, then transfer to the airport or next destination.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Yala National Park Wildlife Safari - 4-Day Sri Lanka Tour",
+      "meta_description": "Four days in southern Sri Lanka: two Yala National Park jeep safaris for leopards and elephants. Draft itinerary for owner review; wildlife sightings not guaranteed.",
+      "hero_image_alt": "Leopard walking through grassland in Yala National Park, Sri Lanka",
+      "image_query": "Yala National Park Sri Lanka leopard",
+      "sources": [
+        {
+          "title": "Sri Lanka Tourism: Yala",
+          "url": "https://www.srilanka.travel/yala-national-park"
+        },
+        {
+          "title": "Wikipedia: Yala National Park",
+          "url": "https://en.wikipedia.org/wiki/Yala_National_Park"
+        },
+        {
+          "title": "Wikipedia: Tissamaharama",
+          "url": "https://en.wikipedia.org/wiki/Tissamaharama"
+        }
+      ]
+    }
+  ]
+}

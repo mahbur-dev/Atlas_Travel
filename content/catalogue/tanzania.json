@@ -1,0 +1,576 @@
+{
+  "country": {
+    "iso2": "TZ",
+    "iso3": "TZA",
+    "name": "Tanzania",
+    "name_bn": "তানজানিয়া",
+    "slug": "tanzania",
+    "dial_code": "+255",
+    "currency_code": "TZS",
+    "sort_order": 117
+  },
+  "destinations": [
+    {
+      "slug": "serengeti",
+      "name": "Serengeti National Park",
+      "name_bn": "সেরেঙ্গেটি ন্যাশনাল পার্ক",
+      "short_description": "Vast plains and the great wildebeest migration, one of Africa's iconic parks.",
+      "description": "The Serengeti stretches across northern Tanzania to the Kenyan border. Its open grasslands and acacia woodlands support lions, cheetahs, elephants and the annual wildebeest and zebra migration.",
+      "best_season": "June-October for the northern migration; year-round game viewing",
+      "average_temp_c": 25,
+      "hero_image_alt": "Wildebeest herd crossing the plains of the Serengeti in Tanzania",
+      "image_query": "Serengeti wildebeest migration"
+    },
+    {
+      "slug": "ngorongoro",
+      "name": "Ngorongoro Crater",
+      "name_bn": "নগোরোংগোরো ক্রেটার",
+      "short_description": "A volcanic caldera packed with elephants, rhinos and lions.",
+      "description": "The Ngorongoro Crater is the world's largest inactive volcanic caldera, a natural enclosure for dense wildlife. The surrounding highlands are a UNESCO World Heritage site and a usual stop between Arusha and the Serengeti.",
+      "best_season": "June-October and January-March",
+      "average_temp_c": 22,
+      "hero_image_alt": "View across the Ngorongoro Crater with wildlife on the caldera floor",
+      "image_query": "Ngorongoro Crater Tanzania"
+    },
+    {
+      "slug": "zanzibar",
+      "name": "Zanzibar",
+      "name_bn": "জানজিবার",
+      "short_description": "An Indian Ocean island of Stone Town lanes, spice farms and white-sand beaches.",
+      "description": "Zanzibar is a semi-autonomous island off the Tanzanian coast with a Swahili, Arab and Indian heritage. Stone Town's alleys, spice farms and east-coast beaches make it a common safari add-on.",
+      "best_season": "June-October and December-February",
+      "average_temp_c": 28,
+      "hero_image_alt": "Historic House of Wonders in Stone Town, Zanzibar",
+      "image_query": "Zanzibar beach dhow boat"
+    },
+    {
+      "slug": "kilimanjaro",
+      "name": "Mount Kilimanjaro",
+      "name_bn": "মাউন্ট কিলিমাঞ্জারো",
+      "short_description": "Africa's highest mountain, climbed on guided multi-day routes through cloud forest and alpine desert.",
+      "description": "Kilimanjaro rises to 5,895 metres in northern Tanzania. The Machame route approaches from the south through rainforest and high moorland, with an extra day at Barranco helping acclimatisation before the summit push.",
+      "best_season": "January-March and June-October",
+      "average_temp_c": 10,
+      "hero_image_alt": "Snow-capped Mount Kilimanjaro above the clouds in Tanzania",
+      "image_query": "Mount Kilimanjaro summit snow"
+    },
+    {
+      "slug": "nyerere",
+      "name": "Nyerere National Park (Selous)",
+      "name_bn": "নিয়েরেরে ন্যাশনাল পার্ক (সেলাস)",
+      "short_description": "Tanzania's largest national park, explored by boat and on foot along the Rufiji River.",
+      "description": "Nyerere National Park, formerly the Selous Game Reserve, covers a huge area of southern Tanzania. Its Rufiji River system supports boat safaris, walking safaris and large populations of elephants, lions and wild dogs.",
+      "best_season": "June-October, the dry season",
+      "average_temp_c": 26,
+      "hero_image_alt": "Boat safari on the Rufiji River in Nyerere National Park, Tanzania",
+      "image_query": "Nyerere Selous safari Rufiji river"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "tanzania-serengeti-ngorongoro-safari",
+      "code": "TZ-01",
+      "name": "Serengeti & Ngorongoro Safari",
+      "name_bn": "সেরেঙ্গেটি ও নগোরোংগোরো সাফারি",
+      "category": "Wildlife & Safari",
+      "summary": "Six days through Tanzania's northern safari circuit, from the Ngorongoro Crater to the Serengeti plains.",
+      "description": "A classic northern Tanzania safari. Descend into the Ngorongoro Crater for a full morning game drive, continue to the Serengeti for two nights among the plains, and spend full days with a guide tracking lions, leopards, elephants and wildebeest depending on the season.",
+      "highlights": [
+        "Ngorongoro Crater floor game drive",
+        "Two nights in the Serengeti",
+        "Big cat tracking with a safari guide",
+        "Optional Maasai village or Olduvai Gorge stop",
+        "Arusha town and market stop"
+      ],
+      "inclusions": [
+        "5 nights in Arusha, Ngorongoro and Serengeti lodges or tented camps (confirmed at booking)",
+        "All meals as listed",
+        "Kilimanjaro or Arusha airport pickup and return",
+        "Private 4x4 safari vehicle with pop-up roof",
+        "Park and crater entry fees",
+        "English-speaking safari guide"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Tanzania entry permits and visa fees",
+        "Optional Olduvai Gorge or Maasai village visit",
+        "Drinks and personal items",
+        "Tips and travel insurance"
+      ],
+      "best_season": "June to October for the dry season, and January to March for calving season in the southern Serengeti",
+      "traveller_types": [
+        "Wildlife lovers",
+        "Photographers",
+        "Couples",
+        "Families with older children"
+      ],
+      "accommodation": "One night in an Arusha hotel, one night on the Ngorongoro highlands and three nights in Serengeti lodges or tented camps, with meals as listed; properties and camp category are confirmed at booking.",
+      "important_information": [
+        "Wildlife sightings are never guaranteed; the guide adjusts routes daily based on animal movement.",
+        "The crater descent and Serengeti drives involve long days on rough roads; the itinerary includes rest stops at the lodges.",
+        "Night drives are not permitted inside the national parks."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 6,
+      "destinations": [
+        "serengeti",
+        "ngorongoro"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Arusha",
+          "description": "Pickup at Kilimanjaro or Arusha airport and transfer to a hotel. Evening briefing with the safari guide.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Arusha"
+        },
+        {
+          "title": "Arusha to Ngorongoro",
+          "description": "Drive to the Ngorongoro highlands with a stop at a viewpoint. Afternoon visit to a nearby crater rim or rest at the lodge.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Ngorongoro"
+        },
+        {
+          "title": "Ngorongoro Crater to Serengeti",
+          "description": "Early descent into the Ngorongoro Crater for a morning game drive, then drive to the Serengeti with the guide and arrive at the camp in the late afternoon.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Serengeti"
+        },
+        {
+          "title": "Full day in the Serengeti",
+          "description": "Morning and afternoon game drives across the Serengeti, with a picnic lunch in the park. Overnight at the same camp.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Serengeti"
+        },
+        {
+          "title": "Second Serengeti day and transfer",
+          "description": "Morning game drive in a different area of the park, then drive back toward Arusha with a lunch stop, arriving in the evening.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Arusha"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and transfer to Kilimanjaro airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Serengeti & Ngorongoro Safari - 6-Day Tanzania Tour",
+      "meta_description": "Six days in northern Tanzania: Ngorongoro Crater game drive and two nights in the Serengeti for wildlife viewing. Draft itinerary with private guide.",
+      "hero_image_alt": "Safari vehicle watching lions on the Serengeti plains in Tanzania",
+      "image_query": "Serengeti safari lions Tanzania",
+      "sources": [
+        {
+          "title": "UNESCO: Ngorongoro Conservation Area",
+          "url": "https://whc.unesco.org/en/list/39/"
+        },
+        {
+          "title": "Tanzania Tourist Board",
+          "url": "https://www.tanzaniatourism.go.tz/"
+        },
+        {
+          "title": "Wikipedia: Serengeti National Park",
+          "url": "https://en.wikipedia.org/wiki/Serengeti_National_Park"
+        }
+      ]
+    },
+    {
+      "slug": "tanzania-zanzibar-stone-town-beaches",
+      "code": "TZ-02",
+      "name": "Zanzibar Stone Town & East Coast Beaches",
+      "name_bn": "জানজিবার স্টোন টাউন ও পূর্ব উপকূল সৈকত",
+      "category": "Beach & Islands",
+      "summary": "Five days of Swahili history, spice farms and white-sand beaches on Zanzibar.",
+      "description": "Explore Stone Town's narrow lanes and carved doors on a guided walk, visit a spice farm to learn about cloves and vanilla, then move to the east coast for a beach resort and a dhow snorkel trip. Stone Town is a UNESCO World Heritage site.",
+      "highlights": [
+        "Guided Stone Town walking tour",
+        "Spice farm visit with tasting",
+        "East-coast beach and turquoise lagoon",
+        "Dhow snorkel trip",
+        "Sunset at a Stone Town rooftop or Forodhani market"
+      ],
+      "inclusions": [
+        "4 nights in Stone Town and east-coast Zanzibar hotels (confirmed at booking)",
+        "Daily breakfast",
+        "Zanzibar airport arrival and departure transfers",
+        "Guided Stone Town tour and spice farm entry",
+        "Dhow trip with snorkelling equipment",
+        "Private transfer from Stone Town to the beach"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Tanzania entry permits and visa fees",
+        "Meals other than breakfast",
+        "Diving and other water sports",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "June to October and December to February for drier beach weather",
+      "traveller_types": [
+        "Couples",
+        "Honeymooners",
+        "Families with older children",
+        "Culture lovers"
+      ],
+      "accommodation": "Two nights in a Stone Town boutique hotel and two nights in an east-coast beach hotel, twin or double room with breakfast; properties confirmed at booking.",
+      "important_information": [
+        "Zanzibar is predominantly Muslim; dress modestly in Stone Town and villages, and cover shoulders and knees away from the beach.",
+        "The dhow snorkel trip depends on tides and weather and may be rescheduled.",
+        "The east coast has strong tidal changes; check local advice for swimming times."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "zanzibar"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Zanzibar",
+          "description": "Airport transfer to the Stone Town hotel. Evening walk to Forodhani Gardens for the seafood market if operating.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Zanzibar"
+        },
+        {
+          "title": "Stone Town and spice farm",
+          "description": "Morning guided walking tour through Stone Town's alleys, markets and historic buildings. Afternoon visit to a spice farm with a tasting.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Zanzibar"
+        },
+        {
+          "title": "Transfer to the east coast",
+          "description": "Morning free in Stone Town or a visit to a museum, then private transfer to the east-coast beach hotel. Afternoon at the beach.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Zanzibar"
+        },
+        {
+          "title": "Dhow snorkel and beach day",
+          "description": "Morning dhow trip to a reef for snorkelling and swimming, followed by free time on the beach or at the pool.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Zanzibar"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and transfer to Zanzibar airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Zanzibar Stone Town & East Coast Beaches - 5-Day Tanzania Tour",
+      "meta_description": "Five days on Zanzibar: Stone Town walking tour, spice farm, east-coast beach and dhow snorkel trip. Draft itinerary for owner review.",
+      "hero_image_alt": "Traditional wooden dhow sailing on turquoise water off Zanzibar",
+      "image_query": "Zanzibar dhow sailing beach",
+      "sources": [
+        {
+          "title": "UNESCO: Stone Town of Zanzibar",
+          "url": "https://whc.unesco.org/en/list/173/"
+        },
+        {
+          "title": "Tanzania Tourist Board: Zanzibar",
+          "url": "https://www.tanzaniatourism.go.tz/en/destination/zanzibar"
+        },
+        {
+          "title": "Wikipedia: Zanzibar",
+          "url": "https://en.wikipedia.org/wiki/Zanzibar"
+        }
+      ]
+    },
+    {
+      "slug": "tanzania-kilimanjaro-machame-route",
+      "code": "TZ-03",
+      "name": "Kilimanjaro Summit Trek: Machame Route",
+      "name_bn": "কিলিমাঞ্জারো সামিট ট্রেক: মাচামে রুট",
+      "category": "Mountain Trekking",
+      "summary": "Eight days on the scenic Machame Route to Uhuru Peak, Africa's highest point.",
+      "description": "Climb Mount Kilimanjaro on the Machame Route, a seven-day ascent with an extra acclimatisation day at Barranco. Trek through rainforest, moorland and alpine desert, camp beneath the glaciers and make the midnight summit push to Uhuru Peak at 5,895 metres with mountain guides and porters.",
+      "highlights": [
+        "Machame Route through rainforest and Shira Plateau",
+        "Lava Tower acclimatisation and Barranco Wall",
+        "High camp at Barafu",
+        "Midnight summit push to Uhuru Peak",
+        "Full support crew of guides, cook and porters"
+      ],
+      "inclusions": [
+        "6 nights camping on the mountain with tents and sleeping mats",
+        "1 night in a Moshi or Arusha hotel before the climb",
+        "All meals on the mountain and hotel breakfast",
+        "Kilimanjaro National Park permits and rescue fees",
+        "Licensed mountain guides, cook and porters",
+        "Airport transfers and mountain transfers"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Tanzania entry permits and visa fees",
+        "Personal trekking gear and sleeping bag hire",
+        "Travel insurance with high-altitude evacuation cover",
+        "Tips for the mountain crew and personal spending"
+      ],
+      "best_season": "January to March and June to October, the drier climbing windows",
+      "traveller_types": [
+        "Experienced hikers",
+        "Adventure travellers",
+        "Fundraisers",
+        "Photographers"
+      ],
+      "accommodation": "One night in a Moshi or Arusha hotel and six nights in mountain campsites on the Machame Route; tents, sleeping mats and shared dining tents are provided.",
+      "important_information": [
+        "Kilimanjaro climbs reach 5,895 m. Medical advice is required before booking, and travel insurance must cover high-altitude trekking and helicopter evacuation.",
+        "The summit night is very cold and physically demanding; guides assess health daily and may turn back climbers who show altitude sickness.",
+        "This is a planning draft. Campsite locations, permits and mountain crew are confirmed before booking."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 8,
+      "destinations": [
+        "kilimanjaro"
+      ],
+      "days": [
+        {
+          "title": "Arrival and briefing",
+          "description": "Airport transfer to the Moshi or Arusha hotel. Afternoon gear check and trek briefing with the mountain guide.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Moshi"
+        },
+        {
+          "title": "Machame Gate to Machame Camp",
+          "description": "Drive to Machame Gate and trek through the rainforest to Machame Camp (about 3,000 m).",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Machame Camp"
+        },
+        {
+          "title": "Machame Camp to Shira Camp",
+          "description": "Trek above the tree line onto the Shira Plateau and camp at Shira Camp (about 3,840 m).",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Shira Camp"
+        },
+        {
+          "title": "Shira to Barranco via Lava Tower",
+          "description": "Climb to Lava Tower for acclimatisation, then descend to Barranco Camp (about 3,976 m).",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Barranco Camp"
+        },
+        {
+          "title": "Barranco Wall to Karanga Camp",
+          "description": "Climb the Barranco Wall and traverse to Karanga Camp (about 4,035 m) with views of the southern glaciers.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Karanga Camp"
+        },
+        {
+          "title": "Karanga to Barafu Camp",
+          "description": "Trek up to Barafu Camp (about 4,673 m), rest and prepare for the midnight summit attempt.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Barafu Camp"
+        },
+        {
+          "title": "Summit and descent to Mweka",
+          "description": "Start around midnight for Stella Point and Uhuru Peak (5,895 m), then descend to Mweka Camp (about 3,100 m).",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Mweka Camp"
+        },
+        {
+          "title": "Mweka Gate and departure",
+          "description": "Trek through rainforest to Mweka Gate, collect certificates if issued, drive to Moshi and transfer to the airport for the flight home.",
+          "meals": [
+            "breakfast",
+            "lunch"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Kilimanjaro Summit Trek: Machame Route - 8-Day Tanzania Tour",
+      "meta_description": "Eight-day Machame Route trek to Mount Kilimanjaro's Uhuru Peak with guides, porters and campsites. Draft itinerary for owner review.",
+      "hero_image_alt": "The jagged peak of Mawenzi on Mount Kilimanjaro in Tanzania",
+      "image_query": "Kilimanjaro Machame route climbers",
+      "sources": [
+        {
+          "title": "UNESCO: Kilimanjaro National Park",
+          "url": "https://whc.unesco.org/en/list/403/"
+        },
+        {
+          "title": "Tanzania National Parks: Kilimanjaro",
+          "url": "https://www.tanzaniaparks.go.tz/"
+        },
+        {
+          "title": "Wikipedia: Machame Route",
+          "url": "https://en.wikipedia.org/wiki/Machame_Route"
+        }
+      ]
+    },
+    {
+      "slug": "tanzania-nyerere-boat-walking-safari",
+      "code": "TZ-04",
+      "name": "Nyerere (Selous) Boat & Walking Safari",
+      "name_bn": "নিয়েরেরে (সেলাস) নৌকা ও হাঁটা সাফারি",
+      "category": "Wilderness Safari",
+      "summary": "Five days in Tanzania's largest park for river safaris, walking safaris and wild dog country.",
+      "description": "Head south from Dar es Salaam to Nyerere National Park, formerly Selous. Take boat safaris along the Rufiji River, walk the bush with an armed ranger guide, and game-drive across the miombo woodland looking for elephants, lions, giraffes and African wild dogs.",
+      "highlights": [
+        "Rufiji River boat safaris",
+        "Guided walking safari with armed ranger",
+        "Game drives in Nyerere National Park",
+        "Wildlife search for African wild dogs",
+        "Light aircraft transfer from Dar es Salaam"
+      ],
+      "inclusions": [
+        "1 night in a Dar es Salaam hotel and 3 nights in a Nyerere safari camp (confirmed at booking)",
+        "All meals at the safari camp as listed",
+        "Return light aircraft flight Dar es Salaam to the park airstrip",
+        "Park entry fees and ranger fees",
+        "Boat and walking safaris with a camp guide",
+        "Game-drive vehicle with guide"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Tanzania entry permits and visa fees",
+        "Drinks and personal items",
+        "Optional cultural visits",
+        "Tips and travel insurance"
+      ],
+      "best_season": "June to October for the dry season and excellent wildlife viewing",
+      "traveller_types": [
+        "Wildlife lovers",
+        "Adventure travellers",
+        "Photographers",
+        "Couples"
+      ],
+      "accommodation": "One night in a Dar es Salaam hotel and three nights in a Nyerere safari camp, twin or double tented room with meals as listed; confirmed at booking.",
+      "important_information": [
+        "Walking safaris are led by armed rangers and require guests to follow instructions closely; walking is not allowed without the ranger.",
+        "Light aircraft transfers have luggage limits of about 15 kg in soft bags; excess luggage can be stored in Dar es Salaam.",
+        "Wildlife and bird sightings vary with season and rainfall; game drives and boat trips are weather-dependent."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 6,
+      "destinations": [
+        "nyerere"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Dar es Salaam",
+          "description": "Airport transfer to the hotel. Evening briefing on the safari and luggage check for the light aircraft.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Dar es Salaam"
+        },
+        {
+          "title": "Fly to Nyerere and river safari",
+          "description": "Morning light aircraft flight to the park airstrip. Transfer to camp, then take an afternoon boat safari on the Rufiji River.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Nyerere"
+        },
+        {
+          "title": "Walking safari and game drive",
+          "description": "Morning walking safari with a ranger guide, then a game drive across the park in the afternoon.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Nyerere"
+        },
+        {
+          "title": "Full day in the bush",
+          "description": "Morning and afternoon game activities combining a boat trip and a drive, with time back at camp during the heat of the day.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Nyerere"
+        },
+        {
+          "title": "Return and departure",
+          "description": "Morning game drive or walk, then transfer to the airstrip for the flight back to Dar es Salaam and onward departure.",
+          "meals": [
+            "breakfast",
+            "lunch"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Nyerere (Selous) Boat & Walking Safari - 5-Day Tanzania Tour",
+      "meta_description": "Five days in Nyerere National Park: boat safaris on the Rufiji River, walking safari with ranger and game drives. Draft itinerary for owner review.",
+      "hero_image_alt": "Safari tent camp and river landscape in Nyerere National Park, Tanzania",
+      "image_query": "Nyerere National Park Tanzania safari camp",
+      "sources": [
+        {
+          "title": "Tanzania National Parks: Nyerere",
+          "url": "https://www.tanzaniaparks.go.tz/"
+        },
+        {
+          "title": "Tanzania Tourist Board",
+          "url": "https://www.tanzaniatourism.go.tz/"
+        },
+        {
+          "title": "Wikipedia: Nyerere National Park",
+          "url": "https://en.wikipedia.org/wiki/Nyerere_National_Park"
+        }
+      ]
+    }
+  ]
+}

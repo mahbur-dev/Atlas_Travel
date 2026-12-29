@@ -1,0 +1,486 @@
+{
+  "country": {
+    "iso2": "KE",
+    "iso3": "KEN",
+    "name": "Kenya",
+    "name_bn": "কেনিয়া",
+    "slug": "kenya",
+    "dial_code": "+254",
+    "currency_code": "KES",
+    "sort_order": 116
+  },
+  "destinations": [
+    {
+      "slug": "masai-mara",
+      "name": "Masai Mara National Reserve",
+      "name_bn": "মাসাই মারা ন্যাশনাল রিজার্ভ",
+      "short_description": "Kenya's most famous savannah reserve, with big cats and the annual wildebeest migration.",
+      "description": "The Masai Mara stretches across rolling grassland in south-west Kenya, continuing into Tanzania's Serengeti. Lions, cheetahs, elephants and wildebeest migrations make it a classic safari destination.",
+      "best_season": "July-October for the wildebeest migration; year-round game viewing",
+      "average_temp_c": 24,
+      "hero_image_alt": "Masai giraffes standing in the savanna of the Masai Mara, Kenya",
+      "image_query": "Masai Mara safari lions"
+    },
+    {
+      "slug": "amboseli",
+      "name": "Amboseli National Park",
+      "name_bn": "অ্যাম্বোসেলি ন্যাশনাল পার্ক",
+      "short_description": "Elephant herds below the snow-capped dome of Mount Kilimanjaro.",
+      "description": "Amboseli lies north of Mount Kilimanjaro near the Tanzania border. Its swamps attract large elephant herds, and clear mornings give views of the mountain across the plains.",
+      "best_season": "June-October and January-February",
+      "average_temp_c": 25,
+      "hero_image_alt": "Maasai people in traditional dress on the plains near Amboseli, Kenya",
+      "image_query": "Amboseli elephants Kilimanjaro"
+    },
+    {
+      "slug": "nairobi",
+      "name": "Nairobi",
+      "name_bn": "নাইরোবি",
+      "short_description": "Kenya's capital, with a national park on its edge and wildlife centres nearby.",
+      "description": "Nairobi is a green capital with East Africa's biggest city skyline and a national park right at its southern edge. The Sheldrick Wildlife Trust, Giraffe Centre and Karen Blixen Museum are popular half-day visits.",
+      "best_season": "June-October and January-February",
+      "average_temp_c": 20,
+      "hero_image_alt": "Nairobi skyline seen across the trees of Nairobi National Park",
+      "image_query": "Nairobi National Park skyline",
+      "meta_title": "Nairobi travel guide"
+    },
+    {
+      "slug": "diani-beach",
+      "name": "Diani Beach",
+      "name_bn": "দিয়ানি সৈকত",
+      "short_description": "A long white-sand beach on Kenya's Indian Ocean coast, below Mombasa.",
+      "description": "Diani Beach runs along the south coast of Kenya with pale sand and reef-protected water. It is a relaxed base for snorkelling, kitesurfing and short trips to Shimba Hills or the Shimoni reefs.",
+      "best_season": "December-February and June-September",
+      "average_temp_c": 28,
+      "hero_image_alt": "White sand and turquoise water at Diani Beach on Kenya's coast",
+      "image_query": "Diani Beach Kenya coast"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "kenya-masai-mara-safari",
+      "code": "KE-01",
+      "name": "Masai Mara Big Five Safari",
+      "name_bn": "মাসাই মারা বিগ ফাইভ সাফারি",
+      "category": "Wildlife & Safari",
+      "summary": "Four days from Nairobi to the Masai Mara for lion, elephant and wildebeest game drives.",
+      "description": "A classic Kenyan safari in the Masai Mara. Drive from Nairobi through the Great Rift Valley to a tented camp or lodge in the reserve, then spend two days on morning and afternoon game drives with a guide, looking for lions, elephants, buffalo and cheetahs.",
+      "highlights": [
+        "Great Rift Valley viewpoint stop",
+        "Two days of game drives in the Masai Mara",
+        "Big cats and elephant herds",
+        "Optional Maasai village visit",
+        "Optional hot-air balloon safari"
+      ],
+      "inclusions": [
+        "3 nights in a Masai Mara tented camp or lodge (confirmed at booking)",
+        "All meals at the camp or lodge as listed",
+        "Nairobi airport or hotel pickup and return",
+        "Private 4x4 safari vehicle with pop-up roof",
+        "Reserve entry fees",
+        "English-speaking safari guide"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Kenya entry permit (eTA) and visa fees",
+        "Optional Maasai village visit and balloon safari",
+        "Drinks and personal items",
+        "Tips and travel insurance"
+      ],
+      "best_season": "July to October for the wildebeest migration; game viewing is good year-round",
+      "traveller_types": [
+        "Wildlife lovers",
+        "Photographers",
+        "Couples",
+        "Families with older children"
+      ],
+      "accommodation": "Three nights in a tented safari camp or lodge in or near the Masai Mara with full board; camp quality and room type confirmed at booking.",
+      "important_information": [
+        "Wildlife sightings are never guaranteed; the guide works throughout the game drives to find animals.",
+        "Safari vehicles travel on rough roads; the drive from Nairobi takes about five to six hours each way.",
+        "The reserve has strict rules on off-road driving and litter; follow your guide at all times."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 6,
+      "destinations": [
+        "masai-mara"
+      ],
+      "days": [
+        {
+          "title": "Nairobi to Masai Mara",
+          "description": "Morning pickup from Nairobi and drive through the Great Rift Valley with a viewpoint stop. Arrive at the camp for lunch and an afternoon game drive if time allows.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Masai Mara"
+        },
+        {
+          "title": "Full day in the Mara",
+          "description": "Early morning and late afternoon game drives with a picnic lunch in the reserve. Rest during the hottest part of the day at the camp.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Masai Mara"
+        },
+        {
+          "title": "Second full day in the Mara",
+          "description": "Another full day of game drives focused on the guide's best areas for big cats and herds. Optional Maasai village visit arranged locally.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Masai Mara"
+        },
+        {
+          "title": "Morning drive and return to Nairobi",
+          "description": "Early morning game drive, breakfast at camp and drive back to Nairobi for evening drop-off or airport transfer.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Masai Mara Big Five Safari - 4-Day Kenya Tour",
+      "meta_description": "Four days in Kenya's Masai Mara: big cat and elephant game drives, Rift Valley stop and optional Maasai village or balloon safari. Draft itinerary.",
+      "hero_image_alt": "Leopard resting in the savanna of the Masai Mara, Kenya",
+      "image_query": "Masai Mara cheetah safari",
+      "sources": [
+        {
+          "title": "Magical Kenya: Masai Mara",
+          "url": "https://magicalkenya.com/masai-mara/"
+        },
+        {
+          "title": "Wikipedia: Maasai Mara",
+          "url": "https://en.wikipedia.org/wiki/Maasai_Mara"
+        },
+        {
+          "title": "Wikipedia: Great Rift Valley",
+          "url": "https://en.wikipedia.org/wiki/Great_Rift_Valley"
+        }
+      ]
+    },
+    {
+      "slug": "kenya-amboseli-kilimanjaro-views",
+      "code": "KE-02",
+      "name": "Amboseli Elephants & Kilimanjaro Views",
+      "name_bn": "অ্যাম্বোসেলি হাতি ও কিলিমাঞ্জারো দৃশ্য",
+      "category": "Scenic Safari",
+      "summary": "Four days in Amboseli National Park for elephant herds and views of Mount Kilimanjaro.",
+      "description": "A shorter safari for travellers who want elephants and mountain scenery. Drive south from Nairobi to Amboseli, take sunrise and afternoon game drives across the plains, and watch for large elephant herds with Kilimanjaro rising behind them on clear mornings.",
+      "highlights": [
+        "Elephant herds in Amboseli's swamps",
+        "Kilimanjaro views on clear mornings",
+        "Observation Hill viewpoint",
+        "Morning and afternoon game drives",
+        "Optional Maasai cultural visit"
+      ],
+      "inclusions": [
+        "3 nights in an Amboseli lodge or tented camp (confirmed at booking)",
+        "All meals at the lodge as listed",
+        "Nairobi pickup and return by safari vehicle",
+        "Private 4x4 safari vehicle with pop-up roof",
+        "Amboseli National Park entry fees",
+        "English-speaking safari guide"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Kenya entry permit (eTA) and visa fees",
+        "Optional Maasai village visit",
+        "Drinks and personal items",
+        "Tips and travel insurance"
+      ],
+      "best_season": "June to October and January to February for clearer mountain views",
+      "traveller_types": [
+        "Wildlife lovers",
+        "Photographers",
+        "Couples",
+        "Families with older children"
+      ],
+      "accommodation": "Three nights in an Amboseli lodge or tented camp with full board, twin or double room; property confirmed at booking.",
+      "important_information": [
+        "Mount Kilimanjaro is often hidden by cloud; clear views are most likely at dawn and in the drier seasons.",
+        "Elephants are wild and can be close to vehicles; stay seated and follow the guide's instructions.",
+        "The road from Nairobi to Amboseli takes about four hours and the last section is rough."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 6,
+      "destinations": [
+        "amboseli"
+      ],
+      "days": [
+        {
+          "title": "Nairobi to Amboseli",
+          "description": "Morning drive from Nairobi to Amboseli. Check in at the lodge for lunch and take an afternoon game drive across the plains.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Amboseli"
+        },
+        {
+          "title": "Amboseli game drives",
+          "description": "Sunrise game drive for mountain views and elephant herds, then return to the lodge. Afternoon drive with a guide to Observation Hill if open.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Amboseli"
+        },
+        {
+          "title": "Full day in Amboseli",
+          "description": "Morning and afternoon game drives in different park areas, with time at the lodge at midday and an optional Maasai cultural visit.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Amboseli"
+        },
+        {
+          "title": "Return to Nairobi",
+          "description": "Early morning game drive and breakfast, then drive back to Nairobi for hotel or airport drop-off.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Amboseli Elephants & Kilimanjaro Views - 4-Day Kenya Tour",
+      "meta_description": "Four days in Amboseli National Park, Kenya: elephant game drives and Mount Kilimanjaro views. Draft itinerary for owner review.",
+      "hero_image_alt": "Elephant family walking across Amboseli National Park with Kilimanjaro in the distance",
+      "image_query": "Amboseli elephants Mount Kilimanjaro",
+      "sources": [
+        {
+          "title": "Magical Kenya: Amboseli",
+          "url": "https://magicalkenya.com/amboseli-national-park/"
+        },
+        {
+          "title": "Wikipedia: Amboseli National Park",
+          "url": "https://en.wikipedia.org/wiki/Amboseli_National_Park"
+        },
+        {
+          "title": "Wikipedia: Mount Kilimanjaro",
+          "url": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro"
+        }
+      ]
+    },
+    {
+      "slug": "kenya-nairobi-city-wildlife",
+      "code": "KE-03",
+      "name": "Nairobi City & Wildlife Experience",
+      "name_bn": "নাইরোবি শহর ও বন্যপ্রাণী অভিজ্ঞতা",
+      "category": "City & Culture",
+      "summary": "Three days in Nairobi combining wildlife centres, a national park drive and city food.",
+      "description": "A short city stay with a wildlife twist. Visit the Sheldrick Wildlife Trust elephant orphanage and the Giraffe Centre, take a game drive in Nairobi National Park with the skyline in the background, and learn about Kenya's history at the Karen Blixen Museum and Nairobi National Museum.",
+      "highlights": [
+        "Sheldrick Elephant Orphanage visit",
+        "Giraffe Centre feeding platform",
+        "Nairobi National Park game drive",
+        "Karen Blixen Museum and city history",
+        "Nairobi food and market stop"
+      ],
+      "inclusions": [
+        "2 nights in a central Nairobi hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Nairobi airport arrival and departure transfers",
+        "Private vehicle with driver for half-day visits",
+        "Entrance fees for Giraffe Centre, Sheldrick entry if booked, and Nairobi National Park",
+        "Local English-speaking guide on tours"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Kenya entry permit (eTA) and visa fees",
+        "Meals other than breakfast",
+        "Optional cultural and theatre shows",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "June to October and January to February for dry, cool days",
+      "traveller_types": [
+        "Families",
+        "First-time visitors",
+        "Solo travellers",
+        "Couples"
+      ],
+      "accommodation": "Two nights in a central Nairobi hotel with breakfast, twin or double room; property confirmed at booking.",
+      "important_information": [
+        "Elephant orphanage and Giraffe Centre visits are at fixed opening times and must be booked in advance.",
+        "Nairobi National Park is a real park with wild animals; stay in the vehicle with the guide.",
+        "Nairobi traffic can be slow at peak hours; travel times are planned with buffer."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "nairobi"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Nairobi",
+          "description": "Airport transfer to the hotel. Afternoon at the Nairobi National Museum or free time; evening at leisure.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Nairobi"
+        },
+        {
+          "title": "Wildlife centres and national park",
+          "description": "Morning visit to the Giraffe Centre and Sheldrick elephant orphanage if the public session runs. Afternoon game drive in Nairobi National Park with the city skyline behind.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Nairobi"
+        },
+        {
+          "title": "Karen and departure",
+          "description": "Morning at the Karen Blixen Museum and a local food or craft stop. Afternoon transfer to Nairobi airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Nairobi City & Wildlife Experience - 3-Day Kenya Tour",
+      "meta_description": "Three days in Nairobi: Giraffe Centre, elephant orphanage, Nairobi National Park game drive and Karen Blixen Museum. Draft itinerary for owner review.",
+      "hero_image_alt": "Giraffe at the Giraffe Centre with green trees in Nairobi, Kenya",
+      "image_query": "Nairobi Giraffe Centre",
+      "sources": [
+        {
+          "title": "Magical Kenya: Nairobi",
+          "url": "https://magicalkenya.com/nairobi/"
+        },
+        {
+          "title": "Wikipedia: Nairobi National Park",
+          "url": "https://en.wikipedia.org/wiki/Nairobi_National_Park"
+        },
+        {
+          "title": "Wikipedia: Sheldrick Wildlife Trust",
+          "url": "https://en.wikipedia.org/wiki/Sheldrick_Wildlife_Trust"
+        }
+      ]
+    },
+    {
+      "slug": "kenya-diani-beach-coast",
+      "code": "KE-04",
+      "name": "Diani Beach & Indian Ocean Coast Escape",
+      "name_bn": "দিয়ানি সৈকত ও ভারত মহাসাগরীয় উপকূল",
+      "category": "Beach & Islands",
+      "summary": "Five relaxed days on Kenya's south coast with beach time and a Wasini Island snorkel trip.",
+      "description": "Fly or transfer from Nairobi to the Kenyan coast and slow down on Diani Beach. Spend lazy days on the pale sand, take a boat trip to Wasini Island for reef snorkelling and a Swahili seafood lunch, and add an optional visit to Shimba Hills' forest and elephants.",
+      "highlights": [
+        "Five nights on Diani's white-sand beach",
+        "Wasini Island boat trip with snorkelling",
+        "Swahili seafood lunch on Wasini",
+        "Optional Shimba Hills safari",
+        "Kitesurfing and water sports options"
+      ],
+      "inclusions": [
+        "4 nights in a Diani Beach hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Ukunda airstrip or Mombasa airport arrival and departure transfers",
+        "Wasini Island boat trip with snorkelling equipment and lunch",
+        "Marine park fees where applicable",
+        "Local guide on the Wasini trip"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Kenya entry permit (eTA) and visa fees",
+        "Meals other than breakfast and the Wasini lunch",
+        "Optional Shimba Hills safari, diving and kitesurfing",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "December to February and June to September for drier beach weather",
+      "traveller_types": [
+        "Couples",
+        "Honeymooners",
+        "Families",
+        "Solo travellers"
+      ],
+      "accommodation": "Four nights in a Diani Beach hotel with pool and beach access, twin or double room with breakfast; property and room category confirmed at booking.",
+      "important_information": [
+        "The Wasini boat trip depends on tides and sea conditions and may be rescheduled.",
+        "Swim only in areas advised by the hotel; tides and currents can be strong.",
+        "Kenya's coast is hot and humid; light clothing and sun protection are recommended."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "diani-beach"
+      ],
+      "days": [
+        {
+          "title": "Arrival on the coast",
+          "description": "Arrive at Ukunda airstrip or Mombasa airport and transfer to the Diani Beach hotel. Afternoon free on the beach.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Diani Beach"
+        },
+        {
+          "title": "Beach day",
+          "description": "Full free day for swimming, walking the beach or a first kitesurfing lesson. Sunset walk along the sand.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Diani Beach"
+        },
+        {
+          "title": "Wasini Island snorkel trip",
+          "description": "Morning drive to Shimoni and boat across to the Kisite-Mpunguti marine area for snorkelling. Swahili seafood lunch on Wasini Island before returning to Diani.",
+          "meals": [
+            "breakfast",
+            "lunch"
+          ],
+          "overnight_at": "Diani Beach"
+        },
+        {
+          "title": "Free day or Shimba Hills",
+          "description": "Free day at the beach or an optional half-day jeep safari in Shimba Hills National Reserve to look for elephants and sable antelope.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Diani Beach"
+        },
+        {
+          "title": "Beach morning and departure",
+          "description": "Relaxed breakfast and morning on the beach, then transfer to Ukunda or Mombasa for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Diani Beach & Indian Ocean Coast Escape - 5-Day Kenya Tour",
+      "meta_description": "Five days on Kenya's south coast: Diani Beach relaxation and a Wasini Island snorkel boat trip with Swahili lunch. Draft itinerary for owner review.",
+      "hero_image_alt": "Palm trees leaning over white sand at Diani Beach in Kenya",
+      "image_query": "Diani Beach Kenya palm",
+      "sources": [
+        {
+          "title": "Magical Kenya: Diani Beach",
+          "url": "https://magicalkenya.com/diani-beach/"
+        },
+        {
+          "title": "Wikipedia: Diani Beach",
+          "url": "https://en.wikipedia.org/wiki/Diani_Beach"
+        },
+        {
+          "title": "Wikipedia: Shimba Hills National Reserve",
+          "url": "https://en.wikipedia.org/wiki/Shimba_Hills_National_Reserve"
+        }
+      ]
+    }
+  ]
+}

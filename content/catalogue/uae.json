@@ -1,0 +1,464 @@
+{
+  "country": {
+    "iso2": "AE",
+    "iso3": "ARE",
+    "name": "United Arab Emirates",
+    "name_bn": "সংযুক্ত আরব আমিরাত",
+    "slug": "united-arab-emirates",
+    "dial_code": "+971",
+    "currency_code": "AED",
+    "sort_order": 112
+  },
+  "destinations": [
+    {
+      "slug": "dubai",
+      "name": "Dubai",
+      "name_bn": "দুবাই",
+      "short_description": "A modern Gulf city of skyscrapers, souks, beaches and desert trips.",
+      "description": "Dubai combines record-breaking towers with creek-side souks, beach districts and family attractions. The Burj Khalifa, Dubai Mall, Al Fahidi historical neighbourhood and the desert on the city's edge are the main draws.",
+      "best_season": "November-March",
+      "average_temp_c": 26,
+      "hero_image_alt": "Traditional boats on Dubai Creek with the city skyline behind",
+      "image_query": "Dubai Burj Khalifa skyline"
+    },
+    {
+      "slug": "abu-dhabi",
+      "name": "Abu Dhabi",
+      "name_bn": "আবু ধাবি",
+      "short_description": "The UAE capital, home to the Sheikh Zayed Grand Mosque and Saadiyat's museums.",
+      "description": "Abu Dhabi is a calmer, greener capital city. The Sheikh Zayed Grand Mosque, the Corniche, Qasr Al Watan and the Louvre Abu Dhabi on Saadiyat Island anchor its cultural side, with the desert and Yas Island nearby.",
+      "best_season": "November-March",
+      "average_temp_c": 27,
+      "hero_image_alt": "Sheikh Zayed Grand Mosque lit at dusk in Abu Dhabi",
+      "image_query": "Abu Dhabi Sheikh Zayed Grand Mosque"
+    },
+    {
+      "slug": "hatta",
+      "name": "Hatta",
+      "name_bn": "হাত্তা",
+      "short_description": "A mountain town in the Hajar range with dams, water sports and heritage mud-brick villages.",
+      "description": "Hatta sits in the Hajar Mountains on Dubai's border with Oman. Its turquoise dam, kayaking lake and heritage village make it an easy cooler-weather escape from the city.",
+      "best_season": "October-March",
+      "average_temp_c": 24,
+      "hero_image_alt": "Traditional mud-brick buildings of Hatta Heritage Village in the Hajar Mountains",
+      "image_query": "Hatta Dam Dubai mountains"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "uae-dubai-city-highlights",
+      "code": "AE-01",
+      "name": "Dubai City Highlights & Desert Evening",
+      "name_bn": "দুবাই শহরের 주요 দর্শন ও মরুভূমির সন্ধ্যা",
+      "category": "City Break",
+      "summary": "Four days in Dubai with the Burj Khalifa, souks, beaches and a desert dune dinner.",
+      "description": "A complete first Dubai break. Rise to the Burj Khalifa observation deck, shop in the Dubai Mall, explore the creek and old souks, spend a morning on the beach and drive into the desert for dune bashing and a traditional dinner.",
+      "highlights": [
+        "Burj Khalifa observation deck ticket",
+        "Dubai Mall and fountain area",
+        "Al Fahidi historical district and abra ride",
+        "Desert dune drive with barbecue dinner",
+        "Jumeirah beach morning"
+      ],
+      "inclusions": [
+        "3 nights in a central Dubai hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Dubai airport arrival and departure transfers",
+        "Burj Khalifa observation deck ticket",
+        "Guided city tour with a local guide",
+        "Desert safari with dune drive and dinner"
+      ],
+      "exclusions": [
+        "International flights",
+        "UAE entry permits and visa fees",
+        "Meals other than breakfast and the desert dinner",
+        "Optional attractions and desert quad-biking",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to March, when days are mild enough for desert and beach time",
+      "traveller_types": [
+        "First-time visitors",
+        "Couples",
+        "Families with older children",
+        "Solo travellers"
+      ],
+      "accommodation": "Three nights in a central Dubai hotel near the metro, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "The desert safari involves dune driving that may not suit people with back problems; a gentle desert drive is available on request.",
+        "Dress modestly in old districts and public buildings; beachwear is for the beach only.",
+        "During Ramadan, eating and drinking in public during daylight hours is restricted; the itinerary adapts for timing."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "dubai"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Dubai",
+          "description": "Airport transfer and hotel check in. Evening walk around the Dubai Mall and fountain area if time allows.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Dubai"
+        },
+        {
+          "title": "City highlights and old souks",
+          "description": "Morning Burj Khalifa observation deck visit. Afternoon guided tour of Al Fahidi district, the creek and the gold and spice souks with an abra crossing.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Dubai"
+        },
+        {
+          "title": "Beach morning and desert evening",
+          "description": "Free morning at Jumeirah beach or the hotel pool. Afternoon desert safari with dune drive, camel photo stop and barbecue dinner before returning to the hotel.",
+          "meals": [
+            "breakfast",
+            "dinner"
+          ],
+          "overnight_at": "Dubai"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and transfer to Dubai airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Dubai City Highlights & Desert Evening - 4-Day UAE Tour",
+      "meta_description": "Four days in Dubai: Burj Khalifa, old souks, beach morning and a desert safari with dinner. Draft itinerary with services confirmed at booking.",
+      "hero_image_alt": "Dubai skyline with Burj Khalifa and a desert dune in the foreground",
+      "image_query": "Dubai skyline desert sunset",
+      "sources": [
+        {
+          "title": "Visit Dubai",
+          "url": "https://www.visitdubai.com/"
+        },
+        {
+          "title": "Wikipedia: Burj Khalifa",
+          "url": "https://en.wikipedia.org/wiki/Burj_Khalifa"
+        },
+        {
+          "title": "Wikipedia: Dubai",
+          "url": "https://en.wikipedia.org/wiki/Dubai"
+        }
+      ]
+    },
+    {
+      "slug": "uae-abu-dhabi-culture-desert",
+      "code": "AE-02",
+      "name": "Abu Dhabi Culture & Desert Heritage",
+      "name_bn": "আবু ধাবি সংস্কৃতি ও মরুভূমির ঐতিহ্য",
+      "category": "Cultural Heritage",
+      "summary": "Four days in the UAE capital for the Grand Mosque, Louvre Abu Dhabi and an evening desert camp.",
+      "description": "Explore Abu Dhabi's cultural landmarks at a relaxed pace. Visit the Sheikh Zayed Grand Mosque, Qasr Al Watan and the Louvre Abu Dhabi, then head into the desert for an evening camp with traditional food and stargazing.",
+      "highlights": [
+        "Sheikh Zayed Grand Mosque guided visit",
+        "Louvre Abu Dhabi entry",
+        "Qasr Al Watan palace",
+        "Corniche waterfront drive",
+        "Desert camp dinner under the stars"
+      ],
+      "inclusions": [
+        "3 nights in an Abu Dhabi city hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Abu Dhabi airport arrival and departure transfers",
+        "Louvre Abu Dhabi ticket",
+        "Guided Grand Mosque and Qasr Al Watan visits",
+        "Desert camp evening with dinner and transfers"
+      ],
+      "exclusions": [
+        "International flights",
+        "UAE entry permits and visa fees",
+        "Meals other than breakfast and the desert dinner",
+        "Optional Yas Island theme park tickets",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to March, the cooler and more comfortable months",
+      "traveller_types": [
+        "Culture lovers",
+        "Couples",
+        "Families with older children",
+        "Photographers"
+      ],
+      "accommodation": "Three nights in an Abu Dhabi city hotel near the Corniche, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "The Sheikh Zayed Grand Mosque has a dress code and a security check; women should bring a headscarf and loose clothing.",
+        "Louvre Abu Dhabi is closed on Mondays; the itinerary is adjusted if your stay includes a Monday.",
+        "Desert evenings can be cold in winter; bring a jacket and closed shoes."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "abu-dhabi"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Abu Dhabi",
+          "description": "Airport transfer and check in. Evening walk along the Corniche or at the hotel.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Abu Dhabi"
+        },
+        {
+          "title": "Grand Mosque and Qasr Al Watan",
+          "description": "Morning guided visit to the Sheikh Zayed Grand Mosque. Afternoon at Qasr Al Watan in the Wahat Al Karama area.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Abu Dhabi"
+        },
+        {
+          "title": "Louvre and desert camp",
+          "description": "Morning at the Louvre Abu Dhabi on Saadiyat Island. Afternoon transfer to a desert camp for a traditional dinner, cultural displays and stargazing.",
+          "meals": [
+            "breakfast",
+            "dinner"
+          ],
+          "overnight_at": "Abu Dhabi"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and transfer to Abu Dhabi airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Abu Dhabi Culture & Desert Heritage - 4-Day UAE Tour",
+      "meta_description": "Four days in Abu Dhabi: Sheikh Zayed Grand Mosque, Qasr Al Watan, Louvre Abu Dhabi and a desert camp evening. Draft itinerary for owner review.",
+      "hero_image_alt": "Aerial view of Saadiyat Island and its coastline in Abu Dhabi",
+      "image_query": "Sheikh Zayed Grand Mosque Abu Dhabi",
+      "sources": [
+        {
+          "title": "Visit Abu Dhabi",
+          "url": "https://visitabudhabi.ae/"
+        },
+        {
+          "title": "Wikipedia: Sheikh Zayed Grand Mosque",
+          "url": "https://en.wikipedia.org/wiki/Sheikh_Zayed_Grand_Mosque"
+        },
+        {
+          "title": "Wikipedia: Louvre Abu Dhabi",
+          "url": "https://en.wikipedia.org/wiki/Louvre_Abu_Dhabi"
+        }
+      ]
+    },
+    {
+      "slug": "uae-dubai-family-theme-parks-desert",
+      "code": "AE-03",
+      "name": "Dubai Family Theme Parks & Desert Fun",
+      "name_bn": "দুবাই পারিবারিক থিম পার্ক ও মরুভূমির মজা",
+      "category": "Family",
+      "summary": "Five days for families with theme parks, an aquarium, beach time and a gentle desert evening.",
+      "description": "A family holiday built around Dubai's big attractions. Keep one day for a Dubai theme park or water park, visit the Dubai Aquarium and underwater zoo, spend a morning at the beach and take a gentle desert drive with dinner and a camel ride.",
+      "highlights": [
+        "One-day theme park or water park entry",
+        "Dubai Aquarium and Underwater Zoo",
+        "Beach morning at Jumeirah",
+        "Gentle desert drive with camel ride and dinner",
+        "Free time at the hotel pool"
+      ],
+      "inclusions": [
+        "4 nights in a family-friendly Dubai hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Dubai airport arrival and departure transfers",
+        "One-day ticket to a selected Dubai theme park or water park",
+        "Dubai Aquarium and Underwater Zoo tickets",
+        "Desert safari with dinner (gentle drive option)"
+      ],
+      "exclusions": [
+        "International flights",
+        "UAE entry permits and visa fees",
+        "Meals other than breakfast and the desert dinner",
+        "Extra park tickets and in-park spending",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to March, when outdoor parks and beaches are comfortable",
+      "traveller_types": [
+        "Families with children",
+        "Multigenerational families",
+        "Teenagers"
+      ],
+      "accommodation": "Four nights in a family-friendly Dubai hotel with a pool, family room or two adjoining rooms with breakfast; room configuration confirmed at booking.",
+      "important_information": [
+        "Theme-park tickets, opening hours and ride height rules are set by the park and confirmed at booking.",
+        "Desert safaris can be dusty and hot for small children; the gentle drive option is recommended for families with young children.",
+        "This is a planning draft; park choice and ticket type are confirmed before payment."
+      ],
+      "party_adults": 2,
+      "party_children": 2,
+      "party_rooms": 2,
+      "seat_capacity": 12,
+      "destinations": [
+        "dubai"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Dubai",
+          "description": "Airport transfer to the family hotel. Afternoon free at the pool; evening at the Dubai Mall fountain area.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Dubai"
+        },
+        {
+          "title": "Theme park day",
+          "description": "Full day at the selected theme park or water park with tickets included. Meals at the park are at your own cost.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Dubai"
+        },
+        {
+          "title": "Aquarium and beach",
+          "description": "Morning at the Dubai Aquarium and Underwater Zoo. Afternoon at Jumeirah beach or the hotel pool.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Dubai"
+        },
+        {
+          "title": "Desert family evening",
+          "description": "Free morning. Afternoon gentle desert drive with a camel ride, sandboarding stop for older children and a barbecue dinner.",
+          "meals": [
+            "breakfast",
+            "dinner"
+          ],
+          "overnight_at": "Dubai"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and transfer to Dubai airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Dubai Family Theme Parks & Desert Fun - 5-Day UAE Tour",
+      "meta_description": "Five days in Dubai for families: theme park day, Dubai Aquarium, beach time and a gentle desert safari with dinner. Draft itinerary for owner review.",
+      "hero_image_alt": "Family looking at sharks in the Dubai Aquarium and Underwater Zoo",
+      "image_query": "Dubai Aquarium underwater zoo",
+      "sources": [
+        {
+          "title": "Visit Dubai: Family attractions",
+          "url": "https://www.visitdubai.com/en/family"
+        },
+        {
+          "title": "Wikipedia: Dubai Aquarium",
+          "url": "https://en.wikipedia.org/wiki/Dubai_Aquarium_and_Underwater_Zoo"
+        },
+        {
+          "title": "Wikipedia: Dubai",
+          "url": "https://en.wikipedia.org/wiki/Dubai"
+        }
+      ]
+    },
+    {
+      "slug": "uae-luxury-desert-camp-hatta",
+      "code": "AE-04",
+      "name": "Luxury Desert Camp & Hatta Mountain Retreat",
+      "name_bn": "বিলাসী মরুশিবির ও হাত্তা পাহাড় ভ্রমণ",
+      "category": "Luxury",
+      "summary": "Three days of private desert camp comfort and a cool Hatta mountain escape outside Dubai.",
+      "description": "A short luxury break away from the city. Spend a night in a private desert camp with a personal BBQ dinner and stargazing, then drive to Hatta for kayaking on the turquoise dam and a quiet mountain hotel stay. Private transfers and a city pick-up are included.",
+      "highlights": [
+        "Private desert camp night with personal dinner",
+        "Stargazing and sunrise in the dunes",
+        "Kayaking on Hatta Dam",
+        "Hatta heritage village and mountain views",
+        "Private driver throughout"
+      ],
+      "inclusions": [
+        "2 nights: one private desert camp and one Hatta mountain hotel (confirmed at booking)",
+        "Dinner and breakfast at the desert camp",
+        "Breakfast at the Hatta hotel",
+        "Private 4x4 transfers from Dubai",
+        "Hatta kayaking session",
+        "Private driver-guide for the two days"
+      ],
+      "exclusions": [
+        "International flights",
+        "UAE entry permits and visa fees",
+        "Meals other than those listed",
+        "Optional mountain biking or hiking guides",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to March, when desert nights and Hatta days are cool",
+      "traveller_types": [
+        "Couples",
+        "Honeymooners",
+        "Luxury travellers",
+        "Photographers"
+      ],
+      "accommodation": "One night in a private desert camp tent with bedding and bathroom arrangements confirmed at booking, and one night in a Hatta mountain hotel with breakfast.",
+      "important_information": [
+        "Desert camp facilities are comfortable but remote; mobile signal may be weak.",
+        "Kayaking at Hatta Dam is subject to weather and water levels, and life jackets are mandatory.",
+        "Hatta is close to the Oman border; carry your passport and follow border signs even if you do not cross."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 6,
+      "destinations": [
+        "dubai",
+        "hatta"
+      ],
+      "days": [
+        {
+          "title": "Dubai pickup and desert camp",
+          "description": "Morning pickup from Dubai by private 4x4. Drive into the desert for a dune drive and sunset, then check in to the private camp for dinner and stargazing.",
+          "meals": [
+            "dinner"
+          ],
+          "overnight_at": "Desert camp"
+        },
+        {
+          "title": "Desert sunrise and Hatta",
+          "description": "Sunrise in the dunes and camp breakfast, then drive to Hatta. Check in at the mountain hotel and spend the afternoon kayaking on Hatta Dam.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Hatta"
+        },
+        {
+          "title": "Hatta morning and return",
+          "description": "Breakfast and a short visit to Hatta heritage village or the mountain viewpoint, then private transfer back to Dubai or its airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Luxury Desert Camp & Hatta Mountain Retreat - 3-Day UAE Tour",
+      "meta_description": "Three days from Dubai: private desert camp with stargazing dinner, Hatta Dam kayaking and mountain hotel. Draft itinerary; camp and hotel confirmed at booking.",
+      "hero_image_alt": "Sand dunes and desert landscape in the Dubai Desert Conservation Reserve",
+      "image_query": "Dubai desert camp luxury tent",
+      "sources": [
+        {
+          "title": "Visit Dubai: Hatta",
+          "url": "https://www.visitdubai.com/en/places-to-visit/hatta"
+        },
+        {
+          "title": "Wikipedia: Hatta, Dubai",
+          "url": "https://en.wikipedia.org/wiki/Hatta,_Dubai"
+        },
+        {
+          "title": "Wikipedia: Dubai",
+          "url": "https://en.wikipedia.org/wiki/Dubai"
+        }
+      ]
+    }
+  ]
+}

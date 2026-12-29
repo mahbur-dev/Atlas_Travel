@@ -1,0 +1,498 @@
+{
+  "country": {
+    "iso2": "KH",
+    "iso3": "KHM",
+    "name": "Cambodia",
+    "name_bn": "কম্বোডিয়া",
+    "slug": "cambodia",
+    "dial_code": "+855",
+    "currency_code": "USD",
+    "sort_order": 106
+  },
+  "destinations": [
+    {
+      "slug": "siem-reap",
+      "name": "Siem Reap",
+      "name_bn": "সিয়েম রিপ",
+      "short_description": "The base town for Angkor's temples, with markets and a growing food scene.",
+      "description": "Siem Reap sits just south of the Angkor archaeological park. It has a compact centre beside the river, a busy night market and easy access to Angkor Wat, Bayon and Ta Prohm.",
+      "best_season": "November-March",
+      "average_temp_c": 28,
+      "hero_image_alt": "Angkor Wat reflected in the moat at sunrise near Siem Reap",
+      "image_query": "Angkor Wat sunrise reflection"
+    },
+    {
+      "slug": "phnom-penh",
+      "name": "Phnom Penh",
+      "name_bn": "নমপেন",
+      "short_description": "Cambodia's capital, where royal palaces sit beside a tragic modern history.",
+      "description": "Phnom Penh is a riverside capital with the Royal Palace, the Silver Pagoda and the National Museum. The Tuol Sleng Genocide Museum and the Killing Fields at Choeung Ek are essential, solemn stops for understanding Cambodia's recent past.",
+      "best_season": "November-February",
+      "average_temp_c": 29,
+      "hero_image_alt": "Royal Palace buildings and gardens in Phnom Penh, Cambodia",
+      "image_query": "Phnom Penh Royal Palace"
+    },
+    {
+      "slug": "battambang",
+      "name": "Battambang",
+      "name_bn": "বাত্তামবং",
+      "short_description": "A quiet colonial-era town surrounded by rice fields and rural villages.",
+      "description": "Battambang is known for its surviving French-era shophouses, a lively arts scene and countryside of rice paddies, bamboo bridges and hill temples. It is an easy-going counterpoint to the busier tourist centres.",
+      "best_season": "November-February",
+      "average_temp_c": 28,
+      "hero_image_alt": "Colonial-era shophouses and a bridge over the river in Battambang",
+      "image_query": "Battambang Cambodia countryside"
+    },
+    {
+      "slug": "tonle-sap",
+      "name": "Tonle Sap Lake",
+      "name_bn": "টনলে সাপ হ্রদ",
+      "short_description": "Southeast Asia's largest freshwater lake, with floating villages and rich birdlife.",
+      "description": "Tonle Sap expands and contracts with the monsoon, supporting fishing communities who live on or beside the water. Floating villages and stilted houses near Siem Reap and Battambang are the main visitor sights.",
+      "best_season": "November-February, when water levels are high",
+      "average_temp_c": 28,
+      "hero_image_alt": "Floating houses and boats on Tonle Sap Lake in Cambodia",
+      "image_query": "Tonle Sap floating village Cambodia"
+    },
+    {
+      "slug": "sihanoukville",
+      "name": "Sihanoukville",
+      "name_bn": "সিহানুকভিল",
+      "short_description": "Cambodia's main southern port, the gateway to the Gulf of Thailand islands.",
+      "description": "Sihanoukville is a port city and the departure point for ferries to Koh Rong and Koh Rong Sanloem. The beaches and nightlife have grown quickly, and most island travellers pass through on the way to the coast.",
+      "best_season": "November-April",
+      "average_temp_c": 29,
+      "hero_image_alt": "Ferry and turquoise sea near Sihanoukville in southern Cambodia",
+      "image_query": "Sihanoukville Cambodia beach"
+    },
+    {
+      "slug": "koh-rong",
+      "name": "Koh Rong",
+      "name_bn": "কোহ রং",
+      "short_description": "A large island off Cambodia's coast with long beaches, reefs and bioluminescent plankton.",
+      "description": "Koh Rong has wide white-sand beaches and clear water, with roads still mostly footpaths and tracks. It has become a beach and snorkelling destination, though development is uneven and quiet bays remain.",
+      "best_season": "November-April",
+      "average_temp_c": 29,
+      "hero_image_alt": "Palm-lined beach and clear water on an island in Koh Kong province, Cambodia",
+      "image_query": "Koh Rong Cambodia beach"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "cambodia-angkor-wat-siem-reap",
+      "code": "KH-01",
+      "name": "Angkor Wat & Siem Reap Temple Discovery",
+      "name_bn": "অ্যাংকর ওয়াট ও সিয়েম রিপ মন্দির ভ্রমণ",
+      "category": "Cultural Heritage",
+      "summary": "Four days exploring the Angkor temple park, with sunrise at Angkor Wat and a floating village visit.",
+      "description": "A focused Angkor holiday. Watch sunrise over Angkor Wat, walk among the face towers of the Bayon and the tree roots of Ta Prohm, visit a more remote temple and take a boat to a Tonle Sap floating village. Evenings are free for Siem Reap's markets.",
+      "highlights": [
+        "Sunrise at Angkor Wat",
+        "Guided tour of Angkor Thom and the Bayon",
+        "Ta Prohm, the 'Tomb Raider' temple",
+        "Banteay Srei or a remote temple by car",
+        "Tonle Sap floating-village boat trip"
+      ],
+      "inclusions": [
+        "3 nights in a Siem Reap hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Siem Reap airport arrival and departure transfers",
+        "Private air-conditioned vehicle with driver for temple days",
+        "Local English-speaking temple guide",
+        "Angkor pass and Tonle Sap boat ticket"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Cambodia entry permits and visa fees",
+        "Meals other than breakfast",
+        "Optional balloon ride or dinner show",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to March, the cooler and drier season",
+      "traveller_types": [
+        "Culture lovers",
+        "Photographers",
+        "Couples",
+        "Families with older children"
+      ],
+      "accommodation": "Three nights in a mid-range Siem Reap hotel within easy reach of the old market, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Angkor temple visits require covered shoulders and knees; light, breathable clothing is best.",
+        "Sunrise visits start around 05:00 and the best spots fill quickly.",
+        "Some temple sites have steep stone stairs; a slower route is available on request."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "siem-reap",
+        "tonle-sap"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Siem Reap",
+          "description": "Airport transfer and hotel check in. Evening walk through the old market area and dinner at leisure.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Siem Reap"
+        },
+        {
+          "title": "Angkor Wat and Angkor Thom",
+          "description": "Pre-dawn transfer for sunrise at Angkor Wat, followed by a guided visit to the Bayon and the Terraces of the Elephants. Afternoon free or rest.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Siem Reap"
+        },
+        {
+          "title": "Ta Prohm and outer temples",
+          "description": "Morning at Ta Prohm and Banteay Kdei, then an afternoon drive to Banteay Srei or a quieter outer temple with the guide.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Siem Reap"
+        },
+        {
+          "title": "Tonle Sap and departure",
+          "description": "Morning boat trip to a floating village on Tonle Sap Lake when water levels allow. Afternoon transfer to Siem Reap airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Angkor Wat & Siem Reap Temple Discovery - 4-Day Tour",
+      "meta_description": "Four days in Siem Reap: Angkor Wat sunrise, Bayon, Ta Prohm, outer temples and a Tonle Sap floating village. Draft itinerary for owner review.",
+      "hero_image_alt": "Towers of Angkor Wat seen across the moat in Cambodia",
+      "image_query": "Angkor Wat temple Cambodia",
+      "sources": [
+        {
+          "title": "UNESCO: Angkor",
+          "url": "https://whc.unesco.org/en/list/668/"
+        },
+        {
+          "title": "Tourism Cambodia",
+          "url": "https://www.tourismcambodia.org/"
+        },
+        {
+          "title": "Wikipedia: Angkor Wat",
+          "url": "https://en.wikipedia.org/wiki/Angkor_Wat"
+        }
+      ]
+    },
+    {
+      "slug": "cambodia-phnom-penh-history",
+      "code": "KH-02",
+      "name": "Phnom Penh History & Riverfront Stay",
+      "name_bn": "নমপেন ইতিহাস ও নদীতীর ভ্রমণ",
+      "category": "City Break",
+      "summary": "Four days in the capital for the Royal Palace, the Killing Fields and a gentle riverside introduction to Cambodia.",
+      "description": "A short, thoughtful city stay in Phnom Penh. See the Royal Palace and Silver Pagoda, visit the Tuol Sleng and Choeung Ek memorial sites with a guide, take a sunset river cruise and spend an afternoon at the Russian Market and alongside local food stalls.",
+      "highlights": [
+        "Royal Palace and Silver Pagoda",
+        "Guided visit to Tuol Sleng and Choeung Ek",
+        "Sunset boat on the Mekong and Tonle Sap rivers",
+        "National Museum and riverside promenade",
+        "Russian Market food and craft stalls"
+      ],
+      "inclusions": [
+        "3 nights in a central Phnom Penh hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Phnom Penh airport arrival and departure transfers",
+        "English-speaking guide for history sites",
+        "Entrance fees for the Royal Palace, Tuol Sleng and Choeung Ek",
+        "Sunset river cruise ticket"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Cambodia entry permits and visa fees",
+        "Meals other than breakfast",
+        "Optional audio guides and donations",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to February, the cooler and drier season",
+      "traveller_types": [
+        "History lovers",
+        "Solo travellers",
+        "Couples",
+        "Culture lovers"
+      ],
+      "accommodation": "Three nights in a central Phnom Penh hotel on or near the riverfront, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Tuol Sleng and Choeung Ek are solemn memorial sites; visitors should dress modestly and speak quietly.",
+        "The Royal Palace requires covered shoulders and knees.",
+        "Phnom Penh is hot and humid; walking tours are scheduled for the morning and late afternoon."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "phnom-penh"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Phnom Penh",
+          "description": "Airport transfer and check in. Evening walk along the riverside promenade and dinner at leisure.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Phnom Penh"
+        },
+        {
+          "title": "Royal Palace and National Museum",
+          "description": "Morning guided visit to the Royal Palace and Silver Pagoda. Afternoon at the National Museum or the riverside cafes.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Phnom Penh"
+        },
+        {
+          "title": "Tuol Sleng, Choeung Ek and river cruise",
+          "description": "Morning visit to Tuol Sleng Genocide Museum and the Killing Fields at Choeung Ek with a guide. Late afternoon sunset boat on the rivers.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Phnom Penh"
+        },
+        {
+          "title": "Market morning and departure",
+          "description": "Morning visit to the Russian Market for crafts and food stalls. Afternoon transfer to the airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Phnom Penh History & Riverfront Stay - 4-Day Tour",
+      "meta_description": "Four days in Phnom Penh: Royal Palace, Tuol Sleng and Choeung Ek memorials, sunset river cruise and Russian Market. Draft itinerary for owner review.",
+      "hero_image_alt": "Riverside promenade and Royal Palace area in Phnom Penh",
+      "image_query": "Phnom Penh riverside Cambodia",
+      "sources": [
+        {
+          "title": "Tourism Cambodia: Phnom Penh",
+          "url": "https://www.tourismcambodia.org/provincial_office/6/phnom-penh"
+        },
+        {
+          "title": "Wikipedia: Phnom Penh",
+          "url": "https://en.wikipedia.org/wiki/Phnom_Penh"
+        },
+        {
+          "title": "Wikipedia: Tuol Sleng Genocide Museum",
+          "url": "https://en.wikipedia.org/wiki/Tuol_Sleng_Genocide_Museum"
+        }
+      ]
+    },
+    {
+      "slug": "cambodia-battambang-tonle-sap-countryside",
+      "code": "KH-03",
+      "name": "Battambang & Tonle Sap Countryside Escape",
+      "name_bn": "বাত্তামবং ও টনলে সাপ গ্রামীণ ভ্রমণ",
+      "category": "Rural & Local Life",
+      "summary": "Four slow days of rice fields, village crafts and floating communities around Battambang and Tonle Sap.",
+      "description": "Leave the main tourist trail for western Cambodia. Base in Battambang for countryside cycling or a tuk-tuk tour, visit local workshops and rural villages, then travel to Siem Reap with a visit to a stilted or floating community on Tonle Sap Lake.",
+      "highlights": [
+        "Battambang shophouse and arts scene",
+        "Rural tuk-tuk or cycling tour through rice fields",
+        "Local rice-paper, bamboo or fish-paste workshop",
+        "Tonle Sap stilted or floating village stop",
+        "Siem Reap arrival with free evening"
+      ],
+      "inclusions": [
+        "3 nights in Battambang and Siem Reap guesthouses or small hotels (confirmed at booking)",
+        "Daily breakfast",
+        "Private air-conditioned car with driver between towns",
+        "Local English-speaking guide on countryside days",
+        "Battambang countryside tour with tuk-tuk",
+        "Tonle Sap community visit and boat fee"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Cambodia entry permits and visa fees",
+        "Meals other than breakfast",
+        "Bamboo train ride ticket if still operating",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to February, when the countryside is green and roads are drier",
+      "traveller_types": [
+        "Slow travellers",
+        "Couples",
+        "Photographers",
+        "Culture lovers"
+      ],
+      "accommodation": "Two nights in a Battambang guesthouse or boutique hotel and one night in a Siem Reap hotel, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Rural roads can be dusty in the dry season and muddy in the wet season; the route is by private car or tuk-tuk.",
+        "Tonle Sap water levels change the appearance of floating villages through the year.",
+        "Some village visits are on dirt paths; closed shoes are recommended."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "battambang",
+        "tonle-sap",
+        "siem-reap"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Battambang",
+          "description": "Transfer from Siem Reap or Phnom Penh to Battambang by private car. Afternoon walk through the old town and riverside.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Battambang"
+        },
+        {
+          "title": "Battambang countryside",
+          "description": "Full-day countryside tour by tuk-tuk or bicycle: rice fields, a local market, a craft workshop and a hill temple if time allows.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Battambang"
+        },
+        {
+          "title": "Battambang to Siem Reap via Tonle Sap",
+          "description": "Morning transfer toward Siem Reap with a stop at a Tonle Sap stilted or floating village community and a short boat visit when water levels allow. Arrive in Siem Reap in the late afternoon.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Siem Reap"
+        },
+        {
+          "title": "Siem Reap morning and departure",
+          "description": "Free morning for the old market or a cafe by the river. Afternoon transfer to Siem Reap airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Battambang & Tonle Sap Countryside Escape - 4-Day Tour",
+      "meta_description": "Four days in rural Cambodia: Battambang countryside, local crafts and a Tonle Sap floating village before Siem Reap. Draft itinerary for owner review.",
+      "hero_image_alt": "View over the countryside from Phnom Sampeau near Battambang, Cambodia",
+      "image_query": "Battambang rice fields Cambodia",
+      "sources": [
+        {
+          "title": "Tourism Cambodia: Battambang",
+          "url": "https://www.tourismcambodia.org/provincial_office/5/battambang"
+        },
+        {
+          "title": "Wikipedia: Battambang",
+          "url": "https://en.wikipedia.org/wiki/Battambang"
+        },
+        {
+          "title": "Wikipedia: Tonlé Sap",
+          "url": "https://en.wikipedia.org/wiki/Tonl%C3%A9_Sap"
+        }
+      ]
+    },
+    {
+      "slug": "cambodia-koh-rong-beach-escape",
+      "code": "KH-04",
+      "name": "Koh Rong Island Beach Escape",
+      "name_bn": "কোহ রং দ্বীপ সৈকত ভ্রমণ",
+      "category": "Beach & Islands",
+      "summary": "Four days of tropical beaches, snorkelling and island sunsets off the Cambodian coast.",
+      "description": "Travel from Phnom Penh or Siem Reap to the coast and take a ferry to Koh Rong. Spend three nights on the island with time for the long main beach, a snorkel boat trip and a quiet sunset, plus a night in Sihanoukville around the transfer.",
+      "highlights": [
+        "Ferry crossing to Koh Rong island",
+        "Long white-sand beach time",
+        "Snorkelling boat trip and reef swim",
+        "Sunset from a quiet bay",
+        "Sihanoukville overnight before or after the ferry"
+      ],
+      "inclusions": [
+        "3 nights on Koh Rong and one night in Sihanoukville (confirmed at booking)",
+        "Daily breakfast",
+        "Sihanoukville airport or bus station transfers",
+        "Return ferry tickets to Koh Rong",
+        "Shared snorkelling boat trip",
+        "Safety equipment on boat trips"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Cambodia entry permits and visa fees",
+        "Meals other than breakfast",
+        "Diving and optional water sports",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to April, the drier season with calmer seas",
+      "traveller_types": [
+        "Couples",
+        "Friends",
+        "Backpackers",
+        "Honeymooners"
+      ],
+      "accommodation": "Three nights in a Koh Rong beach bungalow or hotel and one night in a Sihanoukville hotel, twin or double room with breakfast; island properties are simple and confirmed at booking.",
+      "important_information": [
+        "Koh Rong has limited paved roads; some hotels are reached by foot or boat taxi.",
+        "Ferry services can be cancelled in rough weather; the schedule is confirmed locally.",
+        "Power and internet can be intermittent on the island; bring a power bank."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "sihanoukville",
+        "koh-rong"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Sihanoukville",
+          "description": "Transfer to the Sihanoukville hotel and check in. Evening free by the beach or at the night market.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Sihanoukville"
+        },
+        {
+          "title": "Ferry to Koh Rong",
+          "description": "Morning ferry to Koh Rong island and check in. Afternoon free on the main beach for swimming and sunset.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Koh Rong"
+        },
+        {
+          "title": "Snorkelling boat trip",
+          "description": "Shared boat trip to nearby reefs for snorkelling and swimming, with beach time and a simple lunch on the boat or shore.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Koh Rong"
+        },
+        {
+          "title": "Beach morning and departure",
+          "description": "Free morning on the island, then ferry back to Sihanoukville and transfer to the airport or onward bus.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Koh Rong Island Beach Escape - 4-Day Cambodia Tour",
+      "meta_description": "Four days in Cambodia: Sihanoukville and Koh Rong island with ferry transfers, long beaches and a snorkelling boat trip. Draft itinerary for owner review.",
+      "hero_image_alt": "Clear blue water and a white sand beach on Koh Rong, Cambodia",
+      "image_query": "Koh Rong island beach Cambodia",
+      "sources": [
+        {
+          "title": "Tourism Cambodia: Koh Rong",
+          "url": "https://www.tourismcambodia.org/provincial_office/13/koh-kong"
+        },
+        {
+          "title": "Wikipedia: Koh Rong",
+          "url": "https://en.wikipedia.org/wiki/Koh_Rong"
+        },
+        {
+          "title": "Wikipedia: Sihanoukville",
+          "url": "https://en.wikipedia.org/wiki/Sihanoukville"
+        }
+      ]
+    }
+  ]
+}

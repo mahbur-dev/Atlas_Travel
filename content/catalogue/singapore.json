@@ -1,0 +1,438 @@
+{
+  "country": {
+    "iso2": "SG",
+    "iso3": "SGP",
+    "name": "Singapore",
+    "name_bn": "সিঙ্গাপুর",
+    "slug": "singapore",
+    "dial_code": "+65",
+    "currency_code": "SGD",
+    "sort_order": 103
+  },
+  "destinations": [
+    {
+      "slug": "singapore",
+      "name": "Singapore",
+      "name_bn": "সিঙ্গাপুর",
+      "short_description": "A compact island city of gardens, heritage districts and world-class food.",
+      "description": "Singapore packs colonial architecture, Chinese, Malay and Indian quarters, the Gardens by the Bay and a superb public transport network into a small island. It is easy to explore independently and suited to short city breaks.",
+      "best_season": "February-April and June-August",
+      "average_temp_c": 28,
+      "hero_image_alt": "Merlion statue and Marina Bay skyline in Singapore",
+      "image_query": "Singapore Marina Bay Sands skyline",
+      "meta_title": "Singapore travel packages"
+    },
+    {
+      "slug": "sentosa",
+      "name": "Sentosa",
+      "name_bn": "সেন্তোসা",
+      "short_description": "Singapore's island resort, with beaches, theme parks and family attractions.",
+      "description": "Sentosa lies just south of the main island and is linked by road, cable car and monorail. Families come for the beaches, Universal Studios Singapore, the S.E.A. Aquarium and the skyline views from Mount Faber.",
+      "best_season": "Year-round, with drier spells February-April",
+      "average_temp_c": 28,
+      "hero_image_alt": "Beach and cable car over Sentosa island in Singapore",
+      "image_query": "Sentosa beach Singapore"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "singapore-city-gardens-highlights",
+      "code": "SG-01",
+      "name": "Singapore City & Gardens Highlights",
+      "name_bn": "সিঙ্গাপুর শহর ও গার্ডেনস ভ্রমণ",
+      "category": "City Break",
+      "summary": "Four days covering Marina Bay, the Gardens, heritage districts and the island's best views.",
+      "description": "A first-time city break that fits Singapore's highlights into four days. See Marina Bay and the Supertrees, walk the civic and heritage districts, visit the Botanic Gardens and finish with a view from Mount Faber and the Southern Ridges.",
+      "highlights": [
+        "Gardens by the Bay and Supertree Grove",
+        "Marina Bay waterfront and Merlion Park",
+        "UNESCO Botanic Gardens",
+        "Chinatown, Little India and Kampong Gelam",
+        "Mount Faber and Southern Ridges walk"
+      ],
+      "inclusions": [
+        "3 nights in a central Singapore hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Changi airport arrival and departure transfers",
+        "Gardens by the Bay conservatory tickets",
+        "Mount Faber cable car one-way",
+        "MRT tourist card with stored value"
+      ],
+      "exclusions": [
+        "International flights",
+        "Singapore entry permits and visa fees",
+        "Meals other than breakfast",
+        "Optional attractions and teamLab entry",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "February to April and June to August for drier, less humid spells",
+      "traveller_types": [
+        "First-time visitors",
+        "Couples",
+        "Solo travellers",
+        "Families with older children"
+      ],
+      "accommodation": "Three nights in a central 3-4 star Singapore hotel near an MRT station, standard room with breakfast; property confirmed at booking.",
+      "important_information": [
+        "Singapore is strict on littering, chewing gum and public transport food and drink rules.",
+        "Gardens by the Bay conservatories are air-conditioned; carry water for outdoor walks.",
+        "MRT and buses are the fastest way around; taxis are metered and higher at peak hours."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "singapore"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Singapore",
+          "description": "Airport transfer and hotel check in. Evening walk around Marina Bay and Merlion Park for the light show if running.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Singapore"
+        },
+        {
+          "title": "Gardens and civic district",
+          "description": "Morning at the UNESCO Botanic Gardens; afternoon in the civic district and National Gallery area, then Gardens by the Bay and the Supertree Grove in the evening.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Singapore"
+        },
+        {
+          "title": "Heritage neighbourhoods",
+          "description": "Guided walk through Chinatown, Kampong Gelam and Little India with free time for hawker lunch and shopping.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Singapore"
+        },
+        {
+          "title": "Southern Ridges and departure",
+          "description": "Morning cable car to Mount Faber and a short walk along the Southern Ridges if weather allows. Afternoon transfer to Changi airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Singapore City & Gardens Highlights - 4-Day Tour",
+      "meta_description": "Four-day Singapore city break: Marina Bay, Gardens by the Bay, Botanic Gardens, Chinatown and the Southern Ridges. Draft itinerary for owner review.",
+      "hero_image_alt": "Supertree Grove at Gardens by the Bay in Singapore",
+      "image_query": "Gardens by the Bay Supertree Singapore",
+      "sources": [
+        {
+          "title": "Singapore Tourism Board: Visit Singapore",
+          "url": "https://www.visitsingapore.com/"
+        },
+        {
+          "title": "UNESCO: Singapore Botanic Gardens",
+          "url": "https://whc.unesco.org/en/list/1483/"
+        },
+        {
+          "title": "Wikipedia: Gardens by the Bay",
+          "url": "https://en.wikipedia.org/wiki/Gardens_by_the_Bay"
+        }
+      ]
+    },
+    {
+      "slug": "singapore-sentosa-family-fun",
+      "code": "SG-02",
+      "name": "Sentosa Family Fun Holiday",
+      "name_bn": "সেন্তোসা পারিবারিক বিনোদন",
+      "category": "Family",
+      "summary": "Four days on Sentosa with theme parks, beaches and a city day for families.",
+      "description": "Base on Sentosa for easy beach and attraction days. Ride the cable car from Mount Faber, spend a full day at Universal Studios Singapore, visit the S.E.A. Aquarium and keep one day for the city's gardens and a hawker lunch.",
+      "highlights": [
+        "Universal Studios Singapore full-day ticket",
+        "S.E.A. Aquarium at Resorts World Sentosa",
+        "Sentosa beaches and Palawan water play area",
+        "Mount Faber cable car ride",
+        "Half-day in the city with a hawker lunch"
+      ],
+      "inclusions": [
+        "3 nights at a Sentosa family hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Changi airport arrival and departure transfers",
+        "One-day Universal Studios Singapore tickets",
+        "S.E.A. Aquarium tickets",
+        "Mount Faber to Sentosa cable car tickets"
+      ],
+      "exclusions": [
+        "International flights",
+        "Singapore entry permits and visa fees",
+        "Meals other than breakfast and the listed hawker lunch",
+        "Optional attractions such as Skyline Luge or Adventure Cove",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "Year-round; February to April is often drier",
+      "traveller_types": [
+        "Families with children",
+        "Multigenerational families",
+        "Teenagers"
+      ],
+      "accommodation": "Three nights in a family-friendly hotel on Sentosa, family room or two adjoining rooms with breakfast; room configuration confirmed at booking.",
+      "important_information": [
+        "Universal Studios requires separate child tickets for children aged 4 and above; age rules are confirmed at booking.",
+        "Beach swimming is only allowed in designated areas with lifeguards.",
+        "This is a planning draft; theme-park opening days and ride closures can change."
+      ],
+      "party_adults": 2,
+      "party_children": 2,
+      "party_rooms": 2,
+      "seat_capacity": 12,
+      "destinations": [
+        "sentosa",
+        "singapore"
+      ],
+      "days": [
+        {
+          "title": "Arrival and cable car to Sentosa",
+          "description": "Airport transfer to Mount Faber, then cable car across to Sentosa and check in. Afternoon at the beach.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Sentosa"
+        },
+        {
+          "title": "Universal Studios Singapore",
+          "description": "Full day at Universal Studios Singapore with tickets included. Meals at the park are at your own cost.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Sentosa"
+        },
+        {
+          "title": "Aquarium and beach time",
+          "description": "Morning at the S.E.A. Aquarium. Afternoon free on Sentosa's beaches or at Palawan beach play areas.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Sentosa"
+        },
+        {
+          "title": "City highlights and departure",
+          "description": "Morning transfer to the city for a short Gardens by the Bay visit and hawker lunch. Afternoon transfer to Changi airport.",
+          "meals": [
+            "breakfast",
+            "lunch"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Sentosa Family Fun Holiday - 4-Day Singapore Family Tour",
+      "meta_description": "Family holiday on Sentosa, Singapore: Universal Studios, S.E.A. Aquarium, cable car and beach time. Draft itinerary; child tickets and rooms confirmed at booking.",
+      "hero_image_alt": "Large aquarium viewing window at S.E.A. Aquarium on Sentosa, Singapore",
+      "image_query": "Sentosa Singapore family beach cable car",
+      "sources": [
+        {
+          "title": "Singapore Tourism Board: Sentosa",
+          "url": "https://www.visitsingapore.com/see-do-singapore/recreation-leisure/sentosa/"
+        },
+        {
+          "title": "Wikipedia: Sentosa",
+          "url": "https://en.wikipedia.org/wiki/Sentosa"
+        },
+        {
+          "title": "Wikipedia: Universal Studios Singapore",
+          "url": "https://en.wikipedia.org/wiki/Universal_Studios_Singapore"
+        }
+      ]
+    },
+    {
+      "slug": "singapore-hawker-food-trail",
+      "code": "SG-03",
+      "name": "Singapore Hawker Food Trail",
+      "name_bn": "সিঙ্গাপুর হকার খাবারের পথ",
+      "category": "Food & Local Life",
+      "summary": "Three tasty days through Singapore's hawker centres, markets and multicultural kitchens.",
+      "description": "A short food-focused break built around Singapore's hawker culture. Visit a different hawker centre each day, taste dishes from the Chinese, Malay and Indian communities, walk a wet market with a local guide and join a hands-on cooking session.",
+      "highlights": [
+        "Guided tasting at three hawker centres",
+        "Chinatown, Little India and Geylang food walks",
+        "Wet-market tour with a local host",
+        "Hands-on Singaporean cooking class",
+        "Kampong Gelam cafe and spice stop"
+      ],
+      "inclusions": [
+        "2 nights in a central boutique hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Airport arrival and departure transfers",
+        "Guided hawker food walks with tastings",
+        "Cooking class with ingredients",
+        "Local market visit with a host"
+      ],
+      "exclusions": [
+        "International flights",
+        "Singapore entry permits and visa fees",
+        "Meals other than listed breakfasts and tastings",
+        "Alcoholic drinks",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "Year-round; February to April is often the driest",
+      "traveller_types": [
+        "Food lovers",
+        "Solo travellers",
+        "Couples",
+        "Friends"
+      ],
+      "accommodation": "Two nights in a central boutique hotel within reach of the MRT, double or twin room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Hawker stalls may use peanut oil, shellfish, pork or chilli; tell us about allergies before booking.",
+        "Some hawker centres close one day a week; the route is adjusted on the day.",
+        "Singapore is hot and humid; the food trail covers short distances on foot and by MRT."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "singapore"
+      ],
+      "days": [
+        {
+          "title": "Arrival and Chinatown food walk",
+          "description": "Airport transfer and hotel check in. Evening guided walk through Chinatown's hawker centre and shophouse streets with tastings.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Singapore"
+        },
+        {
+          "title": "Little India, Kampong Gelam and cooking class",
+          "description": "Morning walk through Little India and a spice shop, then Kampong Gelam. Afternoon hands-on cooking class with a local host.",
+          "meals": [
+            "breakfast",
+            "lunch"
+          ],
+          "overnight_at": "Singapore"
+        },
+        {
+          "title": "Market breakfast and departure",
+          "description": "Morning wet-market visit and hawker breakfast, then a final tasting in Geylang or Old Airport Road before the airport transfer.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Singapore Hawker Food Trail - 3-Day Culinary Tour",
+      "meta_description": "Three-day Singapore food tour: hawker centres, Chinatown and Little India tastings, a wet market and a cooking class. Draft itinerary for owner review.",
+      "hero_image_alt": "Colourful shophouses and hawker food street in Singapore",
+      "image_query": "Singapore hawker centre food",
+      "sources": [
+        {
+          "title": "Singapore Tourism Board: Hawker culture",
+          "url": "https://www.visitsingapore.com/see-do-singapore/culture-heritage/hawker-culture/"
+        },
+        {
+          "title": "UNESCO: Hawker culture in Singapore",
+          "url": "https://ich.unesco.org/en/RL/hawker-culture-in-singapore-community-dining-and-culinary-practices-in-a-multicultural-urban-context-01568"
+        },
+        {
+          "title": "Wikipedia: Singapore hawker centre",
+          "url": "https://en.wikipedia.org/wiki/Hawker_centre"
+        }
+      ]
+    },
+    {
+      "slug": "singapore-marina-bay-luxury-escape",
+      "code": "SG-04",
+      "name": "Marina Bay Luxury Escape",
+      "name_bn": "মেরিনা বে বিলাসী ভ্রমণ",
+      "category": "Luxury",
+      "summary": "Three polished days of rooftop views, fine dining and private city touring around Marina Bay.",
+      "description": "A short luxury break for couples or solo travellers. Stay in a Marina Bay five-star hotel, tour the city by private car, enjoy a bay-view dinner and a rooftop cocktail, and spend a morning at the National Gallery or a spa.",
+      "highlights": [
+        "Five-star hotel on Marina Bay",
+        "Private driver-guided city tour",
+        "Dinner with a bay skyline view",
+        "Rooftop cocktail and evening light show",
+        "Spa or National Gallery morning"
+      ],
+      "inclusions": [
+        "2 nights in a five-star Marina Bay hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Private Changi airport transfers",
+        "Half-day private city tour with driver-guide",
+        "One dinner at a hotel or bay-view restaurant (reservation confirmed at booking)",
+        "One rooftop cocktail per guest"
+      ],
+      "exclusions": [
+        "International flights",
+        "Singapore entry permits and visa fees",
+        "Other meals and alcoholic drinks",
+        "Spa treatments and optional tickets",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "Year-round; February to April is often drier",
+      "traveller_types": [
+        "Couples",
+        "Honeymooners",
+        "Solo travellers",
+        "Business travellers"
+      ],
+      "accommodation": "Two nights in a five-star Marina Bay hotel in a deluxe room with breakfast; exact hotel and room category are confirmed at booking.",
+      "important_information": [
+        "Restaurant and rooftop reservations depend on availability and are confirmed at booking.",
+        "Smart-casual dress is common at rooftop bars and fine-dining venues.",
+        "Draft itinerary: hotel, restaurant and any upgrades are quoted after confirmation."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 8,
+      "destinations": [
+        "singapore"
+      ],
+      "days": [
+        {
+          "title": "Arrival and bay evening",
+          "description": "Private airport transfer to the Marina Bay hotel. Evening rooftop cocktail and free time to watch the bay light show.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Singapore"
+        },
+        {
+          "title": "Private city tour and bay dinner",
+          "description": "Morning private city tour covering the civic district, Chinatown and Gardens by the Bay. Evening dinner with a bay-view reservation.",
+          "meals": [
+            "breakfast",
+            "dinner"
+          ],
+          "overnight_at": "Singapore"
+        },
+        {
+          "title": "Spa morning and departure",
+          "description": "Relaxed morning for the hotel spa or National Gallery, then private transfer to Changi airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Marina Bay Luxury Escape - 3-Day Singapore Tour",
+      "meta_description": "Luxury three-day Singapore break: five-star Marina Bay hotel, private city tour, bay-view dinner and rooftop cocktails. Draft itinerary for owner review.",
+      "hero_image_alt": "Infinity pool overlooking the Singapore skyline at Marina Bay",
+      "image_query": "Singapore Marina Bay Sands infinity pool",
+      "sources": [
+        {
+          "title": "Singapore Tourism Board: Marina Bay",
+          "url": "https://www.visitsingapore.com/see-do-singapore/places-to-see/marina-bay/"
+        },
+        {
+          "title": "Wikipedia: Marina Bay, Singapore",
+          "url": "https://en.wikipedia.org/wiki/Marina_Bay,_Singapore"
+        },
+        {
+          "title": "Wikipedia: National Gallery Singapore",
+          "url": "https://en.wikipedia.org/wiki/National_Gallery_Singapore"
+        }
+      ]
+    }
+  ]
+}

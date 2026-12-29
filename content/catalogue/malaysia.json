@@ -1,0 +1,507 @@
+{
+  "country": {
+    "iso2": "MY",
+    "iso3": "MYS",
+    "name": "Malaysia",
+    "name_bn": "মালয়েশিয়া",
+    "slug": "malaysia",
+    "dial_code": "+60",
+    "currency_code": "MYR",
+    "sort_order": 102
+  },
+  "destinations": [
+    {
+      "slug": "kuala-lumpur",
+      "name": "Kuala Lumpur",
+      "name_bn": "কুয়ালালামপুর",
+      "short_description": "Malaysia's capital, where colonial architecture meets the Petronas Twin Towers.",
+      "description": "Kuala Lumpur mixes Malay, Chinese and Indian heritage in a modern skyline. The Petronas Twin Towers, Merdeka Square, Batu Caves and the busy markets make it an easy first stop in Malaysia.",
+      "best_season": "May-September and December-February",
+      "average_temp_c": 28,
+      "hero_image_alt": "Petronas Twin Towers illuminated at night in Kuala Lumpur",
+      "image_query": "Kuala Lumpur Petronas Twin Towers"
+    },
+    {
+      "slug": "melaka",
+      "name": "Melaka",
+      "name_bn": "মালাক্কা",
+      "short_description": "A UNESCO-listed port city of Peranakan shophouses, forts and river-side night markets.",
+      "description": "Melaka was a major trading port under Malay, Portuguese, Dutch and British rule. Its core is a UNESCO World Heritage site, best explored on foot around Jonker Street and the Stadthuys.",
+      "best_season": "December-February and May-September",
+      "average_temp_c": 28,
+      "hero_image_alt": "Red Dutch-era Stadthuys building in Melaka",
+      "image_query": "Melaka Stadthuys Jonker Street"
+    },
+    {
+      "slug": "george-town",
+      "name": "George Town, Penang",
+      "name_bn": "জর্জ টাউন, পেনাং",
+      "short_description": "Penang's UNESCO-listed old town, famous for street art, clan houses and hawker food.",
+      "description": "George Town combines Straits Chinese shophouses, British colonial buildings and one of Asia's strongest street-food scenes. The old town is compact, and Penang Hill and the coast are a short drive away.",
+      "best_season": "December-February and June-September",
+      "average_temp_c": 29,
+      "hero_image_alt": "Street art and shophouses in the old town of George Town, Penang",
+      "image_query": "George Town Penang street art",
+      "meta_title": "George Town Penang travel guide"
+    },
+    {
+      "slug": "sandakan",
+      "name": "Sandakan",
+      "name_bn": "সান্দাকান",
+      "short_description": "Sabah's historic harbour town and gateway to Borneo rainforest and wildlife.",
+      "description": "Sandakan is the main access point for Sepilok, the Kinabatangan River and turtle-island trips. Its waterfront, markets and war memorial give it one or two days of interest of its own.",
+      "best_season": "March-October",
+      "average_temp_c": 30,
+      "hero_image_alt": "Waterfront and boats at Sandakan harbour in Sabah, Borneo",
+      "image_query": "Sandakan Sabah harbour"
+    },
+    {
+      "slug": "kinabatangan",
+      "name": "Kinabatangan River",
+      "name_bn": "কিনাবাতাঙ্গান নদী",
+      "short_description": "Sabah's wildlife corridor for proboscis monkeys, hornbills, elephants and river safaris.",
+      "description": "The lower Kinabatangan River runs through forest and palm plantations in eastern Sabah. Small lodges run dawn and dusk boat safaris in search of proboscis monkeys, orangutans, hornbills and pygmy elephants.",
+      "best_season": "March-October, the drier season",
+      "average_temp_c": 30,
+      "hero_image_alt": "Proboscis monkey beside the Kinabatangan River in Sabah",
+      "image_query": "Kinabatangan River proboscis monkey"
+    },
+    {
+      "slug": "langkawi",
+      "name": "Langkawi",
+      "name_bn": "লাংকাওয়ি",
+      "short_description": "An island archipelago of beaches, mangrove forests and a famous cable car.",
+      "description": "Langkawi sits in the Andaman Sea off north-west Malaysia. It offers quiet beaches, island-hopping boats, a UNESCO-listed geopark and the Langkawi Sky Bridge in the Machinchang range.",
+      "best_season": "December-April",
+      "average_temp_c": 29,
+      "hero_image_alt": "Cable car and sea view from the Machinchang mountain in Langkawi",
+      "image_query": "Langkawi Sky Bridge cable car"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "malaysia-kuala-lumpur-melaka-heritage",
+      "code": "MY-01",
+      "name": "Kuala Lumpur & Melaka Heritage Trail",
+      "name_bn": "কুয়ালালামপুর ও মালাক্কা ঐতিহ্য ভ্রমণ",
+      "category": "Cultural Heritage",
+      "summary": "Four days from Kuala Lumpur's twin towers to the UNESCO shophouses and river streets of Melaka.",
+      "description": "A short introduction to peninsula Malaysia's history and food. Spend two days in Kuala Lumpur for the Twin Towers, Merdeka Square and Batu Caves, then drive south to Melaka for a full day in the old trading town and its Jonker Street market.",
+      "highlights": [
+        "Petronas Twin Towers and KLCC park",
+        "Merdeka Square and colonial core of Kuala Lumpur",
+        "Batu Caves limestone temple",
+        "Guided walk through UNESCO-listed Melaka",
+        "Jonker Street evening market"
+      ],
+      "inclusions": [
+        "3 nights in centrally located 3-4 star hotels in Kuala Lumpur and Melaka",
+        "Daily breakfast",
+        "Airport arrival and departure transfers",
+        "Private air-conditioned vehicle from Kuala Lumpur to Melaka",
+        "English-speaking guide for listed city walks",
+        "Entrance fees for listed sites"
+      ],
+      "exclusions": [
+        "International flights",
+        "Malaysian entry permits and visa fees",
+        "Meals other than breakfast",
+        "Optional tower or cable-car tickets",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "December to February and May to September for drier weather",
+      "traveller_types": [
+        "Culture lovers",
+        "Families with older children",
+        "Couples",
+        "First-time visitors"
+      ],
+      "accommodation": "Three nights split between a Kuala Lumpur city hotel and a Melaka heritage-area hotel, standard rooms with breakfast; properties are confirmed at booking.",
+      "important_information": [
+        "Batu Caves requires covered shoulders and knees; steps may be closed during certain festivals.",
+        "Melaka is a walking city; comfortable shoes and an umbrella are useful.",
+        "The drive from Kuala Lumpur to Melaka takes about two hours outside peak traffic."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "kuala-lumpur",
+        "melaka"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Kuala Lumpur",
+          "description": "Airport transfer and check in. Evening at KLCC park for the Petronas Twin Towers fountain show, weather permitting.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Kuala Lumpur"
+        },
+        {
+          "title": "Kuala Lumpur highlights",
+          "description": "Morning guided visit to Merdeka Square, the Sultan Abdul Samad Building and the National Mosque area. Afternoon at Batu Caves and evening at a local food market.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Kuala Lumpur"
+        },
+        {
+          "title": "Kuala Lumpur to Melaka",
+          "description": "Drive south to Melaka. Afternoon walking tour of the Dutch Square, Stadthuys and A Famosa fort; evening at Jonker Street market.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Melaka"
+        },
+        {
+          "title": "Melaka old town and departure",
+          "description": "Morning visit to Cheng Hoon Teng temple and a Peranakan shophouse museum. Afternoon transfer to Kuala Lumpur airport or the requested drop-off point.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Kuala Lumpur & Melaka Heritage Trail - 4-Day Tour",
+      "meta_description": "Four-day Malaysia heritage trip: Kuala Lumpur Twin Towers, Batu Caves and a guided day in UNESCO Melaka. Draft itinerary with hotels confirmed at booking.",
+      "hero_image_alt": "Sultan Abdul Samad Building and Merdeka Square in Kuala Lumpur",
+      "image_query": "Kuala Lumpur skyline Petronas",
+      "sources": [
+        {
+          "title": "Tourism Malaysia",
+          "url": "https://www.malaysia.travel/"
+        },
+        {
+          "title": "UNESCO: Melaka and George Town",
+          "url": "https://whc.unesco.org/en/list/1223/"
+        },
+        {
+          "title": "Wikipedia: Kuala Lumpur",
+          "url": "https://en.wikipedia.org/wiki/Kuala_Lumpur"
+        }
+      ]
+    },
+    {
+      "slug": "malaysia-penang-food-culture",
+      "code": "MY-02",
+      "name": "Penang Hawker Food & Heritage Week",
+      "name_bn": "পেনাং খাবার ও ঐতিহ্য ভ্রমণ",
+      "category": "Food & Local Life",
+      "summary": "Four days eating your way through George Town's hawker stalls, markets and clan heritage.",
+      "description": "A food-led stay in George Town, Penang. Walk the UNESCO streets with a local guide, taste Penang's Chinese-Malay-Indian dishes at hawker centres, take a hands-on cooking session and ride up Penang Hill for a green escape.",
+      "highlights": [
+        "Guided hawker-food tasting in George Town",
+        "Street art and clan-house walking tour",
+        "Hands-on Penang cooking class",
+        "Penang Hill funicular and Kek Lok Si temple",
+        "Morning market and coffee-shop breakfast"
+      ],
+      "inclusions": [
+        "3 nights in a George Town boutique hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Airport arrival and departure transfers",
+        "Guided food walk with tastings",
+        "Half-day cooking class with market visit",
+        "Penang Hill funicular return tickets"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Malaysian entry permits and visa fees",
+        "Meals other than listed breakfasts and included tastings",
+        "Alcoholic drinks",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "December to February and June to September for drier weather",
+      "traveller_types": [
+        "Food lovers",
+        "Couples",
+        "Solo travellers",
+        "Friends"
+      ],
+      "accommodation": "Three nights in a George Town boutique hotel within walking distance of the hawker streets, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Hawker dishes may contain nuts, shellfish, pork or chilli; inform us of allergies before booking.",
+        "George Town is best explored on foot; bring an umbrella for sudden tropical showers.",
+        "Vegetarian options are limited at some stalls and are arranged with the guide in advance."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "george-town"
+      ],
+      "days": [
+        {
+          "title": "Arrival in George Town",
+          "description": "Airport transfer to the boutique hotel. Evening free; a short walk to the waterfront to see the clan jetties if time allows.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "George Town"
+        },
+        {
+          "title": "Hawker food and street art",
+          "description": "Morning food walk through George Town's hawker centres with a local guide. Afternoon street-art walk and a visit to a Chinese clan house.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "George Town"
+        },
+        {
+          "title": "Penang Hill and Kek Lok Si",
+          "description": "Morning funicular ride up Penang Hill for cooler air and city views. Afternoon visit to the Kek Lok Si temple complex on the way back.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "George Town"
+        },
+        {
+          "title": "Cooking class and departure",
+          "description": "Morning market visit and hands-on cooking class for two or three Penang dishes. Afternoon transfer to the airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Penang Hawker Food & Heritage - 4-Day Culinary Tour",
+      "meta_description": "Four food-filled days in George Town, Penang: guided hawker tasting, street art, Penang Hill and a cooking class. Draft itinerary for owner review.",
+      "hero_image_alt": "Rojak stall serving local street food in Penang, Malaysia",
+      "image_query": "Penang street food hawker",
+      "sources": [
+        {
+          "title": "Tourism Malaysia: Penang",
+          "url": "https://www.malaysia.travel/places-to-visit/penang"
+        },
+        {
+          "title": "UNESCO: Melaka and George Town",
+          "url": "https://whc.unesco.org/en/list/1223/"
+        },
+        {
+          "title": "Wikipedia: George Town, Penang",
+          "url": "https://en.wikipedia.org/wiki/George_Town,_Penang"
+        }
+      ]
+    },
+    {
+      "slug": "malaysia-borneo-wildlife-sandakan-kinabatangan",
+      "code": "MY-03",
+      "name": "Borneo Wildlife: Sandakan & Kinabatangan",
+      "name_bn": "বোর্নিও বন্যপ্রাণী: সান্দাকান ও কিনাবাতাঙ্গান",
+      "category": "Wildlife & Safari",
+      "summary": "Five days in eastern Sabah for orangutans, river safaris and proboscis monkeys.",
+      "description": "Fly to Sandakan and explore the wildlife of eastern Sabah. Visit the Sepilok Orangutan Rehabilitation Centre, stay beside the Kinabatangan River for dawn and dusk boat safaris, and search for proboscis monkeys, hornbills and pygmy elephants with a local naturalist.",
+      "highlights": [
+        "Sepilok Orangutan Rehabilitation Centre",
+        "Two nights at a Kinabatangan river lodge",
+        "Dawn and dusk river cruises with a naturalist",
+        "Search for proboscis monkeys and hornbills",
+        "Sandakan city and market half-day"
+      ],
+      "inclusions": [
+        "4 nights accommodation in Sandakan and a Kinabatangan river lodge",
+        "Daily breakfast and lodge meals as listed",
+        "Sandakan airport transfers",
+        "Sepilok sanctuary entrance",
+        "All scheduled river cruises with a local guide",
+        "Road transfers to and from the river lodge"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Malaysian entry permits and visa fees",
+        "Night cruise or optional extras",
+        "Alcoholic drinks and personal items",
+        "Travel insurance and tips"
+      ],
+      "best_season": "March to October, the drier months for river access",
+      "traveller_types": [
+        "Wildlife lovers",
+        "Photographers",
+        "Couples",
+        "Older families"
+      ],
+      "accommodation": "One night in a Sandakan hotel and two nights in a basic-to-comfort river lodge beside the Kinabatangan, twin rooms with meals as listed; exact properties are confirmed at booking.",
+      "important_information": [
+        "River lodges are simple and remote; electricity and mobile coverage may be limited.",
+        "Wildlife sightings are never guaranteed; the river cruises maximise chances but depend on nature.",
+        "Use insect repellent and long sleeves for evening cruises; leeches are possible on forest walks."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "sandakan",
+        "kinabatangan"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Sandakan",
+          "description": "Fly into Sandakan and transfer to the hotel. Afternoon orientation at the waterfront and market; evening free.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Sandakan"
+        },
+        {
+          "title": "Sepilok Orangutan Centre",
+          "description": "Morning visit to the Sepilok Orangutan Rehabilitation Centre for the morning feeding session and forest walk. Return to Sandakan in the afternoon.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Sandakan"
+        },
+        {
+          "title": "Transfer to Kinabatangan River",
+          "description": "Drive to the Kinabatangan river lodge with a stop at a local market. Check in and take an afternoon river cruise in search of proboscis monkeys and birds.",
+          "meals": [
+            "breakfast",
+            "dinner"
+          ],
+          "overnight_at": "Kinabatangan"
+        },
+        {
+          "title": "River safaris",
+          "description": "Dawn cruise along the river for wildlife and birdlife, return for breakfast, then a second afternoon cruise followed by an evening in the lodge.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Kinabatangan"
+        },
+        {
+          "title": "Return to Sandakan and departure",
+          "description": "Morning transfer from the lodge to Sandakan airport for the onward flight.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Borneo Wildlife: Sandakan & Kinabatangan - 5-Day Safari",
+      "meta_description": "Five-day Sabah wildlife trip: Sepilok orangutans and Kinabatangan river safaris for proboscis monkeys, hornbills and pygmy elephants. Draft itinerary.",
+      "hero_image_alt": "Orangutan at Sepilok in Sabah, Malaysian Borneo",
+      "image_query": "Sepilok orangutan Sabah",
+      "sources": [
+        {
+          "title": "Sabah Tourism Board",
+          "url": "https://sabahtourism.com/"
+        },
+        {
+          "title": "Wikipedia: Kinabatangan River",
+          "url": "https://en.wikipedia.org/wiki/Kinabatangan_River"
+        },
+        {
+          "title": "Wikipedia: Sepilok Orangutan Rehabilitation Centre",
+          "url": "https://en.wikipedia.org/wiki/Sepilok_Orangutan_Rehabilitation_Centre"
+        }
+      ]
+    },
+    {
+      "slug": "malaysia-langkawi-island-rainforest",
+      "code": "MY-04",
+      "name": "Langkawi Island & Rainforest Escape",
+      "name_bn": "লাংকাওয়ি দ্বীপ ও রেইনফরেস্ট ভ্রমণ",
+      "category": "Beach & Islands",
+      "summary": "Four days of beaches, mangrove channels and mountain views in Langkawi's geopark.",
+      "description": "Explore the Langkawi archipelago at an easy pace. Take a boat through the mangrove forest, see the eagle-feeding area from a safe distance, ride the cable car to the Sky Bridge and keep time for the island's quieter beaches.",
+      "highlights": [
+        "Mangrove and cave boat tour in the Langkawi geopark",
+        "Sky Bridge and cable car in the Machinchang range",
+        "Island-hopping beach stops",
+        "Sunset on the west coast",
+        "Free morning for the beach"
+      ],
+      "inclusions": [
+        "3 nights in a Langkawi beach hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Langkawi airport arrival and departure transfers",
+        "Shared mangrove boat tour",
+        "Cable car and Sky Bridge tickets",
+        "Shared island-hopping boat with safety equipment"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Malaysian entry permits and visa fees",
+        "Meals other than breakfast",
+        "Water sports, taxis and optional excursions",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "December to April, the drier season on Langkawi's west coast",
+      "traveller_types": [
+        "Couples",
+        "Families with older children",
+        "Friends"
+      ],
+      "accommodation": "Three nights in a mid-range Langkawi hotel near a west-coast beach, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Boat tours may be cancelled or reordered for bad weather.",
+        "The Sky Bridge can close in high wind; an alternative viewpoint is offered if it closes.",
+        "Some beaches are quiet and lack lifeguards; swim with care and follow local flags."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "langkawi"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Langkawi",
+          "description": "Airport transfer to the beach hotel. Evening free for a sunset walk on the west coast.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Langkawi"
+        },
+        {
+          "title": "Mangrove geopark boat tour",
+          "description": "Morning shared boat into the mangrove forest and limestone caves with a local guide. Afternoon free for the beach.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Langkawi"
+        },
+        {
+          "title": "Sky Bridge and island hopping",
+          "description": "Morning cable car to the Sky Bridge if weather allows. Afternoon shared island-hopping boat with short beach stops and a swim in a freshwater lake.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Langkawi"
+        },
+        {
+          "title": "Beach morning and departure",
+          "description": "Free morning on the beach or at the hotel pool. Afternoon transfer to Langkawi airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Langkawi Island & Rainforest Escape - 4-Day Tour",
+      "meta_description": "Four-day Langkawi break: geopark mangrove boat tour, Sky Bridge cable car, island hopping and beach time. Draft itinerary with services confirmed at booking.",
+      "hero_image_alt": "Langkawi coastline and rainforest-covered islands seen from above",
+      "image_query": "Langkawi island beach rainforest",
+      "sources": [
+        {
+          "title": "Tourism Malaysia: Langkawi",
+          "url": "https://www.malaysia.travel/places-to-visit/langkawi"
+        },
+        {
+          "title": "UNESCO: Langkawi Geopark",
+          "url": "https://www.unesco.org/en/iggp/geoparks/langkawi"
+        },
+        {
+          "title": "Wikipedia: Langkawi",
+          "url": "https://en.wikipedia.org/wiki/Langkawi"
+        }
+      ]
+    }
+  ]
+}

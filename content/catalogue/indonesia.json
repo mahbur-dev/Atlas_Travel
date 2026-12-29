@@ -1,0 +1,525 @@
+{
+  "country": {
+    "iso2": "ID",
+    "iso3": "IDN",
+    "name": "Indonesia",
+    "name_bn": "ইন্দোনেশিয়া",
+    "slug": "indonesia",
+    "dial_code": "+62",
+    "currency_code": "IDR",
+    "sort_order": 104
+  },
+  "destinations": [
+    {
+      "slug": "ubud",
+      "name": "Ubud, Bali",
+      "name_bn": "উবুদ, বালি",
+      "short_description": "Bali's cultural heart, surrounded by rice terraces, temples and waterfalls.",
+      "description": "Ubud is a market town and arts centre in the hills of central Bali. Rice terraces, water temples, craft villages and riverside walks sit within easy reach, while the town itself has a strong cafe and gallery scene.",
+      "best_season": "April-October",
+      "average_temp_c": 27,
+      "hero_image_alt": "Tegallalang rice terraces near Ubud in Bali",
+      "image_query": "Ubud Bali rice terraces"
+    },
+    {
+      "slug": "yogyakarta",
+      "name": "Yogyakarta",
+      "name_bn": "যোগ્યাকার্তা",
+      "short_description": "Java's royal city and gateway to Borobudur and Prambanan temples.",
+      "description": "Yogyakarta preserves the sultan's palace, traditional arts and Javanese court culture. The great Buddhist temple of Borobudur and the Hindu complex of Prambanan lie an hour or two away, making the city an ideal base for a temple circuit.",
+      "best_season": "May-September",
+      "average_temp_c": 27,
+      "hero_image_alt": "Stupas at sunrise on the Borobudur temple in Central Java",
+      "image_query": "Borobudur temple sunrise Java"
+    },
+    {
+      "slug": "labuan-bajo",
+      "name": "Labuan Bajo",
+      "name_bn": "লাবুয়ান বাজো",
+      "short_description": "Flores island harbour town for Komodo National Park boat trips.",
+      "description": "Labuan Bajo is a growing coastal town at the western tip of Flores. It is the main port for liveaboard and day-boat trips into Komodo National Park and for diving and snorkelling in the surrounding archipelago.",
+      "best_season": "April-October",
+      "average_temp_c": 29,
+      "hero_image_alt": "Boat anchored in clear water near Labuan Bajo, Flores",
+      "image_query": "Labuan Bajo Flores Komodo boat"
+    },
+    {
+      "slug": "komodo",
+      "name": "Komodo National Park",
+      "name_bn": "কমোডো ন্যাশনাল পার্ক",
+      "short_description": "A UNESCO-listed island park with Komodo dragons, Padar views and coral reefs.",
+      "description": "Komodo National Park spans a dry, rugged group of islands between Flores and Sumbawa. Visitors come for the endemic Komodo dragon, the famous viewpoint on Padar island and rich coral reefs with manta rays.",
+      "best_season": "April-October",
+      "average_temp_c": 30,
+      "hero_image_alt": "Aerial view of the dry hills and bays of Komodo Island, Indonesia",
+      "image_query": "Padar Island Komodo National Park"
+    },
+    {
+      "slug": "lombok",
+      "name": "Lombok",
+      "name_bn": "লম্বক",
+      "short_description": "A quieter island east of Bali with surf beaches, waterfalls and Mount Rinjani.",
+      "description": "Lombok offers long bays in the south, coral-fringed Gili islands off its north-west coast and the volcanic slopes of Mount Rinjani. It is often compared to Bali for its calmer pace and open beaches.",
+      "best_season": "May-September",
+      "average_temp_c": 28,
+      "hero_image_alt": "Mount Rinjani rising above the Lombok highlands, Indonesia",
+      "image_query": "Lombok beach coast"
+    },
+    {
+      "slug": "gili-islands",
+      "name": "Gili Islands",
+      "name_bn": "গিলি দ্বীপপুঞ্জ",
+      "short_description": "Three small car-free islands for beaches, turtles and snorkelling.",
+      "description": "The three Gili islands off north-west Lombok have no cars or motorbikes on two of the islands and are ringed by coral reefs. They are popular for snorkelling, diving and short beach escapes from Lombok or Bali.",
+      "best_season": "May-September",
+      "average_temp_c": 28,
+      "hero_image_alt": "Green sea turtle swimming in clear tropical water near the Gili Islands",
+      "image_query": "Gili Islands Lombok beach"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "indonesia-bali-ubud-culture-rice-terraces",
+      "code": "ID-01",
+      "name": "Bali & Ubud Culture and Rice Terraces",
+      "name_bn": "বালি ও উবুদ সংস্কৃতি ও ধানসিঁড়ি",
+      "category": "Cultural Heritage",
+      "summary": "Five days in central Bali for rice terraces, water temples, craft villages and a volcano viewpoint.",
+      "description": "A slow cultural stay in Ubud. Visit the Tegallalang rice terraces and Kintamani volcano viewpoint, bathe or walk beside the water temples at Tirta Empul, meet local artisans in craft villages and keep one day free for Ubud's markets and cafes.",
+      "highlights": [
+        "Tegallalang rice terraces and Kintamani volcano view",
+        "Water temple visit at Tirta Empul",
+        "Balinese craft villages and Ubud market",
+        "Holy Monkey Forest sanctuary walk",
+        "Optional Balinese cooking or dance evening"
+      ],
+      "inclusions": [
+        "4 nights in a Ubud guesthouse or boutique hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Denpasar airport arrival and departure transfers",
+        "Private air-conditioned car with driver for listed days",
+        "Local English-speaking guide on cultural days",
+        "Temple entrance fees and sarong loan where required"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Indonesian entry permits and visa fees",
+        "Lunch and dinner unless listed",
+        "Optional cooking class or dance tickets",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "April to October, the drier Bali season",
+      "traveller_types": [
+        "Culture lovers",
+        "Couples",
+        "Solo travellers",
+        "Slow travellers"
+      ],
+      "accommodation": "Four nights in a Ubud guesthouse or boutique hotel surrounded by rice fields or near the centre, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Temple visits require a sarong and covered shoulders; sarongs are provided where needed.",
+        "Ubud is hilly; some rice-terrace paths are uneven and steep.",
+        "The Monkey Forest holds wild macaques: keep bags, glasses and food secure."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "ubud"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Ubud",
+          "description": "Airport transfer to Ubud, check in and relax. Evening free for a walk along Monkey Forest Road and dinner at leisure.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Ubud"
+        },
+        {
+          "title": "Rice terraces and volcano",
+          "description": "Morning at the Tegallalang rice terraces, then drive up to Kintamani for views of Mount Batur and Lake Batur. Return to Ubud in the late afternoon.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Ubud"
+        },
+        {
+          "title": "Water temples and crafts",
+          "description": "Visit Tirta Empul and Gunung Kawi temples with a local guide, then stop at a silver and wood-carving village and Ubud's art market.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Ubud"
+        },
+        {
+          "title": "Free day in Ubud",
+          "description": "A free day for a Balinese cooking class, yoga, spa or a walk along the Campuhan Ridge. Optional evening dance performance.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Ubud"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and transfer to Denpasar airport for the onward flight.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Bali & Ubud Culture and Rice Terraces - 5-Day Tour",
+      "meta_description": "Five days in Ubud, Bali: Tegallalang rice terraces, Kintamani volcano view, water temples, craft villages and free time. Draft itinerary for owner review.",
+      "hero_image_alt": "Mount Batur rising above the highlands of Bali, Indonesia",
+      "image_query": "Ubud Bali rice terrace",
+      "sources": [
+        {
+          "title": "Indonesia Travel: Bali",
+          "url": "https://www.indonesia.travel/gb/en/destinations/bali-nusa-tenggara/bali"
+        },
+        {
+          "title": "Wikipedia: Ubud",
+          "url": "https://en.wikipedia.org/wiki/Ubud"
+        },
+        {
+          "title": "Wikipedia: Tegallalang",
+          "url": "https://en.wikipedia.org/wiki/Tegallalang"
+        }
+      ]
+    },
+    {
+      "slug": "indonesia-java-yogyakarta-temples",
+      "code": "ID-02",
+      "name": "Java Temples: Yogyakarta, Borobudur & Prambanan",
+      "name_bn": "জাভা মন্দির: যোগ্যাকার্তা, বোরোবুদুর ও প্রম্বানান",
+      "category": "Cultural Heritage",
+      "summary": "Five days in Central Java for two UNESCO masterpieces and the living court culture of Yogyakarta.",
+      "description": "Travel to Yogyakarta and see Java's greatest monuments at a relaxed pace. Watch sunrise over Borobudur, explore the Hindu temples of Prambanan, visit the sultan's palace and water castle, and take a batik or silver craft workshop in the city.",
+      "highlights": [
+        "Sunrise visit to UNESCO Borobudur",
+        "Prambanan Hindu temple complex",
+        "Yogyakarta kraton and Taman Sari water castle",
+        "Batik or silver craft workshop",
+        "Optional Merapi lava tour"
+      ],
+      "inclusions": [
+        "4 nights in a Yogyakarta city hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Yogyakarta airport or railway station transfers",
+        "Private car and driver for temple excursions",
+        "Local English-speaking guide at Borobudur and Prambanan",
+        "Entrance tickets for Borobudur and Prambanan"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Indonesian entry permits and visa fees",
+        "Borobudur top-structure sunrise ticket upgrade",
+        "Meals unless listed",
+        "Optional Merapi tour, tips and travel insurance"
+      ],
+      "best_season": "May to September, the drier season in Central Java",
+      "traveller_types": [
+        "Culture lovers",
+        "Photographers",
+        "Couples",
+        "Families with older children"
+      ],
+      "accommodation": "Four nights in a mid-range hotel in central Yogyakarta, twin or double room with breakfast; property confirmed at booking.",
+      "important_information": [
+        "Borobudur sunrise visits start before dawn and involve a walk from the car park.",
+        "Temple grounds are hot at midday; carry water, a hat and sun protection.",
+        "Borobudur access rules can change; the standard day ticket or a sunrise pass is confirmed locally."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "yogyakarta"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Yogyakarta",
+          "description": "Airport or station transfer to the hotel. Evening free to explore the Malioboro street area and local food stalls.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Yogyakarta"
+        },
+        {
+          "title": "Borobudur sunrise",
+          "description": "Pre-dawn transfer to Borobudur for sunrise if the ticket option is chosen, followed by a guided visit to the monument. Return to Yogyakarta for afternoon rest.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Yogyakarta"
+        },
+        {
+          "title": "Prambanan temple",
+          "description": "Morning at the Prambanan temple complex with a guide. Afternoon visit to a traditional batik workshop or the Ramayana dance rehearsal when available.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Yogyakarta"
+        },
+        {
+          "title": "Royal Yogyakarta and water castle",
+          "description": "Guided visit to the sultan's palace (kraton) and Taman Sari water castle, then free time for a silver workshop in Kota Gede.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Yogyakarta"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and transfer to Yogyakarta airport or the railway station for the next city.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Java Temples: Yogyakarta, Borobudur & Prambanan - 5-Day Tour",
+      "meta_description": "Five days in Central Java: Borobudur sunrise, Prambanan temples, Yogyakarta kraton, Taman Sari and batik crafts. Draft itinerary for owner review.",
+      "hero_image_alt": "Ancient stone stupas of Borobudur temple in Central Java at sunrise",
+      "image_query": "Borobudur stupas sunrise",
+      "sources": [
+        {
+          "title": "UNESCO: Borobudur Temple Compounds",
+          "url": "https://whc.unesco.org/en/list/592/"
+        },
+        {
+          "title": "UNESCO: Prambanan Temple Compounds",
+          "url": "https://whc.unesco.org/en/list/642/"
+        },
+        {
+          "title": "Indonesia Travel: Yogyakarta",
+          "url": "https://www.indonesia.travel/gb/en/destinations/java/yogyakarta"
+        }
+      ]
+    },
+    {
+      "slug": "indonesia-komodo-flores-sailing",
+      "code": "ID-03",
+      "name": "Komodo & Flores Island Sailing Adventure",
+      "name_bn": "কমোডো ও ফ্লোরেস দ্বীপ নৌভ্রমণ",
+      "category": "Nature & Adventure",
+      "summary": "Five days sailing from Labuan Bajo through Komodo National Park's islands and reefs.",
+      "description": "Board a small boat from Labuan Bajo for an island-hop through Komodo National Park. Walk with a ranger to see Komodo dragons, climb Padar island for its famous view, snorkel with manta rays when conditions allow and sleep aboard or in simple coastal guesthouses.",
+      "highlights": [
+        "Ranger-led Komodo dragon walk on Komodo or Rinca island",
+        "Padar island viewpoint climb",
+        "Snorkelling at coral reefs and manta points",
+        "Pink Beach and calm island lagoons",
+        "Labuan Bajo sunset and local market"
+      ],
+      "inclusions": [
+        "4 nights on a small liveaboard boat or a mix of boat and Labuan Bajo hotel (confirmed at booking)",
+        "Meals as listed on boat days",
+        "Labuan Bajo airport transfers",
+        "Boat crew, fuel and national-park entry fees",
+        "Local ranger fees and snorkelling equipment",
+        "English-speaking tour leader"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Indonesian entry permits and visa fees",
+        "Diving courses or dive gear",
+        "Personal drinks and hotel extras",
+        "Tips, personal expenses and travel insurance"
+      ],
+      "best_season": "April to October, when seas are calmer and visibility is best",
+      "traveller_types": [
+        "Adventure travellers",
+        "Snorkellers",
+        "Photographers",
+        "Couples"
+      ],
+      "accommodation": "Two nights on a small liveaboard boat with simple cabins and shared facilities, plus two nights in a Labuan Bajo hotel; boat type and cabin category are confirmed at booking.",
+      "important_information": [
+        "Komodo dragons are wild and dangerous; stay with the ranger and follow all instructions.",
+        "Boat crossings can be rough; this trip is not suitable for travellers with serious back or heart conditions or for very young children.",
+        "Padar and dragon-island hikes are steep and hot; a basic fitness level is needed."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 8,
+      "destinations": [
+        "labuan-bajo",
+        "komodo"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Labuan Bajo",
+          "description": "Airport transfer and hotel check in. Afternoon visit to the local market and the Bukit Sylvia viewpoint for sunset, weather permitting.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Labuan Bajo"
+        },
+        {
+          "title": "Board boat and sail to Rinca",
+          "description": "Board the boat and cross to Rinca island for a ranger-led walk in search of Komodo dragons. Snorkel at a nearby reef and overnight on board.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Liveaboard boat"
+        },
+        {
+          "title": "Padar viewpoint and Komodo island",
+          "description": "Early hike on Padar island for the three-bay viewpoint, then visit Komodo island with a ranger. Afternoon snorkelling at Pink Beach.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Liveaboard boat"
+        },
+        {
+          "title": "Manta Point and return to Labuan Bajo",
+          "description": "Morning snorkel at Manta Point when currents allow, then sail back to Labuan Bajo in the afternoon. Check in at the hotel and evening free.",
+          "meals": [
+            "breakfast",
+            "lunch"
+          ],
+          "overnight_at": "Labuan Bajo"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and transfer to Labuan Bajo airport for the onward flight.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Komodo & Flores Island Sailing Adventure - 5-Day Tour",
+      "meta_description": "Five-day Komodo National Park boat trip from Labuan Bajo: Komodo dragons, Padar viewpoint, Pink Beach and snorkelling. Draft itinerary for owner review.",
+      "hero_image_alt": "Padar Island viewpoint with turquoise bays in Komodo National Park",
+      "image_query": "Padar Island Komodo viewpoint",
+      "sources": [
+        {
+          "title": "UNESCO: Komodo National Park",
+          "url": "https://whc.unesco.org/en/list/609/"
+        },
+        {
+          "title": "Indonesia Travel: Komodo National Park",
+          "url": "https://www.indonesia.travel/gb/en/destinations/bali-nusa-tenggara/komodo-national-park"
+        },
+        {
+          "title": "Wikipedia: Komodo National Park",
+          "url": "https://en.wikipedia.org/wiki/Komodo_National_Park"
+        }
+      ]
+    },
+    {
+      "slug": "indonesia-lombok-beaches-gili-islands",
+      "code": "ID-04",
+      "name": "Lombok Beaches & Gili Islands Escape",
+      "name_bn": "লম্বক সৈকত ও গিলি দ্বীপ ভ্রমণ",
+      "category": "Beach & Islands",
+      "summary": "Four days of quiet Lombok bays and a turtle-snorkel day on the Gili Islands.",
+      "description": "A relaxed beach break on Lombok with a day trip to the Gili Islands. Explore the white-sand bays of the south coast, take a boat across to Gili Trawangan or Gili Meno for snorkelling and swimming, and leave time for sunset on the west coast.",
+      "highlights": [
+        "South Lombok beaches and cliffs",
+        "Gili Islands boat day with snorkelling",
+        "Turtle snorkelling at Gili Meno",
+        "West-coast sunset and beach cafes",
+        "Free morning for surfing or relaxation"
+      ],
+      "inclusions": [
+        "3 nights in a south or west Lombok beach hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Lombok airport arrival and departure transfers",
+        "Shared return boat to the Gili Islands",
+        "Snorkelling equipment and local guide on the Gili day",
+        "Private car transfer to the south-coast beaches"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Indonesian entry permits and visa fees",
+        "Meals other than breakfast",
+        "Surf lessons, diving and optional water sports",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "May to September, the drier season in Lombok",
+      "traveller_types": [
+        "Couples",
+        "Honeymooners",
+        "Friends",
+        "Families with older children"
+      ],
+      "accommodation": "Three nights in a beach hotel in south or west Lombok with a pool, twin or double room with breakfast; property confirmed at booking.",
+      "important_information": [
+        "The Gili boat crossing takes 30-60 minutes depending on sea conditions and may be cancelled in rough weather.",
+        "There are no cars on Gili Meno and Gili Trawangan; luggage is moved by hand cart.",
+        "Some south Lombok beaches have strong surf and no lifeguards; swim only in calm conditions."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "lombok",
+        "gili-islands"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Lombok",
+          "description": "Airport transfer to the beach hotel. Evening free for dinner and a west-coast sunset.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Lombok"
+        },
+        {
+          "title": "South Lombok beaches",
+          "description": "Private car day to the south coast: Tanjung An and Mawun beaches if roads allow, with a photo stop at a cliff viewpoint. Return for sunset.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Lombok"
+        },
+        {
+          "title": "Gili Islands snorkel day",
+          "description": "Transfer to the harbour and boat to the Gili Islands. Snorkel at Gili Meno's coral and turtle area, then free time on Gili Trawangan before the return boat.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Lombok"
+        },
+        {
+          "title": "Beach morning and departure",
+          "description": "Free morning on the beach or at the pool. Afternoon transfer to Lombok airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Lombok Beaches & Gili Islands Escape - 4-Day Tour",
+      "meta_description": "Four-day Lombok beach break: south-coast bays, Gili Islands snorkelling, turtle reef and sunset beaches. Draft itinerary for owner review.",
+      "hero_image_alt": "Mountain ridge and clouds above the Rinjani highlands in Lombok, Indonesia",
+      "image_query": "Lombok south coast beach",
+      "sources": [
+        {
+          "title": "Indonesia Travel: Lombok",
+          "url": "https://www.indonesia.travel/gb/en/destinations/bali-nusa-tenggara/lombok"
+        },
+        {
+          "title": "Wikipedia: Lombok",
+          "url": "https://en.wikipedia.org/wiki/Lombok"
+        },
+        {
+          "title": "Wikipedia: Gili Islands",
+          "url": "https://en.wikipedia.org/wiki/Gili_Islands"
+        }
+      ]
+    }
+  ]
+}

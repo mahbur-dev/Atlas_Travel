@@ -1,0 +1,516 @@
+{
+  "country": {
+    "iso2": "MV",
+    "iso3": "MDV",
+    "name": "Maldives",
+    "name_bn": "মালদ্বীপ",
+    "slug": "maldives",
+    "dial_code": "+960",
+    "currency_code": "MVR",
+    "sort_order": 111
+  },
+  "destinations": [
+    {
+      "slug": "male",
+      "name": "Malé",
+      "name_bn": "মালে",
+      "short_description": "The compact island capital and main gateway to the Maldives atolls.",
+      "description": "Malé is one of the world's most densely populated islands, with fish markets, the old Friday Mosque and the National Museum. It is linked by bridge to Hulhulé island, where the international airport lies.",
+      "best_season": "November-April",
+      "average_temp_c": 28,
+      "hero_image_alt": "Colourful waterfront buildings of Malé, the capital of the Maldives",
+      "image_query": "Male Maldives city waterfront",
+      "meta_title": "Malé travel guide"
+    },
+    {
+      "slug": "maafushi",
+      "name": "Maafushi",
+      "name_bn": "মাফুশি",
+      "short_description": "The best-known local island for guesthouses, beaches and budget boat trips.",
+      "description": "Maafushi is a inhabited island in South Malé Atoll with guesthouses, a public beach and a tourism beach. It is a popular base for snorkelling and dolphin trips at a lower cost than private resort islands.",
+      "best_season": "November-April",
+      "average_temp_c": 28,
+      "hero_image_alt": "Local island beach and turquoise lagoon in South Malé Atoll, Maldives",
+      "image_query": "Maafushi island Maldives beach"
+    },
+    {
+      "slug": "north-male-atoll",
+      "name": "North Malé Atoll",
+      "name_bn": "উত্তর মালে অ্যাটল",
+      "short_description": "The atoll closest to the capital, home to resort islands and sheltered lagoons.",
+      "description": "North Malé Atoll is the most developed atoll for tourism, with resort islands, dive sites and easy speedboat transfers from the airport. It suits short stays and travellers who want lagoon views and house reefs.",
+      "best_season": "November-April",
+      "average_temp_c": 28,
+      "hero_image_alt": "Aerial view of Hulhumalé island and lagoon in North Malé Atoll, Maldives",
+      "image_query": "Maldives overwater villas lagoon"
+    },
+    {
+      "slug": "baa-atoll",
+      "name": "Baa Atoll",
+      "name_bn": "বা অ্যাটল",
+      "short_description": "A UNESCO biosphere reserve known for Hanifaru Bay's seasonal whale sharks and manta rays.",
+      "description": "Baa Atoll lies north-west of Malé and is a UNESCO Biosphere Reserve. Hanifaru Bay draws whale sharks and manta rays during the south-west monsoon, making it one of the Maldives' most important marine sites.",
+      "best_season": "May-July and September-November",
+      "average_temp_c": 28,
+      "hero_image_alt": "Manta ray gliding through blue water in Baa Atoll, Maldives",
+      "image_query": "Baa Atoll manta ray Maldives"
+    },
+    {
+      "slug": "ari-atoll",
+      "name": "Ari Atoll",
+      "name_bn": "আরি অ্যাটল",
+      "short_description": "A large western atoll known for whale sharks, manta rays and quiet beaches.",
+      "description": "Ari Atoll sits west of Malé and is famous for year-round whale shark and manta encounters in its southern waters. Its resort islands and local islands offer a quieter alternative to North Malé Atoll.",
+      "best_season": "November-April",
+      "average_temp_c": 28,
+      "hero_image_alt": "Turquoise lagoon and island beach in Ari Atoll, Maldives",
+      "image_query": "Ari Atoll whale shark Maldives"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "maldives-local-islands-male-maafushi",
+      "code": "MV-01",
+      "name": "Maldives Local Islands: Malé & Maafushi",
+      "name_bn": "মালদ্বীপ লোকাল দ্বীপ: মালে ও মাফুশি",
+      "category": "Local Life",
+      "summary": "Five days seeing everyday island life, snorkelling reefs and sandbanks from guesthouse islands.",
+      "description": "A lower-cost Maldives trip based on inhabited islands rather than private resorts. Explore Malé's markets, take the public ferry or speedboat to Maafushi, snorkel on nearby reefs and visit a sandbank for a picnic. Modest dress and local customs apply on inhabited islands.",
+      "highlights": [
+        "Malé fish market and old town walk",
+        "Public ferry or speedboat to Maafushi",
+        "Snorkelling trip to nearby reefs",
+        "Sandbank picnic and dolphin sunset trip",
+        "Free time on the local tourism beach"
+      ],
+      "inclusions": [
+        "4 nights in Malé and Maafushi guesthouses (confirmed at booking)",
+        "Daily breakfast",
+        "Velana airport arrival and departure transfers",
+        "Return speedboat or ferry to Maafushi",
+        "Snorkelling trip with equipment on Maafushi",
+        "Dolphin sunset boat trip"
+      ],
+      "exclusions": [
+        "International flights",
+        "Maldives entry permits and visa fees",
+        "Meals other than breakfast",
+        "Resort day passes and scuba diving",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to April, the drier north-east monsoon season",
+      "traveller_types": [
+        "Budget travellers",
+        "Solo travellers",
+        "Couples",
+        "Friends"
+      ],
+      "accommodation": "One night in a Malé guesthouse and three nights in a Maafushi guesthouse, twin or double room with breakfast and air conditioning; confirmed at booking.",
+      "important_information": [
+        "Inhabited islands are not resort islands: alcohol is not allowed, and modest dress is required in public outside the designated tourism beach.",
+        "Ferry and speedboat schedules can change with weather; the route is confirmed before travel.",
+        "Snorkelling and manta or whale shark trips depend on sea conditions and wildlife is not guaranteed."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "male",
+        "maafushi"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Malé",
+          "description": "Airport transfer to the Malé guesthouse. Afternoon guided walk through the fish market and old town lanes.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Malé"
+        },
+        {
+          "title": "Malé to Maafushi",
+          "description": "Morning public ferry or speedboat to Maafushi and check in. Afternoon free on the local beach or at the guesthouse.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Maafushi"
+        },
+        {
+          "title": "Snorkelling and sandbank",
+          "description": "Morning snorkelling trip to a nearby reef with equipment. Afternoon sandbank stop for swimming and photos, weather permitting.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Maafushi"
+        },
+        {
+          "title": "Beach day and sunset dolphins",
+          "description": "Free morning on the tourism beach or a surf lesson. Late afternoon dolphin sunset boat trip.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Maafushi"
+        },
+        {
+          "title": "Return to Malé and departure",
+          "description": "Breakfast and return boat to Malé, then transfer to Velana airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Maldives Local Islands: Malé & Maafushi - 5-Day Tour",
+      "meta_description": "Five days in the Maldives on local islands: Malé markets, Maafushi guesthouse stay, snorkelling, sandbank and dolphin trip. Draft itinerary for owner review.",
+      "hero_image_alt": "Traditional Maldivian dishes served on a local island",
+      "image_query": "Maafushi Maldives island beach",
+      "sources": [
+        {
+          "title": "Maldives Tourism",
+          "url": "https://www.visitmaldives.com/"
+        },
+        {
+          "title": "Wikipedia: Maafushi",
+          "url": "https://en.wikipedia.org/wiki/Maafushi"
+        },
+        {
+          "title": "Wikipedia: Malé",
+          "url": "https://en.wikipedia.org/wiki/Mal%C3%A9"
+        }
+      ]
+    },
+    {
+      "slug": "maldives-luxury-overwater-resort",
+      "code": "MV-02",
+      "name": "Luxury Overwater Resort Escape",
+      "name_bn": "বিলাসী ওভারওয়াটার রিসোর্ট ভ্রমণ",
+      "category": "Luxury",
+      "summary": "Five days in a private overwater villa with a house reef, spa and candlelit dining.",
+      "description": "A classic Maldives resort stay in North Malé Atoll. Stay in an overwater villa above the lagoon, snorkel the house reef, book a spa treatment and enjoy a private beach dinner. Seaplane or speedboat transfers connect with the airport.",
+      "highlights": [
+        "Overwater villa with direct lagoon access",
+        "House-reef snorkelling and free use of snorkel gear",
+        "One spa treatment per guest",
+        "Private beach or sandbank dinner",
+        "Sunset dolphin cruise"
+      ],
+      "inclusions": [
+        "4 nights in an overwater villa at a North Malé Atoll resort (resort selected at booking)",
+        "Daily breakfast and dinner as stated in the selected meal plan",
+        "Return airport-resort speedboat transfers",
+        "One 60-minute spa treatment per guest",
+        "One private candlelit dinner on the beach",
+        "Snorkelling equipment and one sunset dolphin cruise"
+      ],
+      "exclusions": [
+        "International flights",
+        "Maldives entry permits and visa fees",
+        "Lunches and drinks not in the meal plan",
+        "Seaplane transfers if the chosen resort requires one",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to April, the drier season with calm lagoons",
+      "traveller_types": [
+        "Honeymooners",
+        "Couples",
+        "Anniversary travellers",
+        "Luxury travellers"
+      ],
+      "accommodation": "Four nights in an overwater villa in North Malé Atoll with lagoon access, breakfast and dinner included; the resort and villa category are quoted and confirmed at booking.",
+      "important_information": [
+        "Resort names, villa categories and meal plans vary by season and are confirmed in writing before payment.",
+        "Seaplane and speedboat transfers are weather-dependent; transfer timing is set by the resort.",
+        "Reef shoes are useful on some house reefs; do not touch coral or marine life."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 6,
+      "destinations": [
+        "north-male-atoll"
+      ],
+      "days": [
+        {
+          "title": "Arrival and resort transfer",
+          "description": "Meet at Velana airport and transfer by speedboat to the resort. Welcome and check in to the overwater villa; evening at leisure.",
+          "meals": [
+            "breakfast",
+            "dinner"
+          ],
+          "overnight_at": "North Malé Atoll resort"
+        },
+        {
+          "title": "Lagoon and house reef",
+          "description": "Morning free for the lagoon and house-reef snorkelling. Afternoon spa treatment per guest; sunset drinks at the bar.",
+          "meals": [
+            "breakfast",
+            "dinner"
+          ],
+          "overnight_at": "North Malé Atoll resort"
+        },
+        {
+          "title": "Dolphin cruise and beach dinner",
+          "description": "Morning at leisure. Late afternoon sunset dolphin cruise, followed by the private candlelit beach dinner.",
+          "meals": [
+            "breakfast",
+            "dinner"
+          ],
+          "overnight_at": "North Malé Atoll resort"
+        },
+        {
+          "title": "Free resort day",
+          "description": "A full free day for optional diving, a sandbank picnic, water sports or relaxing in the villa.",
+          "meals": [
+            "breakfast",
+            "dinner"
+          ],
+          "overnight_at": "North Malé Atoll resort"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and speedboat transfer to Velana airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Luxury Overwater Resort Escape - 5-Day Maldives Tour",
+      "meta_description": "Five-day Maldives luxury break: overwater villa, house-reef snorkelling, spa, private beach dinner and dolphin cruise. Draft itinerary; resort confirmed at booking.",
+      "hero_image_alt": "Turquoise lagoon and shoreline in North Malé Atoll, Maldives",
+      "image_query": "Maldives overwater villa resort",
+      "sources": [
+        {
+          "title": "Maldives Tourism",
+          "url": "https://www.visitmaldives.com/"
+        },
+        {
+          "title": "Wikipedia: Maldives",
+          "url": "https://en.wikipedia.org/wiki/Maldives"
+        },
+        {
+          "title": "Wikipedia: Malé Atoll",
+          "url": "https://en.wikipedia.org/wiki/Kaafu_Atoll"
+        }
+      ]
+    },
+    {
+      "slug": "maldives-hanifaru-bay-baa-atoll",
+      "code": "MV-03",
+      "name": "Hanifaru Bay Whale Sharks & Baa Atoll Adventure",
+      "name_bn": "হানিফারু বে হোয়েল শার্ক ও বা অ্যাটল অভিযান",
+      "category": "Nature & Adventure",
+      "summary": "Four days in the UNESCO Baa Atoll biosphere reserve for manta rays and whale sharks in season.",
+      "description": "Travel north-west to Baa Atoll, a UNESCO Biosphere Reserve, during the plankton-rich season. Stay on a local island or resort and join guided snorkelling trips to Hanifaru Bay and nearby reefs in search of manta rays and whale sharks, with strict marine-park rules.",
+      "highlights": [
+        "Guided snorkelling trips in Baa Atoll",
+        "Seasonal Hanifaru Bay manta ray and whale shark search",
+        "UNESCO biosphere reserve reefs",
+        "Local island or resort stay",
+        "Marine conservation briefing"
+      ],
+      "inclusions": [
+        "3 nights on a Baa Atoll local island or resort (confirmed at booking)",
+        "Daily breakfast",
+        "Velana airport arrival and departure transfers by domestic flight or speedboat as available",
+        "Guided snorkelling trips with equipment",
+        "Hanifaru Bay area permits or fees where applicable",
+        "Marine conservation briefing with a guide"
+      ],
+      "exclusions": [
+        "International flights",
+        "Maldives entry permits and visa fees",
+        "Meals other than breakfast",
+        "Scuba diving and technical gear",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "May to November, when plankton-rich currents bring mantas and whale sharks to Hanifaru Bay",
+      "traveller_types": [
+        "Snorkellers",
+        "Wildlife lovers",
+        "Photographers",
+        "Adventure travellers"
+      ],
+      "accommodation": "Three nights in a Baa Atoll guesthouse or resort room, twin or double with breakfast; exact property and board basis confirmed at booking.",
+      "important_information": [
+        "Hanifaru Bay is a protected marine area with strict rules: group size, time limits and no touching marine life or collecting coral.",
+        "Manta ray and whale shark sightings are seasonal and never guaranteed; the guide follows the best conditions each day.",
+        "Domestic flights to Baa Atoll can be cancelled or delayed; a speedboat transfer is arranged if available."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 8,
+      "destinations": [
+        "baa-atoll"
+      ],
+      "days": [
+        {
+          "title": "Arrival and transfer to Baa Atoll",
+          "description": "Arrive at Velana airport and transfer to Baa Atoll by domestic flight or speedboat depending on the island. Check in and evening briefing.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Baa Atoll"
+        },
+        {
+          "title": "Reef and Hanifaru Bay search",
+          "description": "Morning guided snorkelling trip to nearby reefs and Hanifaru Bay area if conditions and permits allow. Afternoon free or a second shorter snorkel.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Baa Atoll"
+        },
+        {
+          "title": "Marine day",
+          "description": "Second full day of guided snorkelling at the best reefs for plankton, mantas and whale sharks. Conservation talk and free evening.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Baa Atoll"
+        },
+        {
+          "title": "Beach morning and departure",
+          "description": "Free morning on the beach, then transfer back to Velana airport for the onward flight.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Hanifaru Bay Whale Sharks & Baa Atoll Adventure - 4-Day Maldives Tour",
+      "meta_description": "Four days in Baa Atoll, Maldives: guided snorkelling trips to Hanifaru Bay area for seasonal manta rays and whale sharks. Draft itinerary for owner review.",
+      "hero_image_alt": "Whale shark swimming in clear water in the Maldives",
+      "image_query": "Hanifaru Bay manta rays Maldives",
+      "sources": [
+        {
+          "title": "UNESCO: Baa Atoll Biosphere Reserve",
+          "url": "https://www.unesco.org/en/mab/baa-atoll"
+        },
+        {
+          "title": "Wikipedia: Baa Atoll",
+          "url": "https://en.wikipedia.org/wiki/Baa_Atoll"
+        },
+        {
+          "title": "Maldives Tourism",
+          "url": "https://www.visitmaldives.com/"
+        }
+      ]
+    },
+    {
+      "slug": "maldives-honeymoon-island-retreat",
+      "code": "MV-04",
+      "name": "Maldives Honeymoon Island Retreat",
+      "name_bn": "মালদ্বীপ হানিমুন দ্বীপ ভ্রমণ",
+      "category": "Honeymoon",
+      "summary": "Five days of private villa time, a sandbank dinner and a couples spa in Ari Atoll.",
+      "description": "A romantic island escape in Ari Atoll. Stay in a private villa with lagoon access, enjoy a couples spa session, a private candlelit sandbank dinner and a sunrise or sunset dolphin cruise. Transfers by seaplane or speedboat are arranged with the resort.",
+      "highlights": [
+        "Private villa with lagoon access in Ari Atoll",
+        "Couples spa treatment",
+        "Private sandbank candlelit dinner",
+        "Sunset dolphin cruise",
+        "Optional reef snorkelling and diving"
+      ],
+      "inclusions": [
+        "4 nights in an Ari Atoll resort villa (resort and board basis selected at booking)",
+        "Daily breakfast and dinner or all-inclusive as quoted",
+        "Return airport-resort transfers by seaplane or speedboat",
+        "One couples spa treatment",
+        "Private sandbank dinner with transfers",
+        "One sunset dolphin cruise"
+      ],
+      "exclusions": [
+        "International flights",
+        "Maldives entry permits and visa fees",
+        "Lunches and drinks not included in the board basis",
+        "Optional diving, water sports and island excursions",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to April, the drier season with calm seas",
+      "traveller_types": [
+        "Honeymooners",
+        "Couples",
+        "Anniversary travellers"
+      ],
+      "accommodation": "Four nights in a private villa at an Ari Atoll resort, with meals according to the board basis quoted; the resort and villa category are confirmed at booking.",
+      "important_information": [
+        "The resort, villa category, board basis and transfer type are confirmed in writing before payment; choose based on the budget and the island's transfer time.",
+        "Seaplane flights operate only in daylight and can be cancelled in bad weather; a speedboat or extra night may be needed.",
+        "Sandbank dinners depend on tides and weather and may be moved to a beach location if needed."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 4,
+      "destinations": [
+        "ari-atoll"
+      ],
+      "days": [
+        {
+          "title": "Arrival and island transfer",
+          "description": "Arrive at Velana airport and take the seaplane or speedboat to Ari Atoll. Check in to the private villa; evening at leisure.",
+          "meals": [
+            "breakfast",
+            "dinner"
+          ],
+          "overnight_at": "Ari Atoll resort"
+        },
+        {
+          "title": "Lagoon and couples spa",
+          "description": "Relaxed morning in the lagoon or house reef. Afternoon couples spa treatment and sunset on the deck.",
+          "meals": [
+            "breakfast",
+            "dinner"
+          ],
+          "overnight_at": "Ari Atoll resort"
+        },
+        {
+          "title": "Sandbank dinner",
+          "description": "Free morning for swimming or a snorkel trip. Late afternoon dolphin cruise, followed by a private candlelit sandbank dinner if tides and weather allow.",
+          "meals": [
+            "breakfast",
+            "dinner"
+          ],
+          "overnight_at": "Ari Atoll resort"
+        },
+        {
+          "title": "Island day",
+          "description": "A full free day for optional diving, a local island visit or a second spa treatment. Sunset drinks at the resort.",
+          "meals": [
+            "breakfast",
+            "dinner"
+          ],
+          "overnight_at": "Ari Atoll resort"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and transfer back to Velana airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Maldives Honeymoon Island Retreat - 5-Day Ari Atoll Tour",
+      "meta_description": "Five-day Maldives honeymoon in Ari Atoll: private villa, couples spa, sandbank dinner and dolphin cruise. Draft itinerary; resort quoted at booking.",
+      "hero_image_alt": "Turquoise lagoon and islands of Alif Alif Atoll in the Maldives",
+      "image_query": "Maldives honeymoon sandbank resort",
+      "sources": [
+        {
+          "title": "Maldives Tourism: Honeymoon",
+          "url": "https://www.visitmaldives.com/en/honeymoon"
+        },
+        {
+          "title": "Wikipedia: Ari Atoll",
+          "url": "https://en.wikipedia.org/wiki/Alif_Alif_Atoll"
+        },
+        {
+          "title": "Wikipedia: Maldives",
+          "url": "https://en.wikipedia.org/wiki/Maldives"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+{
+  "country": {
+    "iso2": "EG",
+    "iso3": "EGY",
+    "name": "Egypt",
+    "name_bn": "মিশর",
+    "slug": "egypt",
+    "dial_code": "+20",
+    "currency_code": "EGP",
+    "sort_order": 115
+  },
+  "destinations": [
+    {
+      "slug": "cairo",
+      "name": "Cairo",
+      "name_bn": "কায়রো",
+      "short_description": "Egypt's capital, with Islamic Cairo, Coptic churches and the Nile riverfront.",
+      "description": "Cairo spreads along the Nile with a dense historic centre. Islamic Cairo's mosques and Khan el-Khalili bazaar, Coptic Cairo and the Egyptian Museum are the main cultural sights, and the Giza pyramids are on the city's western edge.",
+      "best_season": "October-April",
+      "average_temp_c": 24,
+      "hero_image_alt": "Cairo skyline with minarets and the Nile at dusk",
+      "image_query": "Cairo Nile skyline minarets"
+    },
+    {
+      "slug": "giza",
+      "name": "Giza",
+      "name_bn": "গিজা",
+      "short_description": "The pyramid plateau on the Giza plain, home to the Great Sphinx and Khufu's pyramid.",
+      "description": "Giza is the site of the only surviving wonder of the ancient world. The Great Pyramids and the Sphinx stand on the desert plateau, with the Grand Egyptian Museum nearby to the south-west.",
+      "best_season": "October-April",
+      "average_temp_c": 25,
+      "hero_image_alt": "Great Pyramids and the Sphinx on the Giza plateau in Egypt",
+      "image_query": "Giza pyramids Sphinx Egypt"
+    },
+    {
+      "slug": "luxor",
+      "name": "Luxor",
+      "name_bn": "লাক্সর",
+      "short_description": "The ancient city of Thebes, with Karnak Temple and the Valley of the Kings.",
+      "description": "Luxor occupies the site of ancient Thebes on the Nile. Karnak Temple, Luxor Temple, the Valley of the Kings and the Temple of Hatshepsut make it one of the world's greatest open-air museums.",
+      "best_season": "October-April",
+      "average_temp_c": 25,
+      "hero_image_alt": "Ancient columns and statues at Luxor Temple, Egypt",
+      "image_query": "Luxor Karnak temple Egypt"
+    },
+    {
+      "slug": "aswan",
+      "name": "Aswan",
+      "name_bn": "আসওয়ান",
+      "short_description": "Egypt's southern Nile city, with Philae Temple and Nubian villages.",
+      "description": "Aswan is a relaxed city on the Nile in Upper Egypt. The island temple of Philae, the High Dam, the unfinished obelisk and Nubian villages on the riverbank are the main attractions.",
+      "best_season": "October-April",
+      "average_temp_c": 26,
+      "hero_image_alt": "Philae Temple on its island beside the Nile at Aswan, Egypt",
+      "image_query": "Aswan Philae temple Nile"
+    },
+    {
+      "slug": "hurghada",
+      "name": "Hurghada",
+      "name_bn": "হুরগাদা",
+      "short_description": "A Red Sea resort town with coral reefs, dive sites and easy island trips.",
+      "description": "Hurghada is a long strip of resorts on Egypt's Red Sea coast. Offshore reefs, wreck dives and boat trips to Giftun Island draw divers and snorkellers, while the desert lies just inland.",
+      "best_season": "March-May and September-November",
+      "average_temp_c": 26,
+      "hero_image_alt": "Tropical reef fish and coral in the Red Sea off Hurghada, Egypt",
+      "image_query": "Hurghada Red Sea coral reef",
+      "meta_title": "Hurghada travel guide"
+    },
+    {
+      "slug": "alexandria",
+      "name": "Alexandria",
+      "name_bn": "আলেকজান্ড্রিয়া",
+      "short_description": "Egypt's Mediterranean port, with a modern library and Graeco-Roman ruins.",
+      "description": "Alexandria was founded by Alexander the Great and served as Egypt's capital for centuries. The Bibliotheca Alexandrina, the Roman amphitheatre, the Catacombs of Kom El Shoqafa and the Qaitbay Citadel line its seafront.",
+      "best_season": "March-May and October-November",
+      "average_temp_c": 23,
+      "hero_image_alt": "Bibliotheca Alexandrina building beside the Mediterranean in Alexandria, Egypt",
+      "image_query": "Alexandria Bibliotheca Alexandria Egypt"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "egypt-cairo-pyramids-giza",
+      "code": "EG-01",
+      "name": "Cairo & the Pyramids of Giza",
+      "name_bn": "কায়রো ও গিজার পিরামিড",
+      "category": "Cultural Heritage",
+      "summary": "Four days in Cairo and Giza for the pyramids, Sphinx, Egyptian Museum and Islamic Cairo.",
+      "description": "The classic first Egypt trip. Stand before the Great Pyramids and Sphinx on the Giza plateau, explore the Egyptian Museum's royal collections, walk Islamic Cairo's mosques and Khan el-Khalili, and visit Coptic Cairo and the Saqqara necropolis.",
+      "highlights": [
+        "Giza Pyramids and Great Sphinx guided visit",
+        "Egyptian Museum in Tahrir",
+        "Khan el-Khalili bazaar and Islamic Cairo",
+        "Saqqara Step Pyramid and Memphis",
+        "Coptic Cairo walking tour"
+      ],
+      "inclusions": [
+        "3 nights in a Cairo hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Cairo airport arrival and departure transfers",
+        "Private air-conditioned car with driver",
+        "Local English-speaking Egyptologist guide",
+        "Entrance fees for the Giza plateau, Egyptian Museum and Saqqara"
+      ],
+      "exclusions": [
+        "International flights",
+        "Egypt entry permits and visa fees",
+        "Meals other than breakfast",
+        "Pyramid interior tickets and camel rides",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "October to April, when Cairo and the desert plateau are cooler",
+      "traveller_types": [
+        "First-time visitors",
+        "History lovers",
+        "Families with older children",
+        "Couples"
+      ],
+      "accommodation": "Three nights in a central Cairo or Giza hotel, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Giza and Saqqara are open desert sites with little shade; carry water, a hat and sunscreen.",
+        "The Egyptian Museum's collection displays can change as objects move to new museums; the guide adjusts the visit.",
+        "Touts and unofficial guides operate at the pyramids; keep with your licensed guide and agree prices before any extra ride."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "cairo",
+        "giza"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Cairo",
+          "description": "Airport transfer to the hotel. Evening free; optional Nile-side walk or dinner at leisure.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Cairo"
+        },
+        {
+          "title": "Giza pyramids and Sphinx",
+          "description": "Morning guided visit to the Giza plateau, the Great Pyramids and the Sphinx. Afternoon free; optional camel ride at the plateau.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Cairo"
+        },
+        {
+          "title": "Museum, Islamic Cairo and bazaar",
+          "description": "Morning at the Egyptian Museum with an Egyptologist. Afternoon walking tour of Islamic Cairo and Khan el-Khalili bazaar.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Cairo"
+        },
+        {
+          "title": "Saqqara, Memphis and departure",
+          "description": "Morning drive to Saqqara for the Step Pyramid and to Memphis for open-air ruins. Afternoon transfer to Cairo airport.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Cairo & the Pyramids of Giza - 4-Day Egypt Tour",
+      "meta_description": "Four days in Cairo and Giza: Great Pyramids, Sphinx, Egyptian Museum, Khan el-Khalili and Saqqara. Draft itinerary with private guide and driver.",
+      "hero_image_alt": "Great Sphinx with the Khafre pyramid behind at Giza, Egypt",
+      "image_query": "Giza pyramids Sphinx",
+      "sources": [
+        {
+          "title": "UNESCO: Memphis and its Necropolis - the Pyramid Fields",
+          "url": "https://whc.unesco.org/en/list/86/"
+        },
+        {
+          "title": "Egypt Tourism: Cairo",
+          "url": "https://egypt.travel/destinations/cairo"
+        },
+        {
+          "title": "Wikipedia: Giza pyramid complex",
+          "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex"
+        }
+      ]
+    },
+    {
+      "slug": "egypt-luxor-aswan-nile-cruise",
+      "code": "EG-02",
+      "name": "Luxor to Aswan Nile Temples & Cruise",
+      "name_bn": "লাক্সর থেকে আসওয়ান নীল নদ ও মন্দির",
+      "category": "Nile Cruise",
+      "summary": "Five days along the Nile from Luxor's temples to Aswan's island shrines.",
+      "description": "Travel through Upper Egypt along the Nile. Explore Karnak and Luxor temples, cross to the West Bank for the Valley of the Kings and Hatshepsut's temple, then cruise or drive south past Kom Ombo and Edfu to Aswan for Philae Temple and a Nubian village visit.",
+      "highlights": [
+        "Karnak Temple and Luxor Temple",
+        "Valley of the Kings and Temple of Hatshepsut",
+        "Kom Ombo and Edfu temple visits",
+        "Philae Temple boat trip in Aswan",
+        "Nubian village and High Dam view"
+      ],
+      "inclusions": [
+        "4 nights in Luxor, Nile cruise or Aswan hotels/cabin (confirmed at booking)",
+        "Daily breakfast and cruise meals as listed",
+        "Luxor airport arrival and Aswan departure transfers",
+        "English-speaking Egyptologist guide",
+        "Entrance fees for Karnak, Luxor Temple, Valley of the Kings and Philae",
+        "Feluccas or boat transfers where listed"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Egypt entry permits and visa fees",
+        "Meals other than those listed",
+        "Optional hot-air balloon ride in Luxor",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "October to April, the cooler season for temple visits",
+      "traveller_types": [
+        "History lovers",
+        "Couples",
+        "Families with older children",
+        "Slow travellers"
+      ],
+      "accommodation": "Two nights in a Luxor hotel, one night on a Nile cruise or in Edfu/Kom Ombo depending on the boat schedule, and one night in an Aswan hotel, with breakfast and cruise meals as listed; confirmed at booking.",
+      "important_information": [
+        "Nile cruise schedules and boat availability vary; the exact boat and cabin category are confirmed at booking.",
+        "Valley of the Kings tombs involve steep underground passages and are visited at the guide's pace.",
+        "Egyptian temple sites are open-air and hot; plan early starts and carry water."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "luxor",
+        "aswan"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Luxor and Karnak",
+          "description": "Arrive at Luxor airport and check in. Afternoon guided visit to Karnak Temple and evening walk near Luxor Temple.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Luxor"
+        },
+        {
+          "title": "West Bank temples",
+          "description": "Early cross to the West Bank for the Valley of the Kings and the Temple of Hatshepsut. Afternoon return to Luxor for the temple at sunset.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Luxor"
+        },
+        {
+          "title": "Luxor to Edfu and Kom Ombo",
+          "description": "Travel south by cruise or road to Edfu for the Temple of Horus, then continue to Kom Ombo for the riverside temple. Overnight on the cruise or in Edfu.",
+          "meals": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ],
+          "overnight_at": "Nile cruise"
+        },
+        {
+          "title": "Arrive Aswan and Philae",
+          "description": "Continue to Aswan and board a boat to Philae Temple. Afternoon visit to the High Dam viewpoint and a Nubian village for tea.",
+          "meals": [
+            "breakfast",
+            "lunch"
+          ],
+          "overnight_at": "Aswan"
+        },
+        {
+          "title": "Departure from Aswan",
+          "description": "Breakfast and transfer to Aswan airport for the onward flight.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Luxor to Aswan Nile Temples & Cruise - 5-Day Egypt Tour",
+      "meta_description": "Five days along the Nile: Luxor and Karnak temples, Valley of the Kings, Edfu, Kom Ombo and Philae Temple in Aswan. Draft itinerary for owner review.",
+      "hero_image_alt": "Felucca sailing past ancient columns on the Nile at Luxor, Egypt",
+      "image_query": "Nile felucca Luxor temple",
+      "sources": [
+        {
+          "title": "UNESCO: Ancient Thebes with its Necropolis",
+          "url": "https://whc.unesco.org/en/list/87/"
+        },
+        {
+          "title": "UNESCO: Nubian Monuments from Abu Simbel to Philae",
+          "url": "https://whc.unesco.org/en/list/88/"
+        },
+        {
+          "title": "Wikipedia: Luxor",
+          "url": "https://en.wikipedia.org/wiki/Luxor"
+        }
+      ]
+    },
+    {
+      "slug": "egypt-red-sea-hurghada-diving",
+      "code": "EG-03",
+      "name": "Red Sea Snorkelling & Diving in Hurghada",
+      "name_bn": "লোহিত সাগর স্নরকেলিং ও ডাইভিং",
+      "category": "Beach & Diving",
+      "summary": "Four days on Egypt's Red Sea coast with coral reefs, island boats and an optional intro dive.",
+      "description": "A short Red Sea break for water lovers. Take a full-day boat trip to Giftun Island for snorkelling and swimming on the reefs, add an optional introductory dive or second boat day, and keep one morning free for the beach or the desert marina.",
+      "highlights": [
+        "Giftun Island boat trip with snorkelling",
+        "Red Sea coral reefs and tropical fish",
+        "Optional introductory scuba dive",
+        "Beach and marina time in Hurghada",
+        "Hotel with pool and sea access"
+      ],
+      "inclusions": [
+        "3 nights in a Hurghada Red Sea hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Hurghada airport arrival and departure transfers",
+        "Giftun Island full-day boat trip with lunch",
+        "Snorkelling equipment on the boat trip",
+        "Marine park fees where applicable"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Egypt entry permits and visa fees",
+        "Introductory dive or diving courses unless added",
+        "Meals other than breakfast and the boat lunch",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "March to May and September to November for warm water and good visibility",
+      "traveller_types": [
+        "Snorkellers",
+        "Divers",
+        "Couples",
+        "Friends"
+      ],
+      "accommodation": "Three nights in a Hurghada hotel with a pool and breakfast, twin or double room; property and sea-view room category confirmed at booking.",
+      "important_information": [
+        "Diving requires a medical declaration and certified instruction; introductory dives are arranged with a licensed centre and paid locally or pre-booked.",
+        "Boat trips depend on wind and sea conditions and may be reordered for safety.",
+        "Protect coral: never stand on reefs, touch marine life or feed fish."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 12,
+      "destinations": [
+        "hurghada"
+      ],
+      "days": [
+        {
+          "title": "Arrival in Hurghada",
+          "description": "Airport transfer to the hotel. Afternoon free at the pool or beach; evening walk along the marina area.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Hurghada"
+        },
+        {
+          "title": "Giftun Island boat day",
+          "description": "Full-day boat trip to Giftun Island for snorkelling and beach time, with lunch on board. Return in the late afternoon.",
+          "meals": [
+            "breakfast",
+            "lunch"
+          ],
+          "overnight_at": "Hurghada"
+        },
+        {
+          "title": "Free day or optional dive",
+          "description": "Free day for the beach, pool or an optional introductory scuba dive or second boat trip arranged with the hotel.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Hurghada"
+        },
+        {
+          "title": "Departure",
+          "description": "Breakfast and transfer to Hurghada airport for the flight home.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Red Sea Snorkelling & Diving in Hurghada - 4-Day Egypt Tour",
+      "meta_description": "Four days in Hurghada on Egypt's Red Sea: Giftun Island snorkelling boat trip, coral reefs and optional introductory dive. Draft itinerary for owner review.",
+      "hero_image_alt": "Snorkeller above a coral reef in the Red Sea near Hurghada, Egypt",
+      "image_query": "Hurghada Red Sea snorkelling coral",
+      "sources": [
+        {
+          "title": "Egypt Tourism: Red Sea",
+          "url": "https://egypt.travel/destinations/red-sea"
+        },
+        {
+          "title": "Wikipedia: Hurghada",
+          "url": "https://en.wikipedia.org/wiki/Hurghada"
+        },
+        {
+          "title": "Wikipedia: Giftun Island",
+          "url": "https://en.wikipedia.org/wiki/Giftun_Islands"
+        }
+      ]
+    },
+    {
+      "slug": "egypt-alexandria-mediterranean",
+      "code": "EG-04",
+      "name": "Alexandria & the Mediterranean Coast",
+      "name_bn": "আলেকজান্ড্রিয়া ও ভূমধ্যসাগরীয় উপকূল",
+      "category": "Coastal History",
+      "summary": "Three days in Egypt's Mediterranean city for the library, Roman ruins and seafront citadel.",
+      "description": "A short break from Cairo to Alexandria. Visit the Bibliotheca Alexandrina and Qaitbay Citadel, descend into the Catacombs of Kom El Shoqafa, see the Roman amphitheatre and take a walk along the Corniche for local seafood.",
+      "highlights": [
+        "Bibliotheca Alexandrina entry",
+        "Qaitbay Citadel and the Corniche",
+        "Catacombs of Kom El Shoqafa",
+        "Roman amphitheatre and Pompey's Pillar",
+        "Alexandrian seafood lunch stop"
+      ],
+      "inclusions": [
+        "2 nights in a seafront Alexandria hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Cairo hotel pickup and return by private car, or Alexandria airport transfers",
+        "Local English-speaking guide",
+        "Entrance fees for the library, citadel, catacombs and amphitheatre",
+        "One seafood lunch stop with the guide"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Egypt entry permits and visa fees",
+        "Meals other than breakfast and the listed lunch",
+        "Optional museum exhibitions",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "March to May and October to November for mild Mediterranean weather",
+      "traveller_types": [
+        "History lovers",
+        "Couples",
+        "Solo travellers",
+        "Photographers"
+      ],
+      "accommodation": "Two nights in a seafront Alexandria hotel, twin or double room with breakfast; hotel and sea-view category confirmed at booking.",
+      "important_information": [
+        "The Catacombs involve stairs into narrow underground chambers and are not suitable for guests with claustrophobia or mobility problems.",
+        "The Corniche walk is long and sunny; a hat and water are recommended.",
+        "The Cairo-Alexandria drive takes about three hours each way on the desert road."
+      ],
+      "party_adults": 2,
+      "party_children": 0,
+      "party_rooms": 1,
+      "seat_capacity": 10,
+      "destinations": [
+        "alexandria"
+      ],
+      "days": [
+        {
+          "title": "Cairo to Alexandria",
+          "description": "Morning drive from Cairo to Alexandria along the desert road. Check in and walk the Corniche at sunset.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": "Alexandria"
+        },
+        {
+          "title": "Alexandria highlights",
+          "description": "Morning visit to the Bibliotheca Alexandrina and the Roman amphitheatre. Afternoon at the Catacombs of Kom El Shoqafa and Qaitbay Citadel, with a seafood lunch stop.",
+          "meals": [
+            "breakfast",
+            "lunch"
+          ],
+          "overnight_at": "Alexandria"
+        },
+        {
+          "title": "Return and departure",
+          "description": "Morning free at the waterfront, then private transfer back to Cairo or to Alexandria airport for departure.",
+          "meals": [
+            "breakfast"
+          ],
+          "overnight_at": ""
+        }
+      ],
+      "meta_title": "Alexandria & the Mediterranean Coast - 3-Day Egypt Tour",
+      "meta_description": "Three days in Alexandria from Cairo: Bibliotheca Alexandrina, Qaitbay Citadel, Catacombs and Corniche seafood. Draft itinerary for owner review.",
+      "hero_image_alt": "Alexandria waterfront and Qaitbay Citadel on the Mediterranean coast of Egypt",
+      "image_query": "Alexandria Qaitbay Citadel Egypt",
+      "sources": [
+        {
+          "title": "Egypt Tourism: Alexandria",
+          "url": "https://egypt.travel/destinations/alexandria"
+        },
+        {
+          "title": "Wikipedia: Alexandria",
+          "url": "https://en.wikipedia.org/wiki/Alexandria"
+        },
+        {
+          "title": "Wikipedia: Bibliotheca Alexandrina",
+          "url": "https://en.wikipedia.org/wiki/Bibliotheca_Alexandrina"
+        }
+      ]
+    }
+  ]
+}

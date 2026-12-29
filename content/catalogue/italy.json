@@ -1,0 +1,292 @@
+{
+  "country": {
+    "iso2": "IT", "iso3": "ITA", "name": "Italy", "name_bn": "ইতালি",
+    "slug": "italy", "dial_code": "+39", "currency_code": "EUR", "sort_order": 120
+  },
+  "destinations": [
+    {
+      "slug": "rome", "name": "Rome", "name_bn": "রোম",
+      "short_description": "Italy's capital, with ancient ruins, Vatican art and lively piazzas.",
+      "description": "Rome layers nearly three thousand years of history in its centre. The Colosseum, Roman Forum, Pantheon and Trevi Fountain sit among lively piazzas, with Vatican City on the west bank of the Tiber.",
+      "best_season": "April-May and September-October", "average_temp_c": 18,
+      "hero_image_alt": "The Colosseum in Rome seen from the street at sunset",
+      "image_query": "Rome Colosseum sunset"
+    },
+    {
+      "slug": "florence", "name": "Florence", "name_bn": "ফ্লোরেন্স",
+      "short_description": "The cradle of the Renaissance, with world-famous galleries and a red-tiled skyline.",
+      "description": "Florence is the capital of Tuscany and a centre of Renaissance art. The Duomo, Uffizi Gallery and Accademia with Michelangelo's David sit within a walkable historic centre on the Arno river.",
+      "best_season": "April-June and September-October", "average_temp_c": 17,
+      "hero_image_alt": "Florence skyline with the Duomo and Ponte Vecchio across the Arno",
+      "image_query": "Florence Duomo skyline"
+    },
+    {
+      "slug": "siena", "name": "Siena", "name_bn": "সিয়েনা",
+      "short_description": "A medieval hill town with a shell-shaped central square and a Gothic cathedral.",
+      "description": "Siena is a walled Tuscan hill town built around the sloping Piazza del Campo. Its Gothic cathedral, narrow brick lanes and surrounding Chianti countryside make it a popular day trip from Florence.",
+      "best_season": "April-June and September-October", "average_temp_c": 17,
+      "hero_image_alt": "Piazza del Campo and the Palazzo Pubblico in Siena, Tuscany",
+      "image_query": "Siena Piazza del Campo"
+    },
+    {
+      "slug": "venice", "name": "Venice", "name_bn": "ভেনিস",
+      "short_description": "A floating city of canals, bridges, gondolas and St Mark's Square.",
+      "description": "Venice is built on 118 small islands in a lagoon in north-eastern Italy. St Mark's Square, the Doge's Palace and the Grand Canal draw visitors, while the quieter lagoon islands of Murano and Burano are short boat rides away.",
+      "best_season": "April-June and September-October", "average_temp_c": 16,
+      "hero_image_alt": "Grand Canal and gondola in Venice, Italy",
+      "image_query": "Venice Grand Canal gondola"
+    },
+    {
+      "slug": "amalfi", "name": "Amalfi Coast", "name_bn": "আমালফি উপকূল",
+      "short_description": "Cliffside villages, lemon groves and blue sea along Italy's Tyrrhenian coast.",
+      "description": "The Amalfi Coast runs south of the Sorrento peninsula between cliffs and the sea. Towns such as Amalfi, Positano and Ravello are linked by a winding coastal road and summer ferries.",
+      "best_season": "May-June and September", "average_temp_c": 21,
+      "hero_image_alt": "Colourful houses and church dome above the sea on the Amalfi Coast",
+      "image_query": "Amalfi Coast Positano Italy"
+    },
+    {
+      "slug": "pompeii", "name": "Pompeii", "name_bn": "পম্পেই",
+      "short_description": "A Roman city frozen by the eruption of Mount Vesuvius in AD 79.",
+      "description": "Pompeii was buried by volcanic ash from Mount Vesuvius and is now a UNESCO World Heritage site. Its streets, houses, bakeries and frescoes give a detailed picture of Roman daily life.",
+      "best_season": "April-June and September-October", "average_temp_c": 20,
+      "hero_image_alt": "Ancient Roman street and columns in Pompeii near Mount Vesuvius",
+      "image_query": "Pompeii ruins Vesuvius"
+    },
+    {
+      "slug": "sorrento", "name": "Sorrento", "name_bn": "সোরেন্টো",
+      "short_description": "A clifftop town above the Bay of Naples, famous for lemons and views of Vesuvius.",
+      "description": "Sorrento sits on cliffs above the Gulf of Naples at the start of the Amalfi Coast road. Its old town, lemon groves, marina and ferry links to Capri make it a useful base.",
+      "best_season": "May-June and September-October", "average_temp_c": 20,
+      "hero_image_alt": "Sorrento harbour and cliffs below the town on the Bay of Naples",
+      "image_query": "Sorrento Bay of Naples Italy"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "italy-rome-ancient-city",
+      "code": "IT-01",
+      "name": "Rome Ancient City & Vatican Treasures",
+      "name_bn": "রোম প্রাচীন শহর ও ভ্যাটিকান ঐতিহ্য",
+      "category": "Cultural Heritage",
+      "summary": "Four days in Rome for the Colosseum, Roman Forum, Vatican Museums and baroque squares.",
+      "description": "A complete first Rome trip. Walk through the Colosseum and Roman Forum with a guide, tour the Vatican Museums and St Peter's Square area, see the Pantheon and Trevi Fountain and leave an afternoon free for a piazza or a cooking class.",
+      "highlights": [
+        "Colosseum and Roman Forum guided tour",
+        "Vatican Museums and Sistine Chapel entry",
+        "Pantheon and Trevi Fountain walk",
+        "St Peter's Square and bridge to Castel Sant'Angelo",
+        "Free afternoon for a piazza or Roman food class"
+      ],
+      "inclusions": [
+        "3 nights in a central Rome hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Fiumicino or Ciampino airport arrival and departure transfers",
+        "Private air-conditioned car for airport transfers",
+        "Local English-speaking guide for ancient Rome and Vatican",
+        "Entrance tickets for the Colosseum, Roman Forum and Vatican Museums"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Italy entry permits and visa fees",
+        "Meals other than breakfast",
+        "Optional dome climbs and Scavi tour",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "April to May and September to October for mild weather and fewer crowds",
+      "traveller_types": ["First-time visitors", "History lovers", "Couples", "Families with older children"],
+      "accommodation": "Three nights in a central Rome hotel within walking distance of a metro or tram stop, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Vatican Museums are generally closed on Sundays except the last Sunday of the month; the itinerary adjusts for the date.",
+        "The Colosseum and Vatican have airport-style security checks; large bags and sharp objects are not allowed.",
+        "Rome's cobbled streets are uneven; comfortable shoes are important."
+      ],
+      "party_adults": 2, "party_children": 0, "party_rooms": 1, "seat_capacity": 12,
+      "destinations": ["rome"],
+      "days": [
+        {"title": "Arrival in Rome", "description": "Airport transfer to the hotel. Evening walk through the centro storico to the Trevi Fountain and Spanish Steps area.", "meals": ["breakfast"], "overnight_at": "Rome"},
+        {"title": "Ancient Rome", "description": "Morning guided tour of the Colosseum, Roman Forum and Palatine Hill area. Afternoon free for the Capitoline or Monti neighbourhood.", "meals": ["breakfast"], "overnight_at": "Rome"},
+        {"title": "Vatican Museums", "description": "Morning guided visit to the Vatican Museums and Sistine Chapel, then St Peter's Square area. Afternoon walk across Castel Sant'Angelo bridge to the Pantheon.", "meals": ["breakfast"], "overnight_at": "Rome"},
+        {"title": "Free morning and departure", "description": "Free morning for a Roman cooking class, market visit or last church. Afternoon transfer to the airport.", "meals": ["breakfast"], "overnight_at": ""}
+      ],
+      "meta_title": "Rome Ancient City & Vatican Treasures - 4-Day Italy Tour",
+      "meta_description": "Four days in Rome: Colosseum, Roman Forum, Vatican Museums, Pantheon and Trevi Fountain. Draft itinerary with skip-line tickets and guide.",
+      "hero_image_alt": "The Colosseum and Roman Forum ruins under a blue sky in Rome, Italy",
+      "image_query": "Rome Colosseum Roman Forum",
+      "sources": [
+        {"title": "UNESCO: Historic Centre of Rome", "url": "https://whc.unesco.org/en/list/91/"},
+        {"title": "Italia.it: Rome", "url": "https://www.italia.it/en/lazio/rome"},
+        {"title": "Wikipedia: Colosseum", "url": "https://en.wikipedia.org/wiki/Colosseum"}
+      ]
+    },
+    {
+      "slug": "italy-florence-tuscany",
+      "code": "IT-02",
+      "name": "Florence & Tuscany Renaissance Journey",
+      "name_bn": "ফ্লোরেন্স ও তাসকানি রেনেসাঁ ভ্রমণ",
+      "category": "Renaissance Art",
+      "summary": "Five days in Florence and Siena for Renaissance masterpieces and Tuscan countryside.",
+      "description": "See the best of Renaissance Tuscany. Visit Michelangelo's David at the Accademia, tour the Uffizi Gallery, climb or view the Duomo and cross the Ponte Vecchio, spend a day in medieval Siena and leave a morning free for a Chianti wine stop or Oltrarno crafts.",
+      "highlights": [
+        "Accademia Gallery and Michelangelo's David",
+        "Uffizi Gallery guided highlights",
+        "Florence Duomo and Ponte Vecchio",
+        "Day trip to Siena's Piazza del Campo",
+        "Free time in Oltrarno and a Chianti stop option"
+      ],
+      "inclusions": [
+        "4 nights in a central Florence hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Florence airport or station arrival and departure transfers",
+        "Local English-speaking guide for the Uffizi and city walk",
+        "Entrance tickets for the Accademia, Uffizi and Siena cathedral",
+        "Return train or bus tickets to Siena"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Italy entry permits and visa fees",
+        "Meals other than breakfast",
+        "Duomo dome climb ticket",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "April to June and September to October for comfortable walking weather",
+      "traveller_types": ["Art lovers", "Couples", "Culture lovers", "Solo travellers"],
+      "accommodation": "Four nights in a central Florence hotel near the Santa Maria Novella station or Duomo, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Accademia and Uffizi visits are timed and tickets sell out; visits are booked in advance where possible.",
+        "Some churches require covered shoulders and knees.",
+        "Siena is reached by regional bus or train; the journey takes about 1.5 hours each way."
+      ],
+      "party_adults": 2, "party_children": 0, "party_rooms": 1, "seat_capacity": 10,
+      "destinations": ["florence", "siena"],
+      "days": [
+        {"title": "Arrival in Florence", "description": "Transfer to the hotel. Evening walk to the Duomo and Ponte Vecchio for first views of the city.", "meals": ["breakfast"], "overnight_at": "Florence"},
+        {"title": "Duomo and David", "description": "Morning visit to the Accademia Gallery to see Michelangelo's David. Afternoon guided walk through the Duomo area and Piazza della Signoria.", "meals": ["breakfast"], "overnight_at": "Florence"},
+        {"title": "Uffizi and Oltrarno", "description": "Morning guided highlights of the Uffizi Gallery. Afternoon free in the Oltrarno workshops and gardens.", "meals": ["breakfast"], "overnight_at": "Florence"},
+        {"title": "Siena day trip", "description": "Day trip to Siena by bus or train: guided walk around Piazza del Campo, the cathedral area and the old lanes. Return to Florence in the evening.", "meals": ["breakfast"], "overnight_at": "Florence"},
+        {"title": "Free morning and departure", "description": "Free morning for shopping or an optional Chianti wine tasting. Afternoon transfer to Florence airport or station.", "meals": ["breakfast"], "overnight_at": ""}
+      ],
+      "meta_title": "Florence & Tuscany Renaissance Journey - 5-Day Italy Tour",
+      "meta_description": "Five days in Tuscany: Florence's Accademia, Uffizi and Duomo plus a day trip to Siena. Draft itinerary for owner review.",
+      "hero_image_alt": "Panoramic view of Florence's Duomo and rooftops from Piazzale Michelangelo",
+      "image_query": "Florence Duomo panorama Tuscany",
+      "sources": [
+        {"title": "UNESCO: Historic Centre of Florence", "url": "https://whc.unesco.org/en/list/174/"},
+        {"title": "UNESCO: Historic Centre of Siena", "url": "https://whc.unesco.org/en/list/717/"},
+        {"title": "Italia.it: Tuscany", "url": "https://www.italia.it/en/tuscany"}
+      ]
+    },
+    {
+      "slug": "italy-venice-lagoon-islands",
+      "code": "IT-03",
+      "name": "Venice Canals & Lagoon Islands",
+      "name_bn": "ভেনিস খাল ও লেগুন দ্বীপ ভ্রমণ",
+      "category": "City Break",
+      "summary": "Four days in Venice for St Mark's, the Grand Canal and the islands of Murano and Burano.",
+      "description": "Discover Venice on foot, by boat and with a guide. Tour St Mark's Square and the Doge's Palace, ride a vaporetto along the Grand Canal, visit glassblowing on Murano and the colourful houses of Burano, and leave an evening free for a gondola or quiet canal walk.",
+      "highlights": [
+        "St Mark's Square and Doge's Palace",
+        "Grand Canal vaporetto ride",
+        "Murano glass-making visit",
+        "Burano colourful island houses",
+        "Free evening for a gondola ride or cicchetti tour"
+      ],
+      "inclusions": [
+        "3 nights in a Venice hotel or guesthouse (confirmed at booking)",
+        "Daily breakfast",
+        "Venice Marco Polo airport or station arrival and departure transfers by water bus",
+        "Local English-speaking guide for St Mark's and islands day",
+        "Doge's Palace entrance ticket",
+        "Vaporetto travel passes for listed days"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Italy entry permits and visa fees",
+        "Meals other than breakfast",
+        "Gondola ride and optional boat tours",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "April to June and September to October for mild weather and fewer crowds",
+      "traveller_types": ["Couples", "Honeymooners", "Culture lovers", "Photographers"],
+      "accommodation": "Three nights in a Venice hotel or guesthouse in the historic centre, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Venice has many bridges and steps; travellers with heavy luggage should expect to carry bags over steps.",
+        "Acqua alta (high water) can flood parts of the city in autumn and winter; waterproof shoes and raised walkways help.",
+        "Some churches and museums require covered shoulders; a light scarf is useful."
+      ],
+      "party_adults": 2, "party_children": 0, "party_rooms": 1, "seat_capacity": 10,
+      "destinations": ["venice"],
+      "days": [
+        {"title": "Arrival in Venice", "description": "Water bus transfer from the airport or station to the hotel. Evening walk around the quieter canals near Cannaregio.", "meals": ["breakfast"], "overnight_at": "Venice"},
+        {"title": "St Mark's and Doge's Palace", "description": "Morning guided visit to St Mark's Square area and the Doge's Palace, including the Bridge of Sighs interior. Afternoon free.", "meals": ["breakfast"], "overnight_at": "Venice"},
+        {"title": "Murano and Burano", "description": "Boat day to Murano for a glass-making demonstration and Burano for its colourful houses and lace shops. Return to Venice in the late afternoon.", "meals": ["breakfast"], "overnight_at": "Venice"},
+        {"title": "Grand Canal and departure", "description": "Morning vaporetto ride along the Grand Canal, then free time before the water bus transfer to the airport or station.", "meals": ["breakfast"], "overnight_at": ""}
+      ],
+      "meta_title": "Venice Canals & Lagoon Islands - 4-Day Italy Tour",
+      "meta_description": "Four days in Venice: St Mark's Square, Doge's Palace, Grand Canal and a boat day to Murano and Burano. Draft itinerary for owner review.",
+      "hero_image_alt": "Gondola passing under a bridge on a narrow canal in Venice, Italy",
+      "image_query": "Venice canal gondola bridge",
+      "sources": [
+        {"title": "UNESCO: Venice and its Lagoon", "url": "https://whc.unesco.org/en/list/394/"},
+        {"title": "Italia.it: Venice", "url": "https://www.italia.it/en/veneto/venice"},
+        {"title": "Wikipedia: Venice", "url": "https://en.wikipedia.org/wiki/Venice"}
+      ]
+    },
+    {
+      "slug": "italy-amalfi-coast-pompeii",
+      "code": "IT-04",
+      "name": "Amalfi Coast, Pompeii & Sorrento",
+      "name_bn": "আমালফি উপকূল, পম্পেই ও সোরেন্টো",
+      "category": "Coastal Escape",
+      "summary": "Five days on the Bay of Naples with Roman Pompeii, cliff villages and a free island day.",
+      "description": "Explore southern Italy's most famous coastline. Stay in Sorrento, take a guided tour of Pompeii beneath Vesuvius, drive or sail along the Amalfi Coast to Positano and Amalfi, and keep one day free for Capri or a lemon-farm visit.",
+      "highlights": [
+        "Guided tour of Pompeii ruins",
+        "Amalfi Coast drive through Positano",
+        "Amalfi town and cathedral",
+        "Sorrento old town and harbour",
+        "Optional Capri ferry day"
+      ],
+      "inclusions": [
+        "4 nights in a Sorrento hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Naples airport arrival and departure transfers",
+        "Private air-conditioned car with driver for Pompeii and Amalfi Coast days",
+        "Local English-speaking guide at Pompeii",
+        "Entrance tickets for Pompeii and Amalfi Cathedral"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "Italy entry permits and visa fees",
+        "Meals other than breakfast",
+        "Capri ferry, Blue Grotto and boat fees",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "May to June and September for warm weather with fewer crowds",
+      "traveller_types": ["Couples", "Honeymooners", "History lovers", "Friends"],
+      "accommodation": "Four nights in a Sorrento hotel within walking distance of the old town, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "The Amalfi Coast road is narrow and can be congested in summer; the driver will adjust timings.",
+        "Pompeii has little shade and uneven ancient paving; bring water, a hat and sturdy shoes.",
+        "Ferries to Capri can be cancelled in rough weather; the day can be swapped with another free activity."
+      ],
+      "party_adults": 2, "party_children": 0, "party_rooms": 1, "seat_capacity": 10,
+      "destinations": ["sorrento", "pompeii", "amalfi"],
+      "days": [
+        {"title": "Arrival in Sorrento", "description": "Naples airport transfer to the Sorrento hotel. Evening walk through the old town and down to the harbour.", "meals": ["breakfast"], "overnight_at": "Sorrento"},
+        {"title": "Pompeii and Vesuvius views", "description": "Morning guided tour of Pompeii with an archaeologist guide. Afternoon return to Sorrento with a photo stop for Vesuvius views; optional lemon-farm visit.", "meals": ["breakfast"], "overnight_at": "Sorrento"},
+        {"title": "Amalfi Coast drive", "description": "Private drive along the Amalfi Coast with stops in Positano and Amalfi, plus a visit to the cathedral. Return to Sorrento in the evening.", "meals": ["breakfast"], "overnight_at": "Sorrento"},
+        {"title": "Free day or Capri", "description": "Full free day for Capri by ferry, a cooking class or relaxing in Sorrento and at a nearby beach.", "meals": ["breakfast"], "overnight_at": "Sorrento"},
+        {"title": "Departure", "description": "Breakfast and transfer to Naples airport for the flight home.", "meals": ["breakfast"], "overnight_at": ""}
+      ],
+      "meta_title": "Amalfi Coast, Pompeii & Sorrento - 5-Day Italy Tour",
+      "meta_description": "Five days from Sorrento: guided Pompeii tour, Amalfi Coast drive to Positano and Amalfi, and a free Capri day. Draft itinerary for owner review.",
+      "hero_image_alt": "Positano's colourful cliffside houses above the sea on the Amalfi Coast",
+      "image_query": "Positano Amalfi Coast Italy",
+      "sources": [
+        {"title": "UNESCO: Archaeological Areas of Pompei, Herculaneum and Torre Annunziata", "url": "https://whc.unesco.org/en/list/829/"},
+        {"title": "UNESCO: Costiera Amalfitana", "url": "https://whc.unesco.org/en/list/830/"},
+        {"title": "Italia.it: Amalfi Coast", "url": "https://www.italia.it/en/campania/amalfi-coast"}
+      ]
+    }
+  ]
+}

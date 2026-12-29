@@ -1,0 +1,295 @@
+{
+  "country": {
+    "iso2": "ZA", "iso3": "ZAF", "name": "South Africa", "name_bn": "দক্ষিণ আফ্রিকা",
+    "slug": "south-africa", "dial_code": "+27", "currency_code": "ZAR", "sort_order": 118
+  },
+  "destinations": [
+    {
+      "slug": "cape-town", "name": "Cape Town", "name_bn": "কেপ টাউন",
+      "short_description": "South Africa's coastal city beneath Table Mountain, with beaches and Robben Island.",
+      "description": "Cape Town sits between Table Mountain and the Atlantic. Its highlights include the mountain cableway, the V&A Waterfront, colourful Bo-Kaap streets, Robben Island and the Cape Peninsula.",
+      "best_season": "November-March", "average_temp_c": 22,
+      "hero_image_alt": "Table Mountain towering over Cape Town and its harbour",
+      "image_query": "Cape Town Table Mountain"
+    },
+    {
+      "slug": "stellenbosch", "name": "Stellenbosch", "name_bn": "স্টেলেনবোশ",
+      "short_description": "A historic university town at the heart of the Cape Winelands.",
+      "description": "Stellenbosch is known for Cape Dutch architecture, oak-lined streets and wine estates in the surrounding valleys. It is an easy day trip or overnight from Cape Town.",
+      "best_season": "October-April", "average_temp_c": 21,
+      "hero_image_alt": "Cape Dutch estate buildings and vineyards near Stellenbosch",
+      "image_query": "Stellenbosch wine estate winelands"
+    },
+    {
+      "slug": "kruger", "name": "Kruger National Park", "name_bn": "ক্রুগার ন্যাশনাল পার্ক",
+      "short_description": "South Africa's flagship safari park, with the Big Five and a wide range of camps.",
+      "description": "Kruger National Park runs along South Africa's north-eastern border with Mozambique. It offers self-drive roads and guided safaris from rest camps and private reserves.",
+      "best_season": "May-September for dry-season game viewing", "average_temp_c": 24,
+      "hero_image_alt": "Lions resting on a road in Kruger National Park, South Africa",
+      "image_query": "Kruger National Park safari lions"
+    },
+    {
+      "slug": "knysna", "name": "Knysna", "name_bn": "নাইসনা",
+      "short_description": "A lagoon town on the Garden Route, between forests and ocean.",
+      "description": "Knysna is built around a lagoon on the Garden Route. Forests, the Knysna Heads and nearby Plettenberg Bay make it a natural stop between Cape Town and the Eastern Cape.",
+      "best_season": "November-March", "average_temp_c": 20,
+      "hero_image_alt": "Knysna lagoon and the Heads on South Africa's Garden Route",
+      "image_query": "Knysna Heads Garden Route"
+    },
+    {
+      "slug": "oudtshoorn", "name": "Oudtshoorn", "name_bn": "আউটশর্ন",
+      "short_description": "A Karoo town of ostrich farms and limestone caves, between the mountains and desert.",
+      "description": "Oudtshoorn lies in the Little Karoo between the Swartberg and Outeniqua mountains. The Cango Caves and ostrich-farm culture are the main attractions on the Garden Route's inland loop.",
+      "best_season": "September-April", "average_temp_c": 22,
+      "hero_image_alt": "Limestone formations inside the Cango Caves near Oudtshoorn",
+      "image_query": "Cango Caves Oudtshoorn"
+    },
+    {
+      "slug": "mossel-bay", "name": "Mossel Bay", "name_bn": "মোসেল বে",
+      "short_description": "A Garden Route coastal town with beaches, a harbour and museum.",
+      "description": "Mossel Bay is a harbour town on the Indian Ocean, known for its beaches, seafood and the Bartolomeu Dias Museum. It is a common overnight stop on the Garden Route.",
+      "best_season": "November-March", "average_temp_c": 21,
+      "hero_image_alt": "Coastline and town of Mossel Bay on South Africa's Garden Route",
+      "image_query": "Mossel Bay South Africa coast"
+    },
+    {
+      "slug": "drakensberg", "name": "Drakensberg", "name_bn": "ড্রাকেনসবার্গ",
+      "short_description": "Dramatic mountain escarpment with hiking trails and San rock art.",
+      "description": "The Drakensberg mountains form South Africa's highest range along the KwaZulu-Natal border with Lesotho. The uKhahlamba-Drakensberg Park is a UNESCO World Heritage site for its scenery and rock art.",
+      "best_season": "April-May and September-November", "average_temp_c": 16,
+      "hero_image_alt": "Dramatic cliff face of the Drakensberg mountains in South Africa",
+      "image_query": "Drakensberg mountains South Africa"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "south-africa-cape-town-winelands",
+      "code": "ZA-01",
+      "name": "Cape Town & Winelands Discovery",
+      "name_bn": "কেপ টাউন ও ওয়াইনল্যান্ড ভ্রমণ",
+      "category": "City Break",
+      "summary": "Five days in Cape Town with Table Mountain, the peninsula, Robben Island and a Stellenbosch wine day.",
+      "description": "See Cape Town's highlights at a comfortable pace. Ride the cableway up Table Mountain if weather allows, drive the Cape Peninsula to Cape Point, take the ferry to Robben Island and spend a full day in Stellenbosch's wine estates. One evening is free at the V&A Waterfront.",
+      "highlights": [
+        "Table Mountain cableway visit",
+        "Cape Peninsula and Cape Point drive",
+        "Robben Island ferry and tour",
+        "Stellenbosch wine estate day",
+        "Bo-Kaap and V&A Waterfront"
+      ],
+      "inclusions": [
+        "4 nights in a central Cape Town hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Cape Town airport arrival and departure transfers",
+        "Private air-conditioned car with driver for listed trips",
+        "Cape Point and Robben Island tickets",
+        "Wine tasting stop in Stellenbosch"
+      ],
+      "exclusions": [
+        "International flights",
+        "South Africa entry permits and visa fees",
+        "Meals other than breakfast",
+        "Table Mountain cableway ticket if weather closes it",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to March, the warmest and driest months in Cape Town",
+      "traveller_types": ["Couples", "First-time visitors", "Families with older children", "Friends"],
+      "accommodation": "Four nights in a central Cape Town hotel near the V&A Waterfront or city centre, twin or double room with breakfast; confirmed at booking.",
+      "important_information": [
+        "Table Mountain's cableway closes in high wind or cloud; the visit is moved to another day or replaced with Signal Hill if needed.",
+        "The Cape Peninsula drive is long, with winding coastal roads; motion-sickness medicine is useful.",
+        "Robben Island ferries can be cancelled for rough seas; tickets are refunded or rescheduled when cancelled."
+      ],
+      "party_adults": 2, "party_children": 0, "party_rooms": 1, "seat_capacity": 12,
+      "destinations": ["cape-town", "stellenbosch"],
+      "days": [
+        {"title": "Arrival in Cape Town", "description": "Airport transfer to the hotel. Evening at the V&A Waterfront for dinner and harbour views.", "meals": ["breakfast"], "overnight_at": "Cape Town"},
+        {"title": "Table Mountain and city", "description": "Morning cableway visit to Table Mountain if weather allows. Afternoon walk through Bo-Kaap and the Company's Garden area; evening free.", "meals": ["breakfast"], "overnight_at": "Cape Town"},
+        {"title": "Cape Peninsula", "description": "Full-day private drive down the peninsula via Camps Bay and Chapman's Peak to Cape Point, with a penguin stop at Boulders Beach area on the return.", "meals": ["breakfast"], "overnight_at": "Cape Town"},
+        {"title": "Stellenbosch winelands", "description": "Day trip to Stellenbosch for a town walk and wine tasting at a Cape winery. Return to Cape Town in the late afternoon.", "meals": ["breakfast"], "overnight_at": "Cape Town"},
+        {"title": "Robben Island and departure", "description": "Morning ferry to Robben Island for the guided tour when running, then afternoon transfer to Cape Town airport for the flight home.", "meals": ["breakfast"], "overnight_at": ""}
+      ],
+      "meta_title": "Cape Town & Winelands Discovery - 5-Day South Africa Tour",
+      "meta_description": "Five days in Cape Town: Table Mountain, Cape Peninsula, Robben Island and Stellenbosch wine tasting. Draft itinerary for owner review.",
+      "hero_image_alt": "Cape Town city bowl with Table Mountain and the Atlantic Ocean",
+      "image_query": "Cape Town Table Mountain city",
+      "sources": [
+        {"title": "UNESCO: Robben Island", "url": "https://whc.unesco.org/en/list/916/"},
+        {"title": "South African Tourism", "url": "https://www.southafrica.net/"},
+        {"title": "Wikipedia: Cape Town", "url": "https://en.wikipedia.org/wiki/Cape_Town"}
+      ]
+    },
+    {
+      "slug": "south-africa-kruger-safari",
+      "code": "ZA-02",
+      "name": "Kruger National Park Big Five Safari",
+      "name_bn": "ক্রুগার ন্যাশনাল পার্ক বিগ ফাইভ সাফারি",
+      "category": "Wildlife & Safari",
+      "summary": "Five days in Kruger for guided game drives and the Big Five.",
+      "description": "Travel to Kruger National Park, South Africa's largest and best-known game reserve. Stay in a rest camp or safari lodge, take guided morning and sunset drives with a ranger and look for lions, leopards, elephants, rhinos and buffalo across the bush savannah.",
+      "highlights": [
+        "Guided morning and sunset game drives",
+        "Big Five search with a park ranger",
+        "Kruger rest camp or safari lodge stay",
+        "Scenic Lowveld landscapes",
+        "Optional Panorama Route drive"
+      ],
+      "inclusions": [
+        "4 nights in a Kruger rest camp or safari lodge (confirmed at booking)",
+        "Daily breakfast and camp meals as listed",
+        "Private road transfers from Johannesburg or Nelspruit",
+        "Park conservation fees",
+        "Guided game drives with an experienced ranger",
+        "Open safari vehicle drives where listed"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "South Africa entry permits and visa fees",
+        "Meals other than those listed",
+        "Optional bush walk or Panorama Route trip",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "May to September, the dry winter when animals gather at waterholes",
+      "traveller_types": ["Wildlife lovers", "Photographers", "Couples", "Families with older children"],
+      "accommodation": "Four nights in a Kruger rest camp or safari lodge, twin or double room or rondavel with breakfast and listed meals; camp and unit type confirmed at booking.",
+      "important_information": [
+        "Kruger is a malaria-risk area; consult a travel doctor about prophylaxis and mosquito precautions.",
+        "Game drives leave early (often before sunrise) and can be cold in winter; bring warm layers.",
+        "Stay inside the vehicle on open drives and never feed or approach animals."
+      ],
+      "party_adults": 2, "party_children": 0, "party_rooms": 1, "seat_capacity": 6,
+      "destinations": ["kruger"],
+      "days": [
+        {"title": "Arrival and transfer to Kruger", "description": "Transfer from Johannesburg or Nelspruit to Kruger National Park. Check in at the camp; evening at leisure.", "meals": ["breakfast"], "overnight_at": "Kruger"},
+        {"title": "Morning and sunset game drives", "description": "Early morning guided game drive, return for breakfast and rest. Late afternoon sunset drive with the ranger.", "meals": ["breakfast", "dinner"], "overnight_at": "Kruger"},
+        {"title": "Full day in the park", "description": "Full day with morning and afternoon game activity in different areas of the park. Optional guided bush walk if available.", "meals": ["breakfast", "lunch", "dinner"], "overnight_at": "Kruger"},
+        {"title": "Second full day", "description": "Another day of game drives focused on the ranger's best areas for sightings, with time to rest at camp in the middle of the day.", "meals": ["breakfast", "lunch", "dinner"], "overnight_at": "Kruger"},
+        {"title": "Morning drive and departure", "description": "Early morning game drive, breakfast and transfer back to the airport or Johannesburg.", "meals": ["breakfast"], "overnight_at": ""}
+      ],
+      "meta_title": "Kruger National Park Big Five Safari - 5-Day South Africa Tour",
+      "meta_description": "Five days in Kruger National Park: guided morning and sunset game drives for the Big Five. Draft itinerary for owner review.",
+      "hero_image_alt": "Elephant crossing a road in Kruger National Park, South Africa",
+      "image_query": "Kruger National Park elephant",
+      "sources": [
+        {"title": "South African National Parks: Kruger", "url": "https://www.sanparks.org/parks/kruger"},
+        {"title": "South African Tourism", "url": "https://www.southafrica.net/"},
+        {"title": "Wikipedia: Kruger National Park", "url": "https://en.wikipedia.org/wiki/Kruger_National_Park"}
+      ]
+    },
+    {
+      "slug": "south-africa-garden-route-road-trip",
+      "code": "ZA-03",
+      "name": "Garden Route Scenic Road Trip",
+      "name_bn": "গার্ডেন রুট সুন্দর সড়ক ভ্রমণ",
+      "category": "Scenic Road Trip",
+      "summary": "Six days along South Africa's Garden Route from Knysna to Cape Town.",
+      "description": "A self-drive-style coastal route with a driver-guide. Explore Knysna's lagoon, the forests and beaches of the Garden Route, the Cango Caves and ostrich farms at Oudtshoorn, Mossel Bay's harbour and finish in Cape Town.",
+      "highlights": [
+        "Knysna lagoon and the Heads",
+        "Cango Caves and Oudtshoorn ostrich country",
+        "Mossel Bay harbour and beaches",
+        "Scenic Garden Route coastal drive",
+        "Cape Town arrival and free evening"
+      ],
+      "inclusions": [
+        "5 nights in Knysna, Oudtshoorn, Mossel Bay and Cape Town hotels (confirmed at booking)",
+        "Daily breakfast",
+        "Airport pickup in George and drop-off in Cape Town",
+        "Private air-conditioned vehicle with driver-guide",
+        "Cango Caves entry",
+        "Scenic stops along the Garden Route"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "South Africa entry permits and visa fees",
+        "Meals other than breakfast",
+        "Optional activities such as bungee jumps or boat cruises",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "November to March for warm beach weather along the coast",
+      "traveller_types": ["Families", "Couples", "Scenic drives lovers", "Honeymooners"],
+      "accommodation": "Five nights in guesthouses or 3-4 star hotels in Knysna, Oudtshoorn, Mossel Bay and Cape Town, twin or double rooms with breakfast; confirmed at booking.",
+      "important_information": [
+        "The Garden Route drive covers long distances on some days; the itinerary includes scenic stops and rest breaks.",
+        "Cango Caves have narrow passages on some tours; a standard tour is included and adventure tours are optional.",
+        "The weather can change quickly along the coast; bring layers and a rain jacket."
+      ],
+      "party_adults": 2, "party_children": 0, "party_rooms": 1, "seat_capacity": 10,
+      "destinations": ["knysna", "oudtshoorn", "mossel-bay", "cape-town"],
+      "days": [
+        {"title": "Arrival and Knysna", "description": "Pickup from George airport and drive to Knysna. Afternoon lagoon walk and sunset at the Knysna Heads if weather allows.", "meals": ["breakfast"], "overnight_at": "Knysna"},
+        {"title": "Knysna forests and coast", "description": "Morning walk in the Knysna forest or a lagoon boat trip, then drive to Plettenberg Bay area for beach and wildlife stops. Return to Knysna.", "meals": ["breakfast"], "overnight_at": "Knysna"},
+        {"title": "Knysna to Oudtshoorn", "description": "Drive inland over the Outeniqua Pass to Oudtshoorn. Afternoon visit to the Cango Caves with a guided tour and an ostrich farm stop.", "meals": ["breakfast"], "overnight_at": "Oudtshoorn"},
+        {"title": "Oudtshoorn to Mossel Bay", "description": "Drive through the Little Karoo and down to the coast at Mossel Bay. Afternoon on the beach or at the Bartolomeu Dias Museum.", "meals": ["breakfast"], "overnight_at": "Mossel Bay"},
+        {"title": "Mossel Bay to Cape Town", "description": "Scenic drive along the Garden Route to Cape Town with stops at Storms River mouth or a coastal viewpoint, depending on time. Evening free in Cape Town.", "meals": ["breakfast"], "overnight_at": "Cape Town"},
+        {"title": "Departure from Cape Town", "description": "Breakfast and transfer to Cape Town airport for the flight home.", "meals": ["breakfast"], "overnight_at": ""}
+      ],
+      "meta_title": "Garden Route Scenic Road Trip - 6-Day South Africa Tour",
+      "meta_description": "Six days on South Africa's Garden Route: Knysna, Cango Caves in Oudtshoorn, Mossel Bay and Cape Town. Draft itinerary with driver-guide.",
+      "hero_image_alt": "Coastal road and ocean view along South Africa's Garden Route",
+      "image_query": "Garden Route South Africa coast road",
+      "sources": [
+        {"title": "South African Tourism: Garden Route", "url": "https://www.southafrica.net/gl/en/travel/category/places-to-go/garden-route"},
+        {"title": "Wikipedia: Garden Route", "url": "https://en.wikipedia.org/wiki/Garden_Route"},
+        {"title": "Wikipedia: Cango Caves", "url": "https://en.wikipedia.org/wiki/Cango_Caves"}
+      ]
+    },
+    {
+      "slug": "south-africa-drakensberg-mountains",
+      "code": "ZA-04",
+      "name": "Drakensberg Mountains & San Rock Art",
+      "name_bn": "ড্রাকেনসবার্গ পাহাড় ও সান রক আর্ট",
+      "category": "Mountain Adventure",
+      "summary": "Five days in the Drakensberg escarpment for mountain hikes and UNESCO-listed rock art.",
+      "description": "Escape to the uKhahlamba-Drakensberg Park for mountain scenery, waterfalls and San rock-art sites. Base in the northern Drakensberg, hike to viewpoints and caves with a local guide, and keep a day free for rest or a longer trail option.",
+      "highlights": [
+        "Guided hike to San rock-art caves",
+        "Amphitheatre and Cathedral Peak views",
+        "Waterfall trails in the national park",
+        "Drakensberg mountain lodge stay",
+        "Optional horseback or 4x4 activity"
+      ],
+      "inclusions": [
+        "4 nights in a Drakensberg lodge or hotel (confirmed at booking)",
+        "Daily breakfast",
+        "Durban airport pickup and return transfer",
+        "Local English-speaking mountain guide for hikes",
+        "uKhahlamba-Drakensberg park entry fees",
+        "Guided rock-art cave walk"
+      ],
+      "exclusions": [
+        "International or domestic flights",
+        "South Africa entry permits and visa fees",
+        "Meals other than breakfast",
+        "Optional horseback riding and 4x4 trips",
+        "Personal expenses, tips and travel insurance"
+      ],
+      "best_season": "April to May and September to November for clear, mild hiking weather",
+      "traveller_types": ["Hikers", "Photographers", "Couples", "Slow travellers"],
+      "accommodation": "Four nights in a Drakensberg lodge or hotel with mountain views, twin or double room with breakfast; property confirmed at booking.",
+      "important_information": [
+        "Mountain weather changes quickly and afternoons can bring mist and thunderstorms; hikes start early.",
+        "San rock-art sites are protected heritage; do not touch the paintings and follow the guide.",
+        "The drive from Durban takes about three to four hours each way on mountain roads."
+      ],
+      "party_adults": 2, "party_children": 0, "party_rooms": 1, "seat_capacity": 10,
+      "destinations": ["drakensberg"],
+      "days": [
+        {"title": "Durban to the Drakensberg", "description": "Morning pickup from Durban airport and drive into the Drakensberg. Check in at the lodge; afternoon short walk near the lodge.", "meals": ["breakfast"], "overnight_at": "Drakensberg"},
+        {"title": "Rock-art cave hike", "description": "Guided hike to a San rock-art cave with a local guide, learning about the paintings and the landscape. Afternoon free at the lodge.", "meals": ["breakfast"], "overnight_at": "Drakensberg"},
+        {"title": "Waterfall and viewpoint trail", "description": "Morning hike to a waterfall or viewpoint in the park with the guide. Packed lunch on the trail; return in the afternoon.", "meals": ["breakfast", "lunch"], "overnight_at": "Drakensberg"},
+        {"title": "Free day in the mountains", "description": "A free day for rest, a shorter self-guided trail or an optional horseback ride. Sunset at a lodge viewpoint.", "meals": ["breakfast"], "overnight_at": "Drakensberg"},
+        {"title": "Return to Durban and departure", "description": "Breakfast and drive back to Durban airport for the flight home.", "meals": ["breakfast"], "overnight_at": ""}
+      ],
+      "meta_title": "Drakensberg Mountains & San Rock Art - 5-Day South Africa Tour",
+      "meta_description": "Five days in South Africa's Drakensberg: guided San rock-art hike, waterfall trails and mountain lodge stay. Draft itinerary for owner review.",
+      "hero_image_alt": "Hikers below the basalt cliffs of the Drakensberg mountains in South Africa",
+      "image_query": "Drakensberg mountains hikers",
+      "sources": [
+        {"title": "UNESCO: uKhahlamba / Drakensberg Park", "url": "https://whc.unesco.org/en/list/985/"},
+        {"title": "South African Tourism", "url": "https://www.southafrica.net/"},
+        {"title": "Wikipedia: Drakensberg", "url": "https://en.wikipedia.org/wiki/Drakensberg"}
+      ]
+    }
+  ]
+}
