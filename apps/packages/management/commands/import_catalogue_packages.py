@@ -240,7 +240,7 @@ class Command(BaseCommand):
                 cancellation_policy=spec.get("cancellation_policy", []),
                 hero_image=image_name if has_image else "",
                 hero_image_alt=spec["hero_image_alt"],
-                status=PackageStatus.DRAFT, is_featured=False,
+                status=PackageStatus.DRAFT, is_featured=False, is_sample=True,
                 sort_order=100 + index,
                 meta_title=spec["meta_title"],
                 meta_description=spec["meta_description"],

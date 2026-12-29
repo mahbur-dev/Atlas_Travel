@@ -133,11 +133,12 @@ class MissingPackageSeoFilter(admin.SimpleListFilter):
 class PackageAdmin(admin.ModelAdmin):
     form = PackageAdminForm
     list_display = ("name", "code", "category", "package_type", "status", "current_version",
-                    "versions_count", "from_price_display", "is_featured",
+                    "versions_count", "from_price_display", "is_featured", "is_sample",
                     "seo_completeness_display", "publish_readiness_display",
                     "readiness_display")
-    list_filter = ("status", "package_type", "category", "is_featured",
+    list_filter = ("status", "package_type", "category", "is_featured", "is_sample",
                    MissingPackageSeoFilter)
+    actions = ("mark_as_sample", "unmark_as_sample")
     search_fields = ("name", "code", "summary")
     prepopulated_fields = {"slug": ("name",)}
     autocomplete_fields = ("destinations",)
@@ -154,7 +155,7 @@ class PackageAdmin(admin.ModelAdmin):
                                 "inclusions", "exclusions", "terms",
                                 "cancellation_policy")}),
         ("Publishing", {"fields": ("status", "current_version", "destinations",
-                                   "is_featured", "sort_order", "published_at",
+                                   "is_featured", "is_sample", "sort_order", "published_at",
                                    "publish_readiness")}),
         ("SEO", {"fields": ("meta_title", "meta_description", "seo_completeness"),
                  "description": _(
@@ -323,6 +324,15 @@ class PackageAdmin(admin.ModelAdmin):
         price = obj.from_price
         return f"{price:,.2f} BDT" if price else "—"
 
+    @admin.action(description="Mark selected packages as sample catalogue")
+    def mark_as_sample(self, request, queryset):
+        updated = queryset.update(is_sample=True)
+        self.message_user(request, f"Marked {updated} package(s) as sample.")
+
+    @admin.action(description="Unmark selected packages as sample catalogue")
+    def unmark_as_sample(self, request, queryset):
+        updated = queryset.update(is_sample=False)
+        self.message_user(request, f"Unmarked {updated} package(s) as sample.")
 
 
 @admin.register(PackageVersion)

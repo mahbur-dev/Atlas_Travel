@@ -33,10 +33,18 @@ def published_packages():
     """Public storefront: both the package and its current version are published."""
     return (
         Package.objects.filter(
-            status=PackageStatus.PUBLISHED,
-            current_version__isnull=False,
-            current_version__status=VersionStatus.PUBLISHED,
+            Q(
+                status=PackageStatus.PUBLISHED,
+                current_version__isnull=False,
+                current_version__status=VersionStatus.PUBLISHED,
+            )
+            | Q(
+                is_sample=True,
+                status=PackageStatus.DRAFT,
+                versions__status=VersionStatus.DRAFT,
+            )
         )
+        .distinct()
         .select_related("current_version__cost_sheet__pricing", "category")
         .prefetch_related("destinations")
     )
@@ -52,6 +60,12 @@ def package_list(request):
 
     published_qs = published_packages()
     published_count = published_qs.count()
+    # Actual (booking-ready) published packages, used for the pricing disclaimer.
+    real_published_count = Package.objects.filter(
+        status=PackageStatus.PUBLISHED,
+        current_version__isnull=False,
+        current_version__status=VersionStatus.PUBLISHED,
+    ).count()
     qs = published_qs
     if query:
         qs = qs.filter(
@@ -113,9 +127,9 @@ def package_list(request):
         "package_types": PackageType.choices,
         "total": paginator.count,
         "published_count": published_count,
-        "has_published_packages": published_count > 0,
+        "has_published_packages": real_published_count > 0,
         "has_published": published_count > 0,
-        "total_published": published_count,
+        "total_published": real_published_count,
     })
 
 
@@ -192,7 +206,7 @@ def package_detail(request, slug: str):
     # Structured data may only claim an offer when a dated departure is both
     # priced and eligible for instant booking. ON_REQUEST (PRE-2A-01), an
     # uncovered date and a sold-out departure never emit an Offer.
-    if (selected_departure is not None and priced
+    if (not package.is_sample and selected_departure is not None and priced
             and selected_departure.status != "ON_REQUEST" and not sold_out):
         seo_payload.append(product_offer(
             name=title,

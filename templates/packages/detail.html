@@ -2,6 +2,7 @@
 {% block title %}{{ package.display_name }}{% endblock %}
 {% block content %}
 {% if preview %}<div class="alert alert-warning rounded-0 mb-0" role="status"><div class="container"><strong>{% trans "Staff preview" %}</strong> — {% trans "this page is not public and is excluded from search engines." %}</div></div>{% endif %}
+{% if package.is_sample %}<div class="alert alert-info rounded-0 mb-0" role="status"><div class="container"><strong>{% trans "Sample itinerary" %}</strong> — {% trans "Final details and price are confirmed by enquiry." %}</div></div>{% endif %}
 
 <section class="atlas-hero atlas-hero--sm">
   <div class="container">
@@ -224,7 +225,9 @@
       <div class="atlas-summary">
         <div class="atlas-summary-head">
           <span class="atlas-kicker mb-1">{% trans "Book this trip" %}</span>
-          {% if selected_departure %}
+          {% if package.is_sample %}
+            <p class="atlas-price atlas-price-big mb-0">{% trans "On request" %}</p>
+          {% elif selected_departure %}
             <p class="atlas-price atlas-price-big mb-0">
               {% if price %}{{ price.unit_price|floatformat:"2g" }} {{ price.currency }}{% else %}{% trans "On request" %}{% endif %}
             </p>
@@ -234,7 +237,10 @@
           {% endif %}
         </div>
         <div class="atlas-summary-body">
-          {% if selected_departure %}
+          {% if package.is_sample %}
+            <div class="alert alert-info small" role="status">{% trans "This is a sample itinerary. Final details and price are confirmed by enquiry." %}</div>
+            <a class="btn btn-atlas-amber w-100" href="{% url 'quotes:request' %}?package={{ package.pk }}">{% trans "Request a quote" %}</a>
+          {% elif selected_departure %}
             <form method="get" class="mb-3">
               <label class="form-label" for="departure">{% trans "Departure" %}</label>
               <select id="departure" name="departure" class="form-select js-autosubmit">

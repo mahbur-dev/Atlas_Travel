@@ -389,4 +389,9 @@ TRAVEL: dict[str, str] = {
     'Trending Destinations': 'ট্রেন্ডিং গন্তব্য',
     'Trending now': 'এখন ট্রেন্ডিং',
     'hours': 'ঘণ্টা',
+    'Sample': 'নমুনা',
+    'Sample itinerary': 'নমুনা ভ্রমণসূচি',
+    'Final details and price are confirmed by enquiry.': 'চূড়ান্ত বিবরণ ও মূল্য অনুসন্ধানের মাধ্যমে নিশ্চিত করা হয়।',
+    'This is a sample itinerary. Final details and price are confirmed by enquiry.': 'এটি একটি নমুনা ভ্রমণসূচি। চূড়ান্ত বিবরণ ও মূল্য অনুসন্ধানের মাধ্যমে নিশ্চিত করা হয়।',
+    'Show this DRAFT package in the customer-facing sample catalogue. Does not publish it or make it bookable.': 'কাস্টমার-ফেসিং নমুনা ক্যাটালগে এই খসড়া প্যাকেজটি দেখান। এটি প্রকাশ বা বুকযোগ্য করে না।',
 }

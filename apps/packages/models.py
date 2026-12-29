@@ -165,6 +165,11 @@ class Package(UUIDModel, TimeStampedModel):
                                         on_delete=models.SET_NULL,
                                         related_name="current_for_packages")
     is_featured = models.BooleanField(default=False)
+    is_sample = models.BooleanField(
+        default=False, db_index=True,
+        help_text=_("Show this DRAFT package in the customer-facing sample catalogue. "
+                    "Does not publish it or make it bookable."),
+    )
     published_at = models.DateTimeField(null=True, blank=True)
     sort_order = models.PositiveSmallIntegerField(default=100)
 
@@ -288,6 +293,15 @@ class Package(UUIDModel, TimeStampedModel):
     # -- display helpers (read from the published version) -----------------
     @property
     def published_version(self):
+        # Sample catalogue packages are DRAFTs that are intentionally shown to
+        # customers; their (draft) version carries the descriptive content.
+        # They are never treated as published for booking or pricing. Drafts
+        # have no ``current_version`` pointer until they are published, so fall
+        # back to the latest draft version.
+        if self.is_sample:
+            if self.current_version is not None:
+                return self.current_version
+            return self.versions.order_by("-version_number").first()
         if self.current_version and self.current_version.status == VersionStatus.PUBLISHED:
             return self.current_version
         return self.versions.filter(status=VersionStatus.PUBLISHED).order_by(
@@ -306,6 +320,10 @@ class Package(UUIDModel, TimeStampedModel):
 
     @property
     def from_price(self):
+        # Sample catalogue packages never expose a (draft) price: only a
+        # published, booking-ready package has a confirmed selling price.
+        if self.is_sample:
+            return None
         version = self.published_version
         if not version:
             return None

@@ -1029,6 +1029,9 @@ msgstr "ফিল্টার করা গাইড"
 msgid "Filtered results"
 msgstr "ফিল্টার করা ফলাফল"
 
+msgid "Final details and price are confirmed by enquiry."
+msgstr "চূড়ান্ত বিবরণ ও মূল্য অনুসন্ধানের মাধ্যমে নিশ্চিত করা হয়।"
+
 msgid "Finance"
 msgstr "ফিন্যান্স"
 
@@ -2157,6 +2160,12 @@ msgstr "এসএমএস"
 msgid "Safe HTML only: headings, paragraphs, lists, links, emphasis and blockquotes. Scripts, iframes, styles and event handlers are removed."
 msgstr "কেবল নিরাপদ HTML: শিরোনাম, অনুচ্ছেদ, তালিকা, লিংক, গুরুত্ব ও উদ্ধৃতি। স্ক্রিপ্ট, আইফ্রেম, স্টাইল ও ইভেন্ট হ্যান্ডলার সরিয়ে দেওয়া হয়।"
 
+msgid "Sample"
+msgstr "নমুনা"
+
+msgid "Sample itinerary"
+msgstr "নমুনা ভ্রমণসূচি"
+
 msgid "Sandbox gateway"
 msgstr "স্যান্ডবক্স গেটওয়ে"
 
@@ -2309,6 +2318,9 @@ msgstr "দেখান"
 
 msgid "Show password"
 msgstr "পাসওয়ার্ড দেখান"
+
+msgid "Show this DRAFT package in the customer-facing sample catalogue. Does not publish it or make it bookable."
+msgstr "কাস্টমার-ফেসিং নমুনা ক্যাটালগে এই খসড়া প্যাকেজটি দেখান। এটি প্রকাশ বা বুকযোগ্য করে না।"
 
 msgid "Sign in"
 msgstr "সাইন ইন"
@@ -2630,6 +2642,9 @@ msgstr "এই আমন্ত্রণ অন্য ভূমিকার জ�
 
 msgid "This invitation is invalid, expired or already used."
 msgstr "এই আমন্ত্রণ অবৈধ, মেয়াদোত্তীর্ণ বা ইতিমধ্যে ব্যবহৃত।"
+
+msgid "This is a sample itinerary. Final details and price are confirmed by enquiry."
+msgstr "এটি একটি নমুনা ভ্রমণসূচি। চূড়ান্ত বিবরণ ও মূল্য অনুসন্ধানের মাধ্যমে নিশ্চিত করা হয়।"
 
 msgid "This ledger entry already has a compensating entry."
 msgstr "এই লেজার এন্ট্রির ইতিমধ্যে একটি সমতুল্য এন্ট্রি আছে।"

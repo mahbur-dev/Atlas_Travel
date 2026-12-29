@@ -66,7 +66,7 @@
         <span class="atlas-kicker">{% trans "The collection" %}</span>
         <h2>{{ total }} {% trans "packages" %}</h2>
       </div>
-      {% if published_count %}<span class="atlas-muted small">{% trans "Prices are per party unless stated on the itinerary." %}</span>{% endif %}
+      {% if has_published_packages %}<span class="atlas-muted small">{% trans "Prices are per party unless stated on the itinerary." %}</span>{% endif %}
     </div>
 
     <div class="atlas-grid atlas-grid--3">
@@ -81,7 +81,7 @@
               <span class="sep">/</span>{{ package.duration_days }} {% trans "days" %}
               {% if package.destinations.all %}<span class="sep">/</span>{{ package.destinations.all.0.display_name }}{% endif %}
             </p>
-            <h2 class="atlas-entry-title"><a href="{{ package.get_absolute_url }}">{{ package.display_name }}</a></h2>
+            <h2 class="atlas-entry-title"><a href="{{ package.get_absolute_url }}">{{ package.display_name }}</a>{% if package.is_sample %} <span class="badge text-bg-info ms-1">{% trans "Sample" %}</span>{% endif %}</h2>
             <p class="atlas-entry-summary">{{ package.display_summary|truncatechars:100 }}</p>
             <div class="atlas-entry-foot">
               <span>

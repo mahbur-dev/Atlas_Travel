@@ -32,12 +32,24 @@ def package_queryset() -> QuerySet[Package]:
     A package row flipped to PUBLISHED without a published current version is not
     publicly visible (audit finding E).
     """
+    # Public catalogue: published packages plus sample-marked DRAFT packages.
+    # A sample DRAFT is visible for presentation only; it is never bookable and
+    # carries no confirmed price. Actual publication still requires
+    # PackageVersion.publish().
     return (
         Package.objects.filter(
-            status=PackageStatus.PUBLISHED,
-            current_version__isnull=False,
-            current_version__status=VersionStatus.PUBLISHED,
+            Q(
+                status=PackageStatus.PUBLISHED,
+                current_version__isnull=False,
+                current_version__status=VersionStatus.PUBLISHED,
+            )
+            | Q(
+                is_sample=True,
+                status=PackageStatus.DRAFT,
+                versions__status=VersionStatus.DRAFT,
+            )
         )
+        .distinct()
         .select_related("category", "current_version")
         .prefetch_related("destinations")
     )

@@ -23,13 +23,14 @@ class PackageSerializer(serializers.ModelSerializer):
     duration_nights = serializers.IntegerField(read_only=True)
     from_price = serializers.SerializerMethodField()
     currency = serializers.SerializerMethodField()
+    is_sample = serializers.BooleanField(read_only=True)
     url = serializers.CharField(source="get_absolute_url", read_only=True)
 
     class Meta:
         model = Package
         fields = ("public_id", "name", "slug", "code", "summary", "package_type",
                   "category", "destinations", "duration_days", "duration_nights",
-                  "from_price", "currency", "is_featured", "url")
+                  "from_price", "currency", "is_featured", "is_sample", "url")
 
     def get_from_price(self, obj):
         value = obj.from_price
@@ -170,7 +171,14 @@ class PackageDetailSerializer(PackageSerializer):
             return []
         from .services import departure_queryset
 
-        return DepartureSerializer(departure_queryset(version)[:12], many=True).data
+        rows = DepartureSerializer(departure_queryset(version)[:12], many=True).data
+        # Sample catalogue packages are never bookable, even though their draft
+        # departures may be SCHEDULED. Keep the existing eligibility rules for
+        # every other package.
+        if getattr(obj, "is_sample", False):
+            for row in rows:
+                row["is_bookable"] = False
+        return rows
 
     def get_quote_request_url(self, obj):
         return "/api/v1/quote-requests/"
