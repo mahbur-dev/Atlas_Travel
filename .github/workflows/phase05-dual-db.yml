@@ -47,6 +47,7 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -r requirements.txt
       - env:
+          DJANGO_ENV: test
           DJANGO_DB_ENGINE: mysql
           MYSQL_HOST: 127.0.0.1
           MYSQL_PORT: "3306"
@@ -70,6 +71,7 @@ jobs:
           python manage.py makemigrations --check --dry-run
           python manage.py migrate --noinput
           python manage.py migrate --check
+          python manage.py seed_demo
           MYSQL_DATABASE=atlas_test python scripts/trigger_verify.py
           python -m pytest -q tests/test_phase05_models.py tests/test_phase05_inventory.py tests/test_phase05_migrations.py
 
