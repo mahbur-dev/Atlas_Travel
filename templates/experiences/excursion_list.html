@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Excursions" %}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3 mb-3">{% trans "Excursions" %}</h1>
+  <div class="row g-3">
+    {% for a in excursions %}
+      <div class="col-md-4">
+        <div class="card h-100">
+          {% if a.image %}<img src="{{ a.image.url }}" class="card-img-top" alt="{{ a.name }}" style="height:180px;object-fit:cover">{% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ a.name }}</h5>
+            <p class="card-text small text-muted">{{ a.destination.display_name }}</p>
+            <p class="card-text">{{ a.price_per_person }} {{ a.currency }} / person</p>
+            {% if a.selling_mode == "DIRECT" %}
+              <a href="{% url 'experiences:activity_detail' a.slug %}" class="btn btn-sm btn-primary">{% trans "View" %}</a>
+            {% else %}
+              <a href="{% url 'experiences:experience_detail' a.slug %}" class="btn btn-sm btn-primary">{% trans "View" %}</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>{% trans "No excursions available." %}</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Transfers" %}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3 mb-3">{% trans "Transfers" %}</h1>
+  <div class="row g-3">
+    {% for s in services %}
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ s.name }}</h5>
+            <p class="card-text small text-muted">{{ s.route }}</p>
+            <p class="card-text">{{ s.price_per_seat }} {{ s.currency }} / seat</p>
+            <a href="{% url 'transport:transfer_detail' s.public_id %}" class="btn btn-sm btn-primary">{% trans "View" %}</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>{% trans "No transfers available." %}</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

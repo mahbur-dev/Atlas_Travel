@@ -28,6 +28,7 @@ urlpatterns += i18n_patterns(
     path("packages/", include("apps.packages.urls")),
     path("guides/", include("apps.cms.urls")),
     path("experiences/", include("apps.experiences.urls")),
+    path("transfers/", include("apps.transport.urls")),
     path("booking/", include("apps.bookings.urls")),
     path("payments/", include("apps.payments.urls")),
     path("portal/", include("apps.bookings.portal_urls")),

@@ -50,7 +50,7 @@
             <div>
               <p class="atlas-entry-meta mb-1">{{ booking.reference }}</p>
               <h3 class="atlas-entry-title" style="font-size:1.25rem;">
-                {% if booking.is_hotel %}{{ booking.hotel.display_name }}{% elif booking.is_activity or booking.is_experience %}{{ booking.activity.name }}{% else %}{{ booking.package_version.package.display_name }}{% endif %}
+                {% if booking.is_hotel %}{{ booking.hotel.display_name }}{% elif booking.is_activity or booking.is_experience %}{{ booking.activity.name }}{% elif booking.is_transfer %}{{ booking.transport_service.name }}{% elif booking.is_guide %}{{ booking.guide.name }}{% else %}{{ booking.package_version.package.display_name }}{% endif %}
               </h3>
               {% if booking.customer_destination %}<p class="atlas-entry-meta mb-1">{{ booking.customer_destination }}</p>{% endif %}
               <p class="small mb-0">

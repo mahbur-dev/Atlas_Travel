@@ -6,7 +6,7 @@ service and the same hold lifecycle (ADR-023, ADR-025, ADR-030).
 from __future__ import annotations
 
 import uuid
-from datetime import date, timedelta
+from datetime import date, time, timedelta
 from decimal import Decimal
 
 from django.conf import settings
@@ -839,6 +839,7 @@ def create_activity_booking(
     if activity.max_pax and participants > activity.max_pax:
         raise ValidationError("Too many participants for this activity.")
 
+    slot = _lock_capacity_target(slot)
     if _activity_sellable(slot) < participants:
         raise InsufficientInventory("Not enough capacity left for that slot.")
 
@@ -973,6 +974,7 @@ def create_experience_booking(
     if activity.max_pax and participants > activity.max_pax:
         raise ValidationError("Too many participants for this experience.")
 
+    session = _lock_capacity_target(session)
     if _experience_sellable(session) < participants:
         raise InsufficientInventory("Not enough capacity left for that session.")
 
@@ -1061,5 +1063,309 @@ def create_experience_booking(
     _attach_travelers(booking, travelers)
     record_audit(actor=actor or customer, action="booking.created", entity=booking,
                  summary=f"Experience booking {booking.reference} created")
+    _outbox("booking.created", {"booking": booking.reference})
+    return booking
+
+
+def _lock_capacity_target(obj):
+    """Lock a capacity target row for the rest of the transaction.
+
+    Uses SELECT ... FOR UPDATE where the database supports it (MySQL/MariaDB)
+    and a no-op UPDATE to take SQLite's database write lock. The row is
+    re-read after locking so the capacity check sees committed reservations.
+    """
+    from django.db import connection
+    model = type(obj)
+    with connection.cursor() as cursor:
+        cursor.execute(
+            f'UPDATE "{model._meta.db_table}" SET "updated_at" = "updated_at" WHERE "id" = %s',
+            [obj.pk],
+        )
+    return model.objects.select_for_update().get(pk=obj.pk)
+
+
+def _transport_sellable(slot) -> int:
+    from apps.inventory.models import CapacityReservation, ReservationStatus
+    used = CapacityReservation.objects.filter(
+        transport_slot=slot,
+        status__in=[ReservationStatus.ACTIVE, ReservationStatus.CONSUMED],
+    ).aggregate(q=__import__("django.db.models", fromlist=["Sum"]).Sum("quantity"))["q"] or 0
+    return max(slot.capacity - used, 0)
+
+
+def _guide_sellable(avail) -> int:
+    from apps.inventory.models import CapacityReservation, ReservationStatus
+    used = CapacityReservation.objects.filter(
+        guide_availability=avail,
+        status__in=[ReservationStatus.ACTIVE, ReservationStatus.CONSUMED],
+    ).count()
+    return 1 if used == 0 else 0
+
+
+@transaction.atomic
+def create_transfer_booking(
+    *,
+    customer,
+    transport_service,
+    slot,
+    passengers: int,
+    contact_name: str,
+    contact_email: str,
+    contact_phone: str = "",
+    agency=None,
+    coupon_code: str = "",
+    special_requests: str = "",
+    idempotency_key: str | None = None,
+    travelers: list[dict] | None = None,
+    actor=None,
+) -> Booking:
+    from apps.accounts.services import assert_email_verified
+
+    if idempotency_key:
+        existing = _existing_owned_booking(idempotency_key, customer)
+        if existing:
+            return existing
+
+    assert_email_verified(customer)
+    from apps.transport.readiness import transport_service_readiness
+    if not transport_service.is_active or not transport_service_readiness(transport_service).get("ready"):
+        raise ValidationError("This transport service is not available.")
+    if slot.transport_service_id != transport_service.pk:
+        raise ValidationError("The selected slot does not belong to this service.")
+    if not slot.is_active:
+        raise ValidationError("This slot is not open for booking.")
+    if passengers < 1:
+        raise ValidationError("At least one passenger is required.")
+    if transport_service.seats and passengers > transport_service.seats:
+        raise ValidationError("Too many passengers for this vehicle.")
+
+    slot = _lock_capacity_target(slot)
+    if _transport_sellable(slot) < passengers:
+        raise InsufficientInventory("Not enough capacity left for that slot.")
+
+    price_per = transport_service.price_per_seat
+    subtotal = (price_per * passengers).quantize(Decimal("0.01"))
+    tax = (subtotal * transport_service.tax_pct / Decimal("100")).quantize(Decimal("0.01"))
+    from django.conf import settings as _s
+    fee = Decimal(str(_s.ATLAS["SERVICE_FEE"]))
+    total = subtotal + tax + fee
+
+    if agency is not None:
+        from apps.agencies.services import lock_agency_credit
+        lock_agency_credit(agency)
+    hold = create_checkout_hold()
+
+    try:
+        booking = _insert_booking(
+            product_type=ProductType.TRANSFER,
+            booking_type=BookingType.INSTANT,
+            status=BookingStatus.PENDING_PAYMENT,
+            payment_status=PaymentStatus.PENDING,
+            customer=customer,
+            agency=agency,
+            created_by=actor or customer,
+            transport_service=transport_service,
+            contact_name=contact_name,
+            contact_email=contact_email,
+            contact_phone=contact_phone,
+            adults=passengers,
+            children=0,
+            rooms_total=0,
+            departure_date=slot.travel_date,
+            return_date=slot.travel_date,
+            check_in=None,
+            check_out=None,
+            currency=transport_service.currency,
+            subtotal_amount=subtotal,
+            tax_amount=tax,
+            service_fee_amount=fee,
+            total_amount=total,
+            special_requests=special_requests,
+            idempotency_key=idempotency_key or uuid.uuid4().hex,
+            expires_at=hold.expires_at,
+        )
+    except IntegrityError:
+        existing = _existing_owned_booking(idempotency_key, customer) if idempotency_key else None
+        if existing is None:
+            raise
+        release_hold(hold)
+        return existing
+
+    if coupon_code:
+        _apply_coupon(booking, coupon_code)
+
+    from apps.agencies.services import authorise_booking_credit
+    authorise_booking_credit(booking, actor=actor or customer)
+
+    hold = promote_checkout_hold(hold, booking)
+    from apps.inventory.models import CapacityReservation
+    CapacityReservation.objects.create(
+        hold=hold, booking=booking, product_type=ProductType.TRANSFER,
+        quantity=passengers, transport_slot=slot,
+    )
+
+    PriceSnapshot.objects.create(
+        booking=booking,
+        product_type=ProductType.TRANSFER,
+        transport_service=transport_service,
+        currency=transport_service.currency,
+        base_amount=money(booking.subtotal_amount),
+        discount_amount=booking.discount_amount,
+        tax_amount=booking.tax_amount,
+        service_fee_amount=booking.service_fee_amount,
+        total_amount=booking.total_amount,
+        cost_total_amount=Decimal("0.00"),
+        cost_breakdown={},
+        margin_amount=booking.total_amount,
+        margin_pct=margin_pct(booking.total_amount, Decimal("0.00")),
+        price_components=[{"slot": str(slot.pk), "passengers": passengers}],
+    )
+
+    booking.expires_at = hold.expires_at
+    booking.save(update_fields=["expires_at", "updated_at"])
+
+    _attach_travelers(booking, travelers)
+    record_audit(actor=actor or customer, action="booking.created", entity=booking,
+                 summary=f"Transfer booking {booking.reference} created")
+    _outbox("booking.created", {"booking": booking.reference})
+    return booking
+
+
+@transaction.atomic
+def create_guide_booking(
+    *,
+    customer,
+    guide,
+    availability,
+    start_time,
+    end_time,
+    contact_name: str,
+    contact_email: str,
+    contact_phone: str = "",
+    agency=None,
+    coupon_code: str = "",
+    special_requests: str = "",
+    idempotency_key: str | None = None,
+    travelers: list[dict] | None = None,
+    actor=None,
+) -> Booking:
+    from apps.accounts.services import assert_email_verified
+    from datetime import time as _time
+
+    if not (isinstance(start_time, _time) and isinstance(end_time, _time)):
+        raise ValidationError("Guide booking requires explicit start and end times.")
+    if start_time >= end_time:
+        raise ValidationError("Guide booking end time must be after start time.")
+
+    if idempotency_key:
+        existing = _existing_owned_booking(idempotency_key, customer)
+        if existing:
+            return existing
+
+    assert_email_verified(customer)
+    from apps.experiences.readiness import guide_readiness
+    if not guide.is_active or not guide_readiness(guide).get("ready"):
+        raise ValidationError("This guide is not available.")
+    if availability.guide_id != guide.pk:
+        raise ValidationError("The selected date does not belong to this guide.")
+    if not availability.is_available:
+        raise ValidationError("This guide is not available on that date.")
+
+    availability = _lock_capacity_target(availability)
+    from apps.inventory.models import CapacityReservation, ReservationStatus
+    overlapping = CapacityReservation.objects.filter(
+        guide_availability=availability,
+        status__in=[ReservationStatus.ACTIVE, ReservationStatus.CONSUMED],
+        start_time__lt=end_time,
+        end_time__gt=start_time,
+    ).exists()
+    if overlapping:
+        raise InsufficientInventory("This guide is already booked for that time range.")
+
+    price_per = guide.day_rate
+    subtotal = price_per.quantize(Decimal("0.01"))
+    tax = (subtotal * guide.tax_pct / Decimal("100")).quantize(Decimal("0.01"))
+    from django.conf import settings as _s
+    fee = Decimal(str(_s.ATLAS["SERVICE_FEE"]))
+    total = subtotal + tax + fee
+
+    if agency is not None:
+        from apps.agencies.services import lock_agency_credit
+        lock_agency_credit(agency)
+    hold = create_checkout_hold()
+
+    try:
+        booking = _insert_booking(
+            product_type=ProductType.GUIDE,
+            booking_type=BookingType.INSTANT,
+            status=BookingStatus.PENDING_PAYMENT,
+            payment_status=PaymentStatus.PENDING,
+            customer=customer,
+            agency=agency,
+            created_by=actor or customer,
+            guide=guide,
+            contact_name=contact_name,
+            contact_email=contact_email,
+            contact_phone=contact_phone,
+            adults=1,
+            children=0,
+            rooms_total=0,
+            departure_date=availability.date,
+            return_date=availability.date,
+            check_in=None,
+            check_out=None,
+            currency=guide.currency,
+            subtotal_amount=subtotal,
+            tax_amount=tax,
+            service_fee_amount=fee,
+            total_amount=total,
+            special_requests=special_requests,
+            idempotency_key=idempotency_key or uuid.uuid4().hex,
+            expires_at=hold.expires_at,
+        )
+    except IntegrityError:
+        existing = _existing_owned_booking(idempotency_key, customer) if idempotency_key else None
+        if existing is None:
+            raise
+        release_hold(hold)
+        return existing
+
+    if coupon_code:
+        _apply_coupon(booking, coupon_code)
+
+    from apps.agencies.services import authorise_booking_credit
+    authorise_booking_credit(booking, actor=actor or customer)
+
+    hold = promote_checkout_hold(hold, booking)
+    from apps.inventory.models import CapacityReservation
+    CapacityReservation.objects.create(
+        hold=hold, booking=booking, product_type=ProductType.GUIDE,
+        quantity=1, guide_availability=availability,
+        start_time=start_time, end_time=end_time,
+    )
+
+    PriceSnapshot.objects.create(
+        booking=booking,
+        product_type=ProductType.GUIDE,
+        guide=guide,
+        currency=guide.currency,
+        base_amount=money(booking.subtotal_amount),
+        discount_amount=booking.discount_amount,
+        tax_amount=booking.tax_amount,
+        service_fee_amount=booking.service_fee_amount,
+        total_amount=booking.total_amount,
+        cost_total_amount=Decimal("0.00"),
+        cost_breakdown={},
+        margin_amount=booking.total_amount,
+        margin_pct=margin_pct(booking.total_amount, Decimal("0.00")),
+        price_components=[{"guide": str(guide.public_id), "date": str(availability.date)}],
+    )
+
+    booking.expires_at = hold.expires_at
+    booking.save(update_fields=["expires_at", "updated_at"])
+
+    _attach_travelers(booking, travelers)
+    record_audit(actor=actor or customer, action="booking.created", entity=booking,
+                 summary=f"Guide booking {booking.reference} created")
     _outbox("booking.created", {"booking": booking.reference})
     return booking

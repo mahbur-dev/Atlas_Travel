@@ -83,11 +83,50 @@ class ExperienceSessionAdmin(admin.ModelAdmin):
     search_fields = ("activity__name",)
 
 
+class GuideReadinessFilter(admin.SimpleListFilter):
+    title = _("Publish readiness")
+    parameter_name = "readiness"
+
+    def lookups(self, request, model_admin):
+        return [("ready", _("Ready")), ("incomplete", _("Incomplete"))]
+
+    def queryset(self, request, queryset):
+        from .readiness import guide_readiness
+        value = self.value()
+        if value not in ("ready", "incomplete"):
+            return queryset
+        ids = []
+        for g in queryset:
+            try:
+                is_ready = bool(guide_readiness(g).get("ready"))
+            except Exception:
+                is_ready = False
+            if (value == "ready") == is_ready:
+                ids.append(g.pk)
+        return queryset.filter(pk__in=ids)
+
+
 @admin.register(Guide)
 class GuideAdmin(admin.ModelAdmin):
-    list_display = ("name", "day_rate", "currency", "is_active")
-    list_filter = ("is_active",)
+    list_display = ("name", "day_rate", "currency", "is_active", "readiness")
+    list_filter = ("is_active", GuideReadinessFilter)
     search_fields = ("name",)
+    readonly_fields = ("readiness", "readiness_problems")
+
+    def readiness(self, obj):
+        if not obj or not obj.pk:
+            return "-"
+        from .readiness import guide_readiness
+        r = guide_readiness(obj)
+        if r["ready"]:
+            return format_html('<span style="color:green">Ready</span>')
+        return format_html('<span style="color:red">Incomplete</span>')
+
+    def readiness_problems(self, obj):
+        if not obj or not obj.pk:
+            return "-"
+        from .readiness import guide_readiness
+        return "; ".join(guide_readiness(obj)["problems"]) or "None"
 
 
 @admin.register(GuideAvailability)

@@ -3,7 +3,7 @@ from __future__ import annotations
 from rest_framework import serializers
 
 from .models import (
-    Activity, ActivityAvailabilitySlot, ExperienceSession,
+    Activity, ActivityAvailabilitySlot, ExperienceSession, Guide, GuideAvailability,
 )
 
 
@@ -61,3 +61,14 @@ class ExperienceSessionSerializer(serializers.ModelSerializer):
             status__in=[ReservationStatus.ACTIVE, ReservationStatus.CONSUMED],
         ).aggregate(q=Sum("quantity"))["q"] or 0
         return max(obj.capacity - used, 0)
+
+class GuideSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Guide
+        fields = ("public_id", "name", "slug", "day_rate", "currency", "is_active")
+
+
+class GuideAvailabilitySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = GuideAvailability
+        fields = ("id", "date", "is_available")

@@ -10,10 +10,13 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 
-from apps.bookings.services import create_activity_booking, create_experience_booking
-from .models import (
-    Activity, ActivityAvailabilitySlot, ExperienceSession,
+from apps.bookings.services import (
+    create_activity_booking, create_experience_booking, create_guide_booking,
 )
+from .models import (
+    Activity, ActivityAvailabilitySlot, ExperienceSession, Guide, GuideAvailability,
+)
+from .readiness import GuideReadiness
 
 
 def activity_list(request):
@@ -160,3 +163,71 @@ def book_experience(request, slug):
         return redirect("experiences:experience_detail", slug=slug)
     messages.success(request, _("Booking %(reference)s created. Complete payment to confirm.") % {"reference": booking.reference})
     return redirect("bookings:pay", reference=booking.reference)
+
+
+def guide_list(request):
+    qs = Guide.objects.filter(is_active=True)
+    guides = [g for g in qs if GuideReadiness(g)["ready"]]
+    return render(request, "experiences/guide_list.html", {"guides": guides})
+
+
+def guide_detail(request, slug):
+    guide = get_object_or_404(Guide.objects.filter(is_active=True), slug=slug)
+    availability = GuideAvailability.objects.filter(guide=guide, is_available=True).order_by("date")
+    readiness = GuideReadiness(guide)
+    return render(request, "experiences/guide_detail.html", {
+        "guide": guide,
+        "availability": availability,
+        "ready": readiness["ready"],
+        "problems": readiness["problems"],
+        "idempotency_key": uuid.uuid4().hex,
+    })
+
+
+@login_required
+@require_POST
+def book_guide(request, slug):
+    guide = get_object_or_404(Guide.objects.filter(is_active=True), slug=slug)
+    avail = get_object_or_404(
+        GuideAvailability.objects.filter(is_available=True),
+        pk=request.POST.get("availability"),
+        guide=guide,
+    )
+    from datetime import time as _time
+    def _parse(t):
+        try:
+            h, m = t.split(":")
+            return _time(int(h), int(m))
+        except Exception:
+            return None
+    st = _parse(request.POST.get("start_time"))
+    et = _parse(request.POST.get("end_time"))
+    if st is None or et is None:
+        messages.error(request, _("Start and end times are required."))
+        return redirect("experiences:guide_detail", slug=guide.slug)
+    try:
+        booking = create_guide_booking(
+            customer=request.user,
+            guide=guide,
+            availability=avail,
+            start_time=st,
+            end_time=et,
+            contact_name=request.POST.get("contact_name") or request.user.get_full_name(),
+            contact_email=request.POST.get("contact_email") or request.user.email,
+            contact_phone=request.POST.get("contact_phone", ""),
+            special_requests=request.POST.get("special_requests", ""),
+            idempotency_key=request.POST.get("idempotency_key") or None,
+            actor=request.user,
+        )
+    except Exception as exc:  # noqa: BLE001
+        messages.error(request, str(exc) or _("That guide cannot be booked."))
+        return redirect("experiences:guide_detail", slug=guide.slug)
+    messages.success(request, _("Booking %(reference)s created. Complete payment to confirm.") % {"reference": booking.reference})
+    return redirect("bookings:pay", reference=booking.reference)
+
+
+def excursion_list(request):
+    qs = Activity.objects.filter(is_active=True, product_kind="EXCURSION").select_related(
+        "destination", "destination__country", "category"
+    )
+    return render(request, "experiences/excursion_list.html", {"excursions": qs})

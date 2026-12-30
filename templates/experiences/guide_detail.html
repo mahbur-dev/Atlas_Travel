@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ guide.name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3">{{ guide.name }}</h1>
+  {% if not ready %}
+    <div class="alert alert-warning">{{ problems|join:", " }}</div>
+  {% endif %}
+  {% if user.is_authenticated and ready %}
+  <form method="post" action="{% url 'experiences:book_guide' guide.slug %}" class="card p-3">
+    {% csrf_token %}
+    <input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
+    <div class="mb-3">
+      <label class="form-label">{% trans "Available date" %}</label>
+      <select name="availability" class="form-select" required>
+        {% for a in availability %}
+          <option value="{{ a.pk }}">{{ a.date }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">{% trans "Start time" %}</label>
+      <input type="time" name="start_time" value="09:00" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">{% trans "End time" %}</label>
+      <input type="time" name="end_time" value="17:00" class="form-control" required>
+    </div>
+    <button class="btn btn-primary">{% trans "Book now" %}</button>
+  </form>
+  {% elif not user.is_authenticated %}
+    <p><a href="{% url 'accounts:login' %}">{% trans "Log in to book" %}</a></p>
+  {% endif %}
+</div>
+{% endblock %}

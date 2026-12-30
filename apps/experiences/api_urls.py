@@ -13,4 +13,8 @@ urlpatterns = [
     path("experiences/<slug:slug>/", api_views.ExperienceDetailAPIView.as_view(), name="experience-detail"),
     path("experiences/<slug:slug>/sessions/", api_views.ExperienceSessionsAPIView.as_view(), name="experience-sessions"),
     path("experiences/<slug:slug>/book/", api_views.ExperienceBookingCreateAPIView.as_view(), name="experience-book"),
+    path("guides/", api_views.GuideListAPIView.as_view(), name="guide-list"),
+    path("guides/<slug:slug>/", api_views.GuideDetailAPIView.as_view(), name="guide-detail"),
+    path("guides/<slug:slug>/availability/", api_views.GuideAvailabilityAPIView.as_view(), name="guide-availability"),
+    path("guides/<slug:slug>/book/", api_views.GuideBookingCreateAPIView.as_view(), name="guide-book"),
 ]

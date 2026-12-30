@@ -13,4 +13,8 @@ urlpatterns = [
     path("experiences/", views.experience_list, name="experience_list"),
     path("experiences/<slug:slug>/", views.experience_detail, name="experience_detail"),
     path("experiences/<slug:slug>/book/", views.book_experience, name="book_experience"),
+    path("guides/", views.guide_list, name="guide_list"),
+    path("guides/<slug:slug>/", views.guide_detail, name="guide_detail"),
+    path("guides/<slug:slug>/book/", views.book_guide, name="book_guide"),
+    path("excursions/", views.excursion_list, name="excursion_list"),
 ]
