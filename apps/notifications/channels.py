@@ -124,8 +124,29 @@ class WhatsAppChannel(NotificationChannelAdapter):
 
     def send(self, user, *, event_type, title, body, link="", payload=None,
              locale="en", context=None, dedup_key=""):
-        logger.info("WhatsApp channel not configured; skipping event %s", event_type)
-        return False
+        # WhatsApp is delivered through the dedicated transport, which owns
+        # consent, template and delivery-log handling. This adapter only bridges
+        # direct callers; the outbox dispatcher calls the transport directly.
+        try:
+            from . import whatsapp
+
+            if not whatsapp.is_enabled():
+                logger.info("WhatsApp channel not configured; skipping event %s", event_type)
+                return False
+            phone = whatsapp.verified_phone_for(user)
+            if not phone or not whatsapp.has_active_consent(user, phone):
+                logger.info("WhatsApp skipped for %s: no verified, opted-in phone", event_type)
+                return False
+            row = whatsapp.deliver(
+                event_type, user=user, phone=phone, locale=locale,
+                context=context or {}, booking_reference=(payload or {}).get("reference", ""),
+            )
+            return row is not None
+        except Exception as exc:  # noqa: BLE001 - a message must never break the caller
+            # The full exception is logged (with traceback) for operators, but
+            # no token, credential or message body is included in the message.
+            logger.exception("WhatsApp channel failed for %s: %s", event_type, exc)
+            return False
 
 
 CHANNELS = {

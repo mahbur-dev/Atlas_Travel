@@ -67,6 +67,14 @@ def start_payment(booking: Booking, *, amount: Decimal | None = None, actor=None
                 "This payment form was already used. Reload the booking and try again."
             )
 
+    # Payment retry policy: only PENDING_PAYMENT bookings may take a new
+    # payment. PAYMENT_RECEIVED_UNFULFILLED is a manual-reconciliation state
+    # (payment captured after inventory was lost and refunded) and is refused
+    # here, as are confirmed, cancelled, completed and refunded bookings, so
+    # money is never taken twice for the same booking.
+    if booking.status != BookingStatus.PENDING_PAYMENT:
+        raise ValueError("This booking is not awaiting payment.")
+
     # PRE-2A-01 (OD-06): money may not be taken for a departure the operator
     # has not committed to operate. Only a pending booking is refused; paid or
     # partially processed rows are preserved untouched for manual review (OD-02).
@@ -238,10 +246,13 @@ def _allocate(payment: Payment, booking: Booking) -> PaymentAllocation:
     if applied <= 0:
         return None
 
-    allocation, _ = PaymentAllocation.objects.get_or_create(
+    allocation, created = PaymentAllocation.objects.get_or_create(
         payment=payment, booking=booking, kind=AllocationKind.BOOKING,
         defaults={"amount": applied},
     )
+    # Idempotent: a replayed callback must never apply the same money twice.
+    if not created:
+        return allocation
     booking.amount_paid = money(booking.amount_paid + allocation.amount)
     booking.payment_status = (
         PaymentStatus.SUCCEEDED if booking.amount_paid >= booking.total_amount

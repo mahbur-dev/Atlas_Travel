@@ -24,7 +24,10 @@ from .services import handle_webhook, sandbox_payload
 def sandbox(request, reference: str):
     payment = get_object_or_404(Payment.objects.select_related("booking"), reference=reference)
     booking = payment.booking
-    if booking and booking.customer_id != request.user.pk and not request.user.is_staff:
+    if booking is not None:
+        if booking.customer_id != request.user.pk and not request.user.is_staff:
+            raise Http404("Payment not found")
+    elif payment.created_by_id != request.user.pk and not request.user.is_staff:
         raise Http404("Payment not found")
 
     if request.method == "POST":

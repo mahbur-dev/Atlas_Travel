@@ -239,7 +239,30 @@ def deliver(event_type: str, *, user=None, phone: str = "", context: dict | None
         logger.info("WhatsApp skipped for %s: no consent on file", event_type)
         return None
 
-    row = WhatsAppMessage.objects.create(
+    # Idempotency: a retried or concurrently dispatched outbox event must not
+    # send the same template twice. The check and the insert run in one
+    # transaction, and the user row is locked so two concurrent attempts
+    # serialise instead of both creating a message. Reuse an existing
+    # non-failed row; a failed attempt is allowed to retry.
+    from django.db import transaction
+
+    with transaction.atomic():
+        if user is not None and getattr(user, "pk", None):
+            from django.contrib.auth import get_user_model
+
+            get_user_model().objects.select_for_update().get(pk=user.pk)
+            existing = WhatsAppMessage.objects.filter(
+                user=user, event_type=event_type,
+                booking_reference=booking_reference[:32],
+                status__in=[
+                    WhatsAppMessage.Status.QUEUED, WhatsAppMessage.Status.SENT,
+                    WhatsAppMessage.Status.DELIVERED, WhatsAppMessage.Status.READ,
+                    WhatsAppMessage.Status.SKIPPED,
+                ],
+            ).order_by("-created_at").first()
+            if existing is not None:
+                return existing
+        row = WhatsAppMessage.objects.create(
         user=user if getattr(user, "pk", None) else None,
         booking_reference=booking_reference[:32],
         event_type=event_type,
