@@ -352,6 +352,11 @@ def reserve_rooms(hold: InventoryHold, booking_room, *, source: str,
         raise InventoryHoldExpired()
 
     room_type = booking_room.room_type
+    # Lock the parent room type first so concurrent reserve attempts for the
+    # same room type serialize before any inventory-day rows are inserted.
+    # This avoids a MariaDB deadlock between an insert into the unique
+    # (room_type, stay_date) key and a SELECT ... FOR UPDATE on the same key.
+    RoomType.objects.select_for_update().get(pk=room_type.pk)
     # 1. make sure every night row exists before locking (ID-03)
     for stay_date in stay_nights:
         get_or_create_inventory_day(room_type, stay_date)

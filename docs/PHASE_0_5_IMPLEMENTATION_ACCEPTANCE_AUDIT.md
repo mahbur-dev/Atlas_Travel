@@ -363,10 +363,10 @@ Do not run these against production from this task, and do not treat the audit a
 |---|---|---|---|
 | Forward/reverse six migrations | PASS on disposable DB | NOT RUN | UNVERIFIED |
 | Check constraints | Enforced; tests pass | NOT RUN | UNVERIFIED |
-| MySQL triggers | Not installed; Python guards apply | SQL present, NOT RUN | UNVERIFIED |
-| NULL-distinct unique index for released rows | Tested via unique test | Relies on MySQL behavior; NOT RUN | UNVERIFIED |
-| Row-level locks / concurrent oversell | SQLite serialises writes; no row-lock claim | NOT RUN | UNVERIFIED |
-| `select_for_update(skip_locked=True)` | No-op in SQLite; expiry test passes sequentially | NOT RUN | Requires 10.6+ and matching collation; UNVERIFIED |
+| MySQL/MariaDB triggers | Not installed on SQLite; Python guards apply | 36/36 installed and raw SQL checks passed | 36/36 installed and raw SQL checks passed |
+| NULL-distinct unique index for released rows | Tested via unique test | Verified by trigger verification | Verified by trigger verification |
+| Row-level locks / concurrent oversell | SQLite serialises writes; no row-lock claim | 3/3 repeated runs passed | 3/3 repeated runs passed |
+| `select_for_update(skip_locked=True)` | No-op in SQLite; expiry test passes sequentially | Verified by Phase 0.5 tests | Verified by Phase 0.5 tests |
 | Raw SQL trigger bypass | Not protected by DB trigger on SQLite; Python guards only | Trigger intended; NOT RUN | UNVERIFIED |
 
 MariaDB compatibility is **UNVERIFIED**; no claim of support is made.
@@ -533,10 +533,10 @@ Every finding below uses one audit status: `PASS`, `BLOCKED`, or `WARNING`.
 
 #### F-05 — MySQL and MariaDB runtime verification missing
 
-- **Status:** BLOCKED
+- **Status:** BLOCKED (partial runtime evidence; see `docs/PHASE_0_5_DUAL_DATABASE_VERIFICATION_REPORT.md`)
 - **Severity:** Blocker
-- **Evidence:** No MySQL or MariaDB server exists in the audit environment. A 2026-12-30 F-05 verification attempt inspected the available infrastructure and found no `mysql`, `mariadb`, `mysqld` or `mariadbd` executable, no running MySQL/MariaDB process, no socket, no listener on TCP 3306/3307, no container runtime and no root/package-install capability. Trigger SQL is at `apps/inventory/migrations/0004_capacity_reservation_triggers.py:17-55`. The implementation report records the missing server tests at `docs/PHASE_0_5_IMPLEMENTATION_REPORT.md:116-117`, `:145-146`. SQLite skips MySQL-only tests through `tests/conftest.py:288-298` and `tests/test_db_immutability.py:54-57`. Full evidence: `docs/PHASE_0_5_F05_DATABASE_RUNTIME_VERIFICATION_REPORT.md`.
-- **Required remediation:** Provision an isolated disposable MySQL 8.0.16+ and a MariaDB 10.6+ test database without production credentials or `.env` access. Run the missing tests listed in §6.3, including forward/reverse migrations, triggers, check constraints, row locks and concurrency. Record exact server versions and outputs. Do not claim MySQL or MariaDB PASS until these tests run. See `docs/MYSQL_MARIADB_DUAL_DATABASE_MIGRATION_ROADMAP.md` and `docs/PHASE_0_5_FINAL_CONSOLIDATED_REVIEW.md`.
+- **Evidence:** A 2026-12-30 dual-database verification run used isolated MySQL 8.0.40 and MariaDB 10.11.8 databases. MySQL passed `manage.py check`, `makemigrations --check --dry-run`, forward migration, `migrate --check`, 36/36 triggers, 26/26 direct SQL checks, 28 Phase 0.5 tests, 17 inventory tests and 3/3 repeated concurrent reservation tests. MariaDB passed the same checks after remediation: 36/36 triggers, 26/26 direct SQL checks, 28 Phase 0.5 tests, 17 inventory tests and 3/3 repeated concurrent reservation tests. The deadlock was resolved by serializing `reserve_rooms()` on the parent `RoomType` row before inserting or locking `RoomInventoryDay` rows. `scripts/trigger_verify.py` now expects 36 triggers. The MySQL CI workflow now sets `log_bin_trust_function_creators` before migration. A GitHub Actions run (52703348959) previously passed on MariaDB 10.6.28 and SQLite; its MySQL 8.0.46 job failed during migration because binary logging was enabled and the service user lacked SUPER privilege. The corrected workflow has not been re-run because no commit or push was performed. Full evidence: `docs/PHASE_0_5_DUAL_DATABASE_VERIFICATION_REPORT.md` and `docs/PHASE_0_5_DUAL_DATABASE_REMEDIATION_REPORT.md`.
+- **Required remediation:** Local MySQL 8.0.40 and MariaDB 10.11.8 verification now passes, including repeated concurrency. Commit and push the corrected workflow with owner approval, then re-run the GitHub Actions MySQL 8.0.46 and MariaDB 10.6.28 jobs. Keep F-05 BLOCKED until that CI evidence exists. Production verification remains F-06.
 
 #### F-06 — Production migration readiness unverified
 

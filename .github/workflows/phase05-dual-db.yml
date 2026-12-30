@@ -57,6 +57,15 @@ jobs:
           MYSQL_COLLATION: utf8mb4_0900_ai_ci
           ATLAS_SKIP_DOTENV: "1"
         run: |
+          python - <<'PY'
+          import pymysql
+          conn = pymysql.connect(host="127.0.0.1", port=3306, user="root",
+                                 password="atlas_root")
+          with conn.cursor() as cur:
+              cur.execute("SET GLOBAL log_bin_trust_function_creators = 1")
+          conn.commit()
+          conn.close()
+          PY
           python manage.py check
           python manage.py makemigrations --check --dry-run
           python manage.py migrate --noinput

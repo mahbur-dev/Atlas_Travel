@@ -37,7 +37,7 @@ from django.utils import timezone as dj_timezone  # noqa: E402
 OUT = ROOT / "artifacts" / "qa" / "db"
 OUT.mkdir(parents=True, exist_ok=True)
 
-EXPECTED_TRIGGERS = 34
+EXPECTED_TRIGGERS = 36
 
 
 def raw_connection() -> pymysql.connections.Connection:
