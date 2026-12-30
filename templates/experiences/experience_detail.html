@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ activity.name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="{% trans 'Breadcrumb' %}">
+    <ol class="breadcrumb small">
+      <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'experiences:experience_list' %}">{% trans "Experiences" %}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ activity.name }}</li>
+    </ol>
+  </nav>
+
+  <article class="card mb-4">
+    {% if activity.image %}<img src="{{ activity.image.url }}" alt="{{ activity.name }}" style="height:280px;object-fit:cover;width:100%">{% endif %}
+    <div class="card-body">
+      <h1 class="h3">{{ activity.name }}</h1>
+      <p class="text-muted mb-2">{{ activity.destination.display_name }}{% if activity.category %} · {{ activity.category.name }}{% endif %}</p>
+      {% if activity.display_description %}<div class="mb-3">{{ activity.display_description|linebreaks }}</div>{% endif %}
+    </div>
+  </article>
+
+  {% if user.is_authenticated %}
+  <form method="post" action="{% url 'experiences:book_experience' activity.slug %}" class="card p-3">
+    {% csrf_token %}
+    <input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
+    <div class="mb-3">
+      <label class="form-label">{% trans "Session" %}</label>
+      <select name="session" class="form-select" required>
+        {% for s in sessions %}
+          <option value="{{ s.pk }}">{{ s.session_date }} {{ s.start_time }}-{{ s.end_time }} (cap {{ s.capacity }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">{% trans "Participants" %}</label>
+      <input type="number" name="participants" value="1" min="1" class="form-control">
+    </div>
+    <button class="btn btn-primary">{% trans "Book now" %}</button>
+  </form>
+  {% else %}
+  <p><a href="{% url 'accounts:login' %}">{% trans "Log in to book" %}</a></p>
+  {% endif %}
+</div>
+{% endblock %}

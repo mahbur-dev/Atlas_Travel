@@ -29,6 +29,7 @@ urlpatterns = [
     path("destinations/", include("apps.destinations.api_urls")),
     path("packages/", include("apps.packages.api_urls")),
     path("hotels/", include("apps.hotels.api_urls")),
+    path("experiences/", include("apps.experiences.api_urls")),
 
     # Commerce
     path("bookings/", include("apps.bookings.api_urls")),

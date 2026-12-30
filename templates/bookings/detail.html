@@ -32,6 +32,12 @@
           {% if booking.is_hotel %}
             <p class="mb-1"><strong>{{ booking.hotel.display_name }}</strong></p>
             <p class="small atlas-muted">{{ booking.check_in|date:"D d M Y" }} → {{ booking.check_out|date:"D d M Y" }} · {{ booking.adults }} {% trans "adults" %}{% if booking.children %}, {{ booking.children }} {% trans "children" %}{% endif %}</p>
+          {% elif booking.is_activity %}
+            <p class="mb-1"><strong>{{ booking.activity.name }}</strong></p>
+            <p class="small atlas-muted">{{ booking.departure_date|date:"d M Y" }} · {{ booking.adults }} {% trans "participants" %}</p>
+          {% elif booking.is_experience %}
+            <p class="mb-1"><strong>{{ booking.activity.name }}</strong></p>
+            <p class="small atlas-muted">{{ booking.experience_session.session_date|date:"d M Y" }} {{ booking.experience_session.start_time }}-{{ booking.experience_session.end_time }} · {{ booking.adults }} {% trans "participants" %}</p>
           {% else %}
             <p class="mb-1"><strong>{% if booking.is_custom %}{% trans "Custom itinerary" %} {{ booking.quote.reference }}{% else %}{{ booking.package_version.package.display_name }}{% endif %}</strong></p>
             <p class="small atlas-muted">{% if booking.departure %}{{ booking.departure.departure_date|date:"d M Y" }} → {{ booking.departure.return_date|date:"d M Y" }} · {% endif %}{{ booking.adults }} {% trans "adults" %}{% if booking.children %}, {{ booking.children }} {% trans "children" %}{% endif %}</p>

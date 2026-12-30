@@ -306,7 +306,8 @@ def my_bookings(request):
     if status_filter:
         base_qs = base_qs.filter(status=status_filter)
     base_qs = (
-        base_qs.select_related("hotel", "package_version__package", "departure")
+        base_qs.select_related("hotel", "package_version__package", "departure",
+                              "activity", "experience_session")
         .prefetch_related("package_version__package__destinations")
         .order_by("-created_at")
     )

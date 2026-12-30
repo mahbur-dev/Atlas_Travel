@@ -775,3 +775,291 @@ def _cancellation_policy(booking: Booking) -> list[dict]:
     if booking.package_version_id and booking.package_version.package.cancellation_policy:
         return booking.package_version.package.cancellation_policy
     return settings.ATLAS["PACKAGE_CANCEL_TIERS"]
+
+
+def _activity_sellable(slot) -> int:
+    from apps.inventory.models import CapacityReservation, ReservationStatus
+    used = CapacityReservation.objects.filter(
+        activity_slot=slot,
+        status__in=[ReservationStatus.ACTIVE, ReservationStatus.CONSUMED],
+    ).aggregate(q=__import__("django.db.models", fromlist=["Sum"]).Sum("quantity"))["q"] or 0
+    return max(slot.capacity - used, 0)
+
+
+def _experience_sellable(session) -> int:
+    from apps.inventory.models import CapacityReservation, ReservationStatus
+    used = CapacityReservation.objects.filter(
+        experience_session=session,
+        status__in=[ReservationStatus.ACTIVE, ReservationStatus.CONSUMED],
+    ).aggregate(q=__import__("django.db.models", fromlist=["Sum"]).Sum("quantity"))["q"] or 0
+    return max(session.capacity - used, 0)
+
+
+@transaction.atomic
+def create_activity_booking(
+    *,
+    customer,
+    activity,
+    slot,
+    participants: int,
+    contact_name: str,
+    contact_email: str,
+    contact_phone: str = "",
+    agency=None,
+    coupon_code: str = "",
+    special_requests: str = "",
+    idempotency_key: str | None = None,
+    travelers: list[dict] | None = None,
+    actor=None,
+) -> Booking:
+    """Instant activity booking against an ActivityAvailabilitySlot."""
+    from apps.accounts.services import assert_email_verified
+    from apps.core.enums import PriceSegment
+    from apps.experiences.models import ActivitySellingMode
+
+    if idempotency_key:
+        existing = _existing_owned_booking(idempotency_key, customer)
+        if existing:
+            return existing
+
+    assert_email_verified(customer)
+    if not activity.is_active:
+        raise ValidationError("This activity is not available.")
+    from apps.experiences.readiness import activity_readiness
+    if not activity_readiness(activity).get("ready"):
+        raise ValidationError("This activity is not ready to book.")
+    if activity.selling_mode != ActivitySellingMode.DIRECT:
+        raise ValidationError("This activity is not bookable directly.")
+    if slot.activity_id != activity.pk:
+        raise ValidationError("The selected slot does not belong to this activity.")
+    if not slot.is_active:
+        raise ValidationError("This slot is not open for booking.")
+    if participants < max(activity.min_pax, 1):
+        raise ValidationError("Not enough participants for this activity.")
+    if activity.max_pax and participants > activity.max_pax:
+        raise ValidationError("Too many participants for this activity.")
+
+    if _activity_sellable(slot) < participants:
+        raise InsufficientInventory("Not enough capacity left for that slot.")
+
+    price_per = activity.price_per_person
+    subtotal = (price_per * participants).quantize(Decimal("0.01"))
+    tax = (subtotal * activity.tax_pct / Decimal("100")).quantize(Decimal("0.01"))
+    from django.conf import settings as _s
+    fee = Decimal(str(_s.ATLAS["SERVICE_FEE"]))
+    total = subtotal + tax + fee
+
+    if agency is not None:
+        from apps.agencies.services import lock_agency_credit
+        lock_agency_credit(agency)
+    hold = create_checkout_hold()
+
+    try:
+        booking = _insert_booking(
+            product_type=ProductType.ACTIVITY,
+            booking_type=BookingType.INSTANT,
+            status=BookingStatus.PENDING_PAYMENT,
+            payment_status=PaymentStatus.PENDING,
+            customer=customer,
+            agency=agency,
+            created_by=actor or customer,
+            activity=activity,
+            contact_name=contact_name,
+            contact_email=contact_email,
+            contact_phone=contact_phone,
+            adults=participants,
+            children=0,
+            rooms_total=0,
+            departure_date=slot.slot_date,
+            return_date=slot.slot_date,
+            check_in=None,
+            check_out=None,
+            currency=activity.currency,
+            subtotal_amount=subtotal,
+            tax_amount=tax,
+            service_fee_amount=fee,
+            total_amount=total,
+            special_requests=special_requests,
+            idempotency_key=idempotency_key or uuid.uuid4().hex,
+            expires_at=hold.expires_at,
+        )
+    except IntegrityError:
+        existing = _existing_owned_booking(idempotency_key, customer) if idempotency_key else None
+        if existing is None:
+            raise
+        release_hold(hold)
+        return existing
+
+    if coupon_code:
+        _apply_coupon(booking, coupon_code)
+
+    from apps.agencies.services import authorise_booking_credit
+    authorise_booking_credit(booking, actor=actor or customer)
+
+    from apps.inventory.models import CapacityReservation, ReservationStatus
+    hold = promote_checkout_hold(hold, booking)
+    CapacityReservation.objects.create(
+        hold=hold, booking=booking, product_type=ProductType.ACTIVITY,
+        quantity=participants, activity_slot=slot,
+    )
+
+    PriceSnapshot.objects.create(
+        booking=booking,
+        product_type=ProductType.ACTIVITY,
+        activity=activity,
+        currency=activity.currency,
+        base_amount=money(booking.subtotal_amount),
+        discount_amount=booking.discount_amount,
+        tax_amount=booking.tax_amount,
+        service_fee_amount=booking.service_fee_amount,
+        total_amount=booking.total_amount,
+        cost_total_amount=Decimal("0.00"),
+        cost_breakdown={},
+        margin_amount=booking.total_amount,
+        margin_pct=margin_pct(booking.total_amount, Decimal("0.00")),
+        price_components=[{"slot": str(slot.public_id), "participants": participants}],
+    )
+
+    booking.expires_at = hold.expires_at
+    booking.save(update_fields=["expires_at", "updated_at"])
+
+    _attach_travelers(booking, travelers)
+    record_audit(actor=actor or customer, action="booking.created", entity=booking,
+                 summary=f"Activity booking {booking.reference} created")
+    _outbox("booking.created", {"booking": booking.reference})
+    return booking
+
+
+@transaction.atomic
+def create_experience_booking(
+    *,
+    customer,
+    activity,
+    session,
+    participants: int,
+    contact_name: str,
+    contact_email: str,
+    contact_phone: str = "",
+    agency=None,
+    coupon_code: str = "",
+    special_requests: str = "",
+    idempotency_key: str | None = None,
+    travelers: list[dict] | None = None,
+    actor=None,
+) -> Booking:
+    """Instant experience booking against an ExperienceSession."""
+    from apps.accounts.services import assert_email_verified
+    from apps.experiences.models import ActivitySellingMode
+
+    if idempotency_key:
+        existing = _existing_owned_booking(idempotency_key, customer)
+        if existing:
+            return existing
+
+    assert_email_verified(customer)
+    if not activity.is_active:
+        raise ValidationError("This experience is not available.")
+    from apps.experiences.readiness import activity_readiness
+    if not activity_readiness(activity).get("ready"):
+        raise ValidationError("This experience is not ready to book.")
+    if activity.selling_mode != ActivitySellingMode.SESSION:
+        raise ValidationError("This experience is not bookable as a session.")
+    if session.activity_id != activity.pk:
+        raise ValidationError("The selected session does not belong to this experience.")
+    if not session.is_active:
+        raise ValidationError("This session is not open for booking.")
+    if participants < max(activity.min_pax, 1):
+        raise ValidationError("Not enough participants for this experience.")
+    if activity.max_pax and participants > activity.max_pax:
+        raise ValidationError("Too many participants for this experience.")
+
+    if _experience_sellable(session) < participants:
+        raise InsufficientInventory("Not enough capacity left for that session.")
+
+    unit = session.price_override if session.price_override is not None else activity.price_per_person
+    subtotal = (unit * participants).quantize(Decimal("0.01"))
+    tax = (subtotal * activity.tax_pct / Decimal("100")).quantize(Decimal("0.01"))
+    from django.conf import settings as _s
+    fee = Decimal(str(_s.ATLAS["SERVICE_FEE"]))
+    total = subtotal + tax + fee
+
+    if agency is not None:
+        from apps.agencies.services import lock_agency_credit
+        lock_agency_credit(agency)
+    hold = create_checkout_hold()
+
+    try:
+        booking = _insert_booking(
+            product_type=ProductType.EXPERIENCE,
+            booking_type=BookingType.INSTANT,
+            status=BookingStatus.PENDING_PAYMENT,
+            payment_status=PaymentStatus.PENDING,
+            customer=customer,
+            agency=agency,
+            created_by=actor or customer,
+            experience_session=session,
+            contact_name=contact_name,
+            contact_email=contact_email,
+            contact_phone=contact_phone,
+            adults=participants,
+            children=0,
+            rooms_total=0,
+            departure_date=session.session_date,
+            return_date=session.session_date,
+            check_in=None,
+            check_out=None,
+            currency=activity.currency,
+            subtotal_amount=subtotal,
+            tax_amount=tax,
+            service_fee_amount=fee,
+            total_amount=total,
+            special_requests=special_requests,
+            idempotency_key=idempotency_key or uuid.uuid4().hex,
+            expires_at=hold.expires_at,
+        )
+    except IntegrityError:
+        existing = _existing_owned_booking(idempotency_key, customer) if idempotency_key else None
+        if existing is None:
+            raise
+        release_hold(hold)
+        return existing
+
+    if coupon_code:
+        _apply_coupon(booking, coupon_code)
+
+    from apps.agencies.services import authorise_booking_credit
+    authorise_booking_credit(booking, actor=actor or customer)
+
+    from apps.inventory.models import CapacityReservation
+    hold = promote_checkout_hold(hold, booking)
+    CapacityReservation.objects.create(
+        hold=hold, booking=booking, product_type=ProductType.EXPERIENCE,
+        quantity=participants, experience_session=session,
+    )
+
+    PriceSnapshot.objects.create(
+        booking=booking,
+        product_type=ProductType.EXPERIENCE,
+        activity=activity,
+        experience_session=session,
+        currency=activity.currency,
+        base_amount=money(booking.subtotal_amount),
+        discount_amount=booking.discount_amount,
+        tax_amount=booking.tax_amount,
+        service_fee_amount=booking.service_fee_amount,
+        total_amount=booking.total_amount,
+        cost_total_amount=Decimal("0.00"),
+        cost_breakdown={},
+        margin_amount=booking.total_amount,
+        margin_pct=margin_pct(booking.total_amount, Decimal("0.00")),
+        price_components=[{"session": str(session.public_id), "participants": participants}],
+    )
+
+    booking.expires_at = hold.expires_at
+    booking.save(update_fields=["expires_at", "updated_at"])
+
+    _attach_travelers(booking, travelers)
+    record_audit(actor=actor or customer, action="booking.created", entity=booking,
+                 summary=f"Experience booking {booking.reference} created")
+    _outbox("booking.created", {"booking": booking.reference})
+    return booking
