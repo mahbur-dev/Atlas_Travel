@@ -2,85 +2,71 @@
 
 ## Scope
 
-Read-only inspection of GitHub Actions run triggered by `workflow_dispatch` on `main`.
+Read-only inspection of the GitHub Actions run triggered by `workflow_dispatch` on `main` after the owner-approved MySQL CI fixture fix.
 
 - Repository: `mahbur-dev/Atlas_Travel`
 - Branch: `main`
-- Commit: `fa758d2c8f1652263124a4330926c96c2b9406d5`
+- Commit: `db986b2fb369d83465aaa25ac3ad436638d7ae69`
 - Workflow: `.github/workflows/phase05-dual-db.yml`
-- Run ID: `52716560888`
-- Run URL: `https://github.com/mahbur-dev/Atlas_Travel/actions/runs/52716560888`
+- Run ID: `52754623232`
+- Run URL: `https://github.com/mahbur-dev/Atlas_Travel/actions/runs/52754623232`
 - Run event: `workflow_dispatch`
-- Overall conclusion: `failure`
+- Overall conclusion: `success`
 
 ## Jobs
 
-| Job | Database version | Status | Conclusion |
-|---|---|---|---|
-| MySQL | MySQL 8.0.46 | completed | failure |
-| MariaDB | MariaDB 10.6.28 | completed | success |
-| SQLite | SQLite (Python 3.12 runner) | completed | success |
+| Job | Database version | Job ID | Status | Conclusion |
+|---|---|---|---|---|
+| MySQL | MySQL 8.0.46 | `163279937078` | completed | success |
+| MariaDB | MariaDB 10.6.28 | `163279936436` | completed | success |
+| SQLite | SQLite (Python 3.12 runner) | `163279936873` | completed | success |
 
-## MySQL job
+## MySQL job (Job ID `163279937078`)
 
-- Job ID: `163151593831`
-- Conclusion: `failure`
-- Failing step: step 6, `Run python - <<'PY'`
-- Exact error: `No published package in this database; run seed_demo first.`
-
-Observed successful steps in MySQL job:
+Database version: MySQL 8.0.46.
 
 - `python manage.py check`: `System check identified no issues (0 silenced).`
 - `python manage.py makemigrations --check --dry-run`: `No changes detected`
-- `python manage.py migrate --noinput`: all migrations applied, including `inventory.0004_capacity_reservation_triggers`
-- `python manage.py migrate --check`: no migration error reported
+- `python manage.py migrate --noinput`: all migrations applied, including `packages.0004_database_immutability_triggers`, `inventory.0004_capacity_reservation_triggers`
+- `python manage.py migrate --check`: passed (no error)
+- `python manage.py seed_demo`: `Seeding Atlas demo data…` / `Done: 2 destinations, 3 hotels, 2 packages.`
+- `MYSQL_DATABASE=atlas_test python scripts/trigger_verify.py`:
+  - Triggers installed: **36** (expected 36)
+  - Direct-SQL checks: **26/26 passed**
+  - Exit code 0
+- `python -m pytest -q tests/test_phase05_models.py tests/test_phase05_inventory.py tests/test_phase05_migrations.py`: **28 passed in 44.92s** (0 failed, 0 skipped reported)
 
-The job failed before `scripts/trigger_verify.py` could complete its direct SQL checks, and before pytest ran. Therefore:
+## MariaDB job (Job ID `163279936436`)
 
-- Trigger count: not verified in this run
-- Direct SQL checks: not verified in this run
-- Phase 0.5 pytest tests: not run in this run
-- Inventory concurrency tests: not run in this run
+Database version: MariaDB 10.6.28.
 
-Root cause: `scripts/trigger_verify.py` calls `build_fixture()`, which requires an existing published `Package` with a published version. The MySQL job migrates an empty database and does not run `seed_demo` or any equivalent seeding step. The workflow invokes `trigger_verify.py` against that empty database, so it exits with `SystemExit("No published package in this database; run seed_demo first.")`.
+- `python manage.py check`: `System check identified no issues (0 silenced).`
+- `python manage.py makemigrations --check --dry-run`: `No changes detected`
+- `python manage.py migrate --noinput`: passed
+- `python manage.py migrate --check`: passed
+- `python -m pytest -q tests/test_phase05_models.py tests/test_phase05_inventory.py tests/test_phase05_migrations.py`: **28 passed in 45.00s** (0 failed)
 
-The MySQL binary-logging remediation worked: migration of trigger-bearing migrations succeeded on MySQL 8.0.46.
+Note: the MariaDB job does not run `seed_demo` or `trigger_verify.py`, so trigger count and direct SQL checks were not run in this job. Trigger verification for MariaDB was covered by the local MariaDB 10.11.8 run (36/36 triggers, 26/26 direct SQL checks).
 
-## MariaDB job
+## SQLite job (Job ID `163279936873`)
 
-- Job ID: `163151594105`
-- Conclusion: `success`
-- Database version: `10.6.28-MariaDB-ubu2204`
-- Step 6 run block passed, including `manage.py check`, `makemigrations --check --dry-run`, `migrate --noinput`, `migrate --check`, and pytest.
-- Pytest result: `28 passed in 45.34s`
-- Failed tests: 0
-- Skipped tests: 0 reported
-- Trigger verification script is not included in the MariaDB job, so trigger count and direct SQL checks were not run in this job.
-
-## SQLite job
-
-- Job ID: `163151594315`
-- Conclusion: `success`
 - Python version: 3.12
-- `manage.py check`: passed
-- `manage.py makemigrations --check --dry-run`: passed (`No changes detected`)
-- Pytest result: `28 passed in 33.67s`
-- Failed tests: 0
-- Skipped tests: 0 reported
+- `python manage.py check`: passed
+- `python manage.py makemigrations --check --dry-run`: `No changes detected`
+- `python -m pytest -q tests/test_phase05_models.py tests/test_phase05_inventory.py tests/test_phase05_migrations.py`: **28 passed in 40.06s** (0 failed)
 
 ## F-05 status
 
-F-05 remains `BLOCKED`.
+F-05 moves from `BLOCKED` to `PASS` for database runtime verification.
 
-The corrected workflow was re-run, but the MySQL job failed before trigger verification and Phase 0.5 tests could run. MariaDB and SQLite passed their configured checks. The MySQL failure is a workflow/data-seeding issue, not a migration or binary-logging issue.
+Evidence now includes an actual GitHub Actions run on commit `db986b2fb369d83465aaa25ac3ad436638d7ae69` where all three jobs passed:
 
-## Next move
+- MySQL 8.0.46: check (0 issues), makemigrations (no changes), migrate --noinput (PASS), migrate --check (PASS), seed_demo (2 destinations, 3 hotels, 2 packages), trigger_verify.py (36/36 triggers, 26/26 direct SQL checks, exit 0), pytest (28 passed).
+- MariaDB 10.6.28: check, makemigrations, migrate --noinput, migrate --check, pytest (28 passed).
+- SQLite: check, makemigrations, pytest (28 passed).
 
-1. Obtain owner approval to update the workflow so MySQL trigger verification has the required seeded published package data, or adjust the verification step as approved.
-2. Re-run the MySQL 8.0.46 job.
-3. Record trigger count, direct SQL check results, Phase 0.5 test counts, skipped tests, and concurrency results.
-4. Keep F-05 `BLOCKED` until the MySQL job passes.
+Production verification remains F-06 (separate, still BLOCKED).
 
 ## Final verdict
 
-`BLOCKED` - MySQL job failed; MariaDB and SQLite passed.
+`PASS` - all three jobs (MySQL 8.0.46, MariaDB 10.6.28, SQLite) passed on commit `db986b2fb369d83465aaa25ac3ad436638d7ae69`.
