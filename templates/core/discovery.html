@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+
+{% block title %}{% trans "Discover" %}{% endblock %}
+
+{% block content %}
+<div class="container atlas-section">
+  <div class="atlas-page-head" style="padding-top:0;">
+    <span class="atlas-kicker">{% trans "Discovery" %}</span>
+    <h1 class="mb-1">{% trans "Discover travel products" %}</h1>
+    <p class="atlas-muted mb-3">{% trans "Search and filter across packages, activities, experiences, transfers, guides and excursions." %}</p>
+  </div>
+
+  <form method="get" action="{% url 'core:discovery' %}" class="row g-2 mb-4" role="search" aria-label="{% trans 'Unified discovery' %}">
+    <div class="col-md-4">
+      <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="{% trans 'Keyword' %}" aria-label="{% trans 'Keyword' %}">
+    </div>
+    <div class="col-md-2">
+      <select name="type" class="form-select" aria-label="{% trans 'Product type' %}">
+        <option value="">{% trans "All types" %}</option>
+        <option value="package" {% if product_type == 'package' %}selected{% endif %}>{% trans "Tour/Holiday packages" %}</option>
+        <option value="activity" {% if product_type == 'activity' %}selected{% endif %}>{% trans "Activities" %}</option>
+        <option value="experience" {% if product_type == 'experience' %}selected{% endif %}>{% trans "Experiences" %}</option>
+        <option value="transfer" {% if product_type == 'transfer' %}selected{% endif %}>{% trans "Transfers" %}</option>
+        <option value="guide" {% if product_type == 'guide' %}selected{% endif %}>{% trans "Guides" %}</option>
+        <option value="excursion" {% if product_type == 'excursion' %}selected{% endif %}>{% trans "Excursions" %}</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <input type="text" name="destination" value="{{ destination }}" class="form-control" placeholder="{% trans 'Destination slug' %}" aria-label="{% trans 'Destination' %}">
+    </div>
+    <div class="col-md-2">
+      <input type="number" name="max_price" value="{{ max_price }}" class="form-control" placeholder="{% trans 'Max price' %}" aria-label="{% trans 'Max price' %}">
+    </div>
+    <div class="col-md-2">
+      <select name="duration" class="form-select" aria-label="{% trans 'Duration' %}">
+        <option value="">{% trans "Any duration" %}</option>
+        <option value="short" {% if duration == 'short' %}selected{% endif %}>{% trans "Short (1-4 days)" %}</option>
+        <option value="medium" {% if duration == 'medium' %}selected{% endif %}>{% trans "Medium (5-8 days)" %}</option>
+        <option value="long" {% if duration == 'long' %}selected{% endif %}>{% trans "Long (9+ days)" %}</option>
+      </select>
+    </div>
+    <div class="col-12 d-flex gap-2">
+      <button class="btn btn-atlas-primary" type="submit">{% trans "Search" %}</button>
+      <select name="ordering" class="form-select w-auto" aria-label="{% trans 'Ordering' %}">
+        <option value="featured" {% if ordering == 'featured' %}selected{% endif %}>{% trans "Featured" %}</option>
+        <option value="price_low" {% if ordering == 'price_low' %}selected{% endif %}>{% trans "Price low to high" %}</option>
+        <option value="price_high" {% if ordering == 'price_high' %}selected{% endif %}>{% trans "Price high to low" %}</option>
+      </select>
+    </div>
+  </form>
+
+  <p class="atlas-muted small">{% blocktrans with n=total %}{{ n }} result(s){% endblocktrans %}</p>
+
+  <div class="row g-3">
+    {% for r in results %}
+      <div class="col-md-6 col-lg-4">
+        <article class="atlas-card h-100">
+          <div class="atlas-card-body d-flex flex-column h-100">
+            <span class="badge bg-secondary mb-2">{{ r.type_label }}</span>
+            <h3 class="h6"><a class="text-decoration-none text-reset" href="{{ r.url }}">{{ r.name }}</a></h3>
+            {% if r.destination %}<p class="atlas-muted small mb-1">{{ r.destination }}</p>{% endif %}
+            {% if r.price is not None %}<p class="mb-1"><strong>{{ r.price }} {{ r.currency }}</strong></p>{% endif %}
+            {% if r.duration_days %}<p class="atlas-muted small mb-1">{% trans "Duration:" %} {{ r.duration_days }} {% trans "days" %}</p>{% endif %}
+            <div class="mt-auto">
+              <a class="btn btn-sm btn-atlas-primary" href="{{ r.url }}">{% trans "View details" %}</a>
+              {% if r.status == "bookable" %}<span class="badge bg-success ms-2">{% trans "Bookable" %}</span>{% else %}<span class="badge bg-warning text-dark ms-2">{% trans "Unavailable" %}</span>{% endif %}
+            </div>
+          </div>
+        </article>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="atlas-card">
+          <div class="atlas-card-body text-center">
+            <h2 class="h5">{% trans "No results found" %}</h2>
+            <p class="atlas-muted mb-0">{% trans "Try different filters." %}</p>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if page_obj.has_other_pages %}
+  <nav class="mt-4" aria-label="{% trans 'Pagination' %}">
+    <ul class="pagination">
+      {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="?{% if query %}q={{ query|urlencode }}&{% endif %}{% if product_type %}type={{ product_type }}&{% endif %}{% if destination %}destination={{ destination|urlencode }}&{% endif %}{% if max_price %}max_price={{ max_price }}&{% endif %}{% if duration %}duration={{ duration }}&{% endif %}{% if ordering %}ordering={{ ordering }}&{% endif %}page={{ page_obj.previous_page_number }}">{% trans "Previous" %}</a></li>
+      {% endif %}
+      <li class="page-item active"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+      {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="?{% if query %}q={{ query|urlencode }}&{% endif %}{% if product_type %}type={{ product_type }}&{% endif %}{% if destination %}destination={{ destination|urlencode }}&{% endif %}{% if max_price %}max_price={{ max_price }}&{% endif %}{% if duration %}duration={{ duration }}&{% endif %}{% if ordering %}ordering={{ ordering }}&{% endif %}page={{ page_obj.next_page_number }}">{% trans "Next" %}</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}
+PY
+echo done

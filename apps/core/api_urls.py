@@ -21,6 +21,8 @@ urlpatterns = [
     path("health/", views.api_health, name="health"),
     path("search/autocomplete/", search_api.AutocompleteAPIView.as_view(),
          name="search-autocomplete"),
+    path("search/discover/", search_api.DiscoveryAPIView.as_view(),
+         name="search-discover"),
 
     # Authentication and account
     path("", include("apps.accounts.api_urls")),

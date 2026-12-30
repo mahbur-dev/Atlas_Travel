@@ -68,6 +68,7 @@
         <nav class="atlas-primary-nav d-none d-xl-flex" aria-label="{% trans 'Main navigation' %}">
           <a class="nav-link{% if ns == 'destinations' %} active{% endif %}" href="{% url 'destinations:list' %}"{% if ns == 'destinations' %} aria-current="page"{% endif %}>{% trans "Destinations" %}</a>
           <a class="nav-link{% if ns == 'packages' %} active{% endif %}" href="{% url 'packages:list' %}"{% if ns == 'packages' %} aria-current="page"{% endif %}>{% trans "Packages" %}</a>
+          <a class="nav-link" href="{% url 'core:discovery' %}">{% trans "Discover" %}</a>
           <a class="nav-link{% if ns == 'hotels' %} active{% endif %}" href="{% url 'hotels:list' %}"{% if ns == 'hotels' %} aria-current="page"{% endif %}>{% trans "Stays" %}</a>
           <a class="nav-link{% if ns == 'guides' %} active{% endif %}" href="{% url 'guides:list' %}"{% if ns == 'guides' %} aria-current="page"{% endif %}>{% trans "Travel guides" %}</a>
           <a class="nav-link{% if name == 'about' %} active{% endif %}" href="{% url 'core:about' %}"{% if name == 'about' %} aria-current="page"{% endif %}>{% trans "About" %}</a>

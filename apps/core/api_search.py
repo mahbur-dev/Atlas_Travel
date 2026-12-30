@@ -74,3 +74,39 @@ class AutocompleteAPIView(APIView):
         if not isinstance(raw, str):
             raw = ""
         return autocomplete_suggestions(raw.strip()[:MAX_QUERY_LENGTH])
+
+
+class DiscoveryAPIView(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    @extend_schema(tags=["search"], summary="Unified discovery across all product types")
+    def get(self, request):
+        from django.core.paginator import Paginator
+        from apps.core.search import unified_discovery
+
+        query = (request.query_params.get("q") or "").strip()
+        destination = (request.query_params.get("destination") or "").strip()
+        product_type = (request.query_params.get("type") or "").strip()
+        max_price = (request.query_params.get("max_price") or "").strip()
+        duration = (request.query_params.get("duration") or "").strip()
+        ordering = (request.query_params.get("ordering") or "featured").strip()
+
+        results = unified_discovery(
+            query=query,
+            destination=destination,
+            product_type=product_type,
+            max_price=max_price,
+            duration=duration,
+            ordering=ordering,
+        )
+        paginator = Paginator(results, 24)
+        page = paginator.get_page(request.query_params.get("page") or 1)
+        return Response({
+            "data": list(page.object_list),
+            "meta": {
+                "count": paginator.count,
+                "page": page.number,
+                "pages": paginator.num_pages,
+            },
+        })

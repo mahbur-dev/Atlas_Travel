@@ -16,6 +16,7 @@ from django.views.decorators.cache import never_cache
 
 from apps.core.seo import jsonld, organisation
 from apps.core.search import (
+    unified_discovery,
     PREVIEW_LIMIT,
     unified_activities,
     unified_destinations,
@@ -99,6 +100,43 @@ def unified_search(request):
         )),
     }
     return render(request, "core/search.html", context)
+
+
+def discovery(request):
+    """Phase 4 unified discovery across all customer product types."""
+    from django.core.paginator import Paginator
+    from django.utils.translation import gettext as _
+
+    query = request.GET.get("q", "").strip()
+    destination = request.GET.get("destination", "").strip()
+    product_type = request.GET.get("type", "").strip()
+    max_price = request.GET.get("max_price", "").strip()
+    duration = request.GET.get("duration", "").strip()
+    ordering = request.GET.get("ordering", "featured").strip()
+
+    results = unified_discovery(
+        query=query,
+        destination=destination,
+        product_type=product_type,
+        max_price=max_price,
+        duration=duration,
+        ordering=ordering,
+    )
+    paginator = Paginator(results, 24)
+    page = paginator.get_page(request.GET.get("page"))
+    context = {
+        "query": query,
+        "destination": destination,
+        "product_type": product_type,
+        "max_price": max_price,
+        "duration": duration,
+        "ordering": ordering,
+        "page_obj": page,
+        "results": page.object_list,
+        "total": paginator.count,
+        "seo_title": str(_("Discover travel products")),
+    }
+    return render(request, "core/discovery.html", context)
 
 
 @login_required
