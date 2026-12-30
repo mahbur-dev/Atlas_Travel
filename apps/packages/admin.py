@@ -129,6 +129,37 @@ class MissingPackageSeoFilter(admin.SimpleListFilter):
         return queryset
 
 
+class PackageReadinessFilter(admin.SimpleListFilter):
+    title = _("Publish readiness")
+    parameter_name = "readiness"
+
+    def lookups(self, request, model_admin):
+        return [
+            ("ready", _("Ready to publish")),
+            ("incomplete", _("Incomplete")),
+        ]
+
+    def queryset(self, request, queryset):
+        from .readiness import version_readiness
+
+        value = self.value()
+        if value not in ("ready", "incomplete"):
+            return queryset
+        ready_ids = []
+        for package in queryset:
+            version = package.versions.order_by("-version_number").first()
+            if version is None:
+                is_ready = False
+            else:
+                try:
+                    is_ready = bool(version_readiness(version).get("ready"))
+                except Exception:  # pragma: no cover - defensive
+                    is_ready = False
+            if (value == "ready") == is_ready:
+                ready_ids.append(package.pk)
+        return queryset.filter(pk__in=ready_ids)
+
+
 @admin.register(Package)
 class PackageAdmin(admin.ModelAdmin):
     form = PackageAdminForm
@@ -137,7 +168,7 @@ class PackageAdmin(admin.ModelAdmin):
                     "seo_completeness_display", "publish_readiness_display",
                     "readiness_display")
     list_filter = ("status", "package_type", "category", "is_featured", "is_sample",
-                   MissingPackageSeoFilter)
+                   MissingPackageSeoFilter, PackageReadinessFilter)
     actions = ("mark_as_sample", "unmark_as_sample")
     search_fields = ("name", "code", "summary")
     prepopulated_fields = {"slug": ("name",)}

@@ -199,12 +199,12 @@ def _build_package(destination, hotel, room_type, price_book, *, slug: str, code
                   "b2c_selling_price": Decimal("149000.00"),
                   "b2b_selling_price": Decimal("138000.00")},
     )
-    if published:
-        version.publish(None)
     departure_date = timezone.localdate() + timedelta(days=30)
     PackageDeparture.objects.create(version=version, departure_date=departure_date,
                                     return_date=departure_date + timedelta(days=3),
                                     seat_capacity=10)
+    if published:
+        version.publish(None)
     return package
 
 

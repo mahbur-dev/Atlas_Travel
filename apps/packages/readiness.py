@@ -42,6 +42,9 @@ def version_readiness(version, *, user=None) -> dict:
     if version.seat_capacity < 1:
         problems.append("Set a departure seat capacity of at least 1.")
 
+    if not version.departures.exists():
+        problems.append("The version has no departures.")
+
     problems.extend(validate_itinerary(version))
 
     sheet = getattr(version, "cost_sheet", None)
