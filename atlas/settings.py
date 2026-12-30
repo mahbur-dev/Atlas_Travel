@@ -206,14 +206,19 @@ elif DB_ENGINE == "mysql":
             "PORT": os.environ.get("MYSQL_PORT", "3306"),
             "OPTIONS": {
                 "charset": "utf8mb4",
-                "init_command": "SET sql_mode='STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'",
+                "init_command": os.environ.get(
+                    "MYSQL_INIT_COMMAND",
+                    "SET sql_mode='STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'",
+                ),
                 "isolation_level": "read committed",
             },
             "CONN_MAX_AGE": 60,
             "TEST": {
                 "NAME": os.environ.get("MYSQL_TEST_DATABASE", "atlas_test"),
-                "CHARSET": "utf8mb4",
-                "COLLATION": "utf8mb4_0900_ai_ci",
+                "CHARSET": os.environ.get("MYSQL_CHARSET", "utf8mb4"),
+                "COLLATION": os.environ.get(
+                    "MYSQL_COLLATION", "utf8mb4_0900_ai_ci"
+                ),
             },
         }
     }

@@ -33,6 +33,7 @@ from .models import (
     AllotmentNightStatus,
     AllotmentOwner,
     AllotmentSeries,
+    CapacityReservation,
     InventoryHold,
     RoomAllotmentNight,
     RoomInventoryDay,
@@ -234,6 +235,9 @@ def release_hold(hold: InventoryHold, *, reason: str = "released") -> int:
     for reservation in locked.reservations.filter(status=ReservationStatus.ACTIVE):
         _release_reservation(reservation)
         released += 1
+    for reservation in locked.capacity_reservations.filter(status=ReservationStatus.ACTIVE):
+        _release_capacity_reservation(reservation)
+        released += 1
     locked.status = HoldStatus.RELEASED
     locked.released_at = timezone.now()
     locked.save(update_fields=["status", "released_at", "updated_at"])
@@ -249,16 +253,41 @@ def consume_hold(hold: InventoryHold) -> None:
     if locked.status != HoldStatus.ACTIVE or locked.expires_at <= timezone.now():
         raise InventoryHoldExpired()
     active = locked.reservations.filter(status=ReservationStatus.ACTIVE)
-    if not active.exists():
-        # A package with no hotel segments legitimately holds no room nights;
+    active_capacity = locked.capacity_reservations.filter(status=ReservationStatus.ACTIVE)
+    if not active.exists() and not active_capacity.exists():
+        # A package with no hotel segments legitimately holds no reservations;
         # only refuse when reservations existed but were released or expired.
-        if locked.reservations.exists():
+        if locked.reservations.exists() or locked.capacity_reservations.exists():
             raise InventoryHoldExpired("The hold no longer owns any reservation.")
     for reservation in active:
         reservation.consume()
+    for reservation in active_capacity:
+        _consume_capacity_reservation(reservation)
     locked.status = HoldStatus.CONSUMED
     locked.consumed_at = timezone.now()
     locked.save(update_fields=["status", "consumed_at", "updated_at"])
+
+
+def _release_capacity_reservation(reservation: CapacityReservation) -> None:
+    reservation.release()
+
+
+def _consume_capacity_reservation(reservation: CapacityReservation) -> None:
+    reservation.consume()
+
+
+@transaction.atomic
+def release_booking_capacity(booking, *, reason: str = "") -> int:
+    """Cancel path: free every capacity row the booking still owns."""
+    released = 0
+    rows = CapacityReservation.objects.select_for_update().filter(
+        booking=booking,
+        status__in=[ReservationStatus.ACTIVE, ReservationStatus.CONSUMED],
+    )
+    for reservation in rows:
+        _release_capacity_reservation(reservation)
+        released += 1
+    return released
 
 
 def release_booking_rooms(booking, *, reason: str = "") -> int:
@@ -295,6 +324,8 @@ def expire_holds(now=None) -> int:
     for hold in stale:
         for reservation in hold.reservations.filter(status=ReservationStatus.ACTIVE):
             _release_reservation(reservation)
+        for reservation in hold.capacity_reservations.filter(status=ReservationStatus.ACTIVE):
+            _release_capacity_reservation(reservation)
         hold.status = HoldStatus.EXPIRED
         hold.released_at = now
         hold.save(update_fields=["status", "released_at", "updated_at"])

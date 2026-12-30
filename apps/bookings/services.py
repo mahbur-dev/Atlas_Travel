@@ -683,11 +683,12 @@ def cancel_booking(booking: Booking, *, actor, reason: str, waive_penalty: bool 
     release_booking_credit(locked, actor=actor,
                             reason=f"Booking cancelled: {reason[:120]}")
 
-    from apps.inventory.services import release_booking_rooms
+    from apps.inventory.services import release_booking_capacity, release_booking_rooms
 
     for hold in locked.holds.filter(status="ACTIVE"):
         release_hold(hold, reason="booking cancelled")
     release_booking_rooms(locked, reason="booking cancelled")
+    release_booking_capacity(locked, reason="booking cancelled")
 
     if locked.is_package and locked.departure_id:
         departure = locked.departure

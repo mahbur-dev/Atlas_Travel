@@ -22,6 +22,11 @@ class Locale(models.TextChoices):
 class ProductType(models.TextChoices):
     PACKAGE = "PACKAGE", "Travel package"
     HOTEL = "HOTEL", "Standalone hotel stay"
+    ACTIVITY = "ACTIVITY", "Activity"
+    EXPERIENCE = "EXPERIENCE", "Experience"
+    TRANSFER = "TRANSFER", "Transfer"
+    GUIDE = "GUIDE", "Guide"
+    EXCURSION = "EXCURSION", "Excursion"
 
 
 class BookingType(models.TextChoices):
@@ -86,6 +91,11 @@ class ReservationStatus(models.TextChoices):
 class ReservationSource(models.TextChoices):
     PACKAGE = "PACKAGE", "Package booking"
     HOTEL = "HOTEL", "Standalone hotel booking"
+    ACTIVITY = "ACTIVITY", "Activity booking"
+    EXPERIENCE = "EXPERIENCE", "Experience booking"
+    TRANSFER = "TRANSFER", "Transfer booking"
+    GUIDE = "GUIDE", "Guide booking"
+    EXCURSION = "EXCURSION", "Excursion booking"
 
 
 class DocumentType(models.TextChoices):

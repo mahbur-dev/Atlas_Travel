@@ -9,7 +9,8 @@ from __future__ import annotations
 import secrets
 from decimal import Decimal
 
-from django.db import models
+from django.core.exceptions import ValidationError
+from django.db import models, transaction
 from django.db.models import Q
 from datetime import timedelta
 
@@ -18,6 +19,7 @@ from django.utils import timezone
 from apps.core.enums import (
     HoldKind,
     HoldStatus,
+    ProductType,
     ReservationSource,
     ReservationStatus,
 )
@@ -162,6 +164,241 @@ class RoomReservation(TimeStampedModel):
     def consume(self) -> None:
         self.status = ReservationStatus.CONSUMED
         self.save(update_fields=["status", "updated_at"])
+
+
+class CapacityReservationQuerySet(models.QuerySet):
+    """Guarded manager for the capacity ledger.
+
+    Capacity rows are written only through the inventory services. Bulk writes
+    and deletes bypass the model guard, so they are refused here.
+    """
+
+    def bulk_create(self, objs, **kwargs):
+        if kwargs.get("update_conflicts"):
+            raise ValidationError(
+                "CapacityReservation rows must be changed through inventory services."
+            )
+        objs = list(objs)
+        for obj in objs:
+            obj._validate_invariants()
+        return super().bulk_create(objs, **kwargs)
+
+    def update(self, **kwargs):
+        raise ValidationError(
+            "CapacityReservation rows must be changed through inventory services."
+        )
+
+    def bulk_update(self, objs, fields, **kwargs):
+        raise ValidationError(
+            "CapacityReservation rows must be changed through inventory services."
+        )
+
+    def delete(self):
+        raise ValidationError(
+            "CapacityReservation rows are audit history and cannot be deleted."
+        )
+
+
+class CapacityReservation(TimeStampedModel):
+    """Committed capacity for one target, owned by one hold and one booking."""
+
+    hold = models.ForeignKey(InventoryHold, on_delete=models.PROTECT,
+                             related_name="capacity_reservations")
+    booking = models.ForeignKey("bookings.Booking", on_delete=models.PROTECT,
+                                related_name="capacity_reservations")
+    product_type = models.CharField(max_length=10, choices=ProductType.choices)
+    quantity = models.PositiveSmallIntegerField(default=1)
+    status = models.CharField(max_length=10, choices=ReservationStatus.choices,
+                              default=ReservationStatus.ACTIVE, db_index=True)
+    active_marker = models.PositiveSmallIntegerField(null=True, blank=True, default=1)
+    activity_slot = models.ForeignKey("experiences.ActivityAvailabilitySlot", null=True,
+                                      blank=True, on_delete=models.PROTECT,
+                                      related_name="reservations")
+    experience_session = models.ForeignKey("experiences.ExperienceSession", null=True,
+                                           blank=True, on_delete=models.PROTECT,
+                                           related_name="reservations")
+    transport_slot = models.ForeignKey("transport.TransportCapacitySlot", null=True,
+                                       blank=True, on_delete=models.PROTECT,
+                                       related_name="reservations")
+    guide_availability = models.ForeignKey("experiences.GuideAvailability", null=True,
+                                           blank=True, on_delete=models.PROTECT,
+                                           related_name="reservations")
+    start_time = models.TimeField(null=True, blank=True)
+    end_time = models.TimeField(null=True, blank=True)
+
+    objects = CapacityReservationQuerySet.as_manager()
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    Q(product_type__in=["ACTIVITY", "EXCURSION"],
+                      activity_slot__isnull=False, experience_session__isnull=True,
+                      transport_slot__isnull=True, guide_availability__isnull=True)
+                    | Q(product_type="EXPERIENCE", experience_session__isnull=False,
+                        activity_slot__isnull=True, transport_slot__isnull=True,
+                        guide_availability__isnull=True)
+                    | Q(product_type="TRANSFER", transport_slot__isnull=False,
+                        activity_slot__isnull=True, experience_session__isnull=True,
+                        guide_availability__isnull=True)
+                    | Q(product_type="GUIDE", guide_availability__isnull=False,
+                        activity_slot__isnull=True, experience_session__isnull=True,
+                        transport_slot__isnull=True)
+                ),
+                name="ck_capres_target_matches_product",
+            ),
+            models.CheckConstraint(
+                condition=Q(quantity__gte=1),
+                name="ck_capres_quantity_positive",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    Q(guide_availability__isnull=True, start_time__isnull=True,
+                      end_time__isnull=True)
+                    | Q(guide_availability__isnull=False, start_time__isnull=False,
+                        end_time__isnull=False, end_time__gt=models.F("start_time"))
+                ),
+                name="ck_capres_guide_time_range",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    Q(status="RELEASED", active_marker__isnull=True)
+                    | Q(status__in=["ACTIVE", "CONSUMED"], active_marker=1)
+                ),
+                name="ck_capres_marker_matches_status",
+            ),
+        ]
+        unique_together = [
+            ("booking", "activity_slot", "active_marker"),
+            ("booking", "experience_session", "active_marker"),
+            ("booking", "transport_slot", "active_marker"),
+            ("booking", "guide_availability", "active_marker"),
+        ]
+        indexes = [
+            models.Index(fields=["hold", "status"]),
+            models.Index(fields=["activity_slot", "status"]),
+            models.Index(fields=["experience_session", "status"]),
+            models.Index(fields=["transport_slot", "status"]),
+            models.Index(fields=["guide_availability", "status"]),
+        ]
+
+    _IMMUTABLE_FIELDS = (
+        "hold_id", "booking_id", "product_type", "quantity",
+        "activity_slot_id", "experience_session_id", "transport_slot_id",
+        "guide_availability_id", "start_time", "end_time",
+    )
+    _ALLOWED_TRANSITIONS = {
+        ReservationStatus.ACTIVE: frozenset({
+            ReservationStatus.ACTIVE, ReservationStatus.CONSUMED, ReservationStatus.RELEASED,
+        }),
+        ReservationStatus.CONSUMED: frozenset({
+            ReservationStatus.CONSUMED, ReservationStatus.RELEASED,
+        }),
+    }
+
+    def __str__(self) -> str:
+        return f"Capacity {self.product_type} x{self.quantity} [{self.status}]"
+
+    def _validate_existing_row(self, persisted: dict) -> None:
+        previous_status = str(persisted["status"])
+        if previous_status == ReservationStatus.RELEASED:
+            raise ValidationError("A released capacity reservation cannot be changed.")
+        for field in self._IMMUTABLE_FIELDS:
+            if getattr(self, field) != persisted[field]:
+                raise ValidationError(
+                    "Capacity reservation ownership and quantity cannot be changed."
+                )
+        allowed = self._ALLOWED_TRANSITIONS.get(previous_status)
+        if allowed is None or str(self.status) not in allowed:
+            raise ValidationError(
+                "This capacity reservation status transition is not allowed."
+            )
+
+    def _validate_booking_hold(self) -> None:
+        if not self.hold_id or not self.booking_id:
+            raise ValidationError("A capacity reservation needs both a hold and a booking.")
+        hold_booking_id = InventoryHold.objects.filter(pk=self.hold_id).values_list(
+            "booking_id", flat=True
+        ).first()
+        if hold_booking_id is None or hold_booking_id != self.booking_id:
+            raise ValidationError(
+                "The capacity reservation booking must match the hold booking."
+            )
+
+    def _validate_target(self) -> None:
+        target_ids = [
+            self.activity_slot_id,
+            self.experience_session_id,
+            self.transport_slot_id,
+            self.guide_availability_id,
+        ]
+        if sum(value is not None for value in target_ids) != 1:
+            raise ValidationError("Exactly one capacity target is required.")
+        if self.product_type in (ProductType.ACTIVITY, ProductType.EXCURSION):
+            target_ok = self.activity_slot_id is not None
+        elif self.product_type == ProductType.EXPERIENCE:
+            target_ok = self.experience_session_id is not None
+        elif self.product_type == ProductType.TRANSFER:
+            target_ok = self.transport_slot_id is not None
+        elif self.product_type == ProductType.GUIDE:
+            target_ok = self.guide_availability_id is not None
+        else:
+            target_ok = False
+        if not target_ok:
+            raise ValidationError("The capacity target does not match the product type.")
+        if self.guide_availability_id is not None:
+            if not (self.start_time and self.end_time and self.end_time > self.start_time):
+                raise ValidationError("A guide reservation needs a valid time range.")
+        elif any(value is not None for value in
+                 (self.start_time, self.end_time)):
+            raise ValidationError("Only a guide reservation may carry a time range.")
+
+    def _validate_invariants(self) -> None:
+        self._validate_booking_hold()
+        self._validate_target()
+        if self.quantity is None or self.quantity < 1:
+            raise ValidationError("Capacity quantity must be at least one.")
+        if self.status == ReservationStatus.RELEASED:
+            if self.active_marker is not None:
+                raise ValidationError("A released reservation needs a null active marker.")
+        elif self.status in (ReservationStatus.ACTIVE, ReservationStatus.CONSUMED):
+            if self.active_marker != 1:
+                raise ValidationError("A committed reservation needs active_marker=1.")
+        else:
+            raise ValidationError("Unknown capacity reservation status.")
+
+    def clean(self):
+        self._validate_invariants()
+
+    def save(self, *args, **kwargs):
+        if self.pk is not None and not self._state.adding:
+            with transaction.atomic():
+                persisted = CapacityReservation.objects.select_for_update().filter(
+                    pk=self.pk
+                ).values(*self._IMMUTABLE_FIELDS, "status").first()
+                if persisted is None:
+                    raise ValidationError("Capacity reservation no longer exists.")
+                self._validate_existing_row(persisted)
+                self._validate_invariants()
+                super().save(*args, **kwargs)
+            return
+        self._validate_invariants()
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValidationError(
+            "CapacityReservation rows are audit history and cannot be deleted."
+        )
+
+    def release(self) -> None:
+        self.status = ReservationStatus.RELEASED
+        self.active_marker = None
+        self.save(update_fields=["status", "active_marker", "updated_at"])
+
+    def consume(self) -> None:
+        self.status = ReservationStatus.CONSUMED
+        self.active_marker = 1
+        self.save(update_fields=["status", "active_marker", "updated_at"])
 
 
 class AllotmentOwner(models.TextChoices):

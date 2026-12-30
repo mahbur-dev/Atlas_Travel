@@ -131,6 +131,12 @@ class PriceBookRule(TimeStampedModel):
     name = models.CharField(max_length=120, blank=True)
     package_version = models.ForeignKey("packages.PackageVersion", null=True, blank=True,
                                         on_delete=models.CASCADE, related_name="price_rules")
+    activity = models.ForeignKey("experiences.Activity", null=True, blank=True,
+                                 on_delete=models.CASCADE, related_name="price_rules")
+    transport_service = models.ForeignKey("transport.TransportService", null=True, blank=True,
+                                          on_delete=models.CASCADE, related_name="price_rules")
+    guide = models.ForeignKey("experiences.Guide", null=True, blank=True,
+                              on_delete=models.CASCADE, related_name="price_rules")
     departure_date_from = models.DateField(null=True, blank=True)
     departure_date_to = models.DateField(null=True, blank=True)
     adjustment_pct = models.DecimalField(max_digits=6, decimal_places=2, default=Decimal("0.00"),
@@ -148,7 +154,22 @@ class PriceBookRule(TimeStampedModel):
                 | Q(departure_date_from__isnull=True)
                 | Q(departure_date_to__gte=models.F("departure_date_from")),
                 name="ck_pricerule_date_order",
-            )
+            ),
+            models.CheckConstraint(
+                condition=(
+                    Q(package_version__isnull=True, activity__isnull=True,
+                      transport_service__isnull=True, guide__isnull=True)
+                    | Q(package_version__isnull=False, activity__isnull=True,
+                        transport_service__isnull=True, guide__isnull=True)
+                    | Q(package_version__isnull=True, activity__isnull=False,
+                        transport_service__isnull=True, guide__isnull=True)
+                    | Q(package_version__isnull=True, activity__isnull=True,
+                        transport_service__isnull=False, guide__isnull=True)
+                    | Q(package_version__isnull=True, activity__isnull=True,
+                        transport_service__isnull=True, guide__isnull=False)
+                ),
+                name="ck_pricebookrule_single_product_fk",
+            ),
         ]
 
     def __str__(self) -> str:

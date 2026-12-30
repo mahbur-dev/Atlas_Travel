@@ -24,6 +24,10 @@ HOTEL_ONLY_STATUSES = frozenset({
     BookingStatus.NO_SHOW,
 })
 PACKAGE_ONLY_STATUSES = frozenset({BookingStatus.IN_PROGRESS})
+NEW_PRODUCT_COMPLETION_TYPES = frozenset({
+    ProductType.ACTIVITY, ProductType.EXPERIENCE, ProductType.TRANSFER,
+    ProductType.GUIDE, ProductType.EXCURSION,
+})
 TERMINAL_STATUSES = frozenset({
     BookingStatus.COMPLETED,
     BookingStatus.CANCELLED,
@@ -50,6 +54,7 @@ MATRIX: dict[tuple[str, str], tuple[str, ...]] = {
     (BookingStatus.EXPIRED, BookingStatus.PAYMENT_RECEIVED_UNFULFILLED): (),
 
     (BookingStatus.CONFIRMED, BookingStatus.CANCELLED): (),
+    (BookingStatus.CONFIRMED, BookingStatus.COMPLETED): ("service_ended",),
     (BookingStatus.CONFIRMED, BookingStatus.IN_PROGRESS): ("departure_started",),
     (BookingStatus.CONFIRMED, BookingStatus.CHECKED_IN): ("check_in_date_reached",),
     (BookingStatus.CONFIRMED, BookingStatus.NO_SHOW): ("no_show_window",),
@@ -85,11 +90,16 @@ def _departure_started(booking) -> bool:
     return booking.departure_date is not None and _today() >= booking.departure_date
 
 
+def _service_ended(booking) -> bool:
+    return booking.return_date is not None and _today() >= booking.return_date
+
+
 GUARDS = {
     "check_in_date_reached": _check_in_date_reached,
     "within_stay": _within_stay,
     "no_show_window": _no_show_window,
     "departure_started": _departure_started,
+    "service_ended": _service_ended,
 }
 
 
@@ -111,6 +121,13 @@ def validate_transition(booking, to_status: str) -> None:
         raise InvalidTransition(
             booking.status, to_status,
             reason=f"{to_status} applies only to one product type.",
+        )
+    if (booking.status == BookingStatus.CONFIRMED
+            and to_status == BookingStatus.COMPLETED
+            and booking.product_type not in NEW_PRODUCT_COMPLETION_TYPES):
+        raise InvalidTransition(
+            booking.status, to_status,
+            reason=f"{to_status} applies only to the new product types.",
         )
     for name in guard_names:
         if not GUARDS[name](booking):
@@ -143,6 +160,7 @@ def allowed_next_statuses(booking) -> list[str]:
         BookingStatus.CONFIRMED: (
             BookingStatus.CANCELLED, BookingStatus.IN_PROGRESS,
             BookingStatus.CHECKED_IN, BookingStatus.NO_SHOW,
+            BookingStatus.COMPLETED,
         ),
         BookingStatus.CHECKED_IN: (BookingStatus.CHECKED_OUT,),
         BookingStatus.CHECKED_OUT: (BookingStatus.COMPLETED,),

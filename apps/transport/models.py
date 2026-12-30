@@ -1,6 +1,7 @@
 """Transport master data used by package components and transfers."""
 from __future__ import annotations
 
+from datetime import time
 from decimal import Decimal
 
 from django.core.validators import MinValueValidator
@@ -113,6 +114,7 @@ class TransportService(UUIDModel, TimeStampedModel):
     )
     price_per_seat = models.DecimalField(max_digits=12, decimal_places=2,
                                          validators=[MinValueValidator(Decimal("0"))])
+    tax_pct = models.DecimalField(max_digits=5, decimal_places=2, default=Decimal("0.00"))
     currency = models.CharField(max_length=3, default="BDT")
     cost_per_seat = models.DecimalField(max_digits=12, decimal_places=2,
                                         default=Decimal("0.00"),
@@ -130,3 +132,19 @@ class TransportService(UUIDModel, TimeStampedModel):
     @property
     def seats(self) -> int:
         return self.seat_capacity or (self.vehicle.seat_capacity if self.vehicle else 0)
+
+
+class TransportCapacitySlot(TimeStampedModel):
+    transport_service = models.ForeignKey(TransportService, on_delete=models.PROTECT,
+                                          related_name="capacity_slots")
+    travel_date = models.DateField(db_index=True)
+    departure_time = models.TimeField(default=time(0, 0))
+    capacity = models.PositiveSmallIntegerField(default=0)
+    is_active = models.BooleanField(default=True, db_index=True)
+
+    class Meta:
+        unique_together = [("transport_service", "travel_date", "departure_time")]
+        ordering = ["travel_date", "departure_time"]
+
+    def __str__(self) -> str:
+        return f"{self.transport_service} {self.travel_date} {self.departure_time}"

@@ -28,6 +28,7 @@ GUARDED_PAIRS = {
     (BookingStatus.CONFIRMED, BookingStatus.IN_PROGRESS),
     (BookingStatus.CHECKED_IN, BookingStatus.CHECKED_OUT),
     (BookingStatus.CHECKED_OUT, BookingStatus.COMPLETED),
+    (BookingStatus.CONFIRMED, BookingStatus.COMPLETED),
 }
 
 #: Matrix pairs with no date or product guard, asserted in the exhaustive walk.

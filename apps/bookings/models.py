@@ -62,6 +62,16 @@ class Booking(UUIDModel, TimeStampedModel):
     is_custom = models.BooleanField(default=False)
     hotel = models.ForeignKey("hotels.Hotel", null=True, blank=True,
                               on_delete=models.PROTECT, related_name="bookings")
+    activity = models.ForeignKey("experiences.Activity", null=True, blank=True,
+                                 on_delete=models.PROTECT, related_name="bookings")
+    experience_session = models.ForeignKey("experiences.ExperienceSession", null=True,
+                                           blank=True, on_delete=models.PROTECT,
+                                           related_name="bookings")
+    transport_service = models.ForeignKey("transport.TransportService", null=True, blank=True,
+                                          on_delete=models.PROTECT, related_name="bookings")
+    guide = models.ForeignKey("experiences.Guide", null=True, blank=True,
+                              on_delete=models.PROTECT, related_name="bookings")
+    quantity = models.PositiveSmallIntegerField(default=1)
 
     # Who is travelling
     contact_name = models.CharField(max_length=160)
@@ -120,16 +130,45 @@ class Booking(UUIDModel, TimeStampedModel):
                 name="ck_booking_amounts_nonneg",
             ),
             models.CheckConstraint(condition=Q(adults__gte=1), name="ck_booking_adults"),
-            # Rev 1.2 §4.3 — one coherent product/version/custom combination.
             models.CheckConstraint(
                 condition=(
                     Q(product_type="PACKAGE", is_custom=False,
-                      package_version__isnull=False, quote__isnull=True)
+                      package_version__isnull=False, quote__isnull=True,
+                      activity__isnull=True, experience_session__isnull=True,
+                      transport_service__isnull=True, guide__isnull=True)
                     | Q(product_type="PACKAGE", is_custom=True,
-                        package_version__isnull=True, quote__isnull=False)
-                    | Q(product_type="HOTEL", package_version__isnull=True)
+                        package_version__isnull=True, quote__isnull=False,
+                        activity__isnull=True, experience_session__isnull=True,
+                        transport_service__isnull=True, guide__isnull=True)
+                    | Q(product_type="HOTEL", package_version__isnull=True,
+                        activity__isnull=True, experience_session__isnull=True,
+                        transport_service__isnull=True, guide__isnull=True)
+                    | Q(product_type__in=["ACTIVITY", "EXCURSION"],
+                        activity__isnull=False, package_version__isnull=True,
+                        quote__isnull=True, experience_session__isnull=True,
+                        transport_service__isnull=True, guide__isnull=True)
+                    | Q(product_type="EXPERIENCE", experience_session__isnull=False,
+                        package_version__isnull=True, quote__isnull=True,
+                        activity__isnull=True, transport_service__isnull=True,
+                        guide__isnull=True)
+                    | Q(product_type="TRANSFER", transport_service__isnull=False,
+                        package_version__isnull=True, quote__isnull=True,
+                        activity__isnull=True, experience_session__isnull=True,
+                        guide__isnull=True)
+                    | Q(product_type="GUIDE", guide__isnull=False,
+                        package_version__isnull=True, quote__isnull=True,
+                        activity__isnull=True, experience_session__isnull=True,
+                        transport_service__isnull=True)
                 ),
-                name="ck_booking_version_consistency",
+                name="ck_booking_product_reference",
+            ),
+            models.CheckConstraint(
+                condition=Q(quantity__gte=1),
+                name="ck_booking_quantity_positive",
+            ),
+            models.CheckConstraint(
+                condition=(~Q(product_type__in=["PACKAGE", "HOTEL"]) | Q(quantity=1)),
+                name="ck_booking_quantity_one_for_legacy",
             ),
             models.CheckConstraint(
                 condition=Q(check_out__isnull=True, check_in__isnull=True)
@@ -173,6 +212,26 @@ class Booking(UUIDModel, TimeStampedModel):
         return self.product_type == ProductType.HOTEL
 
     @property
+    def is_activity(self) -> bool:
+        return self.product_type == ProductType.ACTIVITY
+
+    @property
+    def is_experience(self) -> bool:
+        return self.product_type == ProductType.EXPERIENCE
+
+    @property
+    def is_transfer(self) -> bool:
+        return self.product_type == ProductType.TRANSFER
+
+    @property
+    def is_guide(self) -> bool:
+        return self.product_type == ProductType.GUIDE
+
+    @property
+    def is_excursion(self) -> bool:
+        return self.product_type == ProductType.EXCURSION
+
+    @property
     def outstanding_amount(self) -> Decimal:
         return max(self.total_amount - self.amount_paid, Decimal("0.00"))
 
@@ -205,6 +264,70 @@ class Booking(UUIDModel, TimeStampedModel):
                 raise ValidationError(_("A hotel booking needs check-in and check-out dates."))
             if self.package_version_id:
                 raise ValidationError(_("A hotel booking cannot reference a package version."))
+        new_product_fields = (
+            self.activity_id, self.experience_session_id,
+            self.transport_service_id, self.guide_id,
+        )
+        if self.product_type in (ProductType.PACKAGE, ProductType.HOTEL):
+            if any(value is not None for value in new_product_fields):
+                raise ValidationError(
+                    _("A package or hotel booking cannot reference a capacity product.")
+                )
+            if self.quantity != 1:
+                raise ValidationError(
+                    _("A package or hotel booking quantity is fixed at one.")
+                )
+        if self.product_type in (ProductType.ACTIVITY, ProductType.EXCURSION):
+            if self.activity_id is None:
+                raise ValidationError(_("An activity booking needs its activity."))
+            if any(value is not None for value in
+                   (self.experience_session_id, self.transport_service_id, self.guide_id)):
+                raise ValidationError(_("Only one product reference may be set."))
+            if self.package_version_id or self.quote_id:
+                raise ValidationError(_("An activity booking cannot reference a package or quote."))
+            if not (self.departure_date and self.return_date):
+                raise ValidationError(_("An activity booking needs its service date."))
+            if self.activity.product_kind != self.product_type:
+                raise ValidationError(_("The activity kind does not match the product type."))
+            if self.quantity != 1:
+                raise ValidationError(_("Activity quantity is fixed at one."))
+        if self.product_type == ProductType.EXPERIENCE:
+            if self.experience_session_id is None:
+                raise ValidationError(_("An experience booking needs its session."))
+            if any(value is not None for value in
+                   (self.activity_id, self.transport_service_id, self.guide_id)):
+                raise ValidationError(_("Only one product reference may be set."))
+            if self.package_version_id or self.quote_id:
+                raise ValidationError(_("An experience booking cannot reference a package or quote."))
+            if not (self.departure_date and self.return_date):
+                raise ValidationError(_("An experience booking needs its service date."))
+            if self.quantity != 1:
+                raise ValidationError(_("Experience quantity is fixed at one."))
+        if self.product_type == ProductType.TRANSFER:
+            if self.transport_service_id is None:
+                raise ValidationError(_("A transfer booking needs its transport service."))
+            if any(value is not None for value in
+                   (self.activity_id, self.experience_session_id, self.guide_id)):
+                raise ValidationError(_("Only one product reference may be set."))
+            if self.package_version_id or self.quote_id:
+                raise ValidationError(_("A transfer booking cannot reference a package or quote."))
+            if not (self.departure_date and self.return_date):
+                raise ValidationError(_("A transfer booking needs its travel date."))
+            if self.quantity is None or self.quantity < max(self.adults + self.children, 1):
+                raise ValidationError(_("Transfer quantity must cover all travelers."))
+        if self.product_type == ProductType.GUIDE:
+            if self.guide_id is None:
+                raise ValidationError(_("A guide booking needs its guide."))
+            if any(value is not None for value in
+                   (self.activity_id, self.experience_session_id,
+                    self.transport_service_id)):
+                raise ValidationError(_("Only one product reference may be set."))
+            if self.package_version_id or self.quote_id:
+                raise ValidationError(_("A guide booking cannot reference a package or quote."))
+            if not (self.departure_date and self.return_date):
+                raise ValidationError(_("A guide booking needs its date range."))
+            if self.quantity is None or self.quantity < 1:
+                raise ValidationError(_("Guide quantity must be at least one day."))
         # WP-05.2 — product-specific states cannot be applied to the wrong product.
         from .transitions import product_allows
 
@@ -337,6 +460,15 @@ class PriceSnapshot(models.Model):
                                         on_delete=models.SET_NULL, related_name="+")
     hotel = models.ForeignKey("hotels.Hotel", null=True, blank=True,
                               on_delete=models.SET_NULL, related_name="+")
+    activity = models.ForeignKey("experiences.Activity", null=True, blank=True,
+                                 on_delete=models.PROTECT, related_name="+")
+    experience_session = models.ForeignKey("experiences.ExperienceSession", null=True,
+                                           blank=True, on_delete=models.PROTECT,
+                                           related_name="+")
+    transport_service = models.ForeignKey("transport.TransportService", null=True, blank=True,
+                                          on_delete=models.PROTECT, related_name="+")
+    guide = models.ForeignKey("experiences.Guide", null=True, blank=True,
+                              on_delete=models.PROTECT, related_name="+")
     currency = models.CharField(max_length=3)
     fx_rate = models.DecimalField(max_digits=20, decimal_places=8, null=True, blank=True)
     base_currency = models.CharField(max_length=3, blank=True)
