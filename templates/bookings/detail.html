@@ -3,9 +3,9 @@
 {% block content %}
 <div class="container atlas-section">
   <nav aria-label="{% trans 'Breadcrumb' %}" class="mb-3">
-    <ol class="breadcrumb small mb-0">
-      <li class="breadcrumb-item"><a href="{% url 'portal:my_bookings' %}">{% trans "My bookings" %}</a></li>
-      <li class="breadcrumb-item active" aria-current="page">{{ booking.reference }}</li>
+    <ol class="atlas-breadcrumb mb-0">
+      <li><a href="{% url 'portal:my_bookings' %}">{% trans "My bookings" %}</a></li>
+      <li>{{ booking.reference }}</li>
     </ol>
   </nav>
 

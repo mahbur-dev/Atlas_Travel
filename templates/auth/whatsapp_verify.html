@@ -26,7 +26,7 @@
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
         <form method="post" action="{% url 'accounts:whatsapp_resend' %}">
           {% csrf_token %}
-          <button class="btn btn-outline-secondary btn-sm" type="submit"
+          <button class="btn btn-atlas-secondary btn-sm" type="submit"
                   {% if resend_wait %}disabled data-resend-wait="{{ resend_wait }}"{% endif %}>
             <span data-resend-label>{% trans "Send a new code" %}</span>
           </button>

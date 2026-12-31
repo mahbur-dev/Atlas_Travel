@@ -175,6 +175,8 @@ class Package(UUIDModel, TimeStampedModel):
 
     meta_title = models.CharField(max_length=160, blank=True)
     meta_description = models.CharField(max_length=320, blank=True)
+    meta_title_bn = models.CharField(max_length=160, blank=True)
+    meta_description_bn = models.CharField(max_length=320, blank=True)
 
     objects = PackageQuerySet.as_manager()
 
@@ -274,12 +276,16 @@ class Package(UUIDModel, TimeStampedModel):
 
     @property
     def display_meta_title(self) -> str:
-        return self.meta_title.strip() or self.display_name
+        from apps.core.i18n import localized
+
+        return localized(self.meta_title, self.meta_title_bn).strip() or self.display_name
 
     @property
     def display_meta_description(self) -> str:
+        from apps.core.i18n import localized
+
         return (
-            self.meta_description.strip()
+            localized(self.meta_description, self.meta_description_bn).strip()
             or self.display_summary
             or self.display_description[:160]
         )

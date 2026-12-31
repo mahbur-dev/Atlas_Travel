@@ -1,0 +1,56 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Traveller experiences" %}{% endblock %}
+{% block content %}
+<section class="atlas-hero atlas-hero--sm">
+  <div class="container">
+    <div class="atlas-page-head">
+      <span class="atlas-kicker">{% trans "Traveller community" %}</span>
+      <h1>{% trans "Traveller experiences" %}</h1>
+      <p class="atlas-lede mb-0">{% trans "Clearly marked demo stories. Not verified customer feedback." %}</p>
+    </div>
+  </div>
+</section>
+<div class="container py-5">
+  {% if experiences %}
+    <div class="row g-3">
+      {% for experience in experiences %}
+        <div class="col-md-6 col-lg-4">
+          <article class="atlas-card h-100">
+            {% if experience.image %}
+              <a href="{{ experience.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+                <img src="{{ experience.image.url }}" alt="{{ experience.display_image_alt }}" class="atlas-card-img" loading="lazy">
+              </a>
+            {% endif %}
+            <div class="atlas-card-body d-flex flex-column h-100">
+              <span class="atlas-chip mb-2">{% trans "DEMO" %}</span>
+              <h3 class="h5 mb-1"><a class="text-decoration-none text-reset" href="{{ experience.get_absolute_url }}">{{ experience.display_title }}</a></h3>
+              <p class="small atlas-muted mb-2">
+                <a href="{{ experience.profile.get_absolute_url }}">{{ experience.profile.name }}</a>
+                {% if experience.destination %} · <a href="{{ experience.destination.get_absolute_url }}">{{ experience.destination.display_name }}</a>{% endif %}
+              </p>
+              <p class="small mb-3">{{ experience.display_story|truncatechars:120 }}</p>
+              <div class="mt-auto">
+                <a class="btn btn-sm btn-outline-secondary" href="{{ experience.get_absolute_url }}">{% trans "Read story" %}</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="atlas-empty">
+      <h2>{% trans "No traveller experiences yet" %}</h2>
+      <p>{% trans "Sample traveller stories will appear here once seeded." %}</p>
+    </div>
+  {% endif %}
+  {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="mt-4" aria-label="{% trans 'Experience pagination' %}">
+      <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">{% trans "Previous" %}</a></li>{% endif %}
+        <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">{% trans "Next" %}</a></li>{% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+</div>
+{% endblock %}

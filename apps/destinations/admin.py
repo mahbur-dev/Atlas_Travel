@@ -62,6 +62,10 @@ class MissingDestinationSeoFilter(admin.SimpleListFilter):
         return [
             ("missing_title", _("Missing meta title")),
             ("missing_description", _("Missing meta description")),
+            ("missing_title_bn", _("Missing Bengali meta title")),
+            ("missing_description_bn", _("Missing Bengali meta description")),
+            ("missing_name_bn", _("Missing Bengali name")),
+            ("missing_image_alt", _("Missing image alt text")),
             ("missing_any", _("Missing any SEO field")),
             ("missing_hero", _("Missing hero image")),
         ]
@@ -72,8 +76,20 @@ class MissingDestinationSeoFilter(admin.SimpleListFilter):
             return queryset.filter(meta_title="")
         if value == "missing_description":
             return queryset.filter(meta_description="")
+        if value == "missing_title_bn":
+            return queryset.filter(meta_title_bn="")
+        if value == "missing_description_bn":
+            return queryset.filter(meta_description_bn="")
+        if value == "missing_name_bn":
+            return queryset.filter(name_bn="")
+        if value == "missing_image_alt":
+            return queryset.filter(hero_image_alt="", hero_image_alt_bn="")
         if value == "missing_any":
-            return queryset.filter(Q(meta_title="") | Q(meta_description=""))
+            return queryset.filter(
+                Q(meta_title="") | Q(meta_description="")
+                | Q(meta_title_bn="") | Q(meta_description_bn="")
+                | Q(name_bn="")
+            )
         if value == "missing_hero":
             return queryset.filter(hero_image="")
         return queryset
@@ -102,7 +118,8 @@ class DestinationAdmin(admin.ModelAdmin):
         (_("Map"), {"fields": ("latitude", "longitude")}),
         (_("Publication"), {"fields": ("is_active", "is_featured", "sort_order")}),
         (_("Related packages"), {"fields": ("published_packages",)}),
-        (_("SEO"), {"fields": ("meta_title", "meta_description", "seo_completeness"),
+        (_("SEO"), {"fields": ("meta_title", "meta_title_bn", "meta_description",
+                       "meta_description_bn", "seo_completeness"),
                     "description": _(
                         "Meta title and description improve search results. Leave them "
                         "blank to fall back to the destination name and description. "
@@ -126,11 +143,17 @@ class DestinationAdmin(admin.ModelAdmin):
     def seo_completeness(self, obj):
         if not obj or not obj.pk:
             return "—"
+        if not getattr(obj, "is_active", True):
+            return format_html('<span class="text-muted">{}</span>', "N/A — Not Public")
         missing = []
         if not (obj.meta_title or "").strip():
             missing.append(str(_("meta title")))
         if not (obj.meta_description or "").strip():
             missing.append(str(_("meta description")))
+        if not (obj.meta_title_bn or "").strip():
+            missing.append(str(_("Bengali meta title")))
+        if not (obj.meta_description_bn or "").strip():
+            missing.append(str(_("Bengali meta description")))
         if not obj.hero_image:
             missing.append(str(_("hero image")))
         if not (obj.name_bn or "").strip():
@@ -144,11 +167,17 @@ class DestinationAdmin(admin.ModelAdmin):
 
     @admin.display(description=_("SEO"), ordering="meta_title")
     def seo_completeness_display(self, obj):
+        if not getattr(obj, "is_active", True):
+            return "N/A — Not Public"
         missing = []
         if not (obj.meta_title or "").strip():
             missing.append("title")
         if not (obj.meta_description or "").strip():
             missing.append("description")
+        if not (obj.meta_title_bn or "").strip():
+            missing.append("title_bn")
+        if not (obj.meta_description_bn or "").strip():
+            missing.append("description_bn")
         if not obj.hero_image:
             missing.append("image")
         return ", ".join(missing) if missing else "OK"

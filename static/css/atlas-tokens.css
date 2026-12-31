@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Atlas Travel Marketplace — Design Tokens (Phase 2.1 foundation, remediated)
+   --------------------------------------------------------------------------
+   Canonical source of truth for design tokens. Loaded FIRST, before
+   atlas.css, atlas-ui.css and atlas-components.css, so that every other
+   layer reads the same variables. Other layers may refine a token locally,
+   but new tokens should be added here first.
+
+   Approved brand palette:
+     Primary Blue: #1C5CDD
+     Accent Red:   #D60F0F
+     White:        #FFFFFF
+
+   Ownership:
+     atlas-tokens.css     -> tokens only (this file)
+     atlas.css            -> base editorial tokens + page patterns (legacy)
+     atlas-ui.css         -> UI v2 refinements (header, nav, cards, motion)
+     atlas-components.css -> component contract (helpers + a11y)
+
+   1.  Brand colors
+   2.  Typography
+   3.  Font scales
+   4.  Spacing scale
+   5.  Container widths
+   6.  Border and radius
+   7.  Shadows and elevation
+   8.  Focus and interaction states
+   9.  Motion and reduced motion
+   10. Breakpoints (reference; media queries use literal values)
+   ========================================================================== */
+
+:root {
+  /* -----------------------------------------------------------------------
+     1. Brand colors — primary blue, accent red, white surfaces
+     ----------------------------------------------------------------------- */
+  /* Brand identity */
+  --primary: #1C5CDD;
+  --primary-dark: #1447b8;
+  --primary-soft: #e8eeff;
+  --accent: #D60F0F;
+  --accent-dark: #a80c0c;
+  --accent-soft: #fde8e8;
+  --surface: #FFFFFF;
+
+  /* Ink and paper (neutrals) */
+  --ink: #1a1a1a;
+  --ink-2: #4b5563;
+  --ink-3: #5f6368;   /* darkened for WCAG AA on white (>=4.5:1) */
+  --paper: #FFFFFF;
+  --paper-2: #f3f4f6;
+  --paper-3: #e5e7eb;
+  --card: #FFFFFF;
+  --card-2: #f9fafb;
+
+  /* Decorative accent (neutralised; gold rejected as brand hue) */
+  --gold: #6b7280;
+  --gold-soft: #f3f4f6;
+
+  /* Rules and state */
+  --rule: #e5e7eb;
+  --rule-strong: #d1d5db;
+  --ok: #1c6347;
+  --ok-soft: #e3efe7;
+  --warn: #8a5a12;
+  --warn-soft: #f8ecd6;
+  --danger: #952d24;
+  --danger-soft: #f8e5e2;
+  --focus: var(--primary);
+
+  /* -----------------------------------------------------------------------
+     2. Typography — Newsreader display, system sans interface, Noto Sans Bengali
+     ----------------------------------------------------------------------- */
+  --serif: "Newsreader", "Iowan Old Style", "Liberation Serif", Georgia,
+    "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", "Liberation Sans", Arial, sans-serif;
+  --bn: "Noto Sans Bengali", "Nirmala UI", "Shonar Bangla", var(--sans);
+
+  /* -----------------------------------------------------------------------
+     3. Font scales
+     ----------------------------------------------------------------------- */
+  --fs-1: .6875rem;   /* 11px micro label */
+  --fs-2: .8125rem;   /* 13px meta */
+  --fs-3: .9375rem;   /* 15px UI */
+  --fs-4: 1.0625rem;  /* 17px body */
+  --fs-5: 1.25rem;
+  --fs-6: 1.5rem;
+  --display-sm: clamp(1.6rem, 1.25rem + 1.6vw, 2.25rem);
+  --display-md: clamp(2rem, 1.4rem + 2.6vw, 3.1rem);
+  --display-lg: clamp(2.5rem, 1.4rem + 4.4vw, 4.4rem);
+
+  /* Line heights */
+  --lh-tight: 1.08;
+  --lh-snug: 1.35;
+  --lh-body: 1.65;
+  --lh-bn: 1.75;
+
+  /* -----------------------------------------------------------------------
+     4. Spacing scale (multiples of 0.25rem)
+     ----------------------------------------------------------------------- */
+  --s-1: .25rem;
+  --s-2: .5rem;
+  --s-3: .75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+
+  /* -----------------------------------------------------------------------
+     5. Container widths
+     ----------------------------------------------------------------------- */
+  --container: 1220px;
+  --container-narrow: 860px;
+  --container-wide: 1440px;
+  --measure: 66ch;
+
+  /* -----------------------------------------------------------------------
+     6. Border and radius
+     ----------------------------------------------------------------------- */
+  --radius: 2px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Geometry aliases used by the UI v2 layer */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+
+  /* -----------------------------------------------------------------------
+     7. Shadows and elevation (restrained, flat 2D language)
+     ----------------------------------------------------------------------- */
+  --shadow-xs: 0 1px 2px rgba(22, 33, 29, .06);
+  --shadow-sm: 0 2px 6px -2px rgba(22, 33, 29, .10), 0 1px 2px rgba(22, 33, 29, .05);
+  --shadow-md: 0 14px 30px -18px rgba(22, 33, 29, .35), 0 2px 6px -3px rgba(22, 33, 29, .12);
+  --shadow-lg: 0 30px 60px -32px rgba(22, 33, 29, .45), 0 4px 12px -6px rgba(22, 33, 29, .10);
+
+  /* -----------------------------------------------------------------------
+     8. Focus and interaction states
+     ----------------------------------------------------------------------- */
+  --ring: 0 0 0 3px rgba(28, 92, 221, .18);
+  --header-h: 68px;
+  --ease: cubic-bezier(.2, .6, .3, 1);
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
+  --dur: 160ms;
+  --dur-fast: 120ms;
+  --dur-slow: 280ms;
+
+  /* Interactive state opacities */
+  --state-hover: .06;
+  --state-pressed: .12;
+  --state-focus: .18;
+  --state-disabled: .45;
+
+  /* -----------------------------------------------------------------------
+     9. Motion (default). Reduced-motion overrides live at the bottom.
+     ----------------------------------------------------------------------- */
+  --motion-duration: var(--dur);
+}
+
+/* -----------------------------------------------------------------------
+   10. Breakpoints (reference only — CSS custom properties cannot be used
+       inside media queries, so media queries use literal values):
+       479.98px, 575.98px, 767.98px, 991.98px, 1199.98px, 1599.98px
+   ----------------------------------------------------------------------- */
+
+/* Reduced motion: freeze transitions and transforms. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: .01ms;
+    --dur-fast: .01ms;
+    --dur-slow: .01ms;
+    --motion-duration: .01ms;
+  }
+}
+
+/* Bengali typography adjustments. */
+html[lang="bn"] {
+  --lh-body: var(--lh-bn);
+}

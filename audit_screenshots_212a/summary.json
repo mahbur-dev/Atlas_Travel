@@ -1,0 +1,1983 @@
+[
+  {
+    "lang": "en",
+    "viewport": "1440x900",
+    "page": "home",
+    "url": "http://127.0.0.1:8000/en/",
+    "status": 200,
+    "overflow": false,
+    "h1": 0,
+    "demo_markers": 17,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [
+      "http://127.0.0.1:8000/media/community/profiles/p5.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p1.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p6.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p3.jpg"
+    ],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_1440_home.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "1440x900",
+    "page": "community_profiles",
+    "url": "http://127.0.0.1:8000/en/community/profiles/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 24,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_1440_community_profiles.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "1440x900",
+    "page": "community_profile_detail",
+    "url": "http://127.0.0.1:8000/en/community/profiles/amina-begum-demo/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 5,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_1440_community_profile_detail.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "1440x900",
+    "page": "community_experiences",
+    "url": "http://127.0.0.1:8000/en/community/experiences/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 27,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_1440_community_experiences.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "1440x900",
+    "page": "community_experience_detail",
+    "url": "http://127.0.0.1:8000/en/community/experiences/9ffa5ec9-c53f-4482-a5f1-8d12d0a777df/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 8,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_1440_community_experience_detail.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "1440x900",
+    "page": "guides",
+    "url": "http://127.0.0.1:8000/en/guides/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_1440_guides.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "1024x768",
+    "page": "home",
+    "url": "http://127.0.0.1:8000/en/",
+    "status": 200,
+    "overflow": false,
+    "h1": 0,
+    "demo_markers": 17,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [
+      "http://127.0.0.1:8000/media/community/profiles/p5.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p1.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p6.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p3.jpg"
+    ],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_1024_home.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "1024x768",
+    "page": "community_profiles",
+    "url": "http://127.0.0.1:8000/en/community/profiles/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 24,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_1024_community_profiles.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "1024x768",
+    "page": "community_profile_detail",
+    "url": "http://127.0.0.1:8000/en/community/profiles/amina-begum-demo/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 5,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_1024_community_profile_detail.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "1024x768",
+    "page": "community_experiences",
+    "url": "http://127.0.0.1:8000/en/community/experiences/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 27,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_1024_community_experiences.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "1024x768",
+    "page": "community_experience_detail",
+    "url": "http://127.0.0.1:8000/en/community/experiences/9ffa5ec9-c53f-4482-a5f1-8d12d0a777df/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 8,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_1024_community_experience_detail.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "1024x768",
+    "page": "guides",
+    "url": "http://127.0.0.1:8000/en/guides/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_1024_guides.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "768x1024",
+    "page": "home",
+    "url": "http://127.0.0.1:8000/en/",
+    "status": 200,
+    "overflow": false,
+    "h1": 0,
+    "demo_markers": 17,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [
+      "http://127.0.0.1:8000/media/community/experiences/e3.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p5.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p1.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p6.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p3.jpg"
+    ],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_768_home.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "768x1024",
+    "page": "community_profiles",
+    "url": "http://127.0.0.1:8000/en/community/profiles/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 24,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_768_community_profiles.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "768x1024",
+    "page": "community_profile_detail",
+    "url": "http://127.0.0.1:8000/en/community/profiles/amina-begum-demo/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 5,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_768_community_profile_detail.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "768x1024",
+    "page": "community_experiences",
+    "url": "http://127.0.0.1:8000/en/community/experiences/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 27,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_768_community_experiences.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "768x1024",
+    "page": "community_experience_detail",
+    "url": "http://127.0.0.1:8000/en/community/experiences/9ffa5ec9-c53f-4482-a5f1-8d12d0a777df/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 8,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_768_community_experience_detail.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "768x1024",
+    "page": "guides",
+    "url": "http://127.0.0.1:8000/en/guides/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_768_guides.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "390x844",
+    "page": "home",
+    "url": "http://127.0.0.1:8000/en/",
+    "status": 200,
+    "overflow": false,
+    "h1": 0,
+    "demo_markers": 17,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [
+      "http://127.0.0.1:8000/media/community/experiences/e3.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p5.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p1.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p6.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p3.jpg"
+    ],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_390_home.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "390x844",
+    "page": "community_profiles",
+    "url": "http://127.0.0.1:8000/en/community/profiles/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 24,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_390_community_profiles.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "390x844",
+    "page": "community_profile_detail",
+    "url": "http://127.0.0.1:8000/en/community/profiles/amina-begum-demo/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 5,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_390_community_profile_detail.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "390x844",
+    "page": "community_experiences",
+    "url": "http://127.0.0.1:8000/en/community/experiences/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 27,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_390_community_experiences.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "390x844",
+    "page": "community_experience_detail",
+    "url": "http://127.0.0.1:8000/en/community/experiences/9ffa5ec9-c53f-4482-a5f1-8d12d0a777df/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 8,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_390_community_experience_detail.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "390x844",
+    "page": "guides",
+    "url": "http://127.0.0.1:8000/en/guides/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_390_guides.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "360x740",
+    "page": "home",
+    "url": "http://127.0.0.1:8000/en/",
+    "status": 200,
+    "overflow": false,
+    "h1": 0,
+    "demo_markers": 17,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [
+      "http://127.0.0.1:8000/media/community/experiences/e3.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p5.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p1.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p6.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p3.jpg"
+    ],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_360_home.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "360x740",
+    "page": "community_profiles",
+    "url": "http://127.0.0.1:8000/en/community/profiles/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 24,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_360_community_profiles.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "360x740",
+    "page": "community_profile_detail",
+    "url": "http://127.0.0.1:8000/en/community/profiles/amina-begum-demo/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 5,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_360_community_profile_detail.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "360x740",
+    "page": "community_experiences",
+    "url": "http://127.0.0.1:8000/en/community/experiences/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 27,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_360_community_experiences.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "360x740",
+    "page": "community_experience_detail",
+    "url": "http://127.0.0.1:8000/en/community/experiences/9ffa5ec9-c53f-4482-a5f1-8d12d0a777df/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 8,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_360_community_experience_detail.png"
+  },
+  {
+    "lang": "en",
+    "viewport": "360x740",
+    "page": "guides",
+    "url": "http://127.0.0.1:8000/en/guides/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/en_360_guides.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "1440x900",
+    "page": "home",
+    "url": "http://127.0.0.1:8000/bn/",
+    "status": 200,
+    "overflow": false,
+    "h1": 0,
+    "demo_markers": 7,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [
+      "http://127.0.0.1:8000/media/community/profiles/p5.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p1.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p6.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p3.jpg"
+    ],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_1440_home.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "1440x900",
+    "page": "community_profiles",
+    "url": "http://127.0.0.1:8000/bn/community/profiles/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 12,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_1440_community_profiles.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "1440x900",
+    "page": "community_profile_detail",
+    "url": "http://127.0.0.1:8000/bn/community/profiles/amina-begum-demo/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 1,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_1440_community_profile_detail.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "1440x900",
+    "page": "community_experiences",
+    "url": "http://127.0.0.1:8000/bn/community/experiences/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 9,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_1440_community_experiences.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "1440x900",
+    "page": "community_experience_detail",
+    "url": "http://127.0.0.1:8000/bn/community/experiences/9ffa5ec9-c53f-4482-a5f1-8d12d0a777df/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 1,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_1440_community_experience_detail.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "1440x900",
+    "page": "guides",
+    "url": "http://127.0.0.1:8000/bn/guides/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_1440_guides.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "1024x768",
+    "page": "home",
+    "url": "http://127.0.0.1:8000/bn/",
+    "status": 200,
+    "overflow": false,
+    "h1": 0,
+    "demo_markers": 7,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [
+      "http://127.0.0.1:8000/media/community/experiences/e1.jpg",
+      "http://127.0.0.1:8000/media/community/experiences/e1.jpg",
+      "http://127.0.0.1:8000/media/community/experiences/e3.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p5.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p1.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p6.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p3.jpg"
+    ],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_1024_home.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "1024x768",
+    "page": "community_profiles",
+    "url": "http://127.0.0.1:8000/bn/community/profiles/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 12,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_1024_community_profiles.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "1024x768",
+    "page": "community_profile_detail",
+    "url": "http://127.0.0.1:8000/bn/community/profiles/amina-begum-demo/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 1,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_1024_community_profile_detail.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "1024x768",
+    "page": "community_experiences",
+    "url": "http://127.0.0.1:8000/bn/community/experiences/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 9,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_1024_community_experiences.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "1024x768",
+    "page": "community_experience_detail",
+    "url": "http://127.0.0.1:8000/bn/community/experiences/9ffa5ec9-c53f-4482-a5f1-8d12d0a777df/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 1,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_1024_community_experience_detail.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "1024x768",
+    "page": "guides",
+    "url": "http://127.0.0.1:8000/bn/guides/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_1024_guides.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "768x1024",
+    "page": "home",
+    "url": "http://127.0.0.1:8000/bn/",
+    "status": 200,
+    "overflow": false,
+    "h1": 0,
+    "demo_markers": 7,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [
+      "http://127.0.0.1:8000/media/community/experiences/e3.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p5.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p1.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p6.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p3.jpg"
+    ],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_768_home.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "768x1024",
+    "page": "community_profiles",
+    "url": "http://127.0.0.1:8000/bn/community/profiles/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 12,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_768_community_profiles.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "768x1024",
+    "page": "community_profile_detail",
+    "url": "http://127.0.0.1:8000/bn/community/profiles/amina-begum-demo/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 1,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_768_community_profile_detail.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "768x1024",
+    "page": "community_experiences",
+    "url": "http://127.0.0.1:8000/bn/community/experiences/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 9,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_768_community_experiences.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "768x1024",
+    "page": "community_experience_detail",
+    "url": "http://127.0.0.1:8000/bn/community/experiences/9ffa5ec9-c53f-4482-a5f1-8d12d0a777df/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 1,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_768_community_experience_detail.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "768x1024",
+    "page": "guides",
+    "url": "http://127.0.0.1:8000/bn/guides/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_768_guides.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "390x844",
+    "page": "home",
+    "url": "http://127.0.0.1:8000/bn/",
+    "status": 200,
+    "overflow": false,
+    "h1": 0,
+    "demo_markers": 7,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [
+      "http://127.0.0.1:8000/media/community/experiences/e3.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p5.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p1.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p6.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p3.jpg"
+    ],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_390_home.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "390x844",
+    "page": "community_profiles",
+    "url": "http://127.0.0.1:8000/bn/community/profiles/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 12,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_390_community_profiles.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "390x844",
+    "page": "community_profile_detail",
+    "url": "http://127.0.0.1:8000/bn/community/profiles/amina-begum-demo/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 1,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_390_community_profile_detail.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "390x844",
+    "page": "community_experiences",
+    "url": "http://127.0.0.1:8000/bn/community/experiences/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 9,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_390_community_experiences.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "390x844",
+    "page": "community_experience_detail",
+    "url": "http://127.0.0.1:8000/bn/community/experiences/9ffa5ec9-c53f-4482-a5f1-8d12d0a777df/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 1,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_390_community_experience_detail.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "390x844",
+    "page": "guides",
+    "url": "http://127.0.0.1:8000/bn/guides/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_390_guides.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "360x740",
+    "page": "home",
+    "url": "http://127.0.0.1:8000/bn/",
+    "status": 200,
+    "overflow": false,
+    "h1": 0,
+    "demo_markers": 7,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [
+      "http://127.0.0.1:8000/media/community/experiences/e1.jpg",
+      "http://127.0.0.1:8000/media/community/experiences/e1.jpg",
+      "http://127.0.0.1:8000/media/community/experiences/e3.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p5.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p1.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p6.jpg",
+      "http://127.0.0.1:8000/media/community/profiles/p3.jpg"
+    ],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_360_home.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "360x740",
+    "page": "community_profiles",
+    "url": "http://127.0.0.1:8000/bn/community/profiles/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 12,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_360_community_profiles.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "360x740",
+    "page": "community_profile_detail",
+    "url": "http://127.0.0.1:8000/bn/community/profiles/amina-begum-demo/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 1,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_360_community_profile_detail.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "360x740",
+    "page": "community_experiences",
+    "url": "http://127.0.0.1:8000/bn/community/experiences/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 9,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_360_community_experiences.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "360x740",
+    "page": "community_experience_detail",
+    "url": "http://127.0.0.1:8000/bn/community/experiences/9ffa5ec9-c53f-4482-a5f1-8d12d0a777df/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 1,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_360_community_experience_detail.png"
+  },
+  {
+    "lang": "bn",
+    "viewport": "360x740",
+    "page": "guides",
+    "url": "http://127.0.0.1:8000/bn/guides/",
+    "status": 200,
+    "overflow": false,
+    "h1": 1,
+    "demo_markers": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "failed_reqs": [],
+    "borders": {
+      "button": {
+        "sel": ".btn",
+        "borderWidth": "0px",
+        "borderStyle": "none",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderRadius": "999px"
+      },
+      "card": {
+        "sel": ".atlas-card",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(229, 231, 235)",
+        "borderRadius": "14px"
+      },
+      "table": null
+    },
+    "broken_images": [],
+    "screenshot": "/workspace/chats/bdc2441bbbe2116719f56778/audit_screenshots_212a/bn_360_guides.png"
+  }
+]

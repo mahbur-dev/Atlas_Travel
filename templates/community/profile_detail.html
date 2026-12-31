@@ -1,0 +1,96 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ profile.name }}{% endblock %}
+{% block content %}
+<section class="atlas-hero atlas-hero--sm">
+  <div class="container">
+    <div class="atlas-page-head">
+      <span class="atlas-kicker">{% trans "Demo profile" %}</span>
+      <h1>{{ profile.name }}</h1>
+      <p class="atlas-lede mb-0">{{ profile.display_bio }}</p>
+    </div>
+  </div>
+</section>
+<div class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="atlas-card">
+        <div class="atlas-card-body">
+          {% if profile.avatar %}
+            <img src="{{ profile.avatar.url }}" alt="{{ profile.display_avatar_alt }}" class="atlas-card-img mb-3" loading="lazy">
+          {% endif %}
+          <span class="atlas-chip mb-2">{% trans "DEMO" %}</span>
+          <dl class="row small mb-0">
+            <dt class="col-5 atlas-muted">{% trans "Country" %}</dt>
+            <dd class="col-7 text-end mb-1">{{ profile.country }}</dd>
+            <dt class="col-5 atlas-muted">{% trans "Travel style" %}</dt>
+            <dd class="col-7 text-end mb-1">{{ profile.get_travel_style_display }}</dd>
+          </dl>
+          {% if profile.display_interests %}
+            <p class="small atlas-muted mt-3 mb-1">{% trans "Travel interests" %}</p>
+            <div class="d-flex flex-wrap gap-2">
+              {% for interest in profile.display_interests %}
+                <span class="atlas-chip">{{ interest }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+          {% if profile.visited_destinations.all %}
+            <p class="small atlas-muted mt-3 mb-1">{% trans "Visited destinations" %}</p>
+            <ul class="list-unstyled small mb-0">
+              {% for destination in profile.visited_destinations.all %}
+                <li><a href="{{ destination.get_absolute_url }}">{{ destination.display_name }}</a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      </div>
+      {% if profile.display_history %}
+        <div class="atlas-card mt-3">
+          <div class="atlas-card-body">
+            <p class="atlas-eyebrow mb-1">{% trans "Sample travel history" %}</p>
+            <p class="small mb-0">{{ profile.display_history }}</p>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+    <div class="col-lg-8">
+      {% if profile.display_experience_summary %}
+        <div class="atlas-card mb-4">
+          <div class="atlas-card-body">
+            <p class="atlas-eyebrow mb-1">{% trans "Experience summary" %}</p>
+            <p class="mb-0">{{ profile.display_experience_summary }}</p>
+          </div>
+        </div>
+      {% endif %}
+      <h2 class="h4 mb-3">{% trans "Traveller experiences" %}</h2>
+      {% if experiences %}
+        <div class="row g-3">
+          {% for experience in experiences %}
+            <div class="col-md-6">
+              <article class="atlas-card h-100">
+                {% if experience.image %}
+                  <a href="{{ experience.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+                    <img src="{{ experience.image.url }}" alt="{{ experience.display_image_alt }}" class="atlas-card-img" loading="lazy">
+                  </a>
+                {% endif %}
+                <div class="atlas-card-body d-flex flex-column h-100">
+                  <span class="atlas-chip mb-2">{% trans "DEMO" %}</span>
+                  <h3 class="h6 mb-1"><a class="text-decoration-none text-reset" href="{{ experience.get_absolute_url }}">{{ experience.display_title }}</a></h3>
+                  <p class="small atlas-muted mb-2">{{ experience.travel_type }}{% if experience.travel_date %} · {{ experience.travel_date }}{% endif %}</p>
+                  <p class="small mb-3">{{ experience.display_story|truncatechars:120 }}</p>
+                  <div class="mt-auto">
+                    <a class="btn btn-sm btn-outline-secondary" href="{{ experience.get_absolute_url }}">{% trans "Read story" %}</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="atlas-empty">
+          <p>{% trans "No sample experiences linked to this profile yet." %}</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

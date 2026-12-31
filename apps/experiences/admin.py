@@ -42,16 +42,82 @@ class ActivityCategoryAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ("name",)}
 
 
+class MissingActivitySeoFilter(admin.SimpleListFilter):
+    title = _("SEO metadata")
+    parameter_name = "seo"
+
+    def lookups(self, request, model_admin):
+        return [
+            ("missing_title", _("Missing meta title")),
+            ("missing_description", _("Missing meta description")),
+            ("missing_title_bn", _("Missing Bengali meta title")),
+            ("missing_description_bn", _("Missing Bengali meta description")),
+            ("missing_name_bn", _("Missing Bengali name")),
+            ("missing_any", _("Missing any SEO field")),
+            ("missing_image_alt", _("Missing image alt text")),
+        ]
+
+    def queryset(self, request, queryset):
+        value = self.value()
+        if value == "missing_title":
+            return queryset.filter(meta_title="")
+        if value == "missing_description":
+            return queryset.filter(meta_description="")
+        if value == "missing_title_bn":
+            return queryset.filter(meta_title_bn="")
+        if value == "missing_description_bn":
+            return queryset.filter(meta_description_bn="")
+        if value == "missing_name_bn":
+            return queryset.filter(name_bn="")
+        if value == "missing_image_alt":
+            return queryset.filter(image_alt="", image_alt_bn="")
+        if value == "missing_any":
+            return queryset.filter(
+                Q(meta_title="") | Q(meta_description="")
+                | Q(meta_title_bn="") | Q(meta_description_bn="")
+                | Q(name_bn="")
+            )
+        return queryset
+
+
 @admin.register(Activity)
 class ActivityAdmin(admin.ModelAdmin):
     list_display = ("name", "destination", "product_kind", "selling_mode",
                     "price_per_person", "currency", "is_active", "is_featured",
                     "publish_readiness_display")
     list_filter = ("is_active", "is_featured", "product_kind", "selling_mode",
-                   "destination", ActivityReadinessFilter)
-    search_fields = ("name", "slug")
+                   "destination", ActivityReadinessFilter, MissingActivitySeoFilter)
+    search_fields = ("name", "name_bn", "slug")
     prepopulated_fields = {"slug": ("name",)}
-    readonly_fields = ("publish_readiness_display", "readiness_problems")
+    readonly_fields = ("publish_readiness_display", "readiness_problems", "seo_completeness")
+
+    @admin.display(description=_("SEO completeness"))
+    def seo_completeness(self, obj):
+        if obj is None or not obj.pk:
+            return "—"
+        if not getattr(obj, "is_active", True):
+            return format_html('<span class="text-muted">{}</span>', "N/A — Not Public")
+        missing = []
+        if not (obj.meta_title or "").strip():
+            missing.append(str(_("meta title")))
+        if not (obj.meta_description or "").strip():
+            missing.append(str(_("meta description")))
+        if not (obj.meta_title_bn or "").strip():
+            missing.append(str(_("Bengali meta title")))
+        if not (obj.meta_description_bn or "").strip():
+            missing.append(str(_("Bengali meta description")))
+        if not (obj.name_bn or "").strip():
+            missing.append(str(_("Bengali name")))
+        if obj.image and not (obj.image_alt or "").strip():
+            missing.append(str(_("image alt")))
+        if obj.image and not (obj.image_alt_bn or "").strip():
+            missing.append(str(_("Bengali image alt")))
+        if missing:
+            return format_html(
+                '<span class="text-warning">{}: {}</span>',
+                _("Incomplete"), ", ".join(missing),
+            )
+        return format_html('<span class="text-success">{}</span>', _("Complete"))
 
     def publish_readiness_display(self, obj):
         if obj is None or not obj.pk:

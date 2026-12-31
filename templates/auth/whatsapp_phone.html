@@ -29,7 +29,7 @@
           {% if state.consent_active %}
             <form method="post" action="{% url 'accounts:whatsapp_opt_out' %}">
               {% csrf_token %}
-              <button class="btn btn-outline-secondary" type="submit">{% trans "Stop WhatsApp messages" %}</button>
+              <button class="btn btn-atlas-secondary" type="submit">{% trans "Stop WhatsApp messages" %}</button>
             </form>
           {% elif state.available %}
             <form method="post" action="{% url 'accounts:whatsapp_opt_in' %}">

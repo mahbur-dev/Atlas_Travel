@@ -32,11 +32,14 @@ logger = logging.getLogger("atlas.core")
 def home(request):
     """Storefront landing page with real, published catalogue content."""
     from apps.cms.services import featured_guides
+    from apps.community.services import featured_experiences, featured_profiles
     from apps.destinations.models import Destination
     from apps.packages.models import PackageType
     from apps.packages.views import published_packages
 
     guides = list(featured_guides(limit=3))
+    demo_profiles = list(featured_profiles(limit=4))
+    demo_experiences = list(featured_experiences(limit=3))
     destinations = list(
         Destination.objects.filter(is_active=True).order_by("-is_featured", "sort_order")[:4]
     )
@@ -44,6 +47,8 @@ def home(request):
     context = {
         "featured_destinations": destinations,
         "featured_guides": guides,
+        "featured_demo_profiles": demo_profiles,
+        "featured_demo_experiences": demo_experiences,
         "featured_packages": packages,
         "form_destinations": Destination.objects.filter(is_active=True).order_by("name"),
         "package_types": PackageType.choices,

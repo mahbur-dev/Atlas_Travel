@@ -9,6 +9,7 @@
 
   <!-- Foreground: centered unified search -->
   <div class="atlas-hero-overlay">
+    <h1>{% trans "Travel packages, destinations and custom itineraries" %}</h1>
     <div class="atlas-hero-search" data-atlas-search
          data-autocomplete-url="{% url 'api:search-autocomplete' %}"
          data-search-language="{{ LANGUAGE_CODE }}"
@@ -287,6 +288,70 @@
     <div class="atlas-grid atlas-grid--3">
       {% for guide in featured_guides %}
         {% include "cms/partials/guide_card.html" with guide=guide %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if featured_demo_experiences %}
+<section class="atlas-section">
+  <div class="container">
+    <div class="atlas-section-head">
+      <div>
+        <span class="atlas-kicker">{% trans "Traveller community" %}</span>
+        <h2>{% trans "Traveller experiences (demo)" %}</h2>
+      </div>
+      <a class="atlas-link-more" href="{% url 'community:experience_list' %}">{% trans "All experiences" %}</a>
+    </div>
+    <div class="atlas-grid atlas-grid--3">
+      {% for experience in featured_demo_experiences %}
+        <article class="atlas-card h-100">
+          {% if experience.image %}
+            <a href="{{ experience.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ experience.image.url }}" alt="{{ experience.display_image_alt }}" class="atlas-card-img" loading="lazy">
+            </a>
+          {% endif %}
+          <div class="atlas-card-body d-flex flex-column h-100">
+            <span class="atlas-chip mb-2">{% trans "DEMO" %}</span>
+            <h3 class="h5 mb-1"><a class="text-decoration-none text-reset" href="{{ experience.get_absolute_url }}">{{ experience.display_title }}</a></h3>
+            <p class="small atlas-muted mb-2"><a href="{{ experience.profile.get_absolute_url }}">{{ experience.profile.name }}</a></p>
+            <p class="small mb-3">{{ experience.display_story|truncatechars:110 }}</p>
+            <div class="mt-auto">
+              <a class="atlas-text-link" href="{{ experience.get_absolute_url }}">{% trans "Read story" %}</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if featured_demo_profiles %}
+<section class="atlas-section atlas-section--paper">
+  <div class="container">
+    <div class="atlas-section-head">
+      <div>
+        <span class="atlas-kicker">{% trans "Traveller community" %}</span>
+        <h2>{% trans "Demo traveller profiles" %}</h2>
+      </div>
+      <a class="atlas-link-more" href="{% url 'community:profile_list' %}">{% trans "All profiles" %}</a>
+    </div>
+    <div class="atlas-grid atlas-grid--4">
+      {% for profile in featured_demo_profiles %}
+        <article class="atlas-card h-100">
+          {% if profile.avatar %}
+            <a href="{{ profile.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ profile.avatar.url }}" alt="{{ profile.display_avatar_alt }}" class="atlas-card-img" loading="lazy">
+            </a>
+          {% endif %}
+          <div class="atlas-card-body d-flex flex-column h-100">
+            <span class="atlas-chip mb-2">{% trans "DEMO" %}</span>
+            <h3 class="h6 mb-1"><a class="text-decoration-none text-reset" href="{{ profile.get_absolute_url }}">{{ profile.name }}</a></h3>
+            <p class="small atlas-muted mb-0">{{ profile.country }}</p>
+          </div>
+        </article>
       {% endfor %}
     </div>
   </div>

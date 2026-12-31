@@ -1,0 +1,96 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ experience.display_meta_title }}{% endblock %}
+{% block content %}
+<section class="atlas-hero atlas-hero--sm">
+  <div class="container">
+    <div class="atlas-page-head">
+      <span class="atlas-kicker">{% trans "Demo experience" %}</span>
+      <h1>{{ experience.display_title }}</h1>
+      <p class="atlas-lede mb-0">{{ experience.display_story|truncatechars:180 }}</p>
+    </div>
+  </div>
+</section>
+<div class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      {% if experience.image %}
+        <img src="{{ experience.image.url }}" alt="{{ experience.display_image_alt }}" class="atlas-image atlas-image--rounded mb-4" loading="lazy">
+      {% endif %}
+      <div class="atlas-prose">
+        <p>{{ experience.display_story }}</p>
+      </div>
+      {% if experience.gallery.all %}
+        <section class="mt-4" aria-labelledby="experience-gallery">
+          <div class="atlas-section-head">
+            <div>
+              <p class="atlas-eyebrow mb-1">{% trans "Gallery" %}</p>
+              <h2 class="h4 mb-0" id="experience-gallery">{% trans "Travel images" %}</h2>
+            </div>
+          </div>
+          <div class="row g-3">
+            {% for img in experience.gallery.all %}
+              <div class="col-sm-6">
+                <img src="{{ img.image.url }}" alt="{{ img.display_alt }}" class="atlas-image atlas-image--rounded" loading="lazy">
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+      {% if related_experiences %}
+        <section class="mt-5" aria-labelledby="related-experiences">
+          <div class="atlas-section-head">
+            <div>
+              <p class="atlas-eyebrow mb-1">{% trans "Keep reading" %}</p>
+              <h2 class="h4 mb-0" id="related-experiences">{% trans "Related experiences" %}</h2>
+            </div>
+          </div>
+          <div class="row g-3">
+            {% for related in related_experiences %}
+              <div class="col-md-6">
+                <article class="atlas-card h-100">
+                  {% if related.image %}
+                    <a href="{{ related.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+                      <img src="{{ related.image.url }}" alt="{{ related.display_image_alt }}" class="atlas-card-img" loading="lazy">
+                    </a>
+                  {% endif %}
+                  <div class="atlas-card-body">
+                    <span class="atlas-chip mb-2">{% trans "DEMO" %}</span>
+                    <h3 class="h6 mb-1"><a class="text-decoration-none text-reset" href="{{ related.get_absolute_url }}">{{ related.display_title }}</a></h3>
+                  </div>
+                </article>
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+    </div>
+    <aside class="col-lg-4">
+      <div class="atlas-card">
+        <div class="atlas-card-body">
+          <p class="atlas-eyebrow mb-1">{% trans "Traveller" %}</p>
+          <h2 class="h6 mb-2"><a href="{{ experience.profile.get_absolute_url }}">{{ experience.profile.name }}</a></h2>
+          <p class="small atlas-muted mb-2">{{ experience.profile.country }} · {{ experience.profile.get_travel_style_display }}</p>
+          <p class="small mb-0">{{ experience.profile.display_bio|truncatechars:120 }}</p>
+        </div>
+      </div>
+      <div class="atlas-card mt-3">
+        <div class="atlas-card-body">
+          <dl class="row small mb-0">
+            <dt class="col-5 atlas-muted">{% trans "Travel type" %}</dt>
+            <dd class="col-7 text-end mb-1">{{ experience.get_travel_type_display }}</dd>
+            {% if experience.travel_date %}
+              <dt class="col-5 atlas-muted">{% trans "Travel date" %}</dt>
+              <dd class="col-7 text-end mb-1">{{ experience.travel_date }}</dd>
+            {% endif %}
+            {% if experience.destination %}
+              <dt class="col-5 atlas-muted">{% trans "Destination" %}</dt>
+              <dd class="col-7 text-end mb-1"><a href="{{ experience.destination.get_absolute_url }}">{{ experience.destination.display_name }}</a></dd>
+            {% endif %}
+          </dl>
+          <span class="atlas-chip mt-2">{% trans "DEMO" %} · {% trans "Sample story" %}</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

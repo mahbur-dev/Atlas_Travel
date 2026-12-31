@@ -4,6 +4,7 @@ from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
+from django.views.generic import RedirectView
 
 from apps.core import sitemaps as core_sitemaps
 from apps.core import views as core_views
@@ -11,6 +12,7 @@ from apps.notifications.webhooks import whatsapp_webhook
 from apps.payments import views as payment_views
 
 urlpatterns = [
+    path("favicon.ico", RedirectView.as_view(url="/static/img/favicon.svg", permanent=False), name="favicon"),
     path("healthz/", core_views.healthz, name="healthz"),
     path("readyz/", core_views.readyz, name="readyz"),
     path("sitemap.xml", core_sitemaps.sitemap_xml, name="sitemap"),
@@ -32,6 +34,7 @@ urlpatterns += i18n_patterns(
     path("hotels/", include("apps.hotels.urls")),
     path("packages/", include("apps.packages.urls")),
     path("guides/", include("apps.cms.urls")),
+    path("community/", include("apps.community.urls")),
     path("experiences/", include("apps.experiences.urls")),
     path("transfers/", include("apps.transport.urls")),
     path("booking/", include("apps.bookings.urls")),

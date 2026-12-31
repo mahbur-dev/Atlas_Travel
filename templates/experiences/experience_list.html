@@ -1,24 +1,51 @@
 {% extends "base.html" %}{% load i18n %}
 {% block title %}{% trans "Experiences" %}{% endblock %}
 {% block content %}
-<div class="container py-4">
-  <h1 class="h3 mb-3">{% trans "Experiences" %}</h1>
-  <div class="row g-3">
-    {% for a in experiences %}
-      <div class="col-md-4">
-        <div class="card h-100">
-          {% if a.image %}<img src="{{ a.image.url }}" class="card-img-top" alt="{{ a.name }}" style="height:180px;object-fit:cover">{% endif %}
-          <div class="card-body">
-            <h5 class="card-title">{{ a.name }}</h5>
-            <p class="card-text small text-muted">{{ a.destination.display_name }}</p>
-            <p class="card-text">{{ a.price_per_person }} {{ a.currency }} / person</p>
-            <a href="{% url 'experiences:experience_detail' a.slug %}" class="btn btn-sm btn-primary">{% trans "View" %}</a>
-          </div>
-        </div>
-      </div>
-    {% empty %}
-      <p>{% trans "No experiences available." %}</p>
-    {% endfor %}
+<section class="atlas-hero atlas-hero--sm">
+  <div class="container">
+    <div class="atlas-page-head">
+      <span class="atlas-kicker">{% trans "Session-based" %}</span>
+      <h1>{% trans "Experiences" %}</h1>
+      <p class="atlas-lede">{% trans "Scheduled, session-based experiences with fixed departure times." %}</p>
+    </div>
   </div>
-</div>
+</section>
+
+<section class="atlas-section">
+  <div class="container">
+    <div class="atlas-section-head">
+      <div>
+        <span class="atlas-kicker">{% trans "Sessions" %}</span>
+        <h2>{% trans "Experiences with scheduled sessions" %}</h2>
+      </div>
+      <span class="atlas-muted small">{{ experiences|length }} {% trans "experiences" %}</span>
+    </div>
+    <div class="atlas-grid atlas-grid--3">
+      {% for a in experiences %}
+        <article class="atlas-entry">
+          <a class="atlas-entry-media" href="{% url 'experiences:experience_detail' a.slug %}" tabindex="-1" aria-hidden="true">
+            {% if a.image %}<img src="{{ a.image.url }}" alt="{{ a.name }}" loading="lazy" style="height:180px;object-fit:cover;width:100%;">{% else %}<div class="atlas-card-img" style="height:180px;" aria-hidden="true">{{ a.name|slice:":1" }}</div>{% endif %}
+          </a>
+          <div class="atlas-entry-body">
+            <p class="atlas-entry-meta">
+              {{ a.destination.display_name }}{% if a.category %}<span class="sep">/</span>{{ a.category.display_name }}{% endif %}
+            </p>
+            <h3 class="atlas-entry-title"><a href="{% url 'experiences:experience_detail' a.slug %}">{{ a.name }}</a></h3>
+            <p class="atlas-entry-summary">{{ a.description|truncatechars:100 }}</p>
+            <div class="atlas-entry-foot">
+              <span class="atlas-price">{{ a.price_per_person }} {{ a.currency }} <span class="atlas-muted small fw-normal">/ {% trans "person" %}</span></span>
+              <a class="atlas-text-link" href="{% url 'experiences:experience_detail' a.slug %}">{% trans "View" %}</a>
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <div class="atlas-empty" style="grid-column: 1 / -1;">
+          <h2>{% trans "No experiences available." %}</h2>
+          <p>{% trans "Check back soon, or ask a travel designer to plan an experience for you." %}</p>
+          <a class="btn btn-atlas-primary" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
 {% endblock %}

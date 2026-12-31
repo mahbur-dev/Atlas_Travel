@@ -164,10 +164,7 @@ def hotel_detail(request, slug: str):
             })
 
     title = localized(hotel.name, hotel.name_bn)
-    description = (
-        localized(hotel.short_description, hotel.short_description_bn)
-        or localized(hotel.description, hotel.description_bn)[:160]
-    )
+    description = hotel.display_meta_description
     seo_payload = [
         breadcrumbs([
             (str(_("Home")), "/"),
@@ -191,7 +188,7 @@ def hotel_detail(request, slug: str):
     ]
     context = {
         "hotel": hotel,
-        "seo_title": str(_("%(hotel)s — rooms, rates and policies") % {"hotel": title}),
+        "seo_title": hotel.display_meta_title,
         "seo_description": description,
         "seo_image": site_url() + hotel.hero_image.url if hotel.hero_image else None,
         "seo_image_alt": hotel.display_name if hotel.hero_image else None,

@@ -19,8 +19,8 @@
           <p class="atlas-lede">{{ destination.display_short_description }}</p>
         {% endif %}
         <div class="d-flex flex-wrap gap-2 mt-3">
-          {% if destination.best_season %}<span class="atlas-chip" style="color:#cfdcd3;border-color:#4f6b5d;">{{ destination.best_season }}</span>{% endif %}
-          {% if destination.package_count %}<span class="atlas-chip" style="color:#cfdcd3;border-color:#4f6b5d;">{% trans "Packages" %}: {{ destination.package_count }}</span>{% endif %}
+          {% if destination.best_season %}<span class="atlas-chip atlas-chip-brand">{{ destination.best_season }}</span>{% endif %}
+          {% if destination.package_count %}<span class="atlas-chip atlas-chip-brand">{% trans "Packages" %}: {{ destination.package_count }}</span>{% endif %}
         </div>
       </div>
       <figure class="atlas-hero-cover{% if not destination.hero_image %} atlas-destination-hero-fallback{% endif %} m-0">

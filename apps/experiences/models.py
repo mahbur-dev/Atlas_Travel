@@ -96,6 +96,7 @@ class Activity(UUIDModel, TimeStampedModel):
     """A bookable activity or experience, priced per person."""
 
     name = models.CharField(max_length=140)
+    name_bn = models.CharField(max_length=140, blank=True)
     slug = models.SlugField(max_length=160, unique=True, blank=True)
     destination = models.ForeignKey(Destination, on_delete=models.PROTECT,
                                     related_name="activities")
@@ -105,6 +106,10 @@ class Activity(UUIDModel, TimeStampedModel):
                                  on_delete=models.SET_NULL, related_name="activities")
     description = models.TextField(blank=True)
     description_bn = models.TextField(blank=True)
+    meta_title = models.CharField(max_length=160, blank=True)
+    meta_description = models.CharField(max_length=320, blank=True)
+    meta_title_bn = models.CharField(max_length=160, blank=True)
+    meta_description_bn = models.CharField(max_length=320, blank=True)
     duration_hours = models.DecimalField(max_digits=4, decimal_places=1,
                                          default=Decimal("2.0"))
     price_per_person = models.DecimalField(max_digits=10, decimal_places=2,
@@ -123,6 +128,13 @@ class Activity(UUIDModel, TimeStampedModel):
     includes = models.TextField(blank=True)
     excludes = models.TextField(blank=True)
     image = models.ImageField(upload_to="activities/", blank=True, null=True)
+    image_alt = models.CharField(
+        _("image alt text"), max_length=255, blank=True,
+        help_text=_("Alt text for the activity image."),
+    )
+    image_alt_bn = models.CharField(
+        _("image alt text (Bengali)"), max_length=255, blank=True,
+    )
     is_active = models.BooleanField(default=True, db_index=True)
     is_featured = models.BooleanField(default=False)
 
@@ -143,11 +155,32 @@ class Activity(UUIDModel, TimeStampedModel):
         super().save(*args, **kwargs)
 
     def get_absolute_url(self) -> str:
+        if self.selling_mode == ActivitySellingMode.SESSION:
+            return reverse("experiences:experience_detail", kwargs={"slug": self.slug})
         return reverse("experiences:activity_detail", kwargs={"slug": self.slug})
+
+    @property
+    def display_name(self) -> str:
+        return localized(self.name, self.name_bn)
 
     @property
     def display_description(self) -> str:
         return localized(self.description, self.description_bn)
+
+    @property
+    def display_meta_title(self) -> str:
+        return localized(self.meta_title, self.meta_title_bn).strip() or self.display_name
+
+    @property
+    def display_meta_description(self) -> str:
+        return (
+            localized(self.meta_description, self.meta_description_bn).strip()
+            or self.display_description[:160]
+        )
+
+    @property
+    def display_image_alt(self) -> str:
+        return localized(self.image_alt, self.image_alt_bn).strip() or self.display_name
 
     def total_for(self, pax: int) -> Decimal:
         return self.price_per_person * max(pax, self.min_pax)

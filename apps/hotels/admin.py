@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from django.contrib import admin, messages
+from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
 from apps.core.services import record_audit
@@ -21,7 +22,7 @@ from .models import (
 class HotelImageInline(admin.TabularInline):
     model = HotelImage
     extra = 1
-    fields = ("image", "caption", "is_cover", "sort_order")
+    fields = ("image", "caption", "alt_text", "alt_text_bn", "is_cover", "sort_order")
 
 
 class HotelFacilityInline(admin.TabularInline):
@@ -39,16 +40,51 @@ class RoomTypeInline(admin.TabularInline):
     show_change_link = True
 
 
+class MissingHotelSeoFilter(admin.SimpleListFilter):
+    title = _("SEO metadata")
+    parameter_name = "seo"
+
+    def lookups(self, request, model_admin):
+        return [
+            ("missing_title", _("Missing meta title")),
+            ("missing_description", _("Missing meta description")),
+            ("missing_title_bn", _("Missing Bengali meta title")),
+            ("missing_description_bn", _("Missing Bengali meta description")),
+            ("missing_name_bn", _("Missing Bengali name")),
+            ("missing_any", _("Missing any SEO field")),
+        ]
+
+    def queryset(self, request, queryset):
+        value = self.value()
+        if value == "missing_title":
+            return queryset.filter(meta_title="")
+        if value == "missing_description":
+            return queryset.filter(meta_description="")
+        if value == "missing_title_bn":
+            return queryset.filter(meta_title_bn="")
+        if value == "missing_description_bn":
+            return queryset.filter(meta_description_bn="")
+        if value == "missing_name_bn":
+            return queryset.filter(name_bn="")
+        if value == "missing_any":
+            return queryset.filter(
+                Q(meta_title="") | Q(meta_description="")
+                | Q(meta_title_bn="") | Q(meta_description_bn="")
+                | Q(name_bn="")
+            )
+        return queryset
+
+
 @admin.register(Hotel)
 class HotelAdmin(admin.ModelAdmin):
     list_display = ("name", "destination", "star_rating", "property_type", "status",
                     "is_featured", "room_count")
     list_filter = ("status", "star_rating", "property_type", "is_featured",
-                   "destination__country")
+                   "destination__country", MissingHotelSeoFilter)
     search_fields = ("name", "name_bn", "address", "destination__name", "email", "phone")
     prepopulated_fields = {"slug": ("name",)}
     autocomplete_fields = ("destination", "city")
-    readonly_fields = ("verified_at", "verified_by", "created_at", "updated_at")
+    readonly_fields = ("verified_at", "verified_by", "created_at", "updated_at", "seo_completeness")
     inlines = [RoomTypeInline, HotelFacilityInline, HotelImageInline]
     actions = ["verify_hotels"]
     fieldsets = (
@@ -62,12 +98,37 @@ class HotelAdmin(admin.ModelAdmin):
                                       "infant_age_max", "tax_pct", "cancellation_policy")}),
         (_("Verification"), {"fields": ("verified_at", "verified_by", "created_at",
                                         "updated_at")}),
-        (_("SEO"), {"fields": ("meta_title", "meta_description")}),
+        (_("SEO"), {"fields": ("meta_title", "meta_title_bn", "meta_description",
+                       "meta_description_bn", "seo_completeness")}),
     )
 
     @admin.display(description=_("Rooms"))
     def room_count(self, obj):
         return obj.room_types.count()
+
+    @admin.display(description=_("SEO completeness"))
+    def seo_completeness(self, obj):
+        if not obj or not obj.pk:
+            return "—"
+        if getattr(obj, "status", None) != "ACTIVE":
+            return format_html('<span class="text-muted">{}</span>', "N/A — Not Public")
+        missing = []
+        if not (obj.meta_title or "").strip():
+            missing.append(str(_("meta title")))
+        if not (obj.meta_description or "").strip():
+            missing.append(str(_("meta description")))
+        if not (obj.meta_title_bn or "").strip():
+            missing.append(str(_("Bengali meta title")))
+        if not (obj.meta_description_bn or "").strip():
+            missing.append(str(_("Bengali meta description")))
+        if not (obj.name_bn or "").strip():
+            missing.append(str(_("Bengali name")))
+        if missing:
+            return format_html(
+                '<span class="text-warning">{}: {}</span>',
+                _("Incomplete"), ", ".join(missing),
+            )
+        return format_html('<span class="text-success">{}</span>', _("Complete"))
 
     @admin.action(description=_("Verify and publish selected hotels"))
     def verify_hotels(self, request, queryset):

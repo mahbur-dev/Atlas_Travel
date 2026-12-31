@@ -3,7 +3,7 @@
 {% block content %}
 <section class="atlas-hero">
   <div class="container">
-    <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="{% url 'hotels:list' %}">{% trans "Hotels" %}</a></li><li class="breadcrumb-item active" aria-current="page">{{ hotel.display_name }}</li></ol></nav>
+    <nav aria-label="{% trans 'Breadcrumb' %}"><ol class="atlas-breadcrumb"><li><a href="{% url 'hotels:list' %}">{% trans "Hotels" %}</a></li><li>{{ hotel.display_name }}</li></ol></nav>
     <div class="row g-4 align-items-end">
       <div class="col-lg-8">
         <p class="atlas-eyebrow">{{ hotel.destination.display_name }} · {{ hotel.get_property_type_display }}</p>
@@ -44,7 +44,7 @@
                 {% if offer.price %}<p class="atlas-price mb-1">{{ offer.price.total_amount }} {{ offer.price.currency }}</p><p class="small atlas-muted mb-2">{% trans "for" %} {{ offer.rooms_needed }} {% trans "room(s)," %} {{ nights }} {% trans "nights" %}</p>{% endif %}
                 {% if offer.available %}
                   <a class="btn btn-atlas-primary btn-sm" href="{% url 'hotels:select_room' hotel.slug offer.room_type.pk %}?check_in={{ check_in|date:'Y-m-d' }}&check_out={{ check_out|date:'Y-m-d' }}&adults={{ adults }}&children={{ children }}&rooms={{ offer.rooms_needed }}">{% trans "Select" %}</a>
-                {% else %}<button class="btn btn-secondary btn-sm" disabled>{% trans "Unavailable" %}</button>{% endif %}
+                {% else %}<button class="btn btn-atlas-secondary btn-sm" disabled>{% trans "Unavailable" %}</button>{% endif %}
               </div>
             </div>
           </div></div>
@@ -52,7 +52,7 @@
           <div class="alert alert-light border">{% trans "This hotel has no active room types yet." %}</div>
         {% endfor %}
       </div>
-      {% if gallery %}<h2 class="h4 mt-5">{% trans "Photos" %}</h2><div class="row g-2">{% for image in gallery %}<div class="col-4"><img src="{{ image.image.url }}" alt="{{ image.alt_text|default:hotel.name }}" class="img-fluid rounded" loading="lazy"></div>{% endfor %}</div>{% endif %}
+      {% if gallery %}<h2 class="h4 mt-5">{% trans "Photos" %}</h2><div class="row g-2">{% for image in gallery %}<div class="col-4"><img src="{{ image.image.url }}" alt="{{ image.display_alt }}" class="img-fluid rounded" loading="lazy"></div>{% endfor %}</div>{% endif %}
     </div>
     <aside class="col-lg-5">
       <h2 class="h4">{% trans "About this hotel" %}</h2>

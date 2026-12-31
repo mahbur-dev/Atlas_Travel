@@ -190,12 +190,10 @@ def package_detail(request, slug: str):
 
     title = localized(package.name, package.name_bn)
     summary = localized(package.summary, package.summary_bn)
-    description = localized(package.meta_description, "") or summary or localized(
-        package.description, package.description_bn
-    )[:160]
+    description = package.display_meta_description
     itinerary = itinerary_days(version)
     offer_price = price["unit_price"] if priced else None
-    seo_title = package.meta_title.strip() or title
+    seo_title = package.display_meta_title
     seo_payload = [
         breadcrumbs([
             (str(_("Home")), "/"),
@@ -361,10 +359,8 @@ def package_preview(request, public_id: str):
     hotel_components = version.hotel_components.select_related("hotel", "room_type")
     title = localized(package.name, package.name_bn)
     summary = localized(package.summary, package.summary_bn)
-    description = localized(package.meta_description, "") or summary or localized(
-        package.description, package.description_bn
-    )[:160]
-    seo_title = package.meta_title.strip() or title
+    description = package.display_meta_description
+    seo_title = package.display_meta_title
 
     return render(request, "packages/detail.html", {
         "package": package,

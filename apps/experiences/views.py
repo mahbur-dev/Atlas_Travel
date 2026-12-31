@@ -53,7 +53,9 @@ def experience_list(request):
 
 def activity_detail(request, slug):
     activity = get_object_or_404(
-        Activity.objects.filter(is_active=True).select_related(
+        Activity.objects.filter(
+            is_active=True, selling_mode="DIRECT"
+        ).select_related(
             "destination", "destination__country", "category"
         ),
         slug=slug,
@@ -65,14 +67,16 @@ def activity_detail(request, slug):
         "activity": activity,
         "slots": slots,
         "idempotency_key": uuid.uuid4().hex,
-        "seo_title": activity.name,
-        "seo_description": str(activity.display_description)[:320],
+        "seo_title": activity.display_meta_title,
+        "seo_description": activity.display_meta_description,
     })
 
 
 def experience_detail(request, slug):
     activity = get_object_or_404(
-        Activity.objects.filter(is_active=True).select_related(
+        Activity.objects.filter(
+            is_active=True, selling_mode="SESSION"
+        ).select_related(
             "destination", "destination__country", "category"
         ),
         slug=slug,
@@ -84,15 +88,17 @@ def experience_detail(request, slug):
         "activity": activity,
         "sessions": sessions,
         "idempotency_key": uuid.uuid4().hex,
-        "seo_title": activity.name,
-        "seo_description": str(activity.display_description)[:320],
+        "seo_title": activity.display_meta_title,
+        "seo_description": activity.display_meta_description,
     })
 
 
 @login_required
 @require_POST
 def book_activity(request, slug):
-    activity = get_object_or_404(Activity.objects.filter(is_active=True), slug=slug)
+    activity = get_object_or_404(
+        Activity.objects.filter(is_active=True, selling_mode="DIRECT"), slug=slug
+    )
     slot = get_object_or_404(
         ActivityAvailabilitySlot.objects.filter(is_active=True),
         pk=request.POST.get("slot"),
@@ -130,7 +136,9 @@ def book_activity(request, slug):
 @login_required
 @require_POST
 def book_experience(request, slug):
-    activity = get_object_or_404(Activity.objects.filter(is_active=True), slug=slug)
+    activity = get_object_or_404(
+        Activity.objects.filter(is_active=True, selling_mode="SESSION"), slug=slug
+    )
     session = get_object_or_404(
         ExperienceSession.objects.filter(is_active=True),
         pk=request.POST.get("session"),

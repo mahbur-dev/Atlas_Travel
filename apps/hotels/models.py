@@ -132,6 +132,8 @@ class Hotel(UUIDModel, TimeStampedModel):
 
     meta_title = models.CharField(max_length=160, blank=True)
     meta_description = models.CharField(max_length=320, blank=True)
+    meta_title_bn = models.CharField(max_length=160, blank=True)
+    meta_description_bn = models.CharField(max_length=320, blank=True)
 
     class Meta:
         ordering = ["sort_order", "name"]
@@ -163,6 +165,18 @@ class Hotel(UUIDModel, TimeStampedModel):
     @property
     def display_description(self) -> str:
         return localized(self.description, self.description_bn)
+
+    @property
+    def display_meta_title(self) -> str:
+        return localized(self.meta_title, self.meta_title_bn).strip() or self.display_name
+
+    @property
+    def display_meta_description(self) -> str:
+        return (
+            localized(self.meta_description, self.meta_description_bn).strip()
+            or self.display_short_description
+            or self.display_description[:160]
+        )
 
     @property
     def is_bookable(self) -> bool:
@@ -200,6 +214,8 @@ class HotelImage(TimeStampedModel):
     hotel = models.ForeignKey(Hotel, on_delete=models.CASCADE, related_name="images")
     image = models.ImageField(upload_to="hotels/gallery/")
     caption = models.CharField(max_length=160, blank=True)
+    alt_text = models.CharField(max_length=255, blank=True)
+    alt_text_bn = models.CharField(max_length=255, blank=True)
     is_cover = models.BooleanField(default=False)
     sort_order = models.PositiveSmallIntegerField(default=100)
 
@@ -208,6 +224,10 @@ class HotelImage(TimeStampedModel):
 
     def __str__(self) -> str:
         return self.caption or f"Image for {self.hotel.name}"
+
+    @property
+    def display_alt(self) -> str:
+        return localized(self.alt_text, self.alt_text_bn).strip() or self.caption.strip() or self.hotel.display_name
 
 
 class MealPlan(TimeStampedModel):

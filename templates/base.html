@@ -11,7 +11,7 @@
   {% endfor %}
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
-  <meta name="theme-color" content="#0f4a3c">
+  <meta name="theme-color" content="#1C5CDD">
 
   <meta property="og:site_name" content="{{ ATLAS.brand }}">
   <meta property="og:type" content="{% block og_type %}{{ seo_type|default:"website" }}{% endblock %}">
@@ -33,8 +33,10 @@
   <link rel="preload" href="{% static 'fonts/newsreader-400.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% versioned_static 'vendor/bootstrap.min.css' %}">
   <link rel="stylesheet" href="{% versioned_static 'css/atlas-fonts.css' %}">
+  <link rel="stylesheet" href="{% versioned_static 'css/atlas-tokens.css' %}">
   <link rel="stylesheet" href="{% versioned_static 'css/atlas.css' %}">
   <link rel="stylesheet" href="{% versioned_static 'css/atlas-ui.css' %}">
+  <link rel="stylesheet" href="{% versioned_static 'css/atlas-components.css' %}">
   {% block extra_head %}{% endblock %}
 </head>
 <body class="atlas-body {% block body_class %}{% endblock %}" data-pw-show="{% trans 'Show' %}" data-pw-hide="{% trans 'Hide' %}" data-pw-show-label="{% trans 'Show password' %}" data-pw-hide-label="{% trans 'Hide password' %}">
@@ -68,7 +70,7 @@
         <nav class="atlas-primary-nav d-none d-xl-flex" aria-label="{% trans 'Main navigation' %}">
           <a class="nav-link{% if ns == 'destinations' %} active{% endif %}" href="{% url 'destinations:list' %}"{% if ns == 'destinations' %} aria-current="page"{% endif %}>{% trans "Destinations" %}</a>
           <a class="nav-link{% if ns == 'packages' %} active{% endif %}" href="{% url 'packages:list' %}"{% if ns == 'packages' %} aria-current="page"{% endif %}>{% trans "Packages" %}</a>
-          <a class="nav-link" href="{% url 'core:discovery' %}">{% trans "Discover" %}</a>
+          <a class="nav-link{% if name == 'discovery' %} active{% endif %}" href="{% url 'core:discovery' %}"{% if name == 'discovery' %} aria-current="page"{% endif %}>{% trans "Discover" %}</a>
           <a class="nav-link{% if ns == 'hotels' %} active{% endif %}" href="{% url 'hotels:list' %}"{% if ns == 'hotels' %} aria-current="page"{% endif %}>{% trans "Stays" %}</a>
           <a class="nav-link{% if ns == 'guides' %} active{% endif %}" href="{% url 'guides:list' %}"{% if ns == 'guides' %} aria-current="page"{% endif %}>{% trans "Travel guides" %}</a>
           <a class="nav-link{% if name == 'about' %} active{% endif %}" href="{% url 'core:about' %}"{% if name == 'about' %} aria-current="page"{% endif %}>{% trans "About" %}</a>
@@ -158,6 +160,7 @@
       <ul class="atlas-drawer-nav">
         <li><a class="{% if ns == 'destinations' %}active{% endif %}" href="{% url 'destinations:list' %}"{% if ns == 'destinations' %} aria-current="page"{% endif %}>{% trans "Destinations" %}<span aria-hidden="true">→</span></a></li>
         <li><a class="{% if ns == 'packages' %}active{% endif %}" href="{% url 'packages:list' %}"{% if ns == 'packages' %} aria-current="page"{% endif %}>{% trans "Packages" %}<span aria-hidden="true">→</span></a></li>
+        <li><a class="{% if name == 'discovery' %}active{% endif %}" href="{% url 'core:discovery' %}"{% if name == 'discovery' %} aria-current="page"{% endif %}>{% trans "Discover" %}<span aria-hidden="true">→</span></a></li>
         <li><a class="{% if ns == 'hotels' %}active{% endif %}" href="{% url 'hotels:list' %}"{% if ns == 'hotels' %} aria-current="page"{% endif %}>{% trans "Hotel stays" %}<span aria-hidden="true">→</span></a></li>
         <li><a class="{% if ns == 'guides' %}active{% endif %}" href="{% url 'guides:list' %}"{% if ns == 'guides' %} aria-current="page"{% endif %}>{% trans "Travel guides" %}<span aria-hidden="true">→</span></a></li>
         <li><a class="{% if name == 'about' %}active{% endif %}" href="{% url 'core:about' %}"{% if name == 'about' %} aria-current="page"{% endif %}>{% trans "About Atlas" %}<span aria-hidden="true">→</span></a></li>
@@ -243,6 +246,7 @@
             <li><a href="{% url 'packages:list' %}">{% trans "Packages" %}</a></li>
             <li><a href="{% url 'hotels:list' %}">{% trans "Hotel stays" %}</a></li>
             <li><a href="{% url 'guides:list' %}">{% trans "Travel guides" %}</a></li>
+            <li><a href="{% url 'community:experience_list' %}">{% trans "Traveller experiences" %}</a></li>
           </ul>
         </div>
         <div class="col-6 col-lg-3">

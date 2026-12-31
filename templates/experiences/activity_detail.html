@@ -1,50 +1,80 @@
 {% extends "base.html" %}{% load i18n %}
-{% block title %}{{ activity.name }}{% endblock %}
+{% block title %}{{ seo_title }}{% endblock %}
 {% block content %}
-<div class="container py-4">
-  <nav aria-label="{% trans 'Breadcrumb' %}">
-    <ol class="breadcrumb small">
-      <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
-      <li class="breadcrumb-item"><a href="{% url 'experiences:activity_list' %}">{% trans "Activities" %}</a></li>
-      <li class="breadcrumb-item active" aria-current="page">{{ activity.name }}</li>
-    </ol>
-  </nav>
+{% if preview %}<div class="alert alert-warning rounded-0 mb-0" role="status"><div class="container"><strong>{% trans "Staff preview" %}</strong> — {% trans "this page is not public and is excluded from search engines." %}</div></div>{% endif %}
 
-  <article class="card mb-4">
-    {% if activity.image %}<img src="{{ activity.image.url }}" alt="{{ activity.name }}" style="height:280px;object-fit:cover;width:100%">{% endif %}
-    <div class="card-body">
-      <h1 class="h3">{{ activity.name }}</h1>
-      <p class="text-muted mb-2">{{ activity.destination.display_name }}{% if activity.category %} · {{ activity.category.name }}{% endif %}</p>
-      {% if activity.display_description %}<div class="mb-3">{{ activity.display_description|linebreaks }}</div>{% endif %}
-      <dl class="row mb-0">
-        <dt class="col-sm-3">{% trans "Duration" %}</dt>
-        <dd class="col-sm-9">{{ activity.duration_hours }} {% trans "hours" %}</dd>
-        <dt class="col-sm-3">{% trans "Price per person" %}</dt>
-        <dd class="col-sm-9">{{ activity.price_per_person }} {{ activity.currency }}</dd>
-      </dl>
+<section class="atlas-hero atlas-hero--sm">
+  <div class="container">
+    <div class="atlas-hero-inner">
+      <div class="atlas-hero-copy">
+        <nav aria-label="{% trans 'Breadcrumb' %}">
+          <ol class="atlas-breadcrumb">
+            <li><a href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
+            <li><a href="{% url 'experiences:activity_list' %}">{% trans "Activities" %}</a></li>
+            <li>{{ activity.display_name }}</li>
+          </ol>
+        </nav>
+        <span class="atlas-kicker">{{ activity.destination.display_name }}{% if activity.category %} · {{ activity.category.name }}{% endif %}</span>
+        <h1>{{ activity.display_name }}</h1>
+        {% if activity.display_description %}<p class="atlas-lede">{{ activity.display_description|truncatechars:180 }}</p>{% endif %}
+      </div>
+      <figure class="atlas-hero-cover m-0">
+        {% if activity.image %}<img src="{{ activity.image.url }}" alt="{{ activity.display_image_alt }}" loading="lazy" style="height:280px;object-fit:cover;width:100%;">{% else %}<div class="atlas-card-img" style="height:280px;" aria-hidden="true">{{ activity.display_name|slice:":1" }}</div>{% endif %}
+      </figure>
     </div>
-  </article>
+  </div>
+</section>
 
-  {% if user.is_authenticated %}
-  <form method="post" action="{% url 'experiences:book_activity' activity.slug %}" class="card p-3">
-    {% csrf_token %}
-    <input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
-    <div class="mb-3">
-      <label class="form-label">{% trans "Session" %}</label>
-      <select name="slot" class="form-select" required>
-        {% for s in slots %}
-          <option value="{{ s.pk }}">{{ s.slot_date }} {{ s.start_time }}-{{ s.end_time }} (cap {{ s.capacity }})</option>
-        {% endfor %}
-      </select>
+<div class="container atlas-section">
+  <div class="atlas-detail-grid">
+    <div>
+      <section aria-labelledby="activity-details">
+        <span class="atlas-kicker">{% trans "The activity" %}</span>
+        <h2 id="activity-details" class="mb-3">{% trans "Details" %}</h2>
+        {% if activity.display_description %}<div class="atlas-prose">{{ activity.display_description|linebreaks }}</div>{% endif %}
+        <dl class="row mt-4 mb-0">
+          <dt class="col-sm-3">{% trans "Duration" %}</dt>
+          <dd class="col-sm-9">{{ activity.duration_hours }} {% trans "hours" %}</dd>
+          <dt class="col-sm-3">{% trans "Price per person" %}</dt>
+          <dd class="col-sm-9">{{ activity.price_per_person }} {{ activity.currency }}</dd>
+          {% if activity.destination %}<dt class="col-sm-3">{% trans "Destination" %}</dt><dd class="col-sm-9">{{ activity.destination.display_name }}</dd>{% endif %}
+        </dl>
+      </section>
     </div>
-    <div class="mb-3">
-      <label class="form-label">{% trans "Participants" %}</label>
-      <input type="number" name="participants" value="1" min="1" class="form-control">
-    </div>
-    <button class="btn btn-primary">{% trans "Book now" %}</button>
-  </form>
-  {% else %}
-  <p><a href="{% url 'accounts:login' %}">{% trans "Log in to book" %}</a></p>
-  {% endif %}
+
+    <aside class="atlas-rail">
+      <div class="atlas-summary">
+        <div class="atlas-summary-head">
+          <span class="atlas-kicker mb-1">{% trans "Book this activity" %}</span>
+          <p class="atlas-price atlas-price-big mb-0">{{ activity.price_per_person }} {{ activity.currency }}</p>
+          <p class="small atlas-muted mb-0">{% trans "per person" %}</p>
+        </div>
+        <div class="atlas-summary-body">
+          {% if user.is_authenticated %}
+          <form method="post" action="{% url 'experiences:book_activity' activity.slug %}">
+            {% csrf_token %}
+            <input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
+            <div class="mb-3">
+              <label class="form-label" for="slot">{% trans "Session" %}</label>
+              <select id="slot" name="slot" class="form-select" required>
+                {% for s in slots %}
+                  <option value="{{ s.pk }}">{{ s.slot_date }} {{ s.start_time }}-{{ s.end_time }} (cap {{ s.capacity }})</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="participants">{% trans "Participants" %}</label>
+              <input id="participants" type="number" name="participants" value="1" min="1" class="form-control">
+            </div>
+            <button class="btn btn-atlas-primary w-100">{% trans "Book now" %}</button>
+          </form>
+          {% else %}
+          <p class="small atlas-muted">{% trans "Log in to book this activity." %}</p>
+          <a class="btn btn-atlas-primary w-100" href="{% url 'accounts:login' %}">{% trans "Log in to book" %}</a>
+          {% endif %}
+        </div>
+      </div>
+    </aside>
+  </div>
 </div>
 {% endblock %}

@@ -96,6 +96,22 @@ def _entries():
             "changefreq": "weekly", "priority": "0.7",
         }
 
+    from apps.experiences.models import Activity
+
+    for activity in Activity.objects.filter(is_active=True).only(
+        "slug", "updated_at"
+    ).order_by("slug"):
+        viewname = (
+            "experiences:experience_detail"
+            if activity.selling_mode == "SESSION"
+            else "experiences:activity_detail"
+        )
+        yield {
+            "path": _path(viewname, {"slug": activity.slug}),
+            "lastmod": activity.updated_at,
+            "changefreq": "weekly", "priority": "0.6",
+        }
+
     for package in (
         Package.objects.filter(
             status=PackageStatus.PUBLISHED,

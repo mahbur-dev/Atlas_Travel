@@ -1,0 +1,190 @@
+/* ==========================================================================
+   Atlas Travel Marketplace — Component Contract (Phase 2.1)
+   --------------------------------------------------------------------------
+   Reusable, documented component contract. Loaded LAST so these rules win
+   over atlas.css / atlas-ui.css where they intentionally refine a contract.
+
+   Contract components:
+     buttons, links, form controls, cards, badges, chips, breadcrumbs,
+     pagination, tables, empty states, alerts, section headings, image
+     treatments, summary panels.
+
+   Ownership: this file owns contract helper classes and accessibility
+   refinements only. Base component styling lives in atlas.css / atlas-ui.css.
+   ========================================================================== */
+
+/* ---------- Focus visibility (keyboard) ---------- */
+:focus-visible {
+  outline: 2px solid var(--focus, #1C5CDD);
+  outline-offset: 3px;
+}
+.atlas-body :focus-visible {
+  scroll-margin-top: calc(var(--header-h, 68px) + 16px);
+}
+
+/* ---------- Links ---------- */
+.atlas-link {
+  color: var(--primary, #1C5CDD);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.atlas-link:hover { color: var(--primary-dark, #1447b8); }
+.atlas-link--muted { color: var(--ink-3, #5f6368); }
+.atlas-link--muted:hover { color: var(--ink, #1a1a1a); }
+
+/* ---------- Buttons (contract refinements) ---------- */
+.btn { min-height: 44px; }
+.btn-link { min-height: 0; }
+.btn:focus-visible { box-shadow: var(--ring, 0 0 0 3px rgba(28, 92, 221, .18)); }
+.btn[disabled], .btn.disabled { opacity: var(--state-disabled, .45); pointer-events: none; }
+
+/* ---------- Form controls (contract refinements) ---------- */
+.form-control, .form-select { min-height: 46px; }
+.form-control:focus-visible, .form-select:focus-visible {
+  border-color: var(--primary, #1C5CDD);
+  box-shadow: var(--ring, 0 0 0 3px rgba(28, 92, 221,.18));
+}
+.invalid-feedback, .errorlist { color: var(--danger, #952d24); font-size: var(--fs-2, .8125rem); }
+
+/* ---------- Cards ---------- */
+.atlas-card { border: 1px solid var(--rule, #e5e7eb); border-radius: var(--radius-lg, 14px); }
+
+/* ---------- Badges & chips ---------- */
+.atlas-badge, .atlas-chip {
+  display: inline-flex; align-items: center; gap: .35rem;
+  border-radius: var(--radius-pill, 999px); white-space: nowrap;
+}
+.atlas-badge { padding: .25rem .65rem; font-size: var(--fs-1, .6875rem); font-weight: 700; }
+.atlas-chip { padding: .22rem .6rem; font-size: var(--fs-1, .6875rem); font-weight: 650; }
+
+/* ---------- Breadcrumbs ---------- */
+.atlas-breadcrumb {
+  display: flex; flex-wrap: wrap; gap: .4rem; list-style: none;
+  margin: 0 0 var(--s-4, 1rem); padding: 0; font-size: var(--fs-2, .8125rem);
+  color: var(--ink-3, #5f6368);
+}
+.atlas-breadcrumb li { display: flex; align-items: center; gap: .4rem; }
+.atlas-breadcrumb li + li::before { content: "/"; color: var(--rule-strong, #d1d5db); }
+.atlas-breadcrumb a { color: var(--ink-3, #5f6368); text-decoration: none; }
+.atlas-breadcrumb a:hover { color: var(--ink, #1a1a1a); text-decoration: underline; }
+
+/* ---------- Pagination ---------- */
+.pagination { display: flex; list-style: none; gap: .35rem; padding: 0; margin: var(--s-5, 1.5rem) 0 0; justify-content: center; }
+.page-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 38px; height: 38px; padding: 0 .7rem;
+  font-size: var(--fs-2, .8125rem); font-weight: 600; color: var(--ink-2, #4b5563);
+  border: 1px solid var(--rule-strong, #d1d5db); border-radius: var(--radius, 2px);
+  background: var(--card, #ffffff); text-decoration: none;
+}
+.page-link:hover { border-color: var(--ink, #1a1a1a); color: var(--ink, #1a1a1a); }
+.page-item.active .page-link { background: var(--primary, #1C5CDD); border-color: var(--primary, #1C5CDD); color: #fff; }
+
+/* ---------- Tables ---------- */
+.atlas-table { width: 100%; border-collapse: collapse; font-size: var(--fs-3, .9375rem); }
+.atlas-table th {
+  text-align: left; font-size: var(--fs-1, .6875rem); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink-3, #5f6368); font-weight: 650;
+  padding: .65rem .75rem; border-bottom: 1px solid var(--rule-strong, #d1d5db);
+}
+.atlas-table td { padding: .75rem; border-bottom: 1px solid var(--rule, #e5e7eb); vertical-align: top; color: var(--ink-2, #4b5563); }
+.atlas-table tr:last-child td { border-bottom: 0; }
+.atlas-scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ---------- Empty states ---------- */
+.atlas-empty, .atlas-empty-state {
+  border: 1px dashed var(--rule-strong, #d1d5db);
+  background: var(--card-2, #f9fafb);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  text-align: center; border-radius: var(--radius-lg, 14px);
+}
+.atlas-empty h2, .atlas-empty-state h2 { font-size: var(--fs-6, 1.5rem); margin-bottom: var(--s-2, .5rem); }
+.atlas-empty p, .atlas-empty-state p { color: var(--ink-3, #5f6368); max-width: 46ch; margin-inline: auto; }
+
+/* ---------- Alerts ---------- */
+.alert {
+  border: 1px solid var(--rule, #e5e7eb); border-left: 3px solid var(--ink-2, #4b5563);
+  border-radius: var(--radius-md, 10px); background: var(--card, #ffffff);
+  color: var(--ink-2, #4b5563); padding: .85rem 1.1rem; font-size: var(--fs-3, .9375rem);
+}
+.alert-success { border-left-color: var(--ok, #1c6347); background: var(--ok-soft, #e3efe7); color: #14503a; }
+.alert-info { border-left-color: var(--primary, #1C5CDD); background: var(--primary-soft, #e8eeff); color: #12463a; }
+.alert-warning { border-left-color: var(--warn, #8a5a12); background: var(--warn-soft, #f8ecd6); color: #5d3f0c; }
+.alert-danger, .alert-error { border-left-color: var(--danger, #952d24); background: var(--danger-soft, #f8e5e2); color: #6d211a; }
+
+/* ---------- Section headings ---------- */
+.atlas-section-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: var(--s-4, 1rem); margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  padding-bottom: var(--s-4, 1rem); border-bottom: 1px solid var(--rule, #e5e7eb);
+}
+.atlas-section-head h2 { margin: 0; }
+.atlas-page-head { padding-block: clamp(2.25rem, 5vw, 4rem) var(--s-5, 1.5rem); }
+.atlas-page-head h1 { max-width: 22ch; margin-bottom: var(--s-4, 1rem); }
+.atlas-section-title { font-family: var(--serif, serif); font-size: var(--display-sm, 1.6rem); line-height: 1.1; color: var(--ink, #1a1a1a); margin: 0 0 var(--s-2, .5rem); }
+.atlas-section-subtitle { font-size: var(--fs-3, .9375rem); color: var(--ink-3, #5f6368); margin: 0 0 var(--s-4, 1rem); }
+
+/* ---------- Image treatments ---------- */
+.atlas-image { display: block; width: 100%; height: auto; background: var(--paper-3, #e5e7eb); }
+.atlas-image--cover { object-fit: cover; }
+.atlas-image--contain { object-fit: contain; }
+.atlas-image--rounded { border-radius: var(--radius-md, 10px); }
+.atlas-image--plate { aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--rule, #e5e7eb); }
+
+/* ---------- Summary panels ---------- */
+.atlas-summary, .atlas-summary-panel {
+  border: 1px solid var(--rule, #e5e7eb); border-radius: var(--radius-md, 10px);
+  background: var(--card, #ffffff); overflow: hidden;
+}
+.atlas-summary-head, .atlas-summary-panel-head {
+  padding: .9rem 1.1rem; border-bottom: 1px solid var(--rule, #e5e7eb);
+  background: var(--card-2, #f9fafb);
+}
+.atlas-summary-body, .atlas-summary-panel-body { padding: 1.1rem; }
+.atlas-summary-row, .atlas-summary-panel-row {
+  display: flex; justify-content: space-between; gap: 1rem;
+  font-size: var(--fs-3, .9375rem); padding-block: .35rem; color: var(--ink-2, #4b5563);
+}
+.atlas-summary-row span:last-child, .atlas-summary-panel-row span:last-child {
+  font-variant-numeric: tabular-nums; color: var(--ink, #1a1a1a);
+}
+.atlas-summary-row--total, .atlas-summary-panel-row--total {
+  border-top: 1px solid var(--rule, #e5e7eb); margin-top: .5rem; padding-top: .7rem;
+  font-weight: 700; color: var(--ink, #1a1a1a);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .atlas-entry:hover, .atlas-entry:hover .atlas-plate img { transform: none; }
+  .atlas-skeleton { animation: none; }
+}
+
+/* Official brand red for required-field markers (aligns text-danger to --accent). */
+.text-danger { color: var(--accent, #D60F0F) !important; }
+
+/* ==========================================================================
+   Phase 2.12 — 2D border consistency refinements
+   ========================================================================== */
+.atlas-entry,
+.atlas-card,
+.atlas-plate,
+.atlas-summary,
+.atlas-summary-panel,
+.atlas-auth-wrap,
+.atlas-search-panel {
+  border: 2px solid var(--rule, #e5e7eb);
+  border-radius: var(--radius-lg, 14px);
+}
+.atlas-card-img { border-bottom: 1px solid var(--rule, #e5e7eb); }
+.atlas-entry { transition: border-color var(--dur, 160ms) var(--ease, ease); }
+.atlas-entry:hover { border-color: var(--rule-strong, #d1d5db); }
+.btn { border-width: 2px; border-style: solid; }
+.btn:focus-visible { outline: none; box-shadow: var(--ring, 0 0 0 3px rgba(28, 92, 221, .18)); }
+.atlas-table { border: 2px solid var(--rule, #e5e7eb); border-radius: var(--radius, 2px); overflow: hidden; }

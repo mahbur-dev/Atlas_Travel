@@ -119,6 +119,8 @@ PACKAGE_CONTENT_FIELDS = (
     "hero_image_alt_bn",
     "meta_title",
     "meta_description",
+    "meta_title_bn",
+    "meta_description_bn",
 )
 
 

@@ -1,0 +1,401 @@
+from django.core.management.base import BaseCommand
+
+from apps.destinations.models import Destination
+from apps.community.models import DemoCustomerProfile, TravellerExperience
+
+PROFILES = [
+    {
+        "name": "Ayesha Rahman (DEMO)",
+        "country": "Bangladesh",
+        "bio": "Demo profile: a Dhaka-based traveller who enjoys coastal weekends and family trips.",
+        "bio_bn": "ডেমো প্রোফাইল: ঢাকা-ভিত্তিক ভ্রমণকারী, উপকূলীয় সপ্তাহান্ত ও পারিবারিক ভ্রমণ পছন্দ করেন।",
+        "interests": ["Beach", "Family trips", "Food"],
+        "interests_bn": ["সমুদ্র সৈকত", "পারিবারিক ভ্রমণ", "খাবার"],
+        "style": "FAMILY",
+        "avatar": "community/profiles/p1.jpg",
+        "history": "Demo sample: visited Cox's Bazar and Sylhet in 2024.",
+        "history_bn": "ডেমো নমুনা: ২০২৪ সালে কক্সবাজার ও সিলেট ভ্রমণ করেছেন।",
+        "summary": "Demo sample: enjoys relaxed itineraries with local food.",
+        "summary_bn": "ডেমো নমুনা: স্থানীয় খাবারসহ শান্ত ভ্রমণসূচি পছন্দ করেন।",
+        "visited": ["coxs-bazar", "sylhet"],
+    },
+    {
+        "name": "Rahim Uddin (DEMO)",
+        "country": "Bangladesh",
+        "bio": "Demo profile: a solo traveller interested in hills and nature.",
+        "bio_bn": "ডেমো প্রোফাইল: পাহাড় ও প্রকৃতি পছন্দকারী একক ভ্রমণকারী।",
+        "interests": ["Hills", "Trekking", "Photography"],
+        "interests_bn": ["পাহাড়", "ট্রেকিং", "ফটোগ্রাফি"],
+        "style": "SOLO",
+        "avatar": "community/profiles/p2.jpg",
+        "history": "Demo sample: trekked in Bandarban and Rangamati.",
+        "history_bn": "ডেমো নমুনা: বান্দরবান ও রাঙামাটিতে ট্রেকিং করেছেন।",
+        "summary": "Demo sample: prefers small groups and local guides.",
+        "summary_bn": "ডেমো নমুনা: ছোট দল ও স্থানীয় গাইড পছন্দ করেন।",
+        "visited": ["bandarban", "rangamati"],
+    },
+    {
+        "name": "Priya Sharma (DEMO)",
+        "country": "India",
+        "bio": "Demo profile: a comfort traveller from Kolkata who likes heritage and food.",
+        "bio_bn": "ডেমো প্রোফাইল: কলকাতা-ভিত্তিক আরামপ্রিয় ভ্রমণকারী, ঐতিহ্য ও খাবার পছন্দ।",
+        "interests": ["Heritage", "Food", "City breaks"],
+        "interests_bn": ["ঐতিহ্য", "খাবার", "শহর ভ্রমণ"],
+        "style": "COMFORT",
+        "avatar": "community/profiles/p3.jpg",
+        "history": "Demo sample: visited Dhaka and Sylhet in 2023.",
+        "history_bn": "ডেমো নমুনা: ২০২৩ সালে ঢাকা ও সিলেট ভ্রমণ করেছেন।",
+        "summary": "Demo sample: enjoys cultural tours with good food.",
+        "summary_bn": "ডেমো নমুনা: ভালো খাবারসহ সাংস্কৃতিক ভ্রমণ পছন্দ করেন।",
+        "visited": ["dhaka", "sylhet"],
+    },
+    {
+        "name": "James Walker (DEMO)",
+        "country": "United Kingdom",
+        "bio": "Demo profile: a budget backpacker exploring South Asia.",
+        "bio_bn": "ডেমো প্রোফাইল: দক্ষিণ এশিয়া ঘুরে বেড়ানো বাজেট ব্যাকপ্যাকার।",
+        "interests": ["Backpacking", "Culture", "Budget travel"],
+        "interests_bn": ["ব্যাকপ্যাকিং", "সংস্কৃতি", "বাজেট ভ্রমণ"],
+        "style": "BUDGET",
+        "avatar": "community/profiles/p4.jpg",
+        "history": "Demo sample: travelled through Nepal and Bangladesh.",
+        "history_bn": "ডেমো নমুনা: নেপাল ও বাংলাদেশ ভ্রমণ করেছেন।",
+        "summary": "Demo sample: looks for authentic local experiences.",
+        "summary_bn": "ডেমো নমুনা: প্রামাণিক স্থানীয় অভিজ্ঞতা খোঁজেন।",
+        "visited": ["dhaka", "coxs-bazar"],
+    },
+    {
+        "name": "Nisha Patel (DEMO)",
+        "country": "India",
+        "bio": "Demo profile: a family traveller who likes safe, planned itineraries.",
+        "bio_bn": "ডেমো প্রোফাইল: নিরাপদ ও পরিকল্পিত ভ্রমণসূচি পছন্দকারী পারিবারিক ভ্রমণকারী।",
+        "interests": ["Family", "Nature", "Comfort"],
+        "interests_bn": ["পরিবার", "প্রকৃতি", "আরাম"],
+        "style": "FAMILY",
+        "avatar": "community/profiles/p5.jpg",
+        "history": "Demo sample: visited Sylhet tea gardens with family.",
+        "history_bn": "ডেমো নমুনা: পরিবারসহ সিলেটের চা বাগান ভ্রমণ করেছেন।",
+        "summary": "Demo sample: values child-friendly stays.",
+        "summary_bn": "ডেমো নমুনা: শিশু-বান্ধব থাকা গুরুত্ব দেন।",
+        "visited": ["sylhet"],
+    },
+    {
+        "name": "Tan Wei (DEMO)",
+        "country": "Malaysia",
+        "bio": "Demo profile: a luxury traveller who enjoys curated packages.",
+        "bio_bn": "ডেমো প্রোফাইল: সাজানো প্যাকেজ পছন্দকারী বিলাসবহুল ভ্রমণকারী।",
+        "interests": ["Luxury", "Resorts", "Wellness"],
+        "interests_bn": ["বিলাসিতা", "রিসোর্ট", "ওয়েলনেস"],
+        "style": "LUXURY",
+        "avatar": "community/profiles/p6.jpg",
+        "history": "Demo sample: stayed at Cox's Bazar resorts in 2024.",
+        "history_bn": "ডেমো নমুনা: ২০২৪ সালে কক্সবাজারের রিসোর্টে থেকেছেন।",
+        "summary": "Demo sample: prefers premium stays and guided tours.",
+        "summary_bn": "ডেমো নমুনা: প্রিমিয়াম থাকা ও গাইডেড ট্যুর পছন্দ করেন।",
+        "visited": ["coxs-bazar"],
+    },
+    {
+        "name": "Maria Gomez (DEMO)",
+        "country": "Spain",
+        "bio": "Demo profile: a cultural traveller interested in heritage trails.",
+        "bio_bn": "ডেমো প্রোফাইল: ঐতিহ্য ট্রেইল পছন্দকারী সাংস্কৃতিক ভ্রমণকারী।",
+        "interests": ["Heritage", "Museums", "Culture"],
+        "interests_bn": ["ঐতিহ্য", "জাদুঘর", "সংস্কৃতি"],
+        "style": "COMFORT",
+        "avatar": "community/profiles/p1.jpg",
+        "history": "Demo sample: visited heritage sites in Bangladesh.",
+        "history_bn": "ডেমো নমুনা: বাংলাদেশের ঐতিহ্যবাহী স্থান ভ্রমণ করেছেন।",
+        "summary": "Demo sample: enjoys guided heritage walks.",
+        "summary_bn": "ডেমো নমুনা: গাইডেড ঐতিহ্য হাঁটা পছন্দ করেন।",
+        "visited": ["dhaka"],
+    },
+    {
+        "name": "Kenji Tanaka (DEMO)",
+        "country": "Japan",
+        "bio": "Demo profile: a solo nature lover who enjoys hills and tea gardens.",
+        "bio_bn": "ডেমো প্রোফাইল: পাহাড় ও চা বাগান পছন্দকারী একক প্রকৃতি প্রেমী।",
+        "interests": ["Nature", "Tea", "Hiking"],
+        "interests_bn": ["প্রকৃতি", "চা", "হাইকিং"],
+        "style": "SOLO",
+        "avatar": "community/profiles/p2.jpg",
+        "history": "Demo sample: hiked in Sylhet and Bandarban.",
+        "history_bn": "ডেমো নমুনা: সিলেট ও বান্দরবানে হাইকিং করেছেন।",
+        "summary": "Demo sample: prefers quiet, scenic routes.",
+        "summary_bn": "ডেমো নমুনা: শান্ত ও মনোরম পথ পছন্দ করেন।",
+        "visited": ["sylhet", "bandarban"],
+    },
+    {
+        "name": "Fatima Noor (DEMO)",
+        "country": "United Arab Emirates",
+        "bio": "Demo profile: a group traveller who enjoys organized tours.",
+        "bio_bn": "ডেমো প্রোফাইল: সংগঠিত ট্যুর পছন্দকারী দলগত ভ্রমণকারী।",
+        "interests": ["Group tours", "Shopping", "Comfort"],
+        "interests_bn": ["দলগত ট্যুর", "কেনাকাটা", "আরাম"],
+        "style": "GROUP",
+        "avatar": "community/profiles/p3.jpg",
+        "history": "Demo sample: visited Dhaka and Cox's Bazar with a group.",
+        "history_bn": "ডেমো নমুনা: দলবদ্ধভাবে ঢাকা ও কক্সবাজার ভ্রমণ করেছেন।",
+        "summary": "Demo sample: likes well-planned group itineraries.",
+        "summary_bn": "ডেমো নমুনা: ভালোভাবে পরিকল্পিত দলগত ভ্রমণসূচি পছন্দ করেন।",
+        "visited": ["dhaka", "coxs-bazar"],
+    },
+    {
+        "name": "Lukas Mueller (DEMO)",
+        "country": "Germany",
+        "bio": "Demo profile: an adventure traveller interested in trekking.",
+        "bio_bn": "ডেমো প্রোফাইল: ট্রেকিং পছন্দকারী অ্যাডভেঞ্চার ভ্রমণকারী।",
+        "interests": ["Trekking", "Adventure", "Nature"],
+        "interests_bn": ["ট্রেকিং", "অ্যাডভেঞ্চার", "প্রকৃতি"],
+        "style": "SOLO",
+        "avatar": "community/profiles/p4.jpg",
+        "history": "Demo sample: trekked in Bandarban hills.",
+        "history_bn": "ডেমো নমুনা: বান্দরবানের পাহাড়ে ট্রেকিং করেছেন।",
+        "summary": "Demo sample: seeks challenging but safe routes.",
+        "summary_bn": "ডেমো নমুনা: চ্যালেঞ্জিং কিন্তু নিরাপদ পথ খোঁজেন।",
+        "visited": ["bandarban"],
+    },
+    {
+        "name": "Amina Begum (DEMO)",
+        "country": "Bangladesh",
+        "bio": "Demo profile: a senior traveller who prefers gentle, scenic trips.",
+        "bio_bn": "ডেমো প্রোফাইল: মৃদু ও মনোরম ভ্রমণ পছন্দকারী জ্যেষ্ঠ ভ্রমণকারী।",
+        "interests": ["Scenic", "Relaxation", "Culture"],
+        "interests_bn": ["মনোরম", "বিশ্রাম", "সংস্কৃতি"],
+        "style": "COMFORT",
+        "avatar": "community/profiles/p5.jpg",
+        "history": "Demo sample: visited Sylhet and tea gardens.",
+        "history_bn": "ডেমো নমুনা: সিলেট ও চা বাগান ভ্রমণ করেছেন।",
+        "summary": "Demo sample: prefers relaxed pacing.",
+        "summary_bn": "ডেমো নমুনা: শান্ত গতির ভ্রমণ পছন্দ করেন।",
+        "visited": ["sylhet"],
+    },
+    {
+        "name": "Carlos Rivera (DEMO)",
+        "country": "Mexico",
+        "bio": "Demo profile: a honeymoon traveller who likes romantic getaways.",
+        "bio_bn": "ডেমো প্রোফাইল: রোমান্টিক পলায়ন পছন্দকারী হানিমুন ভ্রমণকারী।",
+        "interests": ["Honeymoon", "Beach", "Resorts"],
+        "interests_bn": ["হানিমুন", "সমুদ্র সৈকত", "রিসোর্ট"],
+        "style": "LUXURY",
+        "avatar": "community/profiles/p6.jpg",
+        "history": "Demo sample: honeymoon trip to Cox's Bazar.",
+        "history_bn": "ডেমো নমুনা: কক্সবাজারে হানিমুন ভ্রমণ করেছেন।",
+        "summary": "Demo sample: enjoys private, scenic stays.",
+        "summary_bn": "ডেমো নমুনা: ব্যক্তিগত ও মনোরম থাকা পছন্দ করেন।",
+        "visited": ["coxs-bazar"],
+    },
+]
+
+EXPERIENCES = [
+    {
+        "profile": "Ayesha Rahman (DEMO)",
+        "title": "A relaxed family weekend by the sea (DEMO)",
+        "title_bn": "সমুদ্রের ধারে এক শান্ত পারিবারিক সপ্তাহান্ত (ডেমো)",
+        "story": "Demo sample story: our family enjoyed calm beaches and fresh seafood in Cox's Bazar.",
+        "story_bn": "ডেমো নমুনা গল্প: আমাদের পরিবার কক্সবাজারে শান্ত সমুদ্র সৈকত ও তাজা সামুদ্রিক খাবার উপভোগ করেছে।",
+        "date": "2024-03-15",
+        "type": "FAMILY",
+        "destination": "coxs-bazar",
+        "image": "community/experiences/e1.jpg",
+    },
+    {
+        "profile": "Rahim Uddin (DEMO)",
+        "title": "Trekking through the hills of Bandarban (DEMO)",
+        "title_bn": "বান্দরবানের পাহাড়ে ট্রেকিং (ডেমো)",
+        "story": "Demo sample story: a solo trek with local guides and cool mountain air.",
+        "story_bn": "ডেমো নমুনা গল্প: স্থানীয় গাইড ও ঠান্ডা পাহাড়ি বাতাসে একক ট্রেক।",
+        "date": "2024-01-20",
+        "type": "ADVENTURE",
+        "destination": "bandarban",
+        "image": "community/experiences/e3.jpg",
+    },
+    {
+        "profile": "Priya Sharma (DEMO)",
+        "title": "Heritage and food in old Dhaka (DEMO)",
+        "title_bn": "পুরান ঢাকায় ঐতিহ্য ও খাবার (ডেমো)",
+        "story": "Demo sample story: explored historic streets and tasted local dishes.",
+        "story_bn": "ডেমো নমুনা গল্প: ঐতিহাসিক গলি ঘুরে ও স্থানীয় খাবার স্বাদ নিয়েছেন।",
+        "date": "2023-11-05",
+        "type": "CULTURAL",
+        "destination": "dhaka",
+        "image": "community/experiences/e2.jpg",
+    },
+    {
+        "profile": "James Walker (DEMO)",
+        "title": "Backpacking across Bangladesh on a budget (DEMO)",
+        "title_bn": "বাজেটে বাংলাদেশ ঘুরে বেড়ানো (ডেমো)",
+        "story": "Demo sample story: budget-friendly hostels, trains and local markets.",
+        "story_bn": "ডেমো নমুনা গল্প: বাজেট-বান্ধব হোস্টেল, ট্রেন ও স্থানীয় বাজার।",
+        "date": "2023-09-12",
+        "type": "LEISURE",
+        "destination": "dhaka",
+        "image": "community/experiences/e4.jpg",
+    },
+    {
+        "profile": "Nisha Patel (DEMO)",
+        "title": "Tea gardens and family time in Sylhet (DEMO)",
+        "title_bn": "সিলেটে চা বাগান ও পারিবারিক সময় (ডেমো)",
+        "story": "Demo sample story: child-friendly resort and gentle tea-garden walks.",
+        "story_bn": "ডেমো নমুনা গল্প: শিশু-বান্ধব রিসোর্ট ও মৃদু চা-বাগান হাঁটা।",
+        "date": "2024-02-08",
+        "type": "FAMILY",
+        "destination": "sylhet",
+        "image": "community/experiences/e3.jpg",
+    },
+    {
+        "profile": "Tan Wei (DEMO)",
+        "title": "A luxury beach stay in Cox's Bazar (DEMO)",
+        "title_bn": "কক্সবাজারে এক বিলাসবহুল সমুদ্র সৈকত থাকা (ডেমো)",
+        "story": "Demo sample story: premium resort, spa and sunset views.",
+        "story_bn": "ডেমো নমুনা গল্প: প্রিমিয়াম রিসোর্ট, স্পা ও সূর্যাস্ত দৃশ্য।",
+        "date": "2024-04-01",
+        "type": "LEISURE",
+        "destination": "coxs-bazar",
+        "image": "community/experiences/e1.jpg",
+    },
+    {
+        "profile": "Maria Gomez (DEMO)",
+        "title": "Walking through heritage sites (DEMO)",
+        "title_bn": "ঐতিহ্যবাহী স্থানে হাঁটা (ডেমো)",
+        "story": "Demo sample story: guided walks through historic landmarks.",
+        "story_bn": "ডেমো নমুনা গল্প: ঐতিহাসিক ল্যান্ডমার্কে গাইডেড হাঁটা।",
+        "date": "2023-12-10",
+        "type": "CULTURAL",
+        "destination": "dhaka",
+        "image": "community/experiences/e4.jpg",
+    },
+    {
+        "profile": "Kenji Tanaka (DEMO)",
+        "title": "Quiet mornings in Sylhet tea gardens (DEMO)",
+        "title_bn": "সিলেটের চা বাগানে শান্ত সকাল (ডেমো)",
+        "story": "Demo sample story: peaceful walks among tea bushes and mist.",
+        "story_bn": "ডেমো নমুনা গল্প: চা বাগান ও কুয়াশার মধ্যে শান্ত হাঁটা।",
+        "date": "2024-02-22",
+        "type": "LEISURE",
+        "destination": "sylhet",
+        "image": "community/experiences/e3.jpg",
+    },
+    {
+        "profile": "Fatima Noor (DEMO)",
+        "title": "Group tour of Dhaka and Cox's Bazar (DEMO)",
+        "title_bn": "ঢাকা ও কক্সবাজারে দলগত ট্যুর (ডেমো)",
+        "story": "Demo sample story: a well-organized group trip with shopping and sightseeing.",
+        "story_bn": "ডেমো নমুনা গল্প: কেনাকাটা ও দর্শনীয় স্থানসহ সুসংগঠিত দলগত ভ্রমণ।",
+        "date": "2023-10-18",
+        "type": "LEISURE",
+        "destination": "dhaka",
+        "image": "community/experiences/e2.jpg",
+    },
+    {
+        "profile": "Lukas Mueller (DEMO)",
+        "title": "Trekking Bandarban's rugged trails (DEMO)",
+        "title_bn": "বান্দরবানের রুক্ষ পথে ট্রেকিং (ডেমো)",
+        "story": "Demo sample story: challenging trails with local guides and scenic views.",
+        "story_bn": "ডেমো নমুনা গল্প: স্থানীয় গাইড ও মনোরম দৃশ্যসহ চ্যালেঞ্জিং ট্রেক।",
+        "date": "2024-03-02",
+        "type": "ADVENTURE",
+        "destination": "bandarban",
+        "image": "community/experiences/e3.jpg",
+    },
+    {
+        "profile": "Amina Begum (DEMO)",
+        "title": "Gentle tea-garden visit in Sylhet (DEMO)",
+        "title_bn": "সিলেটে মৃদু চা-বাগান ভ্রমণ (ডেমো)",
+        "story": "Demo sample story: relaxed pacing and beautiful scenery.",
+        "story_bn": "ডেমো নমুনা গল্প: শান্ত গতি ও সুন্দর প্রাকৃতিক দৃশ্য।",
+        "date": "2024-01-08",
+        "type": "LEISURE",
+        "destination": "sylhet",
+        "image": "community/experiences/e1.jpg",
+    },
+    {
+        "profile": "Carlos Rivera (DEMO)",
+        "title": "A honeymoon sunset in Cox's Bazar (DEMO)",
+        "title_bn": "কক্সবাজারে হানিমুন সূর্যাস্ত (ডেমো)",
+        "story": "Demo sample story: private beach moments and romantic resort stay.",
+        "story_bn": "ডেমো নমুনা গল্প: ব্যক্তিগত সমুদ্র সৈকত মুহূর্ত ও রোমান্টিক রিসোর্ট থাকা।",
+        "date": "2024-02-14",
+        "type": "HONEYMOON",
+        "destination": "coxs-bazar",
+        "image": "community/experiences/e1.jpg",
+    },
+]
+
+
+class Command(BaseCommand):
+    help = "Seed clearly-marked DEMO customer profiles and traveller experiences (dev only)."
+
+    def handle(self, *args, **options):
+        # Idempotent: remove previous demo community content.
+        TravellerExperience.objects.filter(is_demo=True).delete()
+        DemoCustomerProfile.objects.filter(is_demo=True).delete()
+
+        # Ensure a few extra demo destinations exist for profile associations.
+        from apps.destinations.models import City, Country, Destination
+        bd, _ = Country.objects.get_or_create(
+            iso2="BD", defaults={"iso3": "BGD", "name": "Bangladesh", "name_bn": "বাংলাদেশ",
+                                "slug": "bangladesh", "dial_code": "+880", "currency_code": "BDT"}
+        )
+        extra = [
+            ("dhaka", "Dhaka", "ঢাকা"),
+            ("sylhet", "Sylhet", "সিলেট"),
+            ("bandarban", "Bandarban", "বান্দরবান"),
+            ("rangamati", "Rangamati", "রাঙামাটি"),
+        ]
+        for slug, name, name_bn in extra:
+            city, _ = City.objects.get_or_create(country=bd, slug=slug, defaults={"name": name, "name_bn": name_bn})
+            Destination.objects.get_or_create(
+                slug=slug,
+                defaults={
+                    "name": name, "name_bn": name_bn, "city": city, "country": bd,
+                    "is_domestic": True, "is_featured": False,
+                    "short_description": f"Demo destination: {name}.",
+                    "short_description_bn": f"ডেমো গন্তব্য: {name_bn}।",
+                },
+            )
+        slug_to_dest = {d.slug: d for d in Destination.objects.all()}
+        profiles_by_name = {}
+        for p in PROFILES:
+            visited = []
+            for s in p.get("visited", []):
+                d = slug_to_dest.get(s)
+                if d:
+                    visited.append(d)
+            profile = DemoCustomerProfile.objects.create(
+                name=p["name"],
+                country=p["country"],
+                bio=p["bio"],
+                bio_bn=p["bio_bn"],
+                travel_interests=p["interests"],
+                travel_interests_bn=p["interests_bn"],
+                travel_style=p["style"],
+                avatar=p["avatar"],
+                sample_travel_history=p["history"],
+                sample_travel_history_bn=p["history_bn"],
+                experience_summary=p["summary"],
+                experience_summary_bn=p["summary_bn"],
+                is_featured=True,
+            )
+            if visited:
+                profile.visited_destinations.set(visited)
+            profiles_by_name[p["name"]] = profile
+
+        for e in EXPERIENCES:
+            profile = profiles_by_name[e["profile"]]
+            dest = slug_to_dest.get(e["destination"]) if e.get("destination") else None
+            TravellerExperience.objects.create(
+                profile=profile,
+                destination=dest,
+                title=e["title"],
+                title_bn=e["title_bn"],
+                story=e["story"],
+                story_bn=e["story_bn"],
+                travel_date=e["date"],
+                travel_type=e["type"],
+                image=e["image"],
+                is_featured=True,
+            )
+
+        self.stdout.write(self.style.SUCCESS(
+            f"Seeded {len(PROFILES)} demo profiles and {len(EXPERIENCES)} demo experiences."
+        ))

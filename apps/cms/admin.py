@@ -54,6 +54,40 @@ class TagAdmin(admin.ModelAdmin):
         return obj._published_count
 
 
+class MissingBlogSeoFilter(admin.SimpleListFilter):
+    title = _("SEO metadata")
+    parameter_name = "seo"
+
+    def lookups(self, request, model_admin):
+        return [
+            ("missing_title", _("Missing meta title")),
+            ("missing_description", _("Missing meta description")),
+            ("missing_title_bn", _("Missing Bengali meta title")),
+            ("missing_description_bn", _("Missing Bengali meta description")),
+            ("missing_image_alt", _("Missing image alt text")),
+            ("missing_any", _("Missing any SEO field")),
+        ]
+
+    def queryset(self, request, queryset):
+        value = self.value()
+        if value == "missing_title":
+            return queryset.filter(meta_title="")
+        if value == "missing_description":
+            return queryset.filter(meta_description="")
+        if value == "missing_title_bn":
+            return queryset.filter(meta_title_bn="")
+        if value == "missing_description_bn":
+            return queryset.filter(meta_description_bn="")
+        if value == "missing_image_alt":
+            return queryset.filter(hero_image_alt="", hero_image_alt_bn="")
+        if value == "missing_any":
+            return queryset.filter(
+                Q(meta_title="") | Q(meta_description="")
+                | Q(meta_title_bn="") | Q(meta_description_bn="")
+            )
+        return queryset
+
+
 @admin.register(BlogPost)
 class BlogPostAdmin(admin.ModelAdmin):
     form = BlogPostAdminForm
@@ -62,7 +96,8 @@ class BlogPostAdmin(admin.ModelAdmin):
         "author", "published_at", "destination_count", "package_count", "view_count",
         "content_completeness_display", "completeness_display",
     )
-    list_filter = ("status", "category", "is_featured", "bengali_reviewed", "author")
+    list_filter = ("status", "category", "is_featured", "bengali_reviewed", "author",
+                   MissingBlogSeoFilter)
     search_fields = (
         "title", "title_bn", "excerpt", "body", "slug",
         "destinations__name", "packages__name",

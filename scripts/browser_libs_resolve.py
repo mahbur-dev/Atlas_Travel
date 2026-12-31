@@ -5,11 +5,21 @@ The sandbox has no root access, so the shared libraries Playwright's bundled
 Chromium links against are resolved from the official Debian package index,
 downloaded as .deb archives and extracted into $ATLAS_INFRA/browserlibs.
 
+Hardening (Phase 2.11J/2.11L):
+  * HTTPS mirror by default.
+  * Every .deb is verified against the Size and SHA256 fields published in
+    the Debian Packages metadata before extraction.
+  * Unresolved dependencies, failed downloads/extractions and missing
+    required libraries make the process exit non-zero.
+  * Debian virtual packages (Provides) are resolved: an allowed provider is
+    used; a virtual whose only providers are denied (e.g. debconf-2.0) is
+    recorded as an intentional exclusion, not a failure.
+
 Usage:  python3 scripts/browser_libs_resolve.py
 """
 from __future__ import annotations
 
-import io
+import hashlib
 import lzma
 import os
 import subprocess
@@ -20,7 +30,7 @@ from pathlib import Path
 INFRA = Path(os.environ.get("ATLAS_INFRA", Path.home() / "atlas-infra"))
 PREFIX = INFRA / "browserlibs"
 DEB_CACHE = INFRA / "debs"
-MIRROR = os.environ.get("DEBIAN_MIRROR", "http://deb.debian.org/debian")
+MIRROR = os.environ.get("DEBIAN_MIRROR", "https://deb.debian.org/debian")
 SUITE = "bookworm"
 COMPONENTS = ("main",)
 
@@ -50,6 +60,23 @@ DENY = {
     "debconf", "dpkg", "base-files", "libselinux1", "init-system-helpers",
 }
 
+# Libraries Chromium's host validator requires. Their .so files must exist
+# after extraction.
+REQUIRED_PACKAGES = [
+    "libnss3", "libatk1.0-0", "libgbm1", "libdbus-1-3", "libxcomposite1",
+    "libxdamage1", "libxext6", "libxfixes3", "libxrandr2", "libxcb1",
+    "libxi6", "libglib2.0-0",
+]
+REQUIRED_LIB_FILES = [
+    "libnss3.so", "libatk-1.0.so.0", "libgbm.so.1", "libdbus-1.so.3",
+    "libXcomposite.so.1", "libXdamage.so.1", "libXext.so.6", "libXfixes.so.3",
+    "libXrandr.so.2", "libxcb.so.1", "libXi.so.6", "libglib-2.0.so.0",
+]
+
+# Virtual packages that are intentionally excluded because their only providers
+# are in DENY and they are not required for the Chromium runtime.
+INTENTIONALLY_EXCLUDED_VIRTUALS = frozenset({"debconf-2.0"})
+
 
 def fetch(url: str, timeout: int = 120) -> bytes:
     with urllib.request.urlopen(url, timeout=timeout) as resp:  # noqa: S310 - fixed mirror
@@ -57,7 +84,7 @@ def fetch(url: str, timeout: int = 120) -> bytes:
 
 
 def load_index() -> dict[str, dict[str, str]]:
-    """name -> {version, filename, depends, arch, source} from Packages.xz."""
+    """name -> {version, filename, depends, arch, source, size, sha256, provides, ...}."""
     index: dict[str, dict[str, str]] = {}
     for component in COMPONENTS:
         url = f"{MIRROR}/dists/{SUITE}/{component}/binary-amd64/Packages.xz"
@@ -87,12 +114,38 @@ def load_index() -> dict[str, dict[str, str]]:
     return index
 
 
-def resolve(index: dict[str, dict[str, str]]) -> list[str]:
-    """Breadth-first dependency closure over Depends."""
+def build_provides(index: dict[str, dict[str, str]]) -> dict[str, list[str]]:
+    """Map virtual package name -> list of real provider package names."""
+    provides: dict[str, list[str]] = {}
+    for name, meta in index.items():
+        for clause in (meta.get("provides") or "").split(","):
+            clause = clause.strip()
+            if not clause:
+                continue
+            vname = clause.split(" ")[0].split("(")[0].strip().split(":")[0]
+            if vname:
+                provides.setdefault(vname, []).append(name)
+    return provides
+
+
+def resolve(
+    index: dict[str, dict[str, str]],
+    provides: dict[str, list[str]] | None = None,
+) -> tuple[list[str], set[str], set[str]]:
+    """Breadth-first dependency closure over Depends.
+
+    Returns (wanted, missing, excluded_virtuals).
+    * missing: genuinely unresolved package names (causes failure).
+    * excluded_virtuals: virtual packages whose providers are all denied;
+      recorded as intentional exclusions, not failures.
+    """
+    if provides is None:
+        provides = build_provides(index)
     wanted: list[str] = []
     seen: set[str] = set()
     queue = list(ROOTS)
     missing: set[str] = set()
+    excluded: set[str] = set()
     while queue:
         name = queue.pop(0)
         if name in seen or name in DENY:
@@ -100,6 +153,16 @@ def resolve(index: dict[str, dict[str, str]]) -> list[str]:
         seen.add(name)
         meta = index.get(name)
         if meta is None:
+            # Virtual package?
+            providers_list = provides.get(name)
+            if providers_list:
+                allowed = [p for p in providers_list if p not in DENY and p not in seen]
+                if allowed:
+                    queue.append(allowed[0])
+                    continue
+                # All providers denied (or already seen): intentional exclusion.
+                excluded.add(name)
+                continue
             missing.add(name)
             continue
         wanted.append(name)
@@ -107,7 +170,6 @@ def resolve(index: dict[str, dict[str, str]]) -> list[str]:
             clause = clause.strip()
             if not clause:
                 continue
-            # "a (>= 1) | b" -> take the first satisfiable alternative
             for alt in clause.split("|"):
                 alt = alt.strip().split(" ")[0].split("(")[0].strip()
                 alt = alt.split(":")[0]
@@ -116,15 +178,51 @@ def resolve(index: dict[str, dict[str, str]]) -> list[str]:
                     break
     if missing:
         print(f"[libs] not in index (skipped): {sorted(missing)}", flush=True)
-    return wanted
+    if excluded:
+        print(f"[libs] intentionally excluded virtual packages: {sorted(excluded)}", flush=True)
+    return wanted, missing, excluded
 
 
-def extract(names: list[str], index: dict[str, dict[str, str]]) -> None:
+def _verify_deb(target: Path, meta: dict[str, str]) -> tuple[bool, str]:
+    """Verify a downloaded .deb against Size and SHA256 from metadata."""
+    expected_size_raw = (meta.get("size") or "").strip()
+    expected_sha = (meta.get("sha256") or "").strip()
+    if not expected_size_raw or not expected_sha:
+        return False, "missing Size or SHA256 in metadata"
+    try:
+        expected_size = int(expected_size_raw)
+    except ValueError:
+        return False, "invalid Size in metadata"
+    try:
+        actual_size = target.stat().st_size
+    except OSError as exc:
+        return False, f"cannot stat file: {exc}"
+    if actual_size != expected_size:
+        return False, f"size mismatch ({actual_size} != {expected_size})"
+    h = hashlib.sha256()
+    try:
+        with target.open("rb") as fh:
+            for chunk in iter(lambda: fh.read(65536), b""):
+                h.update(chunk)
+    except OSError as exc:
+        return False, f"cannot read file: {exc}"
+    if h.hexdigest().lower() != expected_sha.lower():
+        return False, "sha256 mismatch"
+    return True, ""
+
+
+def extract(names: list[str], index: dict[str, dict[str, str]]) -> tuple[int, int]:
+    """Download and extract packages. Returns (ok, failed)."""
     PREFIX.mkdir(parents=True, exist_ok=True)
     DEB_CACHE.mkdir(parents=True, exist_ok=True)
     ok = failed = 0
     for name in names:
-        filename = index[name]["filename"]
+        meta = index.get(name) or {}
+        filename = meta.get("filename")
+        if not filename:
+            print(f"[libs] no filename for {name}", flush=True)
+            failed += 1
+            continue
         target = DEB_CACHE / Path(filename).name
         if not target.exists():
             url = f"{MIRROR}/{filename}"
@@ -134,6 +232,12 @@ def extract(names: list[str], index: dict[str, dict[str, str]]) -> None:
                 print(f"[libs] download failed {name}: {exc}", flush=True)
                 failed += 1
                 continue
+        verified, reason = _verify_deb(target, meta)
+        if not verified:
+            print(f"[libs] verification failed {name}: {reason}", flush=True)
+            target.unlink(missing_ok=True)
+            failed += 1
+            continue
         proc = subprocess.run(
             ["dpkg-deb", "-x", str(target), str(PREFIX)],
             capture_output=True, check=False,
@@ -145,15 +249,11 @@ def extract(names: list[str], index: dict[str, dict[str, str]]) -> None:
             failed += 1
             print(f"[libs] extract failed {name}: {proc.stderr.decode()[:200]}", flush=True)
     print(f"[libs] extracted {ok} packages, {failed} failed", flush=True)
+    return ok, failed
 
 
 def write_library_path() -> str:
-    """Record every library directory the extracted packages use.
-
-    Debian ships some libraries under ``/usr/lib`` and others under ``/lib``;
-    Chromium links against both, so a single directory in ``LD_LIBRARY_PATH``
-    leaves libdbus (and anything else in ``/lib``) unresolved.
-    """
+    """Record every library directory the extracted packages use."""
     dirs = [
         PREFIX / "usr/lib/x86_64-linux-gnu",
         PREFIX / "lib/x86_64-linux-gnu",
@@ -164,21 +264,49 @@ def write_library_path() -> str:
     return ":".join(present)
 
 
+def verify_required_libraries(prefix: Path = PREFIX) -> list[str]:
+    """Return list of required .so files not found under prefix."""
+    present: set[str] = set()
+    for subdir in ("usr/lib/x86_64-linux-gnu", "lib/x86_64-linux-gnu"):
+        d = prefix / subdir
+        if d.is_dir():
+            for p in d.iterdir():
+                present.add(p.name)
+    missing = [f for f in REQUIRED_LIB_FILES if f not in present]
+    return missing
+
+
 def main() -> int:
     index = load_index()
-    names = resolve(index)
+    provides = build_provides(index)
+    names, missing, excluded = resolve(index, provides)
     print(f"[libs] dependency closure: {len(names)} packages", flush=True)
-    extract(names, index)
+    if excluded:
+        unexpected = sorted(excluded - INTENTIONALLY_EXCLUDED_VIRTUALS)
+        if unexpected:
+            print(f"[libs] WARNING: unexpected virtual exclusions: {unexpected}", flush=True)
+        print(f"[libs] intentionally excluded virtual packages: {sorted(excluded)}", flush=True)
+    if missing:
+        print(f"[libs] unresolved dependencies: {sorted(missing)}", flush=True)
+    _ok, failed = extract(names, index)
     libdir = PREFIX / "usr/lib/x86_64-linux-gnu"
     count = len(list(libdir.glob("*"))) if libdir.is_dir() else 0
     print(f"[libs] {count} library files in {libdir}", flush=True)
     write_library_path()
+    lib_missing = verify_required_libraries(PREFIX)
+    if lib_missing:
+        print(f"[libs] required libraries missing: {lib_missing}", flush=True)
     print(
         "[libs] a fontconfig file with real fonts is required too; see "
         "scripts/browser_libs_setup.sh",
         flush=True,
     )
-    return 0 if count else 1
+    unresolved_required = [p for p in REQUIRED_PACKAGES if p not in names]
+    if unresolved_required:
+        print(f"[libs] required packages unresolved: {unresolved_required}", flush=True)
+    if missing or failed or lib_missing or count == 0 or unresolved_required:
+        return 1
+    return 0
 
 
 if __name__ == "__main__":

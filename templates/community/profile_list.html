@@ -1,0 +1,55 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Demo traveller profiles" %}{% endblock %}
+{% block content %}
+<section class="atlas-hero atlas-hero--sm">
+  <div class="container">
+    <div class="atlas-page-head">
+      <span class="atlas-kicker">{% trans "Traveller community" %}</span>
+      <h1>{% trans "Demo traveller profiles" %}</h1>
+      <p class="atlas-lede mb-0">{% trans "Clearly marked demo profiles and sample travel stories. Not verified customers." %}</p>
+    </div>
+  </div>
+</section>
+<div class="container py-5">
+  {% if profiles %}
+    <div class="row g-3">
+      {% for profile in profiles %}
+        <div class="col-md-6 col-lg-4">
+          <article class="atlas-card h-100">
+            <a href="{{ profile.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+              {% if profile.avatar %}
+                <img src="{{ profile.avatar.url }}" alt="{{ profile.display_avatar_alt }}" class="atlas-card-img" loading="lazy">
+              {% else %}
+                <div class="atlas-card-img atlas-card-img-placeholder">{{ profile.name|slice:":1" }}</div>
+              {% endif %}
+            </a>
+            <div class="atlas-card-body d-flex flex-column h-100">
+              <span class="atlas-chip mb-2">{% trans "DEMO" %}</span>
+              <h3 class="h5 mb-1"><a class="text-decoration-none text-reset" href="{{ profile.get_absolute_url }}">{{ profile.name }}</a></h3>
+              <p class="small atlas-muted mb-2">{{ profile.country }} · {{ profile.get_travel_style_display }}</p>
+              <p class="small mb-3">{{ profile.display_bio|truncatechars:120 }}</p>
+              <div class="mt-auto">
+                <a class="btn btn-sm btn-outline-secondary" href="{{ profile.get_absolute_url }}">{% trans "View profile" %}</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="atlas-empty">
+      <h2>{% trans "No demo profiles yet" %}</h2>
+      <p>{% trans "Demo traveller profiles will appear here once seeded." %}</p>
+    </div>
+  {% endif %}
+  {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="mt-4" aria-label="{% trans 'Profile pagination' %}">
+      <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">{% trans "Previous" %}</a></li>{% endif %}
+        <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">{% trans "Next" %}</a></li>{% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+</div>
+{% endblock %}

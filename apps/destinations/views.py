@@ -84,14 +84,8 @@ def destination_detail(request, slug: str):
     siblings = list(related_destinations_for(destination, limit=4))
 
     title = localized(destination.name, destination.name_bn)
-    description = (
-        destination.meta_description.strip()
-        or localized(destination.short_description, destination.short_description_bn)
-        or localized(destination.description, destination.description_bn)[:160]
-    )
-    seo_title = destination.meta_title.strip() or str(
-        _("%(place)s travel guide") % {"place": title}
-    )
+    description = destination.display_meta_description
+    seo_title = destination.display_meta_title
 
     attraction_payload = [
         {
@@ -163,14 +157,8 @@ def destination_preview(request, public_id: str):
     siblings = list(related_destinations_for(destination, limit=4))
 
     title = localized(destination.name, destination.name_bn)
-    description = (
-        destination.meta_description.strip()
-        or localized(destination.short_description, destination.short_description_bn)
-        or localized(destination.description, destination.description_bn)[:160]
-    )
-    seo_title = destination.meta_title.strip() or str(
-        _("%(place)s travel guide") % {"place": title}
-    )
+    description = destination.display_meta_description
+    seo_title = destination.display_meta_title
 
     context = {
         "destination": destination,
