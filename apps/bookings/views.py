@@ -18,7 +18,7 @@ from django.views.decorators.http import require_POST
 from apps.core.enums import BookingStatus
 from apps.core.exceptions import DepartureOnRequest
 from apps.hotels.models import MealPlan, RoomType
-from apps.payments.services import start_payment
+from apps.payments.services import payment_checkout_url, start_payment
 
 from .models import Booking
 from .services import (
@@ -235,7 +235,15 @@ def pay(request, reference: str):
         except ValueError as exc:
             messages.error(request, str(exc))
             return redirect("bookings:detail", reference=booking.reference)
-        return redirect("payments:sandbox", reference=payment.reference)
+        checkout_url = payment_checkout_url(payment)
+        if checkout_url:
+            return redirect(checkout_url)
+        messages.error(
+            request,
+            _("The payment could not be applied automatically. "
+              "Our team will reconcile it."),
+        )
+        return redirect("bookings:detail", reference=booking.reference)
 
     return render(request, "bookings/pay.html", {
         "booking": booking,

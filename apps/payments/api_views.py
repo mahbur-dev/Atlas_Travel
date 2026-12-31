@@ -22,11 +22,12 @@ from .api_serializers import (
     RefundRequestSerializer,
     RefundSerializer,
 )
-from .gateways import get_gateway
+from .gateways import GatewayError, get_gateway
 from .models import Payment, Refund
 from .services import (
     create_refund,
     handle_webhook,
+    payment_checkout_url,
     refundable_available,
     start_payment,
 )
@@ -112,14 +113,17 @@ class PaymentInitiateAPIView(APIView):
                 raise DepartureOnRequest(
                     str(exc), quote_url=quote_request_url(package=package)
                 ) from exc
+            except GatewayError as exc:
+                raise AtlasError(
+                    "PAYMENT_PROVIDER_ERROR", str(exc),
+                    status_code=503 if exc.retryable else 400,
+                ) from exc
             except ValueError as exc:
                 raise AtlasError("VALIDATION_ERROR", str(exc), status_code=400) from exc
             data = PaymentSerializer(payment).data
             body = {"data": {
                 **data,
-                "checkout_url": (
-                    f"/payments/sandbox/{payment.reference}/"
-                    if payment.gateway == "sandbox" else ""),
+                "checkout_url": payment_checkout_url(payment),
             }, "meta": {}}
             complete(record, status_code=201, body=body)
         return Response(body, status=status.HTTP_201_CREATED)

@@ -318,10 +318,14 @@ STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_ROOT = Path(
+    os.environ.get("DJANGO_MEDIA_ROOT", str(BASE_DIR / "media"))
+).expanduser()
 # Private KYC/proof documents live outside the web root and are never served
 # by the web server; access goes through signed, short-lived links only.
-PRIVATE_MEDIA_ROOT = BASE_DIR / "private_media"
+PRIVATE_MEDIA_ROOT = Path(
+    os.environ.get("DJANGO_PRIVATE_MEDIA_ROOT", str(BASE_DIR / "private_media"))
+).expanduser()
 
 # Uploaded files: images and PDFs only, size-capped.
 FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
@@ -627,6 +631,18 @@ ATLAS = {
         "OTP_RESEND_SECONDS": int(os.environ.get("WHATSAPP_OTP_RESEND_SECONDS", "60")),
         "OTP_MAX_PER_DAY": int(os.environ.get("WHATSAPP_OTP_MAX_PER_DAY", "10")),
     },
+    # SSLCommerz hosted checkout. Sandbox is the default; live mode must be
+    # enabled explicitly by the deployment after provider approval.
+    "SSLCOMMERZ": {
+        "MODE": os.environ.get("SSLCOMMERZ_MODE", "sandbox").strip().lower(),
+        "STORE_ID": os.environ.get("SSLCOMMERZ_STORE_ID", ""),
+        "STORE_PASSWORD": os.environ.get("SSLCOMMERZ_STORE_PASSWORD", ""),
+        "TIMEOUT_SECONDS": int(os.environ.get("SSLCOMMERZ_TIMEOUT_SECONDS", "15")),
+        "CALLBACK_RATE_LIMIT": os.environ.get(
+            "SSLCOMMERZ_CALLBACK_RATE", "120/min"
+        ),
+        "IPN_RATE_LIMIT": os.environ.get("SSLCOMMERZ_IPN_RATE", "120/min"),
+    },
     "SANDBOX_SECRET": os.environ.get("SANDBOX_SECRET", "dev-sandbox-secret"),
     # Legal documents. Empty until the owner supplies approved text and a URL.
     # The templates only render a link when a value is present, so the site
@@ -694,6 +710,31 @@ def _validate_production() -> None:
             raise ImproperlyConfigured(
                 "DJANGO_DB_PATH must point into an existing directory."
             )
+
+    # Private documents must never overlap public media or static storage, and
+    # neither media root may sit under a publicly served directory.
+    web_public_parts = {"public_html", "public", "www", "htdocs"}
+    media_roots = {
+        "DJANGO_MEDIA_ROOT": Path(MEDIA_ROOT).expanduser().resolve(),
+        "DJANGO_PRIVATE_MEDIA_ROOT": Path(PRIVATE_MEDIA_ROOT).expanduser().resolve(),
+    }
+    for name, path in media_roots.items():
+        if any(part.lower() in web_public_parts for part in path.parts):
+            raise ImproperlyConfigured(
+                f"{name} must not be under a publicly served directory."
+            )
+    private_media = media_roots["DJANGO_PRIVATE_MEDIA_ROOT"]
+    protected_roots = [
+        media_roots["DJANGO_MEDIA_ROOT"],
+        Path(STATIC_ROOT).expanduser().resolve(),
+        *(Path(p).expanduser().resolve() for p in STATICFILES_DIRS),
+    ]
+    if any(private_media == root or root in private_media.parents
+           for root in protected_roots):
+        raise ImproperlyConfigured(
+            "DJANGO_PRIVATE_MEDIA_ROOT must not equal or sit inside "
+            "MEDIA_ROOT, STATIC_ROOT or STATICFILES_DIRS."
+        )
 
     if not CSRF_TRUSTED_ORIGINS:
         raise ImproperlyConfigured(
@@ -799,6 +840,18 @@ def _validate_production() -> None:
         "django.core.mail.backends.dummy.EmailBackend",
     }:
         raise ImproperlyConfigured("A real EMAIL_BACKEND is required in production.")
+
+    gateway_code = str(ATLAS.get("PAYMENT_GATEWAY", "sandbox")).strip().lower()
+    if gateway_code == "sslcommerz":
+        ssl_cfg = ATLAS.get("SSLCOMMERZ", {})
+        if str(ssl_cfg.get("MODE", "sandbox")).strip().lower() not in {"sandbox", "live"}:
+            raise ImproperlyConfigured("SSLCOMMERZ_MODE must be sandbox or live.")
+        if (not str(ssl_cfg.get("STORE_ID", "")).strip()
+                or not str(ssl_cfg.get("STORE_PASSWORD", "")).strip()):
+            raise ImproperlyConfigured(
+                "SSLCOMMERZ_STORE_ID and SSLCOMMERZ_STORE_PASSWORD are required "
+                "when PAYMENT_GATEWAY=sslcommerz."
+            )
 
 
 if IS_PROD:

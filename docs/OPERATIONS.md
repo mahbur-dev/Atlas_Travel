@@ -80,6 +80,13 @@ broker exists.
 .venv/bin/celery -A atlas beat -l info                     # scheduler
 ```
 
+Without Redis, schedule the existing outbox task from cron at least once per
+minute while keeping `CELERY_TASK_ALWAYS_EAGER=true`:
+
+```bash
+.venv/bin/python manage.py shell -c "from apps.notifications.tasks import dispatch_outbox; print(dispatch_outbox())"
+```
+
 The beat schedule has four entries:
 
 | Task | Purpose |
@@ -97,6 +104,10 @@ verification; see `docs/ROUND3_FINAL_REPORT.md`.
 ```bash
 .venv/bin/python manage.py collectstatic --noinput
 ```
+
+Public and private media paths can be set explicitly for persistent storage:
+`DJANGO_MEDIA_ROOT` and `DJANGO_PRIVATE_MEDIA_ROOT`. Keep private documents
+outside any public directory and never link them into the document root.
 
 `atlas/wsgi.py` and `atlas/asgi.py` are the deployment entrypoints. The project
 does not pin an application server: run it with the WSGI server your platform
@@ -120,6 +131,15 @@ or insecure cookies. That fail-closed behaviour is covered by
 ```
 
 Copy `backups/` off the server daily. A copy on the same disk is not a backup.
+
+Check a backup copy separately from the live database before relying on it:
+
+```bash
+cp backups/atlas-YYYYMMDDTHHMMSSZ.sqlite3 /tmp/atlas-integrity-check.sqlite3
+.venv/bin/python -c "import sqlite3; c=sqlite3.connect('file:/tmp/atlas-integrity-check.sqlite3?mode=ro', uri=True); print('integrity:', c.execute('PRAGMA integrity_check').fetchone()[0]); print('tables:', c.execute(\"SELECT count(*) FROM sqlite_master WHERE type='table'\").fetchone()[0])"
+cp backups/atlas-YYYYMMDDTHHMMSSZ.sqlite3 /tmp/atlas-restore-drill.sqlite3
+DJANGO_DB_PATH=/tmp/atlas-restore-drill.sqlite3 .venv/bin/python manage.py migrate --check
+```
 
 **MySQL** (after the future move; logical backup, consistent for InnoDB):
 

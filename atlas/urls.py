@@ -8,6 +8,7 @@ from django.urls import include, path
 from apps.core import sitemaps as core_sitemaps
 from apps.core import views as core_views
 from apps.notifications.webhooks import whatsapp_webhook
+from apps.payments import views as payment_views
 
 urlpatterns = [
     path("healthz/", core_views.healthz, name="healthz"),
@@ -18,6 +19,10 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/v1/", include("apps.core.api_urls")),
     path("webhooks/whatsapp/", whatsapp_webhook, name="whatsapp_webhook"),
+    path("payments/sslcommerz/callback/<str:result>/",
+         payment_views.sslcommerz_callback, name="sslcommerz_callback"),
+    path("payments/sslcommerz/ipn/",
+         payment_views.sslcommerz_ipn, name="sslcommerz_ipn"),
 ]
 
 urlpatterns += i18n_patterns(

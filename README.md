@@ -24,7 +24,7 @@ and `docs/PHASE_STATUS.md`.
 | Database | SQLite for the cPanel deployment; MySQL 8.0 when it moves (`docs/SQLITE_TO_MYSQL_MIGRATION.md`) |
 | Cache / queue | Redis 7 + Celery 5.4 (`kombu==5.4.2`, `redis==5.3.1`) |
 | Admin | django-jazzmin |
-| Payments | Sandbox gateway only — no live credentials or real charges |
+| Payments | Local sandbox gateway and SSLCommerz sandbox adapter — live payments not activated |
 | Documents | ReportLab PDFs (invoices, credit notes) |
 | Tests | pytest + pytest-django (535 passed, 3 skipped at WP06.1 acceptance) and a Playwright browser QA harness |
 
@@ -45,7 +45,7 @@ apps/
   pricing/           price books, FX, coupons, B2B segment pricing
   bookings/          package, hotel and quote-converted bookings; lifecycle
   quotes/            quote requests and proposals
-  payments/          sandbox gateway, webhook handler, refunds
+  payments/          sandbox and SSLCommerz gateway adapters, webhooks, refunds
   finance/           invoices, credit notes, numbering
   agencies/          agencies, memberships, B2B portal
   notifications/     outbox and dispatch task
@@ -65,7 +65,7 @@ Requirements: Python 3.12, and the browser libraries for Playwright Chromium. SQ
 needs nothing else. MySQL 8.0 and Redis 5+ are optional: set `DJANGO_DB_ENGINE=mysql`
 and `REDIS_URL` if you have them.
 
-**Production deployment:** see [`docs/CPANEL_DEPLOYMENT.md`](docs/CPANEL_DEPLOYMENT.md).
+**Production deployment:** see [`docs/CPANEL_DEPLOYMENT.md`](docs/CPANEL_DEPLOYMENT.md). Payment gateway and launch configuration: [`docs/SSLCOMMERZ_INTEGRATION.md`](docs/SSLCOMMERZ_INTEGRATION.md).
 
 ```bash
 python3 -m venv .venv
@@ -169,7 +169,7 @@ Regression coverage for the hold rules lives in `tests/test_inventory.py`
 
 ## 7. Known limitations
 
-- Payments are sandbox-only and clearly labelled; there is no live gateway adapter.
+- Payments are sandbox-only and clearly labelled. The SSLCommerz adapter supports sandbox/live endpoint selection, but live mode is not activated and no live credentials exist.
 - `manage.py test` discovers no tests because the suite is written for pytest; use the pytest
   command above.
 - Published package **departures** stay mutable by design (seats and status are operational);

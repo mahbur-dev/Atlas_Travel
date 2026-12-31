@@ -211,6 +211,8 @@ ATLAS_SITE_URL=https://atlastravel.mahburrahman.online
 DJANGO_DB_ENGINE=sqlite
 DJANGO_DB_PATH=/home/mahburra/repositories/Atlas_Travel/db.sqlite3
 SQLITE_BUSY_TIMEOUT=30
+DJANGO_MEDIA_ROOT=/home/mahburra/repositories/Atlas_Travel/media
+DJANGO_PRIVATE_MEDIA_ROOT=/home/mahburra/repositories/Atlas_Travel/private_media
 
 # HTTPS / cookies
 SESSION_COOKIE_SECURE=true
@@ -238,6 +240,13 @@ DEFAULT_FROM_EMAIL=Atlas <no-reply@atlastravel.mahburrahman.online>
 REDIS_URL=
 CELERY_TASK_ALWAYS_EAGER=true
 ATLAS_CACHE_DIR=/home/mahburra/repositories/Atlas_Travel/.cache
+
+# SSLCommerz sandbox: enable only after adding sandbox store credentials
+# PAYMENT_GATEWAY=sslcommerz
+# SSLCOMMERZ_MODE=sandbox
+# SSLCOMMERZ_STORE_ID=<sandbox store id>
+# SSLCOMMERZ_STORE_PASSWORD=<sandbox store password>
+# SSLCOMMERZ_TIMEOUT_SECONDS=15
 
 # Leave off until the WhatsApp Business account exists
 WHATSAPP_ENABLED=False
@@ -457,7 +466,7 @@ These need the owner or the host and were not verified here:
 - The real cPanel account, its Python version and Passenger version.
 - DNS, AutoSSL issuance and the domain's HTTPS setup.
 - The real SMTP mailbox.
-- Live payment gateway credentials (the project still uses the sandbox gateway).
+- Live SSLCommerz credentials and activation. The SSLCommerz sandbox adapter is implemented, but live payments are not activated; see [`docs/SSLCOMMERZ_INTEGRATION.md`](SSLCOMMERZ_INTEGRATION.md).
 - WhatsApp Business credentials and approved templates.
 - Legal policy text and URLs (terms, privacy, refund policy).
 - Off-account backup storage and monitoring.

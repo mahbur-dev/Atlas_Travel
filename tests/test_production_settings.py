@@ -16,7 +16,10 @@ ROOT = Path(__file__).resolve().parent.parent
 def _base_env() -> dict[str, str]:
     env = {
         key: value for key, value in os.environ.items()
-        if not key.startswith(("DJANGO_", "MYSQL_", "TOTP_", "PII_", "EMAIL_", "ATLAS_"))
+        if not key.startswith((
+            "DJANGO_", "MYSQL_", "TOTP_", "PII_", "EMAIL_", "ATLAS_",
+            "PAYMENT_GATEWAY", "SSLCOMMERZ_",
+        ))
     }
     env.update({
         "DJANGO_ENV": "prod",
@@ -95,6 +98,73 @@ def test_unsafe_production_configuration_fails(overrides, fragment):
     result = _import_settings(env)
     assert result.returncode != 0
     assert fragment in result.stderr
+
+
+@pytest.mark.parametrize("overrides,fragment", [
+    ({"PAYMENT_GATEWAY": "sslcommerz", "SSLCOMMERZ_MODE": "staging"},
+     "SSLCOMMERZ_MODE must be sandbox or live."),
+    ({"PAYMENT_GATEWAY": "sslcommerz", "SSLCOMMERZ_MODE": "sandbox"},
+     "SSLCOMMERZ_STORE_ID and SSLCOMMERZ_STORE_PASSWORD are required"),
+    ({"PAYMENT_GATEWAY": "sslcommerz", "SSLCOMMERZ_MODE": "sandbox",
+      "SSLCOMMERZ_STORE_ID": "test_store"},
+     "SSLCOMMERZ_STORE_ID and SSLCOMMERZ_STORE_PASSWORD are required"),
+])
+def test_unsafe_sslcommerz_production_configuration_fails(overrides, fragment):
+    env = _base_env()
+    env.update(overrides)
+    result = _import_settings(env)
+    assert result.returncode != 0
+    assert fragment in result.stderr
+
+
+def test_sslcommerz_production_configuration_imports():
+    env = _base_env()
+    env.update({
+        "PAYMENT_GATEWAY": "sslcommerz",
+        "SSLCOMMERZ_MODE": "sandbox",
+        "SSLCOMMERZ_STORE_ID": "test_store",
+        "SSLCOMMERZ_STORE_PASSWORD": "test_store_secret",
+    })
+    result = _import_settings(env)
+    assert result.returncode == 0, result.stderr
+
+
+@pytest.mark.parametrize("overrides,fragment", [
+    ({"DJANGO_MEDIA_ROOT": "/tmp/atlas-media",
+      "DJANGO_PRIVATE_MEDIA_ROOT": "/tmp/atlas-media"},
+     "DJANGO_PRIVATE_MEDIA_ROOT must not equal or sit inside"),
+    ({"DJANGO_MEDIA_ROOT": "/tmp/atlas-media",
+      "DJANGO_PRIVATE_MEDIA_ROOT": "/tmp/atlas-media/private"},
+     "DJANGO_PRIVATE_MEDIA_ROOT must not equal or sit inside"),
+    ({"DJANGO_PRIVATE_MEDIA_ROOT": str(Path(ROOT) / "staticfiles" / "private")},
+     "DJANGO_PRIVATE_MEDIA_ROOT must not equal or sit inside"),
+    ({"DJANGO_PRIVATE_MEDIA_ROOT": str(Path(ROOT) / "static" / "private")},
+     "DJANGO_PRIVATE_MEDIA_ROOT must not equal or sit inside"),
+    ({"DJANGO_MEDIA_ROOT": "/tmp/public_html/media"},
+     "DJANGO_MEDIA_ROOT must not be under a publicly served directory."),
+    ({"DJANGO_PRIVATE_MEDIA_ROOT": "/tmp/public/private"},
+     "DJANGO_PRIVATE_MEDIA_ROOT must not be under a publicly served directory."),
+    ({"DJANGO_MEDIA_ROOT": "/tmp/www/media"},
+     "DJANGO_MEDIA_ROOT must not be under a publicly served directory."),
+    ({"DJANGO_PRIVATE_MEDIA_ROOT": "/tmp/htdocs/private"},
+     "DJANGO_PRIVATE_MEDIA_ROOT must not be under a publicly served directory."),
+])
+def test_unsafe_media_root_configuration_fails(overrides, fragment):
+    env = _base_env()
+    env.update(overrides)
+    result = _import_settings(env)
+    assert result.returncode != 0
+    assert fragment in result.stderr
+
+
+def test_valid_media_paths_outside_public_roots_import():
+    env = _base_env()
+    env.update({
+        "DJANGO_MEDIA_ROOT": "/tmp/atlas-valid-media",
+        "DJANGO_PRIVATE_MEDIA_ROOT": "/tmp/atlas-valid-private",
+    })
+    result = _import_settings(env)
+    assert result.returncode == 0, result.stderr
 
 
 def _print_settings(env: dict[str, str], expression: str) -> subprocess.CompletedProcess:
