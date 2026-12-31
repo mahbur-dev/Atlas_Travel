@@ -6,14 +6,16 @@
   <div class="row g-3">
     {% for s in services %}
       <div class="col-md-4">
-        <div class="card h-100">
-          <div class="card-body">
-            <h5 class="card-title">{{ s.name }}</h5>
-            <p class="card-text small text-muted">{{ s.route }}</p>
-            <p class="card-text">{{ s.price_per_seat }} {{ s.currency }} / seat</p>
-            <a href="{% url 'transport:transfer_detail' s.public_id %}" class="btn btn-sm btn-primary">{% trans "View" %}</a>
+        <article class="atlas-card h-100">
+          <div class="atlas-card-body d-flex flex-column h-100">
+            <h3 class="h5 mb-1">{{ s.name }}</h3>
+            <p class="small atlas-muted mb-1">{{ s.route }}</p>
+            <p class="small mb-3">{{ s.price_per_seat }} {{ s.currency }} / seat</p>
+            <div class="mt-auto">
+              <a href="{% url 'transport:transfer_detail' s.public_id %}" class="btn btn-sm btn-atlas-primary">{% trans "View" %}</a>
+            </div>
           </div>
-        </div>
+        </article>
       </div>
     {% empty %}
       <p>{% trans "No transfers available." %}</p>

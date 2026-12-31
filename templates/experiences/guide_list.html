@@ -6,13 +6,15 @@
   <div class="row g-3">
     {% for g in guides %}
       <div class="col-md-4">
-        <div class="card h-100">
-          <div class="card-body">
-            <h5 class="card-title">{{ g.name }}</h5>
-            <p class="card-text">{{ g.day_rate }} {{ g.currency }} / day</p>
-            <a href="{% url 'experiences:guide_detail' g.slug %}" class="btn btn-sm btn-primary">{% trans "View" %}</a>
+        <article class="atlas-card h-100">
+          <div class="atlas-card-body d-flex flex-column h-100">
+            <h3 class="h5 mb-1">{{ g.name }}</h3>
+            <p class="small atlas-muted mb-3">{{ g.day_rate }} {{ g.currency }} / day</p>
+            <div class="mt-auto">
+              <a href="{% url 'experiences:guide_detail' g.slug %}" class="btn btn-sm btn-atlas-primary">{% trans "View" %}</a>
+            </div>
           </div>
-        </div>
+        </article>
       </div>
     {% empty %}
       <p>{% trans "No guides available." %}</p>

@@ -188,3 +188,51 @@
 .btn { border-width: 2px; border-style: solid; }
 .btn:focus-visible { outline: none; box-shadow: var(--ring, 0 0 0 3px rgba(28, 92, 221, .18)); }
 .atlas-table { border: 2px solid var(--rule, #e5e7eb); border-radius: var(--radius, 2px); overflow: hidden; }
+
+/* ==========================================================================
+   UI/UX refinement — professional cards, typography, links, buttons
+   ========================================================================== */
+
+/* ---------- Typography hierarchy ---------- */
+.atlas-body h1 { font-family: var(--serif, serif); font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem); line-height: 1.1; color: var(--ink, #1a1a1a); letter-spacing: -.01em; }
+.atlas-body h2 { font-family: var(--serif, serif); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem); line-height: 1.15; color: var(--ink, #1a1a1a); }
+.atlas-body h3 { font-family: var(--sans, sans-serif); font-size: var(--fs-5, 1.25rem); line-height: 1.25; font-weight: 650; color: var(--ink, #1a1a1a); }
+.atlas-body p { line-height: var(--lh-body, 1.65); color: var(--ink-2, #4b5563); }
+.atlas-body .atlas-muted { color: var(--ink-3, #5f6368); }
+
+/* ---------- Card refinements ---------- */
+.atlas-card, .atlas-entry, .atlas-package-row, .atlas-editorial {
+  border: 2px solid var(--rule, #e5e7eb);
+  border-radius: var(--radius-lg, 14px);
+  background: var(--card, #ffffff);
+  overflow: hidden;
+}
+.atlas-card { transition: transform var(--dur, 160ms) var(--ease, ease), box-shadow var(--dur, 160ms) var(--ease, ease), border-color var(--dur, 160ms) var(--ease, ease); }
+.atlas-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm, 0 2px 6px -2px rgba(22,33,29,.1)); border-color: var(--rule-strong, #d1d5db); }
+.atlas-card-img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; display: block; }
+.atlas-card-body { padding: 1rem 1.1rem; }
+.atlas-card-title { font-size: var(--fs-5, 1.25rem); font-weight: 650; color: var(--ink, #1a1a1a); margin: 0 0 .35rem; }
+.atlas-card-text { font-size: var(--fs-3, .9375rem); color: var(--ink-2, #4b5563); line-height: 1.6; }
+
+/* ---------- Link refinements ---------- */
+a { color: var(--primary, #1C5CDD); }
+a:hover { color: var(--primary-dark, #1447b8); }
+.atlas-text-link, .atlas-link-more { color: var(--primary, #1C5CDD); font-weight: 600; text-decoration: none; }
+.atlas-text-link:hover, .atlas-link-more:hover { color: var(--primary-dark, #1447b8); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Button refinements ---------- */
+.btn { border-width: 2px; border-style: solid; border-radius: var(--r-sm, 10px); font-weight: 600; letter-spacing: .01em; transition: background-color var(--dur,160ms) var(--ease,ease), border-color var(--dur,160ms) var(--ease,ease), color var(--dur,160ms) var(--ease,ease), box-shadow var(--dur,160ms) var(--ease,ease); }
+.btn-atlas-primary, .btn-primary { background: var(--primary, #1C5CDD); border-color: var(--primary, #1C5CDD); color: #fff; box-shadow: none; }
+.btn-atlas-primary:hover, .btn-primary:hover { background: var(--primary-dark, #1447b8); border-color: var(--primary-dark, #1447b8); color: #fff; }
+.btn-atlas-secondary, .btn-outline-secondary, .btn-outline-dark { background: transparent; border-color: var(--rule-strong, #d1d5db); color: var(--ink, #1a1a1a); }
+.btn-atlas-secondary:hover, .btn-outline-secondary:hover, .btn-outline-dark:hover { background: var(--paper-2, #f3f4f6); border-color: var(--ink-3, #5f6368); color: var(--ink, #1a1a1a); }
+.btn-danger, .btn-outline-danger { background: var(--accent, #D60F0F); border-color: var(--accent, #D60F0F); color: #fff; }
+.btn-danger:hover, .btn-outline-danger:hover { background: var(--accent-dark, #a80c0c); border-color: var(--accent-dark, #a80c0c); color: #fff; }
+
+/* ---------- Image consistency ---------- */
+.atlas-plate, .atlas-card-img, .atlas-editorial img { object-fit: cover; }
+.atlas-editorial { border-radius: var(--radius-lg, 14px); overflow: hidden; position: relative; }
+.atlas-editorial span { position: absolute; left: 1rem; bottom: 1rem; color: #fff; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+
+/* ---------- Empty state polish ---------- */
+.atlas-empty, .atlas-empty-state { border: 2px dashed var(--rule-strong, #d1d5db); background: var(--card-2, #f9fafb); }

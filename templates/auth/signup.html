@@ -67,7 +67,7 @@
             {% for error in form.agree_terms.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
           </div>
         </div>
-        <button class="btn btn-atlas-primary w-100 btn-lg mt-4" type="submit">{% trans "Create account" %}</button>
+        <button class="btn btn-atlas-primary w-100 btn-lg mt-4" type="submit" data-loading-label="{% trans 'Creating account…' %}">{% trans "Create account" %}</button>
       </form>
       <p class="small mb-0 text-center atlas-muted mt-3">
         {% trans "Already registered?" %} <a href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a>

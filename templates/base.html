@@ -237,7 +237,13 @@
             <span>{{ ATLAS.brand }}</span>
           </a>
           <p class="small mb-3" style="max-width: 36ch;">{{ ATLAS.tagline }}. {% trans "Bangladesh and international travel, planned by people who answer the phone." %}</p>
-          <a class="btn btn-sm btn-outline-light" href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a>
+          <ul class="atlas-footer-contact">
+            <li><a href="mailto:{{ ATLAS.support_email }}">{{ ATLAS.support_email }}</a></li>
+            {% if ATLAS.phone %}<li><a href="tel:{{ ATLAS.phone }}">{{ ATLAS.phone }}</a></li>{% endif %}
+          </ul>
+          <div class="atlas-footer-social mt-2">
+            <a href="mailto:{{ ATLAS.support_email }}" aria-label="{% trans 'Email Atlas' %}">@</a>
+          </div>
         </div>
         <div class="col-6 col-lg-2">
           <h2 class="atlas-footer-heading">{% trans "Explore" %}</h2>
@@ -247,26 +253,38 @@
             <li><a href="{% url 'hotels:list' %}">{% trans "Hotel stays" %}</a></li>
             <li><a href="{% url 'guides:list' %}">{% trans "Travel guides" %}</a></li>
             <li><a href="{% url 'community:experience_list' %}">{% trans "Traveller experiences" %}</a></li>
+            <li><a href="{% url 'core:discovery' %}">{% trans "Discover" %}</a></li>
           </ul>
         </div>
         <div class="col-6 col-lg-3">
-          <h2 class="atlas-footer-heading">{% trans "Account" %}</h2>
-          <ul>
-            <li><a href="{% url 'core:dashboard' %}">{% trans "Dashboard" %}</a></li>
-            <li><a href="{% url 'bookings:my_bookings' %}">{% trans "My Trips" %}</a></li>
-            <li><a href="{% url 'quotes:my_quotes' %}">{% trans "My Enquiries" %}</a></li>
-            <li><a href="{% url 'accounts:settings' %}">{% trans "Account settings" %}</a></li>
-            <li><a href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a></li>
-          </ul>
-        </div>
-        <div class="col-lg-3">
-          <h2 class="atlas-footer-heading">{% trans "Company" %}</h2>
+          <h2 class="atlas-footer-heading">{% trans "Policies & account" %}</h2>
           <ul>
             <li><a href="{% url 'core:about' %}">{% trans "About Atlas" %}</a></li>
             <li><a href="{% url 'core:contact' %}">{% trans "Contact" %}</a></li>
             <li><a href="{% url 'quotes:request' %}">{% trans "Request a quote" %}</a></li>
-            <li><a href="mailto:{{ ATLAS.support_email }}">{{ ATLAS.support_email }}</a></li>
+            {% if user.is_authenticated %}
+              <li><a href="{% url 'core:dashboard' %}">{% trans "Dashboard" %}</a></li>
+              <li><a href="{% url 'bookings:my_bookings' %}">{% trans "My Trips" %}</a></li>
+              <li><a href="{% url 'quotes:my_quotes' %}">{% trans "My Enquiries" %}</a></li>
+              <li><a href="{% url 'accounts:settings' %}">{% trans "Account settings" %}</a></li>
+            {% else %}
+              <li><a href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a></li>
+              <li><a href="{% url 'accounts:signup' %}">{% trans "Create account" %}</a></li>
+            {% endif %}
+            {% if ATLAS.terms_url %}<li><a href="{{ ATLAS.terms_url }}" rel="noopener">{% trans "Terms of service" %}</a></li>{% endif %}
+            {% if ATLAS.privacy_url %}<li><a href="{{ ATLAS.privacy_url }}" rel="noopener">{% trans "Privacy policy" %}</a></li>{% endif %}
           </ul>
+        </div>
+        <div class="col-lg-3">
+          <div class="atlas-footer-card">
+            <h2 class="atlas-footer-heading">{% trans "Newsletter" %}</h2>
+            <p class="small mb-2">{% trans "Get travel ideas and offers in your inbox." %}</p>
+            <form class="atlas-newsletter" method="get" action="mailto:{{ ATLAS.support_email }}">
+              <label class="visually-hidden" for="footer-newsletter-email">{% trans "Email" %}</label>
+              <input id="footer-newsletter-email" type="email" name="email" class="form-control form-control-sm" placeholder="{% trans 'Your email' %}" required>
+              <button type="submit" class="btn btn-sm btn-atlas-primary">{% trans "Subscribe" %}</button>
+            </form>
+          </div>
         </div>
       </div>
       <div class="atlas-trust-row">

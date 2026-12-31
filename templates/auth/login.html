@@ -35,7 +35,7 @@
           </div>
           <a class="small" href="{% url 'accounts:password_reset' %}">{% trans "Forgot password?" %}</a>
         </div>
-        <button class="btn btn-atlas-primary w-100 btn-lg" type="submit">{% trans "Sign in" %}</button>
+        <button class="btn btn-atlas-primary w-100 btn-lg" type="submit" data-loading-label="{% trans 'Signing in…' %}">{% trans "Sign in" %}</button>
       </form>
 
       <div class="atlas-auth-sep">{% trans "or" %}</div>
