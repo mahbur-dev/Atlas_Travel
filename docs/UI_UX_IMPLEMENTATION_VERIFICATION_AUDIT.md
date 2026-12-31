@@ -15,7 +15,7 @@ Overall status: IMPLEMENTED WITH MINOR ISSUES.
 | Header blue glassmorphism | Semi-transparent #1C5CDD glass | `rgba(28,92,221,0.55)` + blur(14px) | PASS | audit results, screenshots | None |
 | Header sticky glass | Glass remains on scroll | Sticky header with backdrop-filter | PASS | CSS + browser | None |
 | Header fallback | Solid bg for unsupported browsers | `@supports` fallback `rgba(28,92,221,0.92)` | PASS | CSS | None |
-| Footer red glass | Transparent red-tinted | `rgba(214,15,15,0.07)` + blur | PASS | audit results | None |
+| Footer blue glass | Same as header (Primary Blue) | `rgba(28,92,221,0.55)` + blur(14px) | PASS | browser computed styles | None |
 | Footer four columns | Brand, Explore, Policies/Account, Newsletter | 4 columns rendered | PASS | audit results (cols=4) | Newsletter is mailto fallback |
 | Cards | Consistent borders/radius/hover | 2px borders, 14px radius, hover lift | PASS | CSS + screenshots | Some legacy classes may remain |
 | Typography | Inter/Noto Sans Bengali hierarchy | H1-H3/p rules in components CSS | PASS | CSS | Not every template uses semantic classes |
@@ -40,7 +40,7 @@ Overall status: IMPLEMENTED WITH MINOR ISSUES.
 
 ## D. Footer Audit
 
-- Background: `rgba(214, 15, 15, 0.07)` red-tinted glass. PASS.
+- Background: `rgba(28, 92, 221, 0.55)` Primary Blue glass, same as header (`--glass-blue-bg` + `--glass-blur`), border and shadow tokens shared. PASS.
 - Four columns rendered on desktop. PASS.
 - Brand, contact (email/phone), social link, Explore, Policies & account, Newsletter card. PASS.
 - Thin divider above copyright. PASS.

@@ -36,6 +36,13 @@
   --ring: 0 0 0 3px rgba(28, 92, 221, .18);
   --header-h: 68px;
   --ease-out: cubic-bezier(.22, .61, .36, 1);
+
+  /* Shared Primary Blue glassmorphism (header + footer). */
+  --glass-blue-bg: rgba(28, 92, 221, .55);
+  --glass-blue-bg-solid: rgba(28, 92, 221, .92);
+  --glass-blur: saturate(140%) blur(14px);
+  --glass-border: rgba(255, 255, 255, .18);
+  --glass-shadow: rgba(0, 0, 0, .12);
 }
 
 ::selection { background: rgba(28, 92, 221, .16); }
@@ -72,15 +79,15 @@ button:focus-visible,
 
 .atlas-header {
   position: sticky; top: 0; z-index: 1030;
-  background: rgba(28, 92, 221, .55);
-  backdrop-filter: saturate(140%) blur(14px);
-  -webkit-backdrop-filter: saturate(140%) blur(14px);
-  border-bottom: 1px solid rgba(255, 255, 255, .18);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, .12);
+  background: var(--glass-blue-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 1px 0 var(--glass-shadow);
   color: #fff;
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .atlas-header { background: rgba(28, 92, 221, .92); }
+  .atlas-header, .atlas-footer { background: var(--glass-blue-bg-solid); }
 }
 .atlas-header-inner {
   display: flex; align-items: center; gap: clamp(.75rem, 2vw, 1.5rem);
@@ -613,49 +620,54 @@ button:focus-visible,
 .atlas-breadcrumb a:hover { color: var(--primary); }
 
 /* 11. Footer -------------------------------------------------------------- */
+/* Footer uses the same Primary Blue glassmorphism as the header. */
 .atlas-footer {
-  background: rgba(214, 15, 15, .07);
-  backdrop-filter: saturate(120%) blur(10px);
-  -webkit-backdrop-filter: saturate(120%) blur(10px);
-  color: var(--ink);
+  background: var(--glass-blue-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: #fff;
   padding-block: clamp(2.5rem, 5vw, 4rem) 1.25rem;
-  border-top: 1px solid rgba(214, 15, 15, .18);
+  border-top: 1px solid var(--glass-border);
+  box-shadow: 0 -1px 0 var(--glass-shadow);
 }
-.atlas-footer .atlas-brand { color: var(--ink); white-space: normal; }
+.atlas-footer .atlas-brand { color: #fff; white-space: normal; }
+.atlas-footer .atlas-brand:hover { color: #fff; }
 .atlas-footer .atlas-brand > span:last-child { white-space: normal; }
-.atlas-footer .atlas-brand-mark { background: var(--accent); color: #fff; border-color: transparent; }
-.atlas-footer-heading {
-  font-family: var(--sans); font-size: var(--fs-1); font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .8rem;
+.atlas-footer .atlas-brand-mark { background: #fff; color: var(--primary); border-color: transparent; }
+.atlas-footer .atlas-footer-heading {
+  font-family: var(--sans); font-size: var(--fs-1); line-height: 1.3; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: #fff; margin: 0 0 .8rem;
 }
 .atlas-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
-.atlas-footer a { color: var(--ink-2); font-size: var(--fs-3); }
-.atlas-footer a:hover { color: var(--accent); }
-.atlas-footer .small, .atlas-footer p { color: var(--ink-2); }
+.atlas-footer a { color: #fff; font-size: var(--fs-3); text-decoration: none; }
+.atlas-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.atlas-footer .small, .atlas-footer p { color: rgba(255, 255, 255, .92); }
 .atlas-footer-contact { display: grid; gap: .3rem; }
 .atlas-footer .atlas-trust-row {
   display: flex; flex-wrap: wrap; gap: .5rem 1.5rem;
-  border-top: 1px solid rgba(214, 15, 15, .15); border-bottom: 1px solid rgba(214, 15, 15, .15);
+  border-top: 1px solid rgba(255, 255, 255, .22); border-bottom: 1px solid rgba(255, 255, 255, .22);
   padding-block: .9rem; margin-block: 2rem 1.25rem;
-  font-size: var(--fs-2); color: var(--ink-2);
+  font-size: var(--fs-2); color: #fff;
 }
 .atlas-footer .atlas-trust-row span { display: inline-flex; align-items: center; gap: .45rem; }
-.atlas-footer .atlas-trust-row span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
-.atlas-footer-bottom { font-size: var(--fs-2); color: var(--ink-3); }
+.atlas-footer .atlas-trust-row span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+.atlas-footer-bottom { font-size: var(--fs-2); color: rgba(255, 255, 255, .86); }
 .atlas-footer-card {
-  border: 1px solid rgba(214, 15, 15, .18); border-radius: var(--r-md);
-  background: rgba(255, 255, 255, .55); backdrop-filter: blur(6px);
+  border: 1px solid var(--glass-border); border-radius: var(--r-md);
+  background: rgba(255, 255, 255, .1); backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px); padding: 1rem;
 }
 .atlas-newsletter { display: flex; gap: .5rem; flex-wrap: wrap; }
 .atlas-newsletter .form-control { flex: 1 1 160px; }
+.atlas-footer .btn-atlas-primary { background: #fff; color: var(--primary); border-color: transparent; }
+.atlas-footer .btn-atlas-primary:hover { background: #fff; color: var(--primary-dark); }
 .atlas-footer-social { display: inline-flex; gap: .5rem; }
 .atlas-footer-social a {
-  width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(214, 15, 15, .3);
-  display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-2); color: var(--accent);
-  background: rgba(255, 255, 255, .6);
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35);
+  display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-2); color: #fff;
+  background: rgba(255, 255, 255, .1);
 }
-.atlas-footer-social a:hover { background: var(--accent); color: #fff; }
+.atlas-footer-social a:hover { background: var(--accent); color: #fff; border-color: transparent; text-decoration: none; }
 
 /* 12. Utilities, motion, responsive -------------------------------------- */
 .atlas-eyebrow, .atlas-kicker {
